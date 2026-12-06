@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agua Fresca Ratios</title>
+<meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.RP.A.3</span><span class="tag">AZ 6.RP.A.2</span><span class="tag">1 problem · 3 ways</span></div>
+  <h1>Agua fresca ratios: one recipe, three ways to see it</h1>
+  <p>A taco stand in Tucson mixes watermelon juice with water to make agua fresca. Change the recipe and the number of batches. All three ways change together.</p>
+</div></header>
+
+<style>
+:root{--melon:light-dark(#d9432a,#ff7a5c);--water:light-dark(#1f6f8b,#5cc0e0)}
+.sumline{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.big{font-size:clamp(28px,4.6vw,42px);font-weight:800;font-variant-numeric:tabular-nums}
+.big .m{color:var(--melon)}.big .w{color:var(--water)}.big .eqs{color:var(--mute);font-weight:400}
+.rates{display:flex;flex-wrap:wrap;gap:8px}.rates span{background:var(--soft);border-radius:10px;padding:6px 12px;font-size:15px}
+.rates b{font-variant-numeric:tabular-nums}
+.tape{display:grid;gap:8px 10px;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.tape .lab{font-weight:600;font-size:14px}
+.cells{display:grid;gap:3px}
+.cells i{display:grid;place-items:center;height:44px;border-radius:6px;font-style:normal;font-weight:800;color:#fff;font-size:15px}
+.cells.m i{background:var(--melon)}.cells.w i{background:var(--water)}
+.tapenote{font-size:15px;color:var(--mute);margin:0}
+.dnl{position:relative;min-height:190px}.dnl>svg{position:absolute;inset:0;width:100%;height:100%}
+.rt td:first-child,.rt th:first-child{text-align:left}
+.rt td.m{color:var(--melon)}.rt td.w{color:var(--water)}
+.rt tr.hi td{color:inherit;background:var(--soft)}.rt tr.hi td.m{color:var(--melon)}.rt tr.hi td.w{color:var(--water)}
+.rt tr{cursor:pointer}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="ctlrow">
+      <div><label class="ctl" for="a">Watermelon juice per batch: <span id="av"></span></label><input id="a" type="range" min="1" max="6" step="1" value="3"></div>
+      <div><label class="ctl" for="b">Water per batch: <span id="bv"></span></label><input id="b" type="range" min="1" max="6" step="1" value="2"></div>
+      <div><label class="ctl" for="n">Number of batches: <span id="nv"></span></label><input id="n" type="range" min="1" max="6" step="1" value="3"></div>
+    </div>
+    <div class="sumline" style="margin-top:10px">
+      <div class="big" id="big" aria-live="polite"></div>
+      <div class="rates" id="rates"></div>
+    </div>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Tape diagram</h2>
+        <div class="tape" id="tape"></div>
+        <p class="tapenote" id="tapenote"></p>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Double number line</h2>
+        <div class="dnl" id="dnl"><svg id="dsvg" role="img" aria-label="Double number line of watermelon cups and water cups"></svg></div>
+      </section>
+    </div>
+    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Ratio table</h2>
+      <table class="rt"><thead><tr><th>Batches</th><th>Watermelon (c)</th><th>Water (c)</th><th>Total (c)</th></tr></thead><tbody id="tb"></tbody></table>
+      <p class="small" style="margin:4px 0 0">Tap a row to jump to that many batches.</p>
+    </section>
+  </div>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish.</p>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Say it (speaking frames)</h3><ul>
+      <li>For every <span class="blank"></span> cups of watermelon, there are <span class="blank"></span> cups of water.</li>
+      <li>The ratio of watermelon to water is <span class="blank"></span> to <span class="blank"></span>.</li>
+      <li>There is <span class="blank"></span> cup of watermelon for each 1 cup of water.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li><span class="blank"></span> : <span class="blank"></span> is equivalent to <span class="blank"></span> : <span class="blank"></span> because I multiplied both by <span class="blank"></span>.</li>
+      <li>I used the <span class="blank"></span> because it shows <span class="blank"></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">New problems every time. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems. Teacher view adds an answer key on page 2.</p>
+    <div class="btns"><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standards:</b> AZ 6.RP.A.3 — use ratio and rate reasoning with tables, tape diagrams and double number lines. Supports 6.RP.A.2 (unit rate).</li>
+      <li><b>Launch (5 min):</b> "The stand uses 3 cups of watermelon for every 2 cups of water. They need a big jug: 9 cups of watermelon. How much water?" Students guess, then set 3 batches.</li>
+      <li><b>Explore (10 min):</b> Each partner pair owns one way (tape, number line, table). They explain to another pair how their way shows the same answer.</li>
+      <li><b>Discuss:</b> "Where do you see the 3 : 2 in each way? Where do you see the unit rate?" Push for the vertical line on the double number line and one row of the table.</li>
+      <li><b>Misconception:</b> adding the same amount (3 : 2 → 5 : 4) instead of multiplying. Ask students to check it with the tape diagram.</li>
+      <li><b>Present mode</b> hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const A=$('a'),B=$('b'),N=$('n'),num=VM.num;
+const cups=v=>`${num(v)} ${v===1?'cup':'cups'}`;
+
+function tape(a,b,n){
+ const m=Math.max(a,b),row=(k,cls)=>`<div class="cells ${cls}" style="grid-template-columns:repeat(${m},minmax(0,1fr))">${Array.from({length:k},()=>`<i>${n}</i>`).join('')}</div>`;
+ $('tape').innerHTML=`<span class="lab">Watermelon</span>${row(a,'m')}<span class="lab">Water</span>${row(b,'w')}`;
+ $('tapenote').textContent=`Each box is ${cups(n)}. Watermelon: ${a} × ${n} = ${a*n} cups. Water: ${b} × ${n} = ${b*n} cups.`;
+}
+function dnl(){
+ const a=+A.value,b=+B.value,n=+N.value,svg=$('dsvg'),W=$('dnl').clientWidth,H=$('dnl').clientHeight;
+ const L=W<520?78:104,R=24,y1=H*0.28,y2=H*0.64,X=k=>L+k/6*(W-L-R);
+ let s=`<text x="8" y="${y1+5}" font-size="13" font-weight="600" fill="var(--melon)">Melon (c)</text><text x="8" y="${y2+5}" font-size="13" font-weight="600" fill="var(--water)">Water (c)</text>`;
+ s+=`<line x1="${L}" y1="${y1}" x2="${W-R}" y2="${y1}" stroke="var(--ink)" stroke-width="2"/><line x1="${L}" y1="${y2}" x2="${W-R}" y2="${y2}" stroke="var(--ink)" stroke-width="2"/>`;
+ s+=`<line x1="${X(n)}" y1="${y1+9}" x2="${X(n)}" y2="${y2-9}" stroke="var(--mark)" stroke-width="3" stroke-dasharray="5 5"/>`;
+ s+=`<text x="${X(n)}" y="${y2+46}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mark)">${n} ${n===1?'batch':'batches'}</text>`;
+ for(let k=0;k<=6;k++){const x=X(k),on=k===n;
+  s+=`<line x1="${x}" y1="${y1-8}" x2="${x}" y2="${y1+8}" stroke="var(--ink)" stroke-width="2"/><line x1="${x}" y1="${y2-8}" x2="${x}" y2="${y2+8}" stroke="var(--ink)" stroke-width="2"/>`;
+  s+=`<text x="${x}" y="${y1-14}" text-anchor="middle" font-size="${on?16:14}" font-weight="${on?800:400}" fill="${on?'var(--melon)':'var(--mute)'}">${k*a}</text>`;
+  s+=`<text x="${x}" y="${y2+26}" text-anchor="middle" font-size="${on?16:14}" font-weight="${on?800:400}" fill="${on?'var(--water)':'var(--mute)'}">${k*b}</text>`;
+  if(on)s+=`<circle cx="${x}" cy="${y1}" r="7" fill="var(--melon)" stroke="var(--paper)" stroke-width="2"/><circle cx="${x}" cy="${y2}" r="7" fill="var(--water)" stroke="var(--paper)" stroke-width="2"/>`;
+ }
+ svg.innerHTML=s;
+}
+function update(){
+ const a=+A.value,b=+B.value,n=+N.value;
+ $('av').textContent=cups(a);$('bv').textContent=cups(b);$('nv').textContent=n;
+ $('big').innerHTML=`<span class="m">${a}</span> : <span class="w">${b}</span> <span class="eqs">=</span> <span class="m">${a*n}</span> : <span class="w">${b*n}</span>`;
+ $('rates').innerHTML=`<span><b>${num(a/b)}</b> c melon per 1 c water</span><span><b>${num(b/a)}</b> c water per 1 c melon</span>`;
+ tape(a,b,n);dnl();
+ $('tb').innerHTML=[1,2,3,4,5,6].map(k=>`<tr class="${k===n?'hi':''}" data-k="${k}"><td>${k}</td><td class="m">${k*a}</td><td class="w">${k*b}</td><td>${k*(a+b)}</td></tr>`).join('');
+}
+[A,B,N].forEach(x=>x.addEventListener('input',update));
+$('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){N.value=r.dataset.k;update()}});
+const ro=new ResizeObserver(dnl);ro.observe($('dnl'));update();
+
+VM.vocab($('vocab'),[
+ ['ratio','razón','Compares two amounts. 3 to 2, or 3 : 2.'],
+ ['rate','tasa','A ratio of two different units, like cups per batch or miles per hour.'],
+ ['unit rate','tasa unitaria','The amount for 1 unit. 1.5 cups of melon for 1 cup of water.'],
+ ['equivalent ratios','razones equivalentes','Ratios that mean the same thing. 3 : 2 and 9 : 6.'],
+ ['tape diagram','diagrama de cinta','Boxes in a row. Each box is the same size.'],
+ ['double number line','recta numérica doble','Two number lines that line up, one for each amount.']]);
+VM.frames($('frames'));
+
+// practice generator (Tucson contexts, US units)
+const R=VM.rnd,P=VM.pick;
+function gen(){
+ const t=R(0,3);
+ if(t===0){const a=R(2,5),b=R(1,4),k=R(2,8);
+  return{q:`An agua fresca recipe uses ${a} cups of watermelon juice for every ${b} cups of water. How many cups of water go with ${a*k} cups of watermelon juice?`,a:b*k,unit:'cups',hint:`how many groups of ${a} are in ${a*k}?`,
+   steps:[`${a*k} ÷ ${a} = ${k}, so the recipe is made ${k} times.`,`Water: ${b} × ${k} = ${b*k} cups.`]}}
+ if(t===1){const p=P([1.5,2,2.25,2.5,3,3.5]),q=R(2,8);
+  return{q:`A taco stand on South 4th Avenue sells ${q} tacos for $${(p*q).toFixed(2)}. What is the price of 1 taco?`,a:p,unit:'dollars',hint:'divide the total price by the number of tacos.',
+   steps:[`Unit rate = total ÷ number of tacos.`,`$${(p*q).toFixed(2)} ÷ ${q} = $${p.toFixed(2)} per taco.`]}}
+ if(t===2){const r=R(8,15),h=R(2,4);
+  return{q:`A cyclist on The Loop bike path rides ${r*h} miles in ${h} hours at a steady speed. How many miles does she ride in 1 hour?`,a:r,unit:'miles per hour',hint:'find the miles for 1 hour.',
+   steps:[`${r*h} miles ÷ ${h} hours = ${r} miles per hour.`]}}
+ const s=R(2,6),k=R(3,9);
+ return{q:`A saguaro grows about ${s} inches every 2 years. At that rate, about how many inches does it grow in ${2*k} years?`,a:s*k,unit:'inches',hint:`how many 2-year groups are in ${2*k} years?`,
+  steps:[`${2*k} ÷ 2 = ${k} groups of 2 years.`,`${s} × ${k} = ${s*k} inches.`]};
+}
+VM.practice($('prac'),gen);
+const rebuild=VM.worksheet($('ws'),{title:'Ratios and Unit Rates',std:'Grade 6 · AZ 6.RP.A.3',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsNew').addEventListener('click',()=>{rebuild();$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+VM.quiz($('quiz'),$('score'),[
+ ['1. A recipe uses 2 cups of rice for 5 cups of water. Which ratio is equivalent?',['4 : 7','6 : 15','5 : 2'],1,'multiply both numbers by the same number.'],
+ ['2. 4 tacos cost $10. What is the unit price?',['$2.50 per taco','$0.40 per taco','$40 per taco'],0,'divide the cost by the number of tacos.'],
+ ['3. On a double number line, the top line shows 3, 6, 9. The bottom shows 2, 4, ? What is the missing number?',['5','6','8'],1,'each step adds one more batch of 2.']]);
+}
+</script>
+</body>
+</html>

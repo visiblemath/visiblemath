@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit Rate Explorer</title>
+<meta name="description" content="Interactive Grade 7 tool for proportional relationships (AZ 7.RP.A.2): table, graph and equation y = kx with ELL supports.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 7</span><span class="tag">AZ 7.RP.A.2</span><span class="tag">Proportional relationships</span></div>
+  <h1>Unit Rate Explorer: how much do the tacos cost?</h1>
+  <p>Move the slider to change the price of one taco. Watch the table, the graph and the equation change together.</p>
+</div></header>
+
+<main class="band" style="padding-top:12px"><div class="wrap tool">
+  <div class="card graph fig" id="fig" aria-label="Graph of total cost against number of tacos"><svg id="svg" role="img"></svg></div>
+  <div class="side">
+    <div class="card">
+      <div class="eq" id="eq">y = <b>2.50</b>x</div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <div class="card">
+      <label class="ctl" for="k">Price of 1 taco (unit rate): <span id="kv">$2.50</span></label>
+      <input id="k" type="range" min="0.5" max="4" step="0.25" value="2.5">
+      <label class="chk"><input type="checkbox" id="fee"> Add a $3 delivery fee</label>
+    </div>
+    <div class="card">
+      <table><thead><tr><th>Tacos (x)</th><th>Total cost (y)</th><th>y ÷ x</th></tr></thead><tbody id="tb"></tbody></table>
+    </div>
+  </div>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Key words with Spanish cognates, and sentence frames for talking with a partner.</p>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames">
+    <div class="card"><h3>Say it (speaking frames)</h3><ul>
+      <li>One taco costs <span class="blank"></span>, so the unit rate is <span class="blank"></span>.</li>
+      <li>The graph is a straight line that goes through the <span class="blank"></span>.</li>
+      <li>This is / is not proportional because <span class="blank"></span>.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li>I know the constant of proportionality is <span class="blank"></span> because y ÷ x is always <span class="blank"></span>.</li>
+      <li>When x is 0, y is <span class="blank"></span>. This tells me <span class="blank"></span>.</li>
+      <li>If I buy 10 tacos, I pay <span class="blank"></span> because <span class="blank"></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="exh"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standard:</b> AZ 7.RP.A.2 — recognize and represent proportional relationships; find the constant of proportionality from tables, graphs and equations.</li>
+      <li><b>Launch (5 min):</b> Partners predict: "If one taco costs $2, what do 5 tacos cost?" Then set the slider to $2.00 and check.</li>
+      <li><b>Explore (10 min):</b> Students try three prices. Ask: "What stays the same in the y ÷ x column?" "Where does the line start?"</li>
+      <li><b>Contrast (5 min):</b> Turn on the delivery fee. Ask: "Is y ÷ x still the same? Does the line go through (0, 0)?"</li>
+      <li><b>Check:</b> Exit ticket. Questions 2–3 show who can tell proportional from non-proportional.</li>
+      <li><b>ELL:</b> Pre-teach the five words; pair students to use the speaking frames before writing.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../');
+const k=$('k'),fee=$('fee'),svg=$('svg'),fig=$('fig');
+VM.vocab($('vocab'),[
+ ['unit rate','tasa unitaria','The amount for one. $2.50 for 1 taco.'],
+ ['proportional','proporcional','Two amounts grow together at the same rate.'],
+ ['constant of proportionality','constante de proporcionalidad','The number you always multiply by. In y = kx, it is k.'],
+ ['origin','origen','The point (0, 0) where the axes meet.'],
+ ['equation','ecuación','A math sentence with an equal sign, like y = 2.5x.']]);
+
+function draw(){
+ const kk=+k.value,f=fee.checked?3:0,W=fig.clientWidth,H=fig.clientHeight,sm=W<520;
+ const pad={l:sm?40:56,r:16,t:20,b:sm?40:50},xmax=8,ymax=36;
+ const X=x=>pad.l+x/xmax*(W-pad.l-pad.r),Y=y=>H-pad.b-y/ymax*(H-pad.t-pad.b);
+ let s='';
+ for(let x=0;x<=xmax;x++)s+=`<text x="${X(x)}" y="${H-pad.b+20}" text-anchor="middle" font-size="13" fill="var(--mute)">${x}</text>`;
+ for(let y=0;y<=ymax;y+=sm?12:6)s+=`<text x="${pad.l-8}" y="${Y(y)+4}" text-anchor="end" font-size="13" fill="var(--mute)">$${y}</text>`;
+ s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(xmax)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="2"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(ymax)}" stroke="var(--ink)" stroke-width="2"/>`;
+ s+=`<text x="${(pad.l+W-pad.r)/2}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Number of tacos (x)</text>`;
+ const xe=Math.min(xmax,(ymax-f)/kk);
+ s+=`<line x1="${X(0)}" y1="${Y(f)}" x2="${X(xe)}" y2="${Y(f+kk*xe)}" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/>`;
+ for(let x=0;x<=xmax;x++){const y=f+kk*x;if(y>ymax)break;s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${x===1?8:5}" fill="${x===1?'var(--mark)':'var(--line)'}" stroke="var(--paper)" stroke-width="2"/>`}
+ s+=`<text x="${X(1)+12}" y="${Y(f+kk)-12}" font-size="14" font-weight="800" fill="var(--mark)" paint-order="stroke" stroke="var(--paper)" stroke-width="4">(1, ${(f+kk).toFixed(2)})</text>`;
+ s+=`<circle cx="${X(0)}" cy="${Y(f)}" r="7" fill="none" stroke="${f?'var(--mark)':'var(--line)'}" stroke-width="3"/>`;
+ svg.innerHTML=s;
+}
+function update(){
+ const kk=+k.value,f=fee.checked?3:0;
+ $('kv').textContent=VM.money(kk);
+ $('eq').innerHTML=f?`y = <b>${kk.toFixed(2)}</b>x + 3`:`y = <b>${kk.toFixed(2)}</b>x`;
+ const v=$('verdict');
+ v.className='verdict '+(f?'no':'yes');
+ v.textContent=f?'Not proportional: the line does not start at (0, 0).':'Proportional: straight line through (0, 0). k = '+kk.toFixed(2);
+ $('tb').innerHTML=[0,1,2,3,4,5,6].map(x=>{const y=f+kk*x;return `<tr class="${x===1?'hi':''}"><td>${x}</td><td>${VM.money(y)}</td><td>${x?(y/x).toFixed(2):'—'}</td></tr>`}).join('');
+ draw();
+}
+k.addEventListener('input',update);fee.addEventListener('change',update);
+const ro=new ResizeObserver(draw);ro.observe(fig);update();
+
+VM.quiz($('quiz'),$('score'),[
+ ['1. Five tacos cost $10. What is the unit rate?',['$5.00','$2.00','$0.50'],1,'divide the total cost by the number of tacos.'],
+ ['2. Which equation is proportional?',['y = 3x + 2','y = 3x','y = x + 3'],1,'a proportional equation has the form y = kx, with nothing added.'],
+ ['3. A graph is a straight line through (0, 4). Is it proportional?',['Yes','No'],1,'a proportional graph must go through (0, 0).']]);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisibleMath</title>
+<meta name="description" content="Free interactive math tools for Grades 6–8, aligned to the Arizona Mathematics Standards, with built-in supports for English language learners.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{font-size:18px;color:var(--mute);max-width:46ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.art{aspect-ratio:4/3;border-radius:18px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>Math you can see, move and talk about.</h1>
+    <p>Free interactive tools for Grades 6–8. Each one is aligned to the Arizona Mathematics Standards and comes with language supports for English learners, teacher notes and a quick exit ticket.</p>
+    <div class="pills"><span class="tag">No login</span><span class="tag">No student data</span><span class="tag">Works on Chromebooks</span><span class="tag">English + Spanish cognates</span></div>
+  </div>
+  <div class="card graph art fig" style="min-height:0" aria-hidden="true">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+      <line x1="40" y1="260" x2="380" y2="260" stroke="var(--ink)" stroke-width="2"/><line x1="40" y1="260" x2="40" y2="20" stroke="var(--ink)" stroke-width="2"/>
+      <line x1="40" y1="260" x2="360" y2="60" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+      <g fill="var(--line)" stroke="var(--paper)" stroke-width="2"><circle cx="104" cy="220" r="6"/><circle cx="168" cy="180" r="6"/><circle cx="232" cy="140" r="6"/><circle cx="296" cy="100" r="6"/></g>
+      <circle cx="104" cy="220" r="9" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/>
+      <polygon points="350,250 290,205 335,145 395,190" fill="var(--mark)" fill-opacity=".14" stroke="var(--mark)" stroke-width="2"/>
+      <polygon points="290,250 350,250 290,205" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      <polyline points="300,250 300,240 290,240" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <text x="342" y="205" text-anchor="middle" font-size="20" font-weight="800" fill="var(--mark)" font-family="Lexend,sans-serif">c²</text>
+      <text x="62" y="48" font-size="26" font-weight="800" fill="var(--ink)" font-family="Lexend,sans-serif">y = <tspan fill="var(--mark)">k</tspan>x</text>
+    </svg>
+  </div>
+</div></section>
+
+<style>
+.grade{border-top:1px solid var(--grid)}
+.grade h2 span{color:var(--mute);font-weight:400;font-size:18px;margin-left:8px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:14px}
+.t{display:block;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
+.t:hover{transform:translateY(-2px);border-color:var(--line)}
+.t h3{margin:10px 0 6px}.t p{margin:0;color:var(--mute);font-size:15px}
+.t .meta{margin:0}
+</style>
+<main id="list"></main>
+
+<script src="assets/vm.js"></script>
+<script>
+{
+VM.chrome('');
+const grades=[
+ {g:6,topic:'Number system, ratios, expressions',tools:[
+  {href:'grade-6/ratios/index.html',title:'Agua fresca ratios',std:['6.RP.A.3'],desc:'One recipe, three ways: tape diagram, double number line and ratio table move together. Find unit rates.'},
+  {href:'grade-6/sea-level/index.html',title:'Above and below sea level',std:['6.NS.C.5','6.NS.C.7'],desc:'Compare positive and negative numbers on a vertical number line. See absolute value as distance from 0.'}]},
+ {g:7,topic:'Proportional relationships, rational numbers, equations',tools:[
+  {href:'grade-7/unit-rate/index.html',title:'Unit Rate Explorer',std:['7.RP.A.2'],desc:'Change the price of one taco and watch the table, graph and y = kx change together. Then add a fee and see what breaks.'}]},
+ {g:8,topic:'Functions, linear equations, geometry',tools:[
+  {href:'grade-8/pythagorean/index.html',title:'Pythagorean Squares',std:['8.G.B.6','8.G.B.7'],desc:'Grow a square on each side of a right triangle and see why a² + b² = c².'}]}];
+document.getElementById('list').innerHTML=grades.map(G=>`<section class="band grade" id="grade-${G.g}"><div class="wrap">
+ <h2>Grade ${G.g}<span>${VM.esc(G.topic)}</span></h2>
+ <div class="tools">${G.tools.map(t=>`<a class="card t" href="${t.href}"><div class="meta">${t.std.map(s=>`<span class="tag">AZ ${s}</span>`).join(' ')}</div><h3>${VM.esc(t.title)}</h3><p>${VM.esc(t.desc)}</p></a>`).join('')}</div>
+</div></section>`).join('');
+}
+</script>
+</body>
+</html>

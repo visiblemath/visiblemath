@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pythagorean Squares</title>
+<meta name="description" content="Interactive Grade 8 tool for the Pythagorean Theorem (AZ 8.G.B.6, 8.G.B.7): squares on each side of a right triangle, with ELL supports.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 8</span><span class="tag">AZ 8.G.B.6</span><span class="tag">AZ 8.G.B.7</span><span class="tag">Pythagorean Theorem</span></div>
+  <h1>Pythagorean Squares: see why a² + b² = c²</h1>
+  <p>Change the two short sides of the right triangle. A square grows on every side. Compare the areas of the squares.</p>
+</div></header>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin-top:10px}
+.sum div{background:var(--soft);border-radius:10px;padding:8px 4px}.sum b{display:block;font-size:22px}.sum span{font-size:13px;color:var(--mute)}
+:root{--gold:light-dark(#b7791f,#f0b44c)}
+.ca{color:var(--line)}.cb{color:var(--gold)}.cc{color:var(--mark)}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap tool">
+  <div class="card graph fig" id="fig" aria-label="Right triangle with a square drawn on each side"><svg id="svg" role="img"></svg></div>
+  <div class="side">
+    <div class="card">
+      <div class="eq" id="eq"></div>
+      <div class="verdict yes" id="say"></div>
+      <div class="sum">
+        <div><b class="ca" id="sa"></b><span>a² (blue square)</span></div>
+        <div><b class="cb" id="sb"></b><span>b² (gold square)</span></div>
+        <div><b class="cc" id="sc"></b><span>c² (red square)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <label class="ctl" for="a">Leg a: <span id="av"></span></label>
+      <input id="a" type="range" min="1" max="8" step="1" value="3">
+      <label class="ctl" for="b">Leg b: <span id="bv"></span></label>
+      <input id="b" type="range" min="1" max="8" step="1" value="4">
+      <label class="chk"><input type="checkbox" id="grid" checked> Show unit squares on the legs</label>
+      <div class="btns"><button class="btn" type="button" data-t="3,4">3, 4</button><button class="btn" type="button" data-t="6,8">6, 8</button><button class="btn" type="button" data-t="1,1">1, 1</button></div>
+    </div>
+  </div>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Key words with Spanish cognates, and sentence frames for talking with a partner.</p>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames">
+    <div class="card"><h3>Say it (speaking frames)</h3><ul>
+      <li>The legs are <span class="blank"></span> and <span class="blank"></span>. The hypotenuse is <span class="blank"></span>.</li>
+      <li>The area of the blue square plus the gold square equals <span class="blank"></span>.</li>
+      <li>The hypotenuse is always the <span class="blank"></span> side.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li>I squared <span class="blank"></span> and <span class="blank"></span>, added them to get <span class="blank"></span>, then took the square root.</li>
+      <li>This triangle is / is not a right triangle because <span class="blank"></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="exh"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standards:</b> AZ 8.G.B.6 — explain a proof of the Pythagorean Theorem. AZ 8.G.B.7 — apply it to find unknown side lengths.</li>
+      <li><b>Launch (5 min):</b> Set a = 3, b = 4 with unit squares on. Students count: 9 + 16. Predict the red square's area before revealing.</li>
+      <li><b>Explore (10 min):</b> Partners find other leg pairs where c is a whole number (6, 8 works; 1, 1 does not). Why is c = √2 for 1, 1?</li>
+      <li><b>Connect:</b> Ask "Is the hypotenuse ever shorter than a leg?" Use the picture to justify.</li>
+      <li><b>ELL:</b> Point and name: leg, leg, hypotenuse. Students label a sketch before using frames.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../');
+const a=$('a'),b=$('b'),gr=$('grid'),svg=$('svg'),fig=$('fig');
+VM.vocab($('vocab'),[
+ ['right triangle','triángulo rectángulo','A triangle with one square corner (90°).'],
+ ['leg','cateto','One of the two short sides that make the square corner.'],
+ ['hypotenuse','hipotenusa','The longest side. It is across from the square corner.'],
+ ['square (of a number)','cuadrado','A number times itself: 4² = 4 × 4 = 16.'],
+ ['square root','raíz cuadrada','The number that was squared: √25 = 5.']]);
+
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(2);
+function draw(){
+ const A=+a.value,B=+b.value,W=fig.clientWidth,H=fig.clientHeight;
+ // right angle at origin; leg a along +x, leg b along +y (math coords)
+ const P0=[0,0],P1=[A,0],P2=[0,B];
+ const minX=-B,maxX=A+B,minY=-A,maxY=B+A;
+ const sc=Math.min((W-40)/(maxX-minX),(H-40)/(maxY-minY));
+ const ox=W/2-(minX+maxX)/2*sc,oy=H/2+(minY+maxY)/2*sc;
+ const P=p=>`${(ox+p[0]*sc).toFixed(1)},${(oy-p[1]*sc).toFixed(1)}`;
+ const poly=(pts,f,o)=>`<polygon points="${pts.map(P).join(' ')}" fill="${f}" fill-opacity="${o}" stroke="${f}" stroke-width="2"/>`;
+ let s='';
+ const sqA=[[0,0],[A,0],[A,-A],[0,-A]],sqB=[[0,0],[0,B],[-B,B],[-B,0]],sqC=[P1,P2,[B,B+A],[A+B,A]];
+ s+=poly(sqA,'var(--line)',.18)+poly(sqB,'var(--gold)',.2)+poly(sqC,'var(--mark)',.14);
+ if(gr.checked){
+  for(let i=1;i<A;i++)s+=`<line x1="${ox+i*sc}" y1="${oy}" x2="${ox+i*sc}" y2="${oy+A*sc}" stroke="var(--line)" stroke-opacity=".5"/><line x1="${ox}" y1="${oy+i*sc}" x2="${ox+A*sc}" y2="${oy+i*sc}" stroke="var(--line)" stroke-opacity=".5"/>`;
+  for(let i=1;i<B;i++)s+=`<line x1="${ox-i*sc}" y1="${oy}" x2="${ox-i*sc}" y2="${oy-B*sc}" stroke="var(--gold)" stroke-opacity=".5"/><line x1="${ox}" y1="${oy-i*sc}" x2="${ox-B*sc}" y2="${oy-i*sc}" stroke="var(--gold)" stroke-opacity=".5"/>`;
+ }
+ s+=`<polygon points="${[P0,P1,P2].map(P).join(' ')}" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>`;
+ const r=Math.min(14,sc*.5);s+=`<polyline points="${ox+r},${oy} ${ox+r},${oy-r} ${ox},${oy-r}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ const lbl=(x,y,t,c)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="800" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${t}</text>`;
+ const c2=A*A+B*B;
+ s+=lbl(ox+A*sc/2,oy+A*sc/2+5,A*A,'var(--line)');
+ s+=lbl(ox-B*sc/2,oy-B*sc/2+5,B*B,'var(--gold)');
+ s+=lbl(ox+(A+B)/2*sc,oy-(A+B)/2*sc+5,c2,'var(--mark)');
+ s+=lbl(ox+A*sc/2,oy-8,'a','var(--ink)')+lbl(ox+12,oy-B*sc/2,'b','var(--ink)');
+ svg.innerHTML=s;
+}
+function update(){
+ const A=+a.value,B=+b.value,c2=A*A+B*B,c=Math.sqrt(c2);
+ $('av').textContent=A;$('bv').textContent=B;
+ $('eq').innerHTML=`${A}² + ${B}² = <b>c</b>²<div style="font-size:.55em;color:var(--mute)">${A*A} + ${B*B} = ${c2}</div>`;
+ $('say').textContent=Number.isInteger(c)?`c = ${c}. A whole-number triple: ${A}, ${B}, ${c}!`:`c = √${c2} ≈ ${fmt(c)}`;
+ $('sa').textContent=A*A;$('sb').textContent=B*B;$('sc').textContent=c2;
+ draw();
+}
+[a,b].forEach(x=>x.addEventListener('input',update));gr.addEventListener('change',draw);
+document.querySelectorAll('[data-t]').forEach(x=>x.addEventListener('click',()=>{const [p,q]=x.dataset.t.split(',');a.value=p;b.value=q;update()}));
+const ro=new ResizeObserver(draw);ro.observe(fig);update();
+
+VM.quiz($('quiz'),$('score'),[
+ ['1. The legs are 5 and 12. How long is the hypotenuse?',['17','13','60'],1,'5² + 12² = 25 + 144. Then take the square root.'],
+ ['2. Which side is always the longest in a right triangle?',['a leg','the hypotenuse','they are equal'],1,'look at the red square. Is it ever smaller?'],
+ ['3. Can sides 4, 5, 6 make a right triangle?',['Yes','No'],1,'check: does 4² + 5² equal 6²?']]);
+}
+</script>
+</body>
+</html>

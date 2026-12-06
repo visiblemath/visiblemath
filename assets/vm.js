@@ -1,0 +1,130 @@
+// VisibleMath shared helpers: site bar with modes, footer, ELL vocabulary with speech,
+// exit ticket, random practice, printable worksheet.
+window.VM = (() => {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const MODES = ['teacher', 'student', 'present'];
+  const SPK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  // ---------- modes: #teacher (default), #student, #present ----------
+  function setMode(m) {
+    if (!MODES.includes(m)) m = 'teacher';
+    document.body.dataset.mode = m;
+    document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    if (location.hash.slice(1) !== m && (m !== 'teacher' || location.hash)) {
+      try { history.replaceState(null, '', m === 'teacher' ? location.pathname : '#' + m); } catch (e) { location.hash = m; }
+    }
+  }
+
+  // root = relative path to site root, e.g. "../../"; tool = true on tool pages (shows mode switch)
+  function chrome(root, tool) {
+    const bar = document.createElement('header');
+    bar.className = 'bar';
+    bar.innerHTML = `<a class="brand" href="${root}index.html">Visible<span>Math</span></a>
+      <nav aria-label="Grades"><a href="${root}index.html#grade-6">Grade 6</a><a href="${root}index.html#grade-7">Grade 7</a><a href="${root}index.html#grade-8">Grade 8</a><a href="${root}about.html">About</a></nav>
+      ${tool ? `<div class="modes" role="group" aria-label="View mode"><button type="button" data-m="teacher">Teacher</button><button type="button" data-m="student">Student</button><button type="button" data-m="present">Present</button></div>` : ''}`;
+    document.body.prepend(bar);
+    const f = document.createElement('footer');
+    f.className = 'band foot';
+    f.innerHTML = `<div class="wrap">VisibleMath — free interactive math tools covering the major work of Grades 6–8, aligned to the Arizona Mathematics Standards. No login, no student data collected. Created by Trung Nghia (Nathan) Nguyen, math &amp; ELL teacher.</div>`;
+    const s = document.querySelector('body > script');
+    document.body.insertBefore(f, s || null);
+    if (tool) {
+      bar.querySelector('.modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+      addEventListener('hashchange', () => setMode(location.hash.slice(1)));
+      setMode(location.hash.slice(1));
+    }
+  }
+
+  // ---------- speech ----------
+  function say(text, lang) {
+    try {
+      const s = window.speechSynthesis; if (!s) return false;
+      s.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || 'en-US'; u.rate = 0.9;
+      const v = s.getVoices().find(v => v.lang.replace('_', '-').startsWith(u.lang.slice(0, 2)));
+      if (v) u.voice = v;
+      s.speak(u); return true;
+    } catch (e) { return false; }
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-say]'); if (!b) return;
+    say(b.dataset.say, b.dataset.lang);
+  });
+  const spk = (text, lang, label) => `<button type="button" class="spk" data-say="${esc(text)}" data-lang="${lang}" aria-label="${esc(label || 'Listen')}">${SPK}</button>`;
+
+  // words: [[english, spanish, simple definition], ...]
+  function vocab(el, words) {
+    el.innerHTML = words.map(w => `<div class="v"><div class="vh"><h3>${esc(w[0])}</h3>${spk(w[0] + '. ' + w[2], 'en-US', 'Listen in English: ' + w[0])}</div><div class="es">Español: ${esc(w[1])} ${spk(w[1], 'es-US', 'Escuchar en español: ' + w[1])}</div><p>${esc(w[2])}</p></div>`).join('');
+  }
+  // adds a listen button to each sentence frame inside el (blanks read as "blank")
+  function frames(el) {
+    el.querySelectorAll('li').forEach(li => {
+      const t = li.textContent.replace(/\s+/g, ' ').trim();
+      const text = Array.from(li.childNodes).map(n => n.nodeType === 1 && n.classList.contains('blank') ? ' blank ' : n.textContent).join('').replace(/\s+/g, ' ').trim();
+      li.insertAdjacentHTML('beforeend', ' ' + spk(text || t, 'en-US', 'Listen to this sentence'));
+    });
+  }
+
+  // ---------- exit ticket: [[question, [options], correctIndex, hint], ...] ----------
+  function quiz(el, scoreEl, qs) {
+    const right = new Set();
+    el.innerHTML = qs.map((q, i) => `<div class="q"><p>${esc(q[0])}</p><div class="opts">${q[1].map((o, j) => `<button type="button" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button[data-q]'); if (!b) return;
+      const i = +b.dataset.q, ok = +b.dataset.o === qs[i][2];
+      b.parentNode.querySelectorAll('button').forEach(x => x.classList.remove('ok', 'bad'));
+      b.classList.add(ok ? 'ok' : 'bad');
+      b.parentNode.nextElementSibling.textContent = ok ? 'Correct!' : 'Try again. Hint: ' + qs[i][3];
+      ok ? right.add(i) : right.delete(i);
+      scoreEl.textContent = `Score: ${right.size} / ${qs.length}`;
+    });
+  }
+
+  // ---------- random practice ----------
+  // gen() -> {q: text, a: number, unit: text, steps: [text], hint: text}
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const num = n => Number.isInteger(n) ? String(n) : String(+n.toFixed(2));
+  function practice(el, gen) {
+    let cur, tries = 0, streak = 0;
+    el.innerHTML = `<div class="pq" aria-live="polite"></div>
+      <form class="pform"><label class="sr" for="pin">Your answer</label><input id="pin" inputmode="decimal" autocomplete="off" placeholder="Your answer"><span class="punit"></span><button class="btn" type="submit">Check</button><button class="btn" type="button" data-new>New problem</button></form>
+      <div class="pfb" aria-live="polite"></div><ol class="psteps" hidden></ol><p class="small pstreak"></p>`;
+    const $ = s => el.querySelector(s);
+    function next() {
+      cur = gen(); tries = 0;
+      $('.pq').textContent = cur.q; $('.punit').textContent = cur.unit || '';
+      $('#pin').value = ''; $('.pfb').textContent = ''; $('.pfb').className = 'pfb';
+      $('.psteps').hidden = true; $('.psteps').innerHTML = cur.steps.map(s => `<li>${esc(s)}</li>`).join('');
+    }
+    $('.pform').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = parseFloat($('#pin').value.replace(/[$,\s]/g, ''));
+      if (isNaN(v)) { $('.pfb').textContent = 'Type a number first.'; return; }
+      const ok = Math.abs(v - cur.a) < 0.011; tries++;
+      if (ok) { streak++; $('.pfb').textContent = 'Correct! ' + num(cur.a) + ' ' + (cur.unit || ''); $('.pfb').className = 'pfb yes'; $('.psteps').hidden = false; }
+      else { streak = 0; $('.pfb').className = 'pfb no'; $('.pfb').textContent = tries < 2 ? 'Not yet. Hint: ' + cur.hint : 'Here is how to solve it:'; if (tries >= 2) $('.psteps').hidden = false; }
+      $('.pstreak').textContent = streak > 1 ? `Streak: ${streak} in a row` : '';
+    });
+    el.querySelector('[data-new]').addEventListener('click', next);
+    next();
+  }
+
+  // ---------- printable worksheet ----------
+  function worksheet(el, opt) {
+    const n = opt.n || 8;
+    function build() {
+      const ps = Array.from({ length: n }, opt.gen);
+      el.innerHTML = `<div class="ws-head"><b>${esc(opt.title)}</b><span>Name: ____________________ &nbsp; Date: __________</span></div>
+        <p class="small">${esc(opt.std)} · visiblemath.org</p>
+        <ol class="ws-list">${ps.map(p => `<li>${esc(p.q)}<div class="ws-ans">Answer: ______________ ${esc(p.unit || '')}</div></li>`).join('')}</ol>
+        <div class="ws-key teacher"><h3>Answer key</h3><ol>${ps.map(p => `<li>${num(p.a)} ${esc(p.unit || '')}</li>`).join('')}</ol></div>`;
+    }
+    build();
+    return build;
+  }
+
+  const money = n => '$' + n.toFixed(2);
+  return { esc, chrome, setMode, say, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money };
+})();

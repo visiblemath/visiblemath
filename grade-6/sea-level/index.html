@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Above and Below Sea Level</title>
+<meta name="description" content="Interactive Grade 6 tool for positive and negative numbers, ordering and absolute value (AZ 6.NS.C.5, 6.NS.C.7) with ELL supports.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.NS.C.5</span><span class="tag">AZ 6.NS.C.7</span><span class="tag">Integers &amp; absolute value</span></div>
+  <h1>Above and below sea level</h1>
+  <p>0 is sea level. Each step is 1 meter. Move point A and point B up and down. Compare them, and find how far each one is from sea level.</p>
+</div></header>
+
+<style>
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600}.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.abs td:first-child,.abs th:first-child{text-align:left}
+.abs td:last-child,.abs th:last-child{white-space:normal}
+@media(max-width:600px){.abs th:nth-child(4),.abs td:nth-child(4){display:none}}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap tool">
+  <div class="card fig" id="fig" style="padding:0;overflow:hidden" aria-label="Vertical number line from -10 to 10 with sea level at 0"><svg id="svg" role="img"></svg></div>
+  <div class="side">
+    <div class="card">
+      <div class="eq" id="cmp">−3 &lt; 5</div>
+      <div class="verdict yes" id="say"></div>
+    </div>
+    <div class="card">
+      <label class="ctl" for="a">Point A: <span id="av"></span></label>
+      <input id="a" type="range" min="-10" max="10" step="1" value="-3">
+      <label class="ctl" for="b">Point B: <span id="bv"></span></label>
+      <input id="b" type="range" min="-10" max="10" step="1" value="5">
+      <div class="btns" style="margin-top:8px">
+        <button class="btn" id="opp" type="button">Make B the opposite of A</button>
+        <button class="btn" id="dist" type="button" aria-pressed="false">Show distance from 0</button>
+      </div>
+    </div>
+    <div class="card">
+      <table class="abs"><thead><tr><th>Point</th><th>Value</th><th>Absolute value</th><th>Meaning</th></tr></thead><tbody id="tb"></tbody></table>
+      <p class="small" style="margin:10px 0 0">Distance between A and B: <b id="gap"></b></p>
+    </div>
+  </div>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Key words with Spanish cognates, and sentence frames for talking with a partner.</p>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames">
+    <div class="card"><h3>Say it (speaking frames)</h3><ul>
+      <li>Point A is <span class="blank"></span> meters above / below sea level.</li>
+      <li><span class="blank"></span> is greater than <span class="blank"></span> because it is higher on the number line.</li>
+      <li>The opposite of <span class="blank"></span> is <span class="blank"></span>.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li>The absolute value of <span class="blank"></span> is <span class="blank"></span> because it is <span class="blank"></span> steps from 0.</li>
+      <li>−8 is less than −2, but |−8| is greater than |−2| because <span class="blank"></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" aria-labelledby="exh"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standards:</b> AZ 6.NS.C.5 — use positive and negative numbers for real-world quantities (above/below sea level). AZ 6.NS.C.7 — order rational numbers and understand absolute value as distance from 0.</li>
+      <li><b>Launch (5 min):</b> "A bird is 6 m above the sea. A fish is 6 m below. Who is farther from the water's surface?" Use "Make B the opposite of A" to check.</li>
+      <li><b>Explore (10 min):</b> Partners find two points where A is <i>less than</i> B but A has the <i>greater</i> absolute value.</li>
+      <li><b>Key misconception:</b> students often think −8 &gt; −2 because 8 &gt; 2. The vertical line makes "higher means greater" visible.</li>
+      <li><b>ELL:</b> Teach "above / below" with gestures first; then the frames.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../');
+const a=$('a'),b=$('b'),svg=$('svg'),fig=$('fig');let showD=false;
+const neg=n=>n<0?'−'+Math.abs(n):String(n);
+const where=n=>n>0?`${n} m above sea level`:n<0?`${-n} m below sea level`:'at sea level';
+VM.vocab($('vocab'),[
+ ['negative number','número negativo','A number less than 0. It has a minus sign: −4.'],
+ ['opposite','opuesto','Same distance from 0, other side. The opposite of 5 is −5.'],
+ ['absolute value','valor absoluto','How far a number is from 0. |−7| = 7.'],
+ ['sea level','nivel del mar','The top of the ocean. We call it 0.'],
+ ['greater than / less than','mayor que / menor que','> means greater, < means less. Higher on the line is greater.']]);
+
+function draw(){
+ const A=+a.value,B=+b.value,W=fig.clientWidth,H=fig.clientHeight;
+ const top=24,bot=H-24,Y=v=>top+(10-v)/20*(bot-top),cx=Math.max(70,W*0.38);
+ let s=`<rect x="0" y="${Y(0)}" width="${W}" height="${H-Y(0)}" fill="var(--soft)"/>`;
+ s+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>`;
+ s+=`<text x="${W-12}" y="${Y(0)-8}" text-anchor="end" font-size="13" font-weight="600" fill="var(--line)">sea level (0)</text>`;
+ s+=`<line x1="${cx}" y1="${top}" x2="${cx}" y2="${bot}" stroke="var(--ink)" stroke-width="2"/>`;
+ for(let v=-10;v<=10;v++){const y=Y(v),big=v%5===0;s+=`<line x1="${cx-(big?10:6)}" y1="${y}" x2="${cx+(big?10:6)}" y2="${y}" stroke="var(--ink)" stroke-width="${big?2:1}"/>`;if(big||W>520)s+=`<text x="${cx-16}" y="${y+4}" text-anchor="end" font-size="${big?14:12}" fill="var(--mute)">${neg(v)}</text>`}
+ if(showD){[[A,'var(--mark)',cx+26],[B,'var(--line)',cx+52]].forEach(([v,c,x])=>{if(v)s+=`<line x1="${x}" y1="${Y(0)}" x2="${x}" y2="${Y(v)}" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity=".55"/><text x="${x+8}" y="${(Y(0)+Y(v))/2+5}" font-size="14" font-weight="800" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${Math.abs(v)}</text>`})}
+ const dot=(v,c,lbl,dx)=>`<circle cx="${cx}" cy="${Y(v)}" r="10" fill="${c}" stroke="var(--paper)" stroke-width="3"/><text x="${cx+dx}" y="${Y(v)+5}" font-size="16" font-weight="800" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="4" ${dx<0?'text-anchor="end"':''}>${lbl} = ${neg(v)}</text>`;
+ s+= A===B ? dot(A,'var(--mark)','A = B',showD?90:22) : dot(A,'var(--mark)','A',showD?90:22)+dot(B,'var(--line)','B',showD?90:22);
+ svg.innerHTML=s;
+}
+function update(){
+ const A=+a.value,B=+b.value;
+ $('av').textContent=neg(A)+' ('+where(A)+')';$('bv').textContent=neg(B)+' ('+where(B)+')';
+ const sym=A<B?'<':A>B?'>':'=';
+ $('cmp').textContent=`${neg(A)} ${sym} ${neg(B)}`;
+ $('say').textContent=A===B?'A and B are at the same place.':A<B?'A is lower than B, so A is less than B.':'A is higher than B, so A is greater than B.';
+ $('tb').innerHTML=[['A',A],['B',B]].map(([n,v])=>`<tr><td>${n}</td><td>${neg(v)}</td><td>|${neg(v)}| = ${Math.abs(v)}</td><td>${Math.abs(v)} m from sea level</td></tr>`).join('');
+ $('gap').textContent=Math.abs(A-B)+' m';
+ draw();
+}
+a.addEventListener('input',update);b.addEventListener('input',update);
+$('opp').addEventListener('click',()=>{b.value=-a.value;update()});
+$('dist').addEventListener('click',e=>{showD=!showD;e.currentTarget.classList.toggle('on',showD);e.currentTarget.setAttribute('aria-pressed',showD);draw()});
+const ro=new ResizeObserver(draw);ro.observe(fig);update();
+
+VM.quiz($('quiz'),$('score'),[
+ ['1. A diver is 12 m below sea level. Which number shows this?',['12','−12','|12|'],1,'below sea level means a negative number.'],
+ ['2. Which is true?',['−8 > −2','−8 < −2','−8 = −2'],1,'on a vertical number line, which one is lower?'],
+ ['3. Which number has the greatest absolute value?',['−9','5','−3'],0,'absolute value is the distance from 0, so ignore the sign.']]);
+}
+</script>
+</body>
+</html>
