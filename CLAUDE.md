@@ -20,8 +20,8 @@ Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), 
 - Tool path: `grade-N/<slug>/index.html`; site root from a tool = `'../../'`; page starts with `VM.chrome('../../', true)`.
 
 ## Arizona standards (source of truth)
-- `standards/az-math-6-8.json` = every AZ Grade 6–8 math standard code (adopted 2016, ADE files updated 2025): cluster, `essential` flag, sub-parts, short summary. Pick tags ONLY from this file — never from Common Core sites or from memory.
-- `summary` is our own short wording, not ADE's. If a page quotes a standard, copy the official text from the ADE file linked in `sources`.
+- `standards/az-math-6-8.json` = every AZ Grade 6–8 math standard code (adopted 2016, ADE files updated 2025): cluster, `essential` flag, OFFICIAL `text` + sub-parts (`parts[].text`), and our short `summary`. Pick tags ONLY from this file — never from Common Core sites or from memory.
+- `summary` is our own short wording; when a page quotes a standard (e.g. Teacher notes), use `text` / `parts[].text` word for word.
 - Prefer Essential Standards (`essential: true`) when choosing new tools; mark them on the page/homepage.
 - Before every tool commit: `node standards/check.mjs` must pass.
 

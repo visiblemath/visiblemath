@@ -1,6 +1,6 @@
 {
- "_about": "Arizona Mathematics Standards (adopted Dec 2016), Grades 6-8, as published by the Arizona Department of Education (files updated 2025). Codes, clusters and Essential flags taken from the ADE files below. 'summary' is a short plain-English summary written for VisibleMath, NOT the official wording: copy official wording from the ADE file when a page quotes a standard.",
- "verified": "Codes and Essential flags read from ADE files on 2026-12-07; sub-part letters (parts) still to be checked line by line against the official files.",
+ "_about": "Arizona Mathematics Standards (adopted Dec 2016), Grades 6-8, from the Arizona Department of Education files 'Math Grade N Final 2025.docx'. 'text' and parts[].text = OFFICIAL wording (parsed from the ADE files). 'summary' = our own short plain-English label for tags and cards, not official.",
+ "verified": "2026-12-07: codes, Essential flags (*), sub-parts and official text checked against the three ADE .docx files.",
  "sources": {
   "6": "https://www.azed.gov/sites/default/files/2025/05/Math%20Grade%206%20Final%202025.docx",
   "7": "https://www.azed.gov/sites/default/files/2025/05/Math%20Grade%207%20Final%202025.docx",
@@ -64,7 +64,8 @@
    "cluster": "6.RP.A",
    "essential": true,
    "parts": [],
-   "summary": "Ratio as a comparison of two quantities; ratio language"
+   "summary": "Ratio as a comparison of two quantities; ratio language",
+   "text": "Understand the concept of a ratio as comparing two quantities multiplicatively or joining/composing the two quantities in a way that preserves a multiplicative relationship. Use ratio language to describe a ratio relationship between two quantities. For example, \"There were 2/3 as many men as women at the concert.”"
   },
   {
    "code": "6.RP.A.2",
@@ -73,7 +74,8 @@
    "cluster": "6.RP.A",
    "essential": true,
    "parts": [],
-   "summary": "Unit rate a/b for a ratio a:b; rate language"
+   "summary": "Unit rate a/b for a ratio a:b; rate language",
+   "text": "Understand the concept of a unit rate a/b associated with a ratio a : b with b ≠ 0, and use rate language (e.g., for every, for each, for each 1, per) in the context of a ratio relationship. (Complex fraction notation is not an expectation for unit rates in this grade level.)"
   },
   {
    "code": "6.RP.A.3",
@@ -82,13 +84,25 @@
    "cluster": "6.RP.A",
    "essential": true,
    "parts": [
-    "6.RP.A.3a",
-    "6.RP.A.3b",
-    "6.RP.A.3c",
-    "6.RP.A.3d",
-    "6.RP.A.3e"
+    {
+     "code": "6.RP.A.3a",
+     "text": "Make tables of equivalent ratios relating quantities with whole-number measurements, find missing values in the tables, and plot the pairs of values on the coordinate plane. Use tables to compare ratios."
+    },
+    {
+     "code": "6.RP.A.3b",
+     "text": "Solve unit rate problems including those involving unit pricing and constant speed."
+    },
+    {
+     "code": "6.RP.A.3c",
+     "text": "Find a percent of a quantity as a rate per 100 (e.g., 30% of a quantity means 30/100 times the quantity). Solve percent problems with the unknown in all positions of the equation."
+    },
+    {
+     "code": "6.RP.A.3d",
+     "text": "Use ratio reasoning to convert measurement units; manipulate and transform units appropriately when multiplying or dividing quantities."
+    }
    ],
-   "summary": "Ratio and rate reasoning: equivalent-ratio tables, unit rates, percents, unit conversion"
+   "summary": "Ratio and rate reasoning: equivalent-ratio tables, unit rates, percents, unit conversion",
+   "text": "Use ratio and rate reasoning to solve mathematical problems and problems in real-world context (e.g., by reasoning about data collected from measurements, tables of equivalent ratios, tape diagrams, double number line diagrams, or equations)."
   },
   {
    "code": "6.NS.A.1",
@@ -97,7 +111,8 @@
    "cluster": "6.NS.A",
    "essential": true,
    "parts": [],
-   "summary": "Divide fractions by fractions with models and equations"
+   "summary": "Divide fractions by fractions with models and equations",
+   "text": "Interpret and compute quotients of fractions to solve mathematical problems and problems in real-world context involving division of fractions by fractions using visual fraction models and equations to represent the problem. For example, create a story context for 2/3 ÷ 3/4 and use a visual fraction model to show the quotient; use the relationship between multiplication and division to explain that 2/3 ÷ 3/4 = 8/9 because 3/4 of 8/9 is 2/3. In general, a/b ÷ c/d = ad/bc."
   },
   {
    "code": "6.NS.B.2",
@@ -106,7 +121,8 @@
    "cluster": "6.NS.B",
    "essential": false,
    "parts": [],
-   "summary": "Fluently divide multi-digit numbers with the standard algorithm"
+   "summary": "Fluently divide multi-digit numbers with the standard algorithm",
+   "text": "Fluently divide multi-digit numbers using a standard algorithm."
   },
   {
    "code": "6.NS.B.3",
@@ -115,7 +131,8 @@
    "cluster": "6.NS.B",
    "essential": false,
    "parts": [],
-   "summary": "Fluently add, subtract, multiply, divide multi-digit decimals"
+   "summary": "Fluently add, subtract, multiply, divide multi-digit decimals",
+   "text": "Fluently add, subtract, multiply, and divide multi-digit decimals using a standard algorithm for each operation."
   },
   {
    "code": "6.NS.B.4",
@@ -124,11 +141,21 @@
    "cluster": "6.NS.B",
    "essential": false,
    "parts": [
-    "6.NS.B.4a",
-    "6.NS.B.4b",
-    "6.NS.B.4c"
+    {
+     "code": "6.NS.B.4a",
+     "text": "Find the greatest common factor of two whole numbers less than or equal to 100."
+    },
+    {
+     "code": "6.NS.B.4b",
+     "text": "Find the least common multiple of two whole numbers less than or equal to 12."
+    },
+    {
+     "code": "6.NS.B.4c",
+     "text": "Use the distributive property to express a sum of two whole numbers 1 to 100 with a common factor as a multiple of a sum of two whole numbers with no common factor. For example, express 36 + 8 as 4(9+2)."
+    }
    ],
-   "summary": "GCF, LCM, and the distributive property with common factors"
+   "summary": "GCF, LCM, and the distributive property with common factors",
+   "text": "Use previous understanding of factors to find the greatest common factor and the least common multiple."
   },
   {
    "code": "6.NS.C.5",
@@ -137,7 +164,8 @@
    "cluster": "6.NS.C",
    "essential": true,
    "parts": [],
-   "summary": "Positive and negative numbers for opposite quantities in context"
+   "summary": "Positive and negative numbers for opposite quantities in context",
+   "text": "Understand that positive and negative numbers are used together to describe quantities having opposite directions or values. Use positive and negative numbers to represent quantities in real-world context, explaining the meaning of 0 in each situation."
   },
   {
    "code": "6.NS.C.6",
@@ -146,11 +174,21 @@
    "cluster": "6.NS.C",
    "essential": true,
    "parts": [
-    "6.NS.C.6a",
-    "6.NS.C.6b",
-    "6.NS.C.6c"
+    {
+     "code": "6.NS.C.6a",
+     "text": "Recognize opposite signs of numbers as indicating locations on opposite sides of 0 on the number line; recognize that the opposite of the opposite of a number is the number itself and that 0 is its own opposite."
+    },
+    {
+     "code": "6.NS.C.6b",
+     "text": "Understand signs of numbers in ordered pairs as indicating locations in quadrants of the coordinate plane; recognize that when two ordered pairs differ only by signs, the locations of the points are related by reflections across one or both axes."
+    },
+    {
+     "code": "6.NS.C.6c",
+     "text": "Find and position integers and other rational numbers on a horizontal or vertical number line diagram; find and position pairs of integers and other rational numbers on a coordinate plane."
+    }
    ],
-   "summary": "Rational numbers on number lines and the coordinate plane; opposites and reflections"
+   "summary": "Rational numbers on number lines and the coordinate plane; opposites and reflections",
+   "text": "Understand a rational number can be represented as a point on the number line. Extend number line diagrams and coordinate axes familiar from previous grades to represent points on the line and in the plane with negative number coordinates."
   },
   {
    "code": "6.NS.C.7",
@@ -159,12 +197,25 @@
    "cluster": "6.NS.C",
    "essential": false,
    "parts": [
-    "6.NS.C.7a",
-    "6.NS.C.7b",
-    "6.NS.C.7c",
-    "6.NS.C.7d"
+    {
+     "code": "6.NS.C.7a",
+     "text": "Interpret statements of inequality as statements about the relative position of two numbers on a number line."
+    },
+    {
+     "code": "6.NS.C.7b",
+     "text": "Write, interpret, and explain statements of order for rational numbers in real-world context."
+    },
+    {
+     "code": "6.NS.C.7c",
+     "text": "Understand the absolute value of a rational number as its distance from 0 on the number line; interpret absolute value as magnitude for a positive or negative quantity in real-world context."
+    },
+    {
+     "code": "6.NS.C.7d",
+     "text": "Distinguish comparisons of absolute value from statements about order in mathematical problems and problems in real-world context."
+    }
    ],
-   "summary": "Order and absolute value of rational numbers"
+   "summary": "Order and absolute value of rational numbers",
+   "text": "Understand ordering and absolute value of rational numbers."
   },
   {
    "code": "6.NS.C.8",
@@ -173,7 +224,8 @@
    "cluster": "6.NS.C",
    "essential": true,
    "parts": [],
-   "summary": "Graph points in all four quadrants; distance between points with a shared coordinate"
+   "summary": "Graph points in all four quadrants; distance between points with a shared coordinate",
+   "text": "Solve mathematical problems and problems in real-world context by graphing points in all four quadrants of the coordinate plane. Include use of coordinates and absolute value to find distances between points with the same first coordinate or the same second coordinate."
   },
   {
    "code": "6.EE.A.1",
@@ -182,7 +234,8 @@
    "cluster": "6.EE.A",
    "essential": false,
    "parts": [],
-   "summary": "Numerical expressions with whole-number exponents"
+   "summary": "Numerical expressions with whole-number exponents",
+   "text": "Write and evaluate numerical expressions involving whole-number exponents."
   },
   {
    "code": "6.EE.A.2",
@@ -191,11 +244,21 @@
    "cluster": "6.EE.A",
    "essential": true,
    "parts": [
-    "6.EE.A.2a",
-    "6.EE.A.2b",
-    "6.EE.A.2c"
+    {
+     "code": "6.EE.A.2a",
+     "text": "Write expressions that record operations with numbers and variables."
+    },
+    {
+     "code": "6.EE.A.2b",
+     "text": "Identify parts of an expression using mathematical terms (sum, term, product, factor, quotient, and coefficient); view one or more parts of an expression as a single entity."
+    },
+    {
+     "code": "6.EE.A.2c",
+     "text": "Evaluate expressions given specific values of their variables. Include expressions that arise from formulas used to solve mathematical problems and problems in real-world context. Perform arithmetic operations, including those involving whole-number exponents, in the conventional order when there are no parentheses to specify a particular order (Order of Operations)."
+    }
    ],
-   "summary": "Write, read, and evaluate algebraic expressions"
+   "summary": "Write, read, and evaluate algebraic expressions",
+   "text": "Write, read, and evaluate algebraic expressions."
   },
   {
    "code": "6.EE.A.3",
@@ -204,7 +267,8 @@
    "cluster": "6.EE.A",
    "essential": true,
    "parts": [],
-   "summary": "Generate equivalent expressions with properties of operations"
+   "summary": "Generate equivalent expressions with properties of operations",
+   "text": "Apply the properties of operations to generate equivalent expressions. For example, apply the distributive property to the expression 3 (2 + x) to produce the equivalent expression 6 + 3x."
   },
   {
    "code": "6.EE.A.4",
@@ -213,7 +277,8 @@
    "cluster": "6.EE.A",
    "essential": true,
    "parts": [],
-   "summary": "Identify equivalent expressions"
+   "summary": "Identify equivalent expressions",
+   "text": "Identify when two expressions are equivalent. For example, the expressions y + y + y and 3y are equivalent because they name the same number regardless of which number y stands for."
   },
   {
    "code": "6.EE.B.5",
@@ -222,7 +287,8 @@
    "cluster": "6.EE.B",
    "essential": true,
    "parts": [],
-   "summary": "Solving an equation or inequality as finding values that make it true; substitution"
+   "summary": "Solving an equation or inequality as finding values that make it true; substitution",
+   "text": "Understand solving an equation or inequality as a process of reasoning to find the value(s) of the variables that make that equation or inequality true. Use substitution to determine whether a given number in a specified set makes an equation or inequality true."
   },
   {
    "code": "6.EE.B.6",
@@ -231,7 +297,8 @@
    "cluster": "6.EE.B",
    "essential": true,
    "parts": [],
-   "summary": "Variables for an unknown number or any number in a set"
+   "summary": "Variables for an unknown number or any number in a set",
+   "text": "Use variables to represent numbers and write expressions when solving mathematical problems and problems in real-world context; understand that a variable can represent an unknown number or any number in a specified set."
   },
   {
    "code": "6.EE.B.7",
@@ -240,7 +307,8 @@
    "cluster": "6.EE.B",
    "essential": true,
    "parts": [],
-   "summary": "Solve x + p = q, x - p = q, px = q, x/p = q (non-negative rational numbers)"
+   "summary": "Solve x + p = q, x - p = q, px = q, x/p = q (non-negative rational numbers)",
+   "text": "Solve mathematical problems and problems in real-world context by writing and solving equations of the form x + p = q, x - p = q, px = q, and x/p = q for cases in which p, q and x are all non-negative rational numbers."
   },
   {
    "code": "6.EE.B.8",
@@ -249,7 +317,8 @@
    "cluster": "6.EE.B",
    "essential": true,
    "parts": [],
-   "summary": "Write and graph inequalities x > c, x < c, x >= c, x <= c"
+   "summary": "Write and graph inequalities x > c, x < c, x >= c, x <= c",
+   "text": "Write an inequality of the form x > c, x < c, x ≥ c, or x ≤ c to represent a constraint or condition to solve mathematical problems and problems in real-world context. Recognize that inequalities have infinitely many solutions; represent solutions of such inequalities on number lines."
   },
   {
    "code": "6.EE.C.9",
@@ -258,7 +327,8 @@
    "cluster": "6.EE.C",
    "essential": false,
    "parts": [],
-   "summary": "Dependent and independent variables with equations, tables, graphs"
+   "summary": "Dependent and independent variables with equations, tables, graphs",
+   "text": "Use variables to represent two quantities that change in relationship to one another to solve mathematical problems and problems in real-world context. Write an equation to express one quantity (the dependent variable) in terms of the other quantity (the independent variable). Analyze the relationship between the dependent and independent variables using graphs and tables, and relate these to the equation."
   },
   {
    "code": "6.G.A.1",
@@ -267,7 +337,8 @@
    "cluster": "6.G.A",
    "essential": false,
    "parts": [],
-   "summary": "Area of triangles, quadrilaterals, polygons by composing/decomposing"
+   "summary": "Area of triangles, quadrilaterals, polygons by composing/decomposing",
+   "text": "Find the area of right triangles, other triangles, special quadrilaterals, and polygons by composing into rectangles or decomposing into triangles and other shapes; apply these techniques to solve mathematical problems and problems in real-world context."
   },
   {
    "code": "6.G.A.2",
@@ -276,7 +347,8 @@
    "cluster": "6.G.A",
    "essential": true,
    "parts": [],
-   "summary": "Volume of right rectangular prisms with fractional edge lengths"
+   "summary": "Volume of right rectangular prisms with fractional edge lengths",
+   "text": "Find the volume of a right rectangular prism with fractional edge lengths by packing it with unit cubes of the appropriate unit fraction edge lengths, and show that the volume is the same as would be found by multiplying the edge lengths of the prism. Understand and use the formula V = B · h, where in this case, B is the area of the base (B = l x w) to find volumes of right rectangular prisms with fractional edge lengths in mathematical problems and problems in real-world context."
   },
   {
    "code": "6.G.A.3",
@@ -285,7 +357,8 @@
    "cluster": "6.G.A",
    "essential": true,
    "parts": [],
-   "summary": "Draw polygons in the coordinate plane; side lengths from coordinates"
+   "summary": "Draw polygons in the coordinate plane; side lengths from coordinates",
+   "text": "Draw polygons in the coordinate plane given coordinates for the vertices; use coordinates to find the length of a side joining points with the same first coordinate or the same second coordinate. Apply these techniques to solve mathematical problems and problems in a real-world context."
   },
   {
    "code": "6.G.A.4",
@@ -294,7 +367,8 @@
    "cluster": "6.G.A",
    "essential": false,
    "parts": [],
-   "summary": "Nets of 3-D figures; surface area"
+   "summary": "Nets of 3-D figures; surface area",
+   "text": "Represent three-dimensional figures using nets made up of rectangles and triangles, and use the nets to find the surface area of these figures. Apply these techniques to solve mathematical problems and problems in real-world context."
   },
   {
    "code": "6.SP.A.1",
@@ -303,7 +377,8 @@
    "cluster": "6.SP.A",
    "essential": false,
    "parts": [],
-   "summary": "Recognize statistical questions (they anticipate variability)"
+   "summary": "Recognize statistical questions (they anticipate variability)",
+   "text": "Recognize a statistical question as one that anticipates variability in the data related to the question and accounts for variability in the answers. For example, \"How old am I?\" is not a statistical question, but \"How old are the students in my school?\" is a statistical question because one anticipates variability in students' ages."
   },
   {
    "code": "6.SP.A.2",
@@ -312,7 +387,8 @@
    "cluster": "6.SP.A",
    "essential": false,
    "parts": [],
-   "summary": "A distribution has a center, spread, and overall shape"
+   "summary": "A distribution has a center, spread, and overall shape",
+   "text": "Understand that a set of data collected to answer a statistical question has a distribution whose general characteristics can be described by its center, spread, and overall shape."
   },
   {
    "code": "6.SP.A.3",
@@ -321,7 +397,8 @@
    "cluster": "6.SP.A",
    "essential": false,
    "parts": [],
-   "summary": "Measure of center vs measure of variation"
+   "summary": "Measure of center vs measure of variation",
+   "text": "Recognize that a measure of center for a numerical data set summarizes all of its values with a single number, while a measure of variation uses a single number to describe the spread of the data set."
   },
   {
    "code": "6.SP.B.4",
@@ -330,7 +407,8 @@
    "cluster": "6.SP.B",
    "essential": false,
    "parts": [],
-   "summary": "Display data on a number line: dot plots, histograms, box plots"
+   "summary": "Display data on a number line: dot plots, histograms, box plots",
+   "text": "Display and interpret numerical data by creating plots on a number line including histograms, dot plots, and box plots."
   },
   {
    "code": "6.SP.B.5",
@@ -339,12 +417,25 @@
    "cluster": "6.SP.B",
    "essential": true,
    "parts": [
-    "6.SP.B.5a",
-    "6.SP.B.5b",
-    "6.SP.B.5c",
-    "6.SP.B.5d"
+    {
+     "code": "6.SP.B.5a",
+     "text": "Reporting the number of observations."
+    },
+    {
+     "code": "6.SP.B.5b",
+     "text": "Describing the nature of the attribute under investigation including how it was measured and its units of measurement."
+    },
+    {
+     "code": "6.SP.B.5c",
+     "text": "Giving quantitative measures of center (median and/or mean) and variability (interquartile range and/or mean absolute deviation), as well as describing any overall pattern and any striking deviations from the overall pattern with reference to the context in which the data were gathered."
+    },
+    {
+     "code": "6.SP.B.5d",
+     "text": "Relating the choice of measures of center and variability to the shape of the data distribution and the context in which the data were gathered."
+    }
    ],
-   "summary": "Summarize numerical data sets in context: count, attribute, center, variability"
+   "summary": "Summarize numerical data sets in context: count, attribute, center, variability",
+   "text": "Summarize numerical data sets in relation to their context by:"
   },
   {
    "code": "7.RP.A.1",
@@ -353,7 +444,8 @@
    "cluster": "7.RP.A",
    "essential": false,
    "parts": [],
-   "summary": "Unit rates from ratios of fractions (including complex fractions)"
+   "summary": "Unit rates from ratios of fractions (including complex fractions)",
+   "text": "Compute unit rates associated with ratios involving both simple and complex fractions, including ratios of quantities measured in like or different units."
   },
   {
    "code": "7.RP.A.2",
@@ -362,12 +454,25 @@
    "cluster": "7.RP.A",
    "essential": true,
    "parts": [
-    "7.RP.A.2a",
-    "7.RP.A.2b",
-    "7.RP.A.2c",
-    "7.RP.A.2d"
+    {
+     "code": "7.RP.A.2a",
+     "text": "Decide whether two quantities are in a proportional relationship (e.g., by testing for equivalent ratios in a table or graphing on a coordinate plane and observing whether the graph is a straight line through the origin)."
+    },
+    {
+     "code": "7.RP.A.2b",
+     "text": "Identify the constant of proportionality (unit rate) in tables, graphs, equations, diagrams, and verbal descriptions of proportional relationships."
+    },
+    {
+     "code": "7.RP.A.2c",
+     "text": "Represent proportional relationships by equations. For example, if total cost t is proportional to the number n of items purchased at a constant price p, the relationship between the total cost and the number of items can be expressed as t = pn."
+    },
+    {
+     "code": "7.RP.A.2d",
+     "text": "Explain what a point (x, y) on the graph of a proportional relationship means in terms of the situation, with special attention to the points (0, 0) and (1, r) where r is the unit rate."
+    }
    ],
-   "summary": "Recognize and represent proportional relationships: tables, graphs, equations, context"
+   "summary": "Recognize and represent proportional relationships: tables, graphs, equations, context",
+   "text": "Recognize and represent proportional relationships between quantities."
   },
   {
    "code": "7.RP.A.3",
@@ -376,7 +481,8 @@
    "cluster": "7.RP.A",
    "essential": true,
    "parts": [],
-   "summary": "Multi-step ratio and percent problems with proportional relationships"
+   "summary": "Multi-step ratio and percent problems with proportional relationships",
+   "text": "Use proportional relationships to solve multi-step ratio and percent problems (e.g., simple interest, tax, markups and markdowns, gratuities and commissions, fees, percent increase and decrease, percent error)."
   },
   {
    "code": "7.NS.A.1",
@@ -385,12 +491,25 @@
    "cluster": "7.NS.A",
    "essential": true,
    "parts": [
-    "7.NS.A.1a",
-    "7.NS.A.1b",
-    "7.NS.A.1c",
-    "7.NS.A.1d"
+    {
+     "code": "7.NS.A.1a",
+     "text": "Describe situations in which opposite quantities combine to make 0."
+    },
+    {
+     "code": "7.NS.A.1b",
+     "text": "Understand p + q as the number located a distance |q| from p, in the positive or negative direction depending on whether q is positive or negative. Show that a number and its opposite have a sum of 0 (are additive inverses). Interpret sums of rational numbers by describing real-world context."
+    },
+    {
+     "code": "7.NS.A.1c",
+     "text": "Understand subtraction of rational numbers as adding the additive inverse, p – q = p + (–q). Show that the distance between two rational numbers on the number line is the absolute value of their difference, and apply this principle in real-world context."
+    },
+    {
+     "code": "7.NS.A.1d",
+     "text": "Apply properties of operations as strategies to add and subtract rational numbers."
+    }
    ],
-   "summary": "Add and subtract rational numbers; number line"
+   "summary": "Add and subtract rational numbers; number line",
+   "text": "Add and subtract integers and other rational numbers; represent addition and subtraction on a horizontal or vertical number line diagram."
   },
   {
    "code": "7.NS.A.2",
@@ -399,12 +518,25 @@
    "cluster": "7.NS.A",
    "essential": true,
    "parts": [
-    "7.NS.A.2a",
-    "7.NS.A.2b",
-    "7.NS.A.2c",
-    "7.NS.A.2d"
+    {
+     "code": "7.NS.A.2a",
+     "text": "Understand that multiplication is extended from fractions to rational numbers by requiring that operations continue to satisfy the properties of operations, particularly the distributive property, leading to products such as (–1)(–1) = 1 and the rules for multiplying signed numbers. Interpret products of rational numbers by describing real-world context."
+    },
+    {
+     "code": "7.NS.A.2b",
+     "text": "Understand that integers can be divided, provided that the divisor is not zero, and every quotient of integers (with non-zero divisor) is a rational number. If p and q are integers, then –(p/q) = (–p)/q = p/(–q). Interpret quotients of rational numbers by describing real-world context."
+    },
+    {
+     "code": "7.NS.A.2c",
+     "text": "Apply properties of operations as strategies to multiply and divide rational numbers."
+    },
+    {
+     "code": "7.NS.A.2d",
+     "text": "Convert a rational number to decimal form using long division; know that the decimal form of a rational number terminates in 0’s or eventually repeats"
+    }
    ],
-   "summary": "Multiply and divide rational numbers; convert to decimals"
+   "summary": "Multiply and divide rational numbers; convert to decimals",
+   "text": "Multiply and divide integers and other rational numbers."
   },
   {
    "code": "7.NS.A.3",
@@ -413,7 +545,8 @@
    "cluster": "7.NS.A",
    "essential": true,
    "parts": [],
-   "summary": "Real-world problems with the four operations on rational numbers"
+   "summary": "Real-world problems with the four operations on rational numbers",
+   "text": "Solve mathematical problems and problems in real-world context involving the four operations with rational numbers. Computations with rational numbers extend the rules for manipulating fractions to complex fractions where a/b ÷ c/d when a,b,c,and d are all integers and b,c, and d ≠ 0."
   },
   {
    "code": "7.EE.A.1",
@@ -422,7 +555,8 @@
    "cluster": "7.EE.A",
    "essential": true,
    "parts": [],
-   "summary": "Add, subtract, factor, expand linear expressions with rational coefficients"
+   "summary": "Add, subtract, factor, expand linear expressions with rational coefficients",
+   "text": "Apply properties of operations as strategies to add, subtract, factor, and expand linear expressions with rational coefficients."
   },
   {
    "code": "7.EE.A.2",
@@ -431,7 +565,8 @@
    "cluster": "7.EE.A",
    "essential": true,
    "parts": [],
-   "summary": "Rewrite expressions in equivalent forms to see the problem in a new way"
+   "summary": "Rewrite expressions in equivalent forms to see the problem in a new way",
+   "text": "Rewrite an expression in different forms, and understand the relationship between the different forms and their meanings in a problem context. For example, a + 0.05a = 1.05a means that \"increase by 5%\" is the same as \"multiply by 1.05.\""
   },
   {
    "code": "7.EE.B.3",
@@ -440,7 +575,8 @@
    "cluster": "7.EE.B",
    "essential": true,
    "parts": [],
-   "summary": "Multi-step problems with rational numbers in any form; check reasonableness"
+   "summary": "Multi-step problems with rational numbers in any form; check reasonableness",
+   "text": "Solve multi-step mathematical problems and problems in real-world context posed with positive and negative rational numbers in any form. Convert between forms as appropriate and assess the reasonableness of answers. For example, If a woman making $25 an hour gets a 10% raise, she will make an additional 1/10 of her salary an hour, or $2.50, for a new salary of $27.50 per hour."
   },
   {
    "code": "7.EE.B.4",
@@ -449,10 +585,17 @@
    "cluster": "7.EE.B",
    "essential": true,
    "parts": [
-    "7.EE.B.4a",
-    "7.EE.B.4b"
+    {
+     "code": "7.EE.B.4a",
+     "text": "Solve word problems leading to equations of the form px+q = r and p(x+q) = r, where p, q, and r are specific rational numbers. Solve equations of these forms fluently. Compare an algebraic solution to an arithmetic solution, identifying the sequence of the operations used in each approach."
+    },
+    {
+     "code": "7.EE.B.4b",
+     "text": "Solve word problems leading to inequalities of the form px+q > r or px+q < r, where p, q, and r are rational numbers. Graph the solution set of the inequality and interpret it in the context of the problem."
+    }
    ],
-   "summary": "Write and solve equations and inequalities from word problems; graph solutions"
+   "summary": "Write and solve equations and inequalities from word problems; graph solutions",
+   "text": "Use variables to represent quantities in mathematical problems and problems in real-world context, and construct simple equations and inequalities to solve problems."
   },
   {
    "code": "7.G.A.1",
@@ -461,7 +604,8 @@
    "cluster": "7.G.A",
    "essential": true,
    "parts": [],
-   "summary": "Scale drawings: actual lengths and areas; reproduce at a different scale"
+   "summary": "Scale drawings: actual lengths and areas; reproduce at a different scale",
+   "text": "Solve problems involving scale drawings of geometric figures, such as computing actual lengths and areas from a scale drawing and reproducing a scale drawing at a different scale."
   },
   {
    "code": "7.G.A.2",
@@ -470,7 +614,8 @@
    "cluster": "7.G.A",
    "essential": false,
    "parts": [],
-   "summary": "Draw triangles from given conditions: unique, more than one, or none"
+   "summary": "Draw triangles from given conditions: unique, more than one, or none",
+   "text": "Draw geometric shapes with given conditions using a variety of methods. Focus on constructing triangles from three measures of angles or sides, noticing when the conditions determine a unique triangle, more than one triangle, or no triangle."
   },
   {
    "code": "7.G.A.3",
@@ -479,7 +624,8 @@
    "cluster": "7.G.A",
    "essential": false,
    "parts": [],
-   "summary": "2-D cross-sections of 3-D figures"
+   "summary": "2-D cross-sections of 3-D figures",
+   "text": "Describe the two-dimensional figures that result from slicing three-dimensional figures."
   },
   {
    "code": "7.G.B.4",
@@ -488,7 +634,8 @@
    "cluster": "7.G.B",
    "essential": false,
    "parts": [],
-   "summary": "Area and circumference of a circle"
+   "summary": "Area and circumference of a circle",
+   "text": "Understand and use the formulas for the area and circumference of a circle to solve problems; give an informal derivation of the relationship between the circumference and area of a circle."
   },
   {
    "code": "7.G.B.5",
@@ -497,7 +644,8 @@
    "cluster": "7.G.B",
    "essential": false,
    "parts": [],
-   "summary": "Supplementary, complementary, vertical, adjacent angles: equations for unknown angles"
+   "summary": "Supplementary, complementary, vertical, adjacent angles: equations for unknown angles",
+   "text": "Use facts about supplementary, complementary, vertical, and adjacent angles in multi-step problems to write and solve simple equations for an unknown angle in a figure."
   },
   {
    "code": "7.G.B.6",
@@ -506,7 +654,8 @@
    "cluster": "7.G.B",
    "essential": true,
    "parts": [],
-   "summary": "Area, volume, surface area of 2-D and 3-D objects (triangles, polygons, cubes, right prisms)"
+   "summary": "Area, volume, surface area of 2-D and 3-D objects (triangles, polygons, cubes, right prisms)",
+   "text": "Solve mathematical problems and problems in a real-world context involving area of two-dimensional objects composed of triangles, quadrilaterals, and other polygons. Solve mathematical problems and problems in real-world context involving volume and surface area of three-dimensional objects composed of cubes and right prisms."
   },
   {
    "code": "7.SP.A.1",
@@ -515,7 +664,8 @@
    "cluster": "7.SP.A",
    "essential": true,
    "parts": [],
-   "summary": "Random samples give valid inferences about a population"
+   "summary": "Random samples give valid inferences about a population",
+   "text": "Understand that statistics can be used to gain information about a population by examining a sample of the population; generalizations about a population from a sample are valid only if the sample is representative of that population. Understand that random sampling tends to produce representative samples and support valid inferences."
   },
   {
    "code": "7.SP.A.2",
@@ -524,7 +674,8 @@
    "cluster": "7.SP.A",
    "essential": true,
    "parts": [],
-   "summary": "Use random samples to make inferences; gauge variation in estimates"
+   "summary": "Use random samples to make inferences; gauge variation in estimates",
+   "text": "Use data from a random sample to draw inferences about a population with an unknown characteristic of interest. Generate multiple samples (or simulated samples) of the same size to gauge the variation in estimates or predictions. For example, estimate the mean word length in a book by randomly sampling words from the book; predict the winner of a school election based on randomly sampled survey data. Gauge how far off the estimate or prediction might be."
   },
   {
    "code": "7.SP.B.3",
@@ -533,7 +684,8 @@
    "cluster": "7.SP.B",
    "essential": false,
    "parts": [],
-   "summary": "Compare two distributions: overlap and difference of centers vs variability"
+   "summary": "Compare two distributions: overlap and difference of centers vs variability",
+   "text": "Informally assess the degree of visual overlap of two numerical data distributions with similar variabilities, measuring the difference between the centers by expressing it as a multiple of a measure of variability. For example, the mean height of players on the basketball team is 10 cm greater than the mean height of players on the soccer team, about twice the variability (mean absolute deviation) on either team; on a dot plot, the separation between the two distributions of heights is noticeable."
   },
   {
    "code": "7.SP.B.4",
@@ -542,7 +694,8 @@
    "cluster": "7.SP.B",
    "essential": false,
    "parts": [],
-   "summary": "Compare two populations with measures of center and variability of samples"
+   "summary": "Compare two populations with measures of center and variability of samples",
+   "text": "Use measures of center and measures of variability for numerical data from random samples to draw informal comparative inferences about two populations. For example, decide whether the words in a chapter of a seventh-grade science book are generally longer than the words in a chapter of a fourth-grade science book."
   },
   {
    "code": "7.SP.C.5",
@@ -551,7 +704,8 @@
    "cluster": "7.SP.C",
    "essential": false,
    "parts": [],
-   "summary": "Probability is a number from 0 to 1 for likelihood"
+   "summary": "Probability is a number from 0 to 1 for likelihood",
+   "text": "Understand that the probability of a chance event is a number between 0 and 1 that expresses the likelihood of the event occurring. Larger numbers indicate greater likelihood. A probability near 0 indicates an unlikely event, a probability around 1/2 indicates an event that is neither unlikely nor likely, and a probability near 1 indicates a likely event."
   },
   {
    "code": "7.SP.C.6",
@@ -560,7 +714,8 @@
    "cluster": "7.SP.C",
    "essential": false,
    "parts": [],
-   "summary": "Approximate probability from long-run relative frequency"
+   "summary": "Approximate probability from long-run relative frequency",
+   "text": "Approximate the probability of a chance event by collecting data on the chance process that produces it and observing its long-run relative frequency, and predict the approximate relative frequency given the probability. For example, when rolling a number cube 600 times, predict that a 3 or 6 would be rolled roughly 200 times, but probably not exactly 200 times."
   },
   {
    "code": "7.SP.C.7",
@@ -569,10 +724,17 @@
    "cluster": "7.SP.C",
    "essential": true,
    "parts": [
-    "7.SP.C.7a",
-    "7.SP.C.7b"
+    {
+     "code": "7.SP.C.7a",
+     "text": "Develop a uniform probability model by assigning equal probability to all outcomes, and use the model to determine probabilities of events. For example, if a student is selected at random from a class, find the probability that Jane will be selected and the probability that a girl will be selected."
+    },
+    {
+     "code": "7.SP.C.7b",
+     "text": "Develop a probability model (which may not be uniform) by observing frequencies in data generated from a chance process. For example, find the approximate probability that a spinning penny will land heads up or that a tossed paper cup will land open-end down. Do the outcomes for the spinning penny appear to be equally likely based on the observed frequencies?"
+    }
    ],
-   "summary": "Probability models (uniform and not uniform); compare with observed frequencies"
+   "summary": "Probability models (uniform and not uniform); compare with observed frequencies",
+   "text": "Develop a probability model and use it to find probabilities of events. Compare probabilities from a model to observed frequencies. If the agreement is not good, explain possible sources of the discrepancy."
   },
   {
    "code": "8.NS.A.1",
@@ -581,7 +743,8 @@
    "cluster": "8.NS.A",
    "essential": false,
    "parts": [],
-   "summary": "Irrational numbers; decimal expansions"
+   "summary": "Irrational numbers; decimal expansions",
+   "text": "Know that numbers that are not rational are called irrational. Understand informally that every number has a decimal expansion. Know that numbers whose decimal expansions do not terminate in zeros or in a repeating sequence of fixed digits are called irrational."
   },
   {
    "code": "8.NS.A.2",
@@ -590,7 +753,8 @@
    "cluster": "8.NS.A",
    "essential": false,
    "parts": [],
-   "summary": "Rational approximations of irrational numbers; place on a number line"
+   "summary": "Rational approximations of irrational numbers; place on a number line",
+   "text": "Use rational approximations of irrational numbers to compare the size of irrational numbers. Locate them approximately on a number line diagram, and estimate their values."
   },
   {
    "code": "8.NS.A.3",
@@ -599,7 +763,8 @@
    "cluster": "8.NS.A",
    "essential": false,
    "parts": [],
-   "summary": "Between any two distinct numbers there are rational and irrational numbers"
+   "summary": "Between any two distinct numbers there are rational and irrational numbers",
+   "text": "Understand that given any two distinct rational numbers, a < b, there exist a rational number c and an irrational number d such that a < c < b and a < d < b. Given any two distinct irrational numbers, a < b, there exist a rational number c and an irrational number d such that a < c < b and a < d < b."
   },
   {
    "code": "8.EE.A.1",
@@ -608,7 +773,8 @@
    "cluster": "8.EE.A",
    "essential": true,
    "parts": [],
-   "summary": "Properties of integer exponents"
+   "summary": "Properties of integer exponents",
+   "text": "Understand and apply the properties of integer exponents to generate equivalent numerical expressions."
   },
   {
    "code": "8.EE.A.2",
@@ -617,10 +783,17 @@
    "cluster": "8.EE.A",
    "essential": false,
    "parts": [
-    "8.EE.A.2a",
-    "8.EE.A.2b"
+    {
+     "code": "8.EE.A.2a",
+     "text": "Evaluate square roots of perfect squares less than or equal to 225."
+    },
+    {
+     "code": "8.EE.A.2b",
+     "text": "Evaluate cube roots of perfect cubes less than or equal to 1000."
+    }
    ],
-   "summary": "Square roots and cube roots"
+   "summary": "Square roots and cube roots",
+   "text": "Use square root and cube root symbols to represent solutions to equations of the form x² = p and x³= p, where p is a positive rational number. Know that √2 is irrational."
   },
   {
    "code": "8.EE.A.3",
@@ -629,7 +802,8 @@
    "cluster": "8.EE.A",
    "essential": false,
    "parts": [],
-   "summary": "Powers of 10 to estimate and compare very large or very small quantities"
+   "summary": "Powers of 10 to estimate and compare very large or very small quantities",
+   "text": "Use numbers expressed in the form of a single digit times an integer power of 10 to estimate very large or very small quantities, and express how many times larger or smaller one is than the other."
   },
   {
    "code": "8.EE.A.4",
@@ -638,7 +812,8 @@
    "cluster": "8.EE.A",
    "essential": false,
    "parts": [],
-   "summary": "Operations with scientific notation; choose units"
+   "summary": "Operations with scientific notation; choose units",
+   "text": "Perform operations with numbers expressed in scientific notation including problems where both decimal and scientific notation are used. Use scientific notation and choose units of appropriate size for measurements of very large or very small quantities."
   },
   {
    "code": "8.EE.B.5",
@@ -647,7 +822,8 @@
    "cluster": "8.EE.B",
    "essential": false,
    "parts": [],
-   "summary": "Graph proportional relationships; unit rate is the slope"
+   "summary": "Graph proportional relationships; unit rate is the slope",
+   "text": "Graph proportional relationships interpreting the unit rate as the slope of the graph. Compare two different proportional relationships represented in different ways. For example, compare a distance-time graph to a distance-time equation to determine which of two moving objects has greater speed."
   },
   {
    "code": "8.EE.B.6",
@@ -656,7 +832,8 @@
    "cluster": "8.EE.B",
    "essential": true,
    "parts": [],
-   "summary": "Slope with similar triangles; y = mx and y = mx + b"
+   "summary": "Slope with similar triangles; y = mx and y = mx + b",
+   "text": "Use similar triangles to explain why the slope m is the same between any two distinct points on a non-vertical line in the coordinate plane. Derive the equation y = mx for a line through the origin and the equation y = mx + b for a line intercepting the vertical axis at (0, b)."
   },
   {
    "code": "8.EE.C.7",
@@ -665,10 +842,17 @@
    "cluster": "8.EE.C",
    "essential": true,
    "parts": [
-    "8.EE.C.7a",
-    "8.EE.C.7b"
+    {
+     "code": "8.EE.C.7a",
+     "text": "Give examples of linear equations in one variable with one solution, infinitely many solutions, or no solution. Show which of these possibilities is the case by successively transforming the given equation into simpler forms, until an equivalent equation of the form x = a, a = a, or a = b results (where a and b are different numbers)."
+    },
+    {
+     "code": "8.EE.C.7b",
+     "text": "Solve linear equations and inequalities with rational number coefficients, including solutions that require expanding expressions using the distributive property and collecting like terms."
+    }
    ],
-   "summary": "Solve linear equations and inequalities in one variable; one, none, or infinitely many solutions"
+   "summary": "Solve linear equations and inequalities in one variable; one, none, or infinitely many solutions",
+   "text": "Fluently solve linear equations and inequalities in one variable."
   },
   {
    "code": "8.EE.C.8",
@@ -677,11 +861,21 @@
    "cluster": "8.EE.C",
    "essential": true,
    "parts": [
-    "8.EE.C.8a",
-    "8.EE.C.8b",
-    "8.EE.C.8c"
+    {
+     "code": "8.EE.C.8a",
+     "text": "Understand that solutions to a system of two linear equations in two variables correspond to points of intersection of their graphs, because points of intersection satisfy both equations simultaneously."
+    },
+    {
+     "code": "8.EE.C.8b",
+     "text": "Solve systems of two linear equations in two variables algebraically, and estimate solutions by graphing the equations including cases of no solution and infinite number of solutions. Solve simple cases by inspection."
+    },
+    {
+     "code": "8.EE.C.8c",
+     "text": "Solve mathematical problems and problems in real-world context leading to two linear equations in two variables."
+    }
    ],
-   "summary": "Systems of two linear equations: graphs, algebra, real-world problems"
+   "summary": "Systems of two linear equations: graphs, algebra, real-world problems",
+   "text": "Analyze and solve pairs of simultaneous linear equations."
   },
   {
    "code": "8.F.A.1",
@@ -690,7 +884,8 @@
    "cluster": "8.F.A",
    "essential": true,
    "parts": [],
-   "summary": "A function assigns exactly one output to each input"
+   "summary": "A function assigns exactly one output to each input",
+   "text": "Understand that a function is a rule that assigns to each input exactly one output. The graph of a function is the set of ordered pairs consisting of an input and the corresponding output. (Function notation is not required in Grade 8.)"
   },
   {
    "code": "8.F.A.2",
@@ -699,7 +894,8 @@
    "cluster": "8.F.A",
    "essential": false,
    "parts": [],
-   "summary": "Compare functions represented in different ways"
+   "summary": "Compare functions represented in different ways",
+   "text": "Compare properties of two functions each represented in a different way (algebraically, graphically, numerically in tables, or by verbal descriptions). For example, given a linear function represented by a table of values and a linear function represented by an algebraic expression, determine which function has the greater rate of change."
   },
   {
    "code": "8.F.A.3",
@@ -708,7 +904,8 @@
    "cluster": "8.F.A",
    "essential": true,
    "parts": [],
-   "summary": "y = mx + b is linear; examples of nonlinear functions"
+   "summary": "y = mx + b is linear; examples of nonlinear functions",
+   "text": "Interpret the equation y = mx + b as defining a linear function whose graph is a straight line; give examples of functions that are not linear. For example, the function A = s² giving the area of a square as a function of its side length in not linear because its graph contains the points (1,1), (2,4), and (3,9) which are not on a straight line."
   },
   {
    "code": "8.F.B.4",
@@ -717,7 +914,8 @@
    "cluster": "8.F.B",
    "essential": true,
    "parts": [],
-   "summary": "Build linear function models; rate of change and initial value"
+   "summary": "Build linear function models; rate of change and initial value",
+   "text": "Given a description of a situation, generate a function to model a linear relationship between two quantities. Determine the rate of change and initial value of the function from a description of a relationship or from two (x, y) values, including reading these from a table or a graph. Track how the values of the two quantities change together. Interpret the rate of change and initial value of a linear function in terms of the situation it models, its graph, or its table of values."
   },
   {
    "code": "8.F.B.5",
@@ -726,7 +924,8 @@
    "cluster": "8.F.B",
    "essential": true,
    "parts": [],
-   "summary": "Describe a functional relationship qualitatively from a graph"
+   "summary": "Describe a functional relationship qualitatively from a graph",
+   "text": "Describe qualitatively the functional relationship between two quantities by analyzing a graph (e.g., where the function is increasing or decreasing, linear or nonlinear). Sketch a graph that exhibits the qualitative features of a function that has been described verbally."
   },
   {
    "code": "8.G.A.1",
@@ -735,7 +934,8 @@
    "cluster": "8.G.A",
    "essential": false,
    "parts": [],
-   "summary": "Properties of rotations, reflections, translations"
+   "summary": "Properties of rotations, reflections, translations",
+   "text": "Verify experimentally the properties of rotations, reflections, and translations. Properties include: lines are taken to lines, line segments are taken to line segments of the same length, angles are taken to angles of the same measure, parallel lines are taken to parallel lines."
   },
   {
    "code": "8.G.A.2",
@@ -744,7 +944,8 @@
    "cluster": "8.G.A",
    "essential": true,
    "parts": [],
-   "summary": "Congruence through a sequence of rigid motions"
+   "summary": "Congruence through a sequence of rigid motions",
+   "text": "Understand that a two-dimensional figure is congruent to another if one can be obtained from the other by a sequence of rotations, reflections, and translations; given two congruent figures, describe a sequence that demonstrates congruence."
   },
   {
    "code": "8.G.A.3",
@@ -753,7 +954,8 @@
    "cluster": "8.G.A",
    "essential": true,
    "parts": [],
-   "summary": "Effect of dilations, translations, rotations, reflections on coordinates"
+   "summary": "Effect of dilations, translations, rotations, reflections on coordinates",
+   "text": "Describe the effect of dilations, translations, rotations, and reflections on two-dimensional figures using coordinates."
   },
   {
    "code": "8.G.A.4",
@@ -762,7 +964,8 @@
    "cluster": "8.G.A",
    "essential": true,
    "parts": [],
-   "summary": "Similarity through rigid motions and dilations"
+   "summary": "Similarity through rigid motions and dilations",
+   "text": "Understand that a two-dimensional figure is similar to another if, and only if, one can be obtained from the other by a sequence of rotations, reflections, translations, and dilations; given two similar two-dimensional figures, describe a sequence that demonstrates similarity."
   },
   {
    "code": "8.G.A.5",
@@ -771,7 +974,8 @@
    "cluster": "8.G.A",
    "essential": false,
    "parts": [],
-   "summary": "Angle sum, exterior angles, transversals, angle-angle similarity"
+   "summary": "Angle sum, exterior angles, transversals, angle-angle similarity",
+   "text": "Use informal arguments to establish facts about the angle sum and exterior angle of triangles, about the angles created when parallel lines are cut by a transversal, and the angle-angle criterion for similarity of triangles. For example, arrange three copies of the same triangle so that the sum of the three angles appears to form a line, and give an argument in terms of transversals why this is so."
   },
   {
    "code": "8.G.B.6",
@@ -780,7 +984,8 @@
    "cluster": "8.G.B",
    "essential": false,
    "parts": [],
-   "summary": "Explain a proof of the Pythagorean Theorem and its converse"
+   "summary": "Explain a proof of the Pythagorean Theorem and its converse",
+   "text": "Understand the Pythagorean Theorem and its converse."
   },
   {
    "code": "8.G.B.7",
@@ -789,7 +994,8 @@
    "cluster": "8.G.B",
    "essential": false,
    "parts": [],
-   "summary": "Use the Pythagorean Theorem for unknown side lengths"
+   "summary": "Use the Pythagorean Theorem for unknown side lengths",
+   "text": "Apply the Pythagorean Theorem to determine unknown side lengths in right triangles in real-world context and mathematical problems in two and three dimensions."
   },
   {
    "code": "8.G.B.8",
@@ -798,7 +1004,8 @@
    "cluster": "8.G.B",
    "essential": false,
    "parts": [],
-   "summary": "Use the Pythagorean Theorem for distance in the coordinate plane"
+   "summary": "Use the Pythagorean Theorem for distance in the coordinate plane",
+   "text": "Apply the Pythagorean Theorem to find the distance between two points in a coordinate system."
   },
   {
    "code": "8.G.C.9",
@@ -807,7 +1014,8 @@
    "cluster": "8.G.C",
    "essential": false,
    "parts": [],
-   "summary": "Volume of cones, cylinders, spheres"
+   "summary": "Volume of cones, cylinders, spheres",
+   "text": "Understand and use formulas for volumes of cones, cylinders and spheres and use them to solve real-world context and mathematical problems."
   },
   {
    "code": "8.SP.A.1",
@@ -816,7 +1024,8 @@
    "cluster": "8.SP.A",
    "essential": false,
    "parts": [],
-   "summary": "Scatter plots; patterns of association"
+   "summary": "Scatter plots; patterns of association",
+   "text": "Construct and interpret scatter plots for bivariate measurement data to investigate and describe patterns such as clustering, outliers, positive or negative association, linear association, and nonlinear association."
   },
   {
    "code": "8.SP.A.2",
@@ -825,7 +1034,8 @@
    "cluster": "8.SP.A",
    "essential": false,
    "parts": [],
-   "summary": "Fit a straight line informally to a scatter plot"
+   "summary": "Fit a straight line informally to a scatter plot",
+   "text": "Know that straight lines are widely used to model relationships between two quantitative variables. For scatter plots that suggest a linear association, informally fit a straight line, and informally assess the model fit by judging the closeness of the data points to the line."
   },
   {
    "code": "8.SP.A.3",
@@ -834,7 +1044,8 @@
    "cluster": "8.SP.A",
    "essential": false,
    "parts": [],
-   "summary": "Use a linear model: interpret slope and intercept in context"
+   "summary": "Use a linear model: interpret slope and intercept in context",
+   "text": "Use the equation of a linear model to solve problems in the context of bivariate measurement data, interpreting the slope and intercept."
   },
   {
    "code": "8.SP.A.4",
@@ -843,7 +1054,8 @@
    "cluster": "8.SP.A",
    "essential": false,
    "parts": [],
-   "summary": "Two-way tables for categorical data"
+   "summary": "Two-way tables for categorical data",
+   "text": "Understand that patterns of association can also be seen in bivariate categorical data by displaying frequencies and relative frequencies in a two-way table. Construct and interpret a two-way table summarizing data on two categorical variables collected from the same subjects. Use relative frequencies calculated for rows or columns to describe possible association between the two variables."
   },
   {
    "code": "8.SP.B.5",
@@ -852,11 +1064,21 @@
    "cluster": "8.SP.B",
    "essential": true,
    "parts": [
-    "8.SP.B.5a",
-    "8.SP.B.5b",
-    "8.SP.B.5c"
+    {
+     "code": "8.SP.B.5a",
+     "text": "Understand that the probability of a compound event is the fraction of outcomes in the sample space for which the compound event occurs."
+    },
+    {
+     "code": "8.SP.B.5b",
+     "text": "Represent sample spaces for compound events using organized lists, tables, tree diagrams and other methods. Identify the outcomes in the sample space which compose the event."
+    },
+    {
+     "code": "8.SP.B.5c",
+     "text": "Design and use a simulation to generate frequencies for compound events."
+    }
    ],
-   "summary": "Probability of compound events: sample spaces, lists, tables, tree diagrams, simulations"
+   "summary": "Probability of compound events: sample spaces, lists, tables, tree diagrams, simulations",
+   "text": "Find probabilities of compound events using organized lists, tables, tree diagrams, and simulation."
   }
  ]
 }
