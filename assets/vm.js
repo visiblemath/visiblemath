@@ -36,16 +36,36 @@ window.VM = (() => {
   }
 
   // ---------- speech ----------
+  // small message bar for speech problems (phones: silent mode, in-app browsers without speech)
+  function tip(msg) {
+    let t = document.getElementById('vm-tip');
+    if (!t) { t = document.createElement('div'); t.id = 'vm-tip'; t.setAttribute('role', 'status'); document.body.append(t); }
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(tip.h); tip.h = setTimeout(() => t.classList.remove('on'), 6000);
+  }
+  const NO_SPEECH = "Can't play sound here. Turn off silent mode and turn up the volume. If it still doesn't work, open visiblemath.org in Safari or Chrome.";
+  try { window.speechSynthesis && speechSynthesis.getVoices(); } catch (e) {} // warms up the voice list on iOS
   function say(text, lang) {
+    let s;
+    try { s = window.speechSynthesis; } catch (e) {}
+    if (!s || typeof SpeechSynthesisUtterance === 'undefined') { tip(NO_SPEECH); return false; }
     try {
-      const s = window.speechSynthesis; if (!s) return false;
-      s.cancel();
+      // iOS Safari drops an utterance spoken right after cancel(), so only cancel when something is playing
+      if (s.speaking || s.pending) s.cancel();
+      if (s.paused) s.resume();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang || 'en-US'; u.rate = 0.9;
-      const v = s.getVoices().find(v => v.lang.replace('_', '-').startsWith(u.lang.slice(0, 2)));
+      u.lang = lang || 'en-US'; u.rate = 0.9; u.volume = 1;
+      const want = u.lang.toLowerCase();
+      const vs = s.getVoices();
+      const v = vs.find(v => v.lang.replace('_', '-').toLowerCase() === want) || vs.find(v => v.lang.toLowerCase().startsWith(want.slice(0, 2)));
       if (v) u.voice = v;
-      s.speak(u); return true;
-    } catch (e) { return false; }
+      let started = false;
+      u.onstart = () => { started = true; };
+      u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') tip(NO_SPEECH); };
+      s.speak(u);
+      setTimeout(() => { if (!started && !s.speaking) tip(NO_SPEECH); }, 2500);
+      return true;
+    } catch (e) { tip(NO_SPEECH); return false; }
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-say]'); if (!b) return;
