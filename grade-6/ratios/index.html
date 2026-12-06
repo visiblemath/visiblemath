@@ -7,7 +7,7 @@
 <meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/base.css?v=20261206i">
+<link rel="stylesheet" href="../../assets/base.css?v=20261206k">
 </head>
 <body>
 
@@ -68,7 +68,7 @@
 
 <section class="band ell" aria-labelledby="ellh"><div class="wrap">
   <h2 id="ellh">Language support (ELL)</h2>
-  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now.</p>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
   <div class="voices" id="voices"></div>
   <div class="vocab" id="vocab"></div>
   <div class="frames" id="frames">
@@ -78,8 +78,8 @@
       <li data-ex="There are {u} cups of watermelon for each 1 cup of water.">There are <span class="blank" data-k="u"></span> cups of watermelon for each 1 cup of water.</li>
     </ul></div>
     <div class="card"><h3>Write it (reasoning frames)</h3><ul>
-      <li data-ex="{a} to {b} is equivalent to {an} to {bn} because I multiplied both numbers by {n}."><span class="nw"><span class="blank" data-k="a"></span>&nbsp;:&nbsp;<span class="blank" data-k="b"></span></span> is equivalent to <span class="nw"><span class="blank" data-k="an"></span>&nbsp;:&nbsp;<span class="blank" data-k="bn"></span></span> because I multiplied both by <span class="blank" data-k="n"></span>.</li>
-      <li data-ex="I used the ratio table because it shows every batch in one place.">I used the <span class="blank" data-ph="tape / number line / table" data-eg="ratio table"></span> because it shows <span class="blank" data-ph="your reason" data-eg="every batch in one place"></span>.</li>
+      <li data-ex="{a} to {b} is equivalent to {an} to {bn} because I multiplied both numbers by {n}."><span class="nw"><span class="blank" data-k="a"></span> to <span class="blank" data-k="b"></span></span> is equivalent to <span class="nw"><span class="blank" data-k="an"></span> to <span class="blank" data-k="bn"></span></span> because I multiplied both by <span class="blank" data-k="n"></span>.</li>
+      <li data-ex="I used the ratio table because it shows every batch in one place.">I used the <span class="blank" data-sel="way" data-opts="ratio table|tape diagram|double number line"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
     </ul></div>
   </div>
 </div></section>
@@ -117,7 +117,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261206i"></script>
+<script src="../../assets/vm.js?v=20261206k"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -165,7 +165,8 @@ VM.vocab($('vocab'),[
  ['equivalent ratios','razones equivalentes','Ratios that mean the same thing. 3 : 2 and 9 : 6.'],
  ['tape diagram','diagrama de cinta','Boxes in a row. Each box is the same size.'],
  ['double number line','recta numérica doble','Two number lines that line up, one for each amount.']]);
-frRefresh=VM.frames($('frames'),()=>{const a=+A.value,b=+B.value,n=+N.value;return{a,b,n,an:a*n,bn:b*n,u:num(a/b)}},{a:'m',an:'m',u:'m',b:'w',bn:'w',n:'k'});
+const WHY={'ratio table':'every batch in one place','tape diagram':'how many cups are in each box','double number line':'the two amounts lining up for each batch'};
+frRefresh=VM.frames($('frames'),(c={})=>{const a=+A.value,b=+B.value,n=+N.value;return{a,b,n,an:a*n,bn:b*n,u:num(a/b),why:WHY[c.way]||WHY['ratio table']}},{a:'m',an:'m',u:'m',b:'w',bn:'w',n:'k',why:'k'});
 
 // practice generator (Tucson contexts, US units)
 const R=VM.rnd,P=VM.pick;

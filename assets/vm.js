@@ -139,14 +139,24 @@ window.VM = (() => {
         e.currentTarget.setAttribute('aria-pressed', h);
       });
     }
+    // <span class="blank" data-sel="way" data-opts="a|b|c"> becomes a dropdown students choose from
+    el.querySelectorAll('.blank[data-opts]').forEach(bl => {
+      const sel = document.createElement('select');
+      sel.className = 'frsel'; sel.dataset.sel = bl.dataset.sel;
+      sel.setAttribute('aria-label', 'Choose one');
+      sel.innerHTML = bl.dataset.opts.split('|').map(o => `<option>${esc(o)}</option>`).join('');
+      bl.replaceWith(sel);
+      sel.addEventListener('change', refresh);
+    });
+    const choices = () => { const o = {}; el.querySelectorAll('select.frsel').forEach(x => o[x.dataset.sel] = x.value); return o; };
     function refresh() {
-      const v = vals ? vals() : {};
-      live.forEach(s => { const k = s.dataset.k; s.textContent = k in v ? v[k] : ''; s.className = 'blank fill ' + (cls[k] || ''); });
+      const v = vals ? vals(choices()) : {};
+      live.forEach(s => { const k = s.dataset.k; s.textContent = k in v ? v[k] : ''; s.className = 'blank fill ' + (cls[k] || '') + (s.hasAttribute('data-long') ? ' long' : ''); });
     }
     // keep a blank together with the punctuation right after it, so "2." never splits across lines
     el.querySelectorAll('.blank').forEach(bl => {
       const t = bl.nextSibling;
-      if (t && t.nodeType === 3 && /^[.,:;!?]/.test(t.textContent)) {
+      if (!bl.hasAttribute('data-long') && t && t.nodeType === 3 && /^[.,:;!?]/.test(t.textContent)) {
         const w = document.createElement('span'); w.className = 'nw';
         bl.replaceWith(w); w.append(bl, t.textContent[0]); t.textContent = t.textContent.slice(1);
       }
@@ -167,7 +177,8 @@ window.VM = (() => {
           const v = x.dataset.k ? (hidden ? ', ... ' : x.textContent) : (x.dataset.eg || ', ... ');
           x.replaceWith(v);
         });
-        let t = (ft.querySelector('.blank[data-eg]') ? 'For example: ' : '') + c.textContent.replace(/\s+/g, ' ').replace(/(\d)\s*:\s*(\d)/g, '$1 to $2').trim();
+        c.querySelectorAll('select').forEach(x => x.replaceWith(ft.querySelector(`select[data-sel="${x.dataset.sel}"]`).value));
+        let t = c.textContent.replace(/\s+/g, ' ').replace(/(\d)\s*:\s*(\d)/g, '$1 to $2').trim();
         say(t, 'en-US');
       });
       li.prepend(b);
