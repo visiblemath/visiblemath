@@ -66,7 +66,7 @@ ol.notes{padding-left:1.2em;margin:0}ol.notes li{margin:.5em 0}
 .modes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 body[data-mode=student] .teacher{display:none!important}
 body[data-mode=present] .teacher,body[data-mode=present] .ell,body[data-mode=present] .extra,body[data-mode=present] .foot,body[data-mode=present] .bar nav{display:none!important}
-body[data-mode=present] main{zoom:1.2}body[data-mode=present] .top h1{font-size:clamp(34px,5vw,56px)}
+@media(min-width:900px){body[data-mode=present] main{zoom:1.2}}body[data-mode=present] .top h1{font-size:clamp(34px,5vw,56px)}
 .spk{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--grid);background:var(--paper);color:var(--line);cursor:pointer;vertical-align:middle;flex:none}
 .spk:hover{border-color:var(--line)}
 .vh{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -131,3 +131,5 @@ body[data-mode=present] main{zoom:1.2}body[data-mode=present] .top h1{font-size:
 .ftag{margin-left:8px;background:var(--ink);color:var(--paper);font-weight:800;padding:4px 10px;border-radius:8px}
 #ws .qfig{color:#1f6f8b}
 .ftab td{color:var(--ink)}
+
+.way{min-width:0;overflow-x:auto}
