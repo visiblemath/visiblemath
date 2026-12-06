@@ -61,7 +61,23 @@ window.VM = (() => {
   // A frame with data-ex="For every {a} cups..." is read as a complete model sentence,
   // with {tokens} filled from vals() at the moment of the click (matches the tool's current state).
   // A frame without data-ex reads its words with a short pause at each blank.
-  function frames(el, vals) {
+  // Blanks with data-k="a" are filled live with vals().a; cls = {a:'m', b:'w'} colours them.
+  // Returns refresh(), to call whenever the tool changes. A "Hide numbers" button lets students try first.
+  function frames(el, vals, cls) {
+    cls = cls || {};
+    const live = el.querySelectorAll('.blank[data-k]');
+    if (live.length) {
+      el.insertAdjacentHTML('beforebegin', `<div class="frtools"><button type="button" class="btn" aria-pressed="false">Hide numbers</button><span class="small">Numbers match the tool above. Hide them to let students try first.</span></div>`);
+      el.previousElementSibling.querySelector('.btn').addEventListener('click', e => {
+        const h = el.classList.toggle('hidenums');
+        e.currentTarget.textContent = h ? 'Show numbers' : 'Hide numbers';
+        e.currentTarget.setAttribute('aria-pressed', h);
+      });
+    }
+    function refresh() {
+      const v = vals ? vals() : {};
+      live.forEach(s => { const k = s.dataset.k; s.textContent = k in v ? v[k] : ''; s.className = 'blank fill ' + (cls[k] || ''); });
+    }
     el.querySelectorAll('li').forEach(li => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'spk'; b.innerHTML = SPK;
@@ -74,6 +90,8 @@ window.VM = (() => {
       });
       li.append(' ', b);
     });
+    refresh();
+    return refresh;
   }
 
   // ---------- exit ticket: [[question, [options], correctIndex, hint], ...] ----------

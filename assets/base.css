@@ -95,3 +95,7 @@ body[data-mode=present] main{zoom:1.2}body[data-mode=present] .top h1{font-size:
 }
 #ws{display:none}#ws.open{display:block}
 @media print{#ws{display:block!important}}
+.blank.fill{min-width:2.2em;text-align:center;font-weight:800;padding:0 4px;border-bottom-color:currentColor}
+.blank.m{color:var(--mark)}.blank.w{color:var(--line)}.blank.k{color:var(--ink)}
+.hidenums .blank.fill{color:transparent;border-bottom-color:var(--mute)}
+.frtools{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
