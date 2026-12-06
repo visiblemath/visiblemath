@@ -45,6 +45,52 @@ window.VM = (() => {
   }
   const NO_SPEECH = "Can't play sound here. Turn off silent mode and turn up the volume. If it still doesn't work, open visiblemath.org in Safari or Chrome.";
   try { window.speechSynthesis && speechSynthesis.getVoices(); } catch (e) {} // warms up the voice list on iOS
+  // ---------- voices: pick the most natural voice the device has ----------
+  // Higher score = more natural. Neural/online/premium voices sound far better than the default robotic ones.
+  const GOOD = [[/natural|neural/i, 60], [/online/i, 40], [/premium/i, 50], [/enhanced/i, 40], [/siri/i, 35],
+    [/google (us|uk) english|google español/i, 30], [/\b(ava|samantha|allison|evan|zoe|nathan|aria|jenny|guy|michelle|paulina|mónica|monica|jorge)\b/i, 20]];
+  const BAD = /compact|eloquence|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|superstar|grandma|grandpa|rocko|shelley|flo|reed|sandy/i;
+  function score(v, lang) {
+    const l = v.lang.replace('_', '-').toLowerCase(), want = lang.toLowerCase();
+    if (!l.startsWith(want.slice(0, 2))) return -1;
+    let sc = l === want ? 20 : 5;
+    if (BAD.test(v.name)) sc -= 100;
+    GOOD.forEach(([re, pts]) => { if (re.test(v.name)) sc += pts; });
+    if (v.localService === false) sc += 5;
+    return sc;
+  }
+  function voicesFor(lang) {
+    let vs = [];
+    try { vs = speechSynthesis.getVoices(); } catch (e) {}
+    return vs.map(v => [v, score(v, lang)]).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  }
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  function pickVoice(lang) {
+    const list = voicesFor(lang);
+    if (lang.startsWith('en')) { const chosen = store.get('vm-voice-en'); const c = list.find(v => v.name === chosen); if (c) return c; }
+    return list[0] || null;
+  }
+  function rate() { return parseFloat(store.get('vm-rate')) || 0.9; }
+  // voice picker: lets a teacher choose among the English voices on this device, best first
+  function voicePicker(el) {
+    el.innerHTML = `<label class="small" for="vm-voice">Voice</label><select id="vm-voice"></select>
+      <label class="small" for="vm-rate">Speed</label><select id="vm-rate"><option value="0.75">Slow</option><option value="0.9">Normal</option><option value="1.05">Fast</option></select>
+      <button type="button" class="btn" id="vm-try">Try it</button>`;
+    const sel = el.querySelector('#vm-voice'), rs = el.querySelector('#vm-rate');
+    rs.value = String(rate()); if (!rs.value) rs.value = '0.9';
+    function fill() {
+      const list = voicesFor('en-US');
+      if (!list.length) { sel.innerHTML = '<option>Device default</option>'; return; }
+      const cur = (pickVoice('en-US') || {}).name;
+      sel.innerHTML = list.slice(0, 12).map((v, i) => `<option value="${esc(v.name)}" ${v.name === cur ? 'selected' : ''}>${esc(v.name.replace(/\s*\(.*\)$/, ''))}${i === 0 ? ' (best)' : ''}</option>`).join('');
+    }
+    fill();
+    try { speechSynthesis.addEventListener('voiceschanged', fill); } catch (e) {}
+    sel.addEventListener('change', () => store.set('vm-voice-en', sel.value));
+    rs.addEventListener('change', () => store.set('vm-rate', rs.value));
+    el.querySelector('#vm-try').addEventListener('click', () => say('Hi! For every 3 cups of watermelon, there are 2 cups of water.', 'en-US'));
+  }
+
   function say(text, lang) {
     let s;
     try { s = window.speechSynthesis; } catch (e) {}
@@ -54,11 +100,9 @@ window.VM = (() => {
       if (s.speaking || s.pending) s.cancel();
       if (s.paused) s.resume();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang || 'en-US'; u.rate = 0.9; u.volume = 1;
-      const want = u.lang.toLowerCase();
-      const vs = s.getVoices();
-      const v = vs.find(v => v.lang.replace('_', '-').toLowerCase() === want) || vs.find(v => v.lang.toLowerCase().startsWith(want.slice(0, 2)));
-      if (v) u.voice = v;
+      u.lang = lang || 'en-US'; u.rate = rate(); u.volume = 1;
+      const v = pickVoice(u.lang);
+      if (v) { try { u.voice = v; } catch (e) {} }
       let started = false;
       u.onstart = () => { started = true; };
       u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') tip(NO_SPEECH); };
@@ -192,5 +236,5 @@ window.VM = (() => {
   }
 
   const money = n => '$' + n.toFixed(2);
-  return { esc, chrome, setMode, say, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money };
+  return { esc, chrome, setMode, say, voicePicker, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money };
 })();

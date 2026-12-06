@@ -7,7 +7,7 @@
 <meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/base.css?v=20261206h">
+<link rel="stylesheet" href="../../assets/base.css?v=20261206i">
 </head>
 <body>
 
@@ -69,6 +69,7 @@
 <section class="band ell" aria-labelledby="ellh"><div class="wrap">
   <h2 id="ellh">Language support (ELL)</h2>
   <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now.</p>
+  <div class="voices" id="voices"></div>
   <div class="vocab" id="vocab"></div>
   <div class="frames" id="frames">
     <div class="card"><h3>Say it (speaking frames)</h3><ul>
@@ -116,7 +117,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261206h"></script>
+<script src="../../assets/vm.js?v=20261206i"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -156,6 +157,7 @@ function update(){
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){N.value=r.dataset.k;update()}});
 const ro=new ResizeObserver(dnl);ro.observe($('dnl'));update();
 
+VM.voicePicker($('voices'));
 VM.vocab($('vocab'),[
  ['ratio','razón','Compares two amounts. 3 to 2, or 3 : 2.'],
  ['rate','tasa','A ratio of two different units, like cups per batch or miles per hour.'],

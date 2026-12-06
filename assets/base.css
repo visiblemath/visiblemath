@@ -110,3 +110,6 @@ body[data-mode=present] main{zoom:1.2}body[data-mode=present] .top h1{font-size:
 .blank.fill{padding:0 2px}
 .blank[data-ph]{min-width:7.5em;text-align:center;font-size:13px;color:var(--mute);font-style:italic;line-height:1.4}
 .blank[data-ph]::before{content:attr(data-ph)}
+
+.voices{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
+.voices select{font:inherit;font-size:15px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);max-width:100%}
