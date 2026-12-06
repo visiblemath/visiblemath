@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agua Fresca Ratios</title>
 <meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/base.css?v=20261206q">
+<link rel="stylesheet" href="../../assets/base.css?v=20261206r">
 </head>
 <body>
 
@@ -108,13 +106,13 @@
 <section class="band extra" aria-labelledby="prh"><div class="wrap two">
   <div class="card">
     <h2 id="prh">Practice</h2>
-    <p class="small" style="margin-top:0">New problems every time. Two wrong tries show the steps.</p>
+    <p class="small" style="margin-top:0">Choose a level. Mild: whole numbers. Medium: unit rates and missing values. Spicy: decimals and multi-step word problems. Two wrong tries show the steps.</p>
     <div id="prac"></div>
   </div>
-  <div class="card">
+  <div class="card teacher">
     <h2>Printable worksheet</h2>
-    <p class="small" style="margin-top:0">8 random problems. Teacher view adds an answer key on page 2.</p>
-    <div class="btns"><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
     <div id="ws"></div>
   </div>
 </div></section>
@@ -139,7 +137,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261206q"></script>
+<script src="../../assets/vm.js?v=20261206r"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -218,6 +216,7 @@ function update(){
 }
 [A,B,N].forEach(x=>x.addEventListener('input',update));
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){N.value=r.dataset.k;update()}});
+VM.rowKeys($('tb'));
 const ro=new ResizeObserver(dnl);ro.observe($('dnl'));update();
 
 VM.voicePicker($('voices'));
@@ -233,25 +232,37 @@ frRefresh=VM.frames($('frames'),(c={})=>{const a=+A.value,b=+B.value,n=+N.value;
 
 // practice generator (Tucson contexts, US units)
 const R=VM.rnd,P=VM.pick;
-function gen(){
- const t=R(0,3);
- if(t===0){const a=R(2,5),b=R(1,4),k=R(2,8);
-  return{q:`An agua fresca recipe uses ${a} cups of watermelon juice for every ${b} cups of water. How many cups of water go with ${a*k} cups of watermelon juice?`,fig:VM.fig.tape([['Melon',a,'m'],['Water',b,'w']]),a:b*k,unit:'cups',hint:`how many groups of ${a} are in ${a*k}?`,
-   steps:[`${a*k} ÷ ${a} = ${k}, so the recipe is made ${k} times.`,`Water: ${b} × ${k} = ${b*k} cups.`]}}
- if(t===1){const p=P([1.5,2,2.25,2.5,3,3.5]),q=R(2,8);
-  return{q:`A taco stand on South 4th Avenue sells ${q} tacos for $${(p*q).toFixed(2)}. What is the price of 1 taco?`,fig:VM.fig.icons(q,'taco','$'+(p*q).toFixed(2)),a:p,unit:'dollars',hint:'divide the total price by the number of tacos.',
-   steps:[`Unit rate = total ÷ number of tacos.`,`$${(p*q).toFixed(2)} ÷ ${q} = $${p.toFixed(2)} per taco.`]}}
- if(t===2){const r=R(8,15),h=R(2,4);
-  return{q:`A cyclist on The Loop bike path rides ${r*h} miles in ${h} hours at a steady speed. How many miles does she ride in 1 hour?`,a:r,unit:'miles per hour',hint:'find the miles for 1 hour.',
-   steps:[`${r*h} miles ÷ ${h} hours = ${r} miles per hour.`]}}
- const s=R(2,6),k=R(3,9);
- return{q:`A saguaro grows about ${s} inches every 2 years. At that rate, about how many inches does it grow in ${2*k} years?`,a:s*k,unit:'inches',hint:`how many 2-year groups are in ${2*k} years?`,
-  steps:[`${2*k} ÷ 2 = ${k} groups of 2 years.`,`${s} × ${k} = ${s*k} inches.`]};
+function gen(lv){
+ lv=lv||1;
+ if(lv===1){const a=R(2,4),b=R(1,4),k=R(2,5);if(a===b)return gen(1);
+  if(Math.random()<.6)return{q:`An agua fresca recipe uses ${a} cups of watermelon juice for every ${b} cups of water. How many cups of water go with ${a*k} cups of watermelon juice?`,fig:VM.fig.tape([['Melon',a,'m'],['Water',b,'w']]),a:b*k,unit:'cups',hint:`how many groups of ${a} are in ${a*k}?`,
+   steps:[`${a*k} ÷ ${a} = ${k}, so the recipe is made ${k} times.`,`Water: ${b} × ${k} = ${b*k} cups.`]};
+  const s=R(2,6);return{q:`A saguaro grows about ${s} inches every 2 years. At that rate, about how many inches does it grow in ${2*k} years?`,a:s*k,unit:'inches',hint:`how many 2-year groups are in ${2*k} years?`,steps:[`${2*k} ÷ 2 = ${k} groups of 2 years.`,`${s} × ${k} = ${s*k} inches.`]};}
+ if(lv===2){const t=R(0,2);
+  if(t===0){const p=P([1.5,2,2.25,2.5,3,3.5]),q=R(2,8);
+   return{q:`A taco stand on South 4th Avenue sells ${q} tacos for $${(p*q).toFixed(2)}. What is the price of 1 taco?`,fig:VM.fig.icons(q,'taco','$'+(p*q).toFixed(2)),a:p,unit:'dollars',hint:'divide the total price by the number of tacos.',
+    steps:['Unit rate = total ÷ number of tacos.',`$${(p*q).toFixed(2)} ÷ ${q} = $${p.toFixed(2)} per taco.`]}}
+  if(t===1){const r=R(8,15),h=R(2,4);
+   return{q:`A cyclist on The Loop bike path rides ${r*h} miles in ${h} hours at a steady speed. How many miles does she ride in 1 hour?`,a:r,unit:'miles per hour',hint:'find the miles for 1 hour.',steps:[`${r*h} miles ÷ ${h} hours = ${r} miles per hour.`]}}
+  const a=2,b=P([3,5]),m=P([5,7,9]);
+  return{q:`A recipe uses ${a} cups of watermelon juice for every ${b} cups of water. How many cups of water go with ${m} cups of watermelon juice?`,fig:VM.fig.dnl('Melon (c)',[0,a,2*a,'…',m],'Water (c)',[0,b,2*b,'…','?']),a:b*m/a,unit:'cups',hint:`find the water for 1 cup of melon first: ${b} ÷ ${a}.`,
+   steps:[`Water for 1 cup of melon: ${b} ÷ ${a} = ${num(b/a)} cups.`,`${m} × ${num(b/a)} = ${num(b*m/a)} cups.`]}}
+ const t=R(0,2);
+ if(t===0){const a=P([1.5,2.5]),b=2,w=R(5,9);
+  return{q:`A big-batch recipe uses ${a} cups of watermelon juice for every ${b} cups of water. The cooler holds ${w} cups of water. How much watermelon juice is needed?`,a:a*w/b,unit:'cups',hint:`find the melon for 1 cup of water: ${a} ÷ ${b}.`,
+   steps:[`Melon per cup of water: ${a} ÷ ${b} = ${num(a/b)}.`,`${w} × ${num(a/b)} = ${num(a*w/b)} cups.`]}}
+ if(t===1){const p1=P([2,2.5]),p2=p1+P([0.25,0.5,0.75]),q1=R(3,6),q2=R(3,6);
+  return{q:`Stand A sells ${q1} tacos for $${(p1*q1).toFixed(2)}. Stand B sells ${q2} tacos for $${(p2*q2).toFixed(2)}. How much more does Stand B charge for 1 taco?`,fig:'<div style="display:grid;gap:6px"><b style="font-size:14px">Stand A</b>'+VM.fig.icons(q1,'taco','$'+(p1*q1).toFixed(2))+'<b style="font-size:14px">Stand B</b>'+VM.fig.icons(q2,'taco','$'+(p2*q2).toFixed(2))+'</div>',a:p2-p1,unit:'dollars',hint:'find the price of 1 taco at each stand, then subtract.',
+   steps:[`A: $${(p1*q1).toFixed(2)} ÷ ${q1} = $${p1.toFixed(2)}`,`B: $${(p2*q2).toFixed(2)} ÷ ${q2} = $${p2.toFixed(2)}`,`$${p2.toFixed(2)} − $${p1.toFixed(2)} = $${(p2-p1).toFixed(2)}`]}}
+ const g=P([1.5,2.5,3.5]),d=R(3,6);
+ return{q:`During a monsoon storm, a rain gauge in Tucson collects ${num(g*d/2)} inches in ${d} hours at a steady rate. At that rate, how many inches would it collect in 10 hours?`,a:g*5,unit:'inches',hint:'find the inches for 1 hour first, then multiply by 10.',
+  steps:[`${num(g*d/2)} ÷ ${d} = ${num(g/2)} inches per hour.`,`${num(g/2)} × 10 = ${num(g*5)} inches.`]};
 }
 VM.practice($('prac'),gen);
 const rebuild=VM.worksheet($('ws'),{title:'Ratios and Unit Rates',std:'Grade 6 · AZ 6.RP.A.3',gen});
 $('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
-$('wsNew').addEventListener('click',()=>{rebuild();$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
 $('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
 
 // exit ticket: 3 random questions, each with a picture; options shuffled; distractors = common mistakes

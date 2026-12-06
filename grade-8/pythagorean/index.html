@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pythagorean Squares</title>
 <meta name="description" content="Grade 8 Pythagorean Theorem (AZ 8.G.B.6, 8.G.B.7, 8.G.B.8): squares on the sides, distance on a coordinate grid, and the equation, synced. ELL supports, practice, worksheet and exit tickets.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/base.css?v=20261206q">
+<link rel="stylesheet" href="../../assets/base.css?v=20261206r">
 </head>
 <body>
 
@@ -80,13 +78,13 @@
 <section class="band extra" aria-labelledby="prh"><div class="wrap two">
   <div class="card">
     <h2 id="prh">Practice</h2>
-    <p class="small" style="margin-top:0">New problems every time. Round to the nearest tenth when the answer is not a whole number.</p>
+    <p class="small" style="margin-top:0">Choose a level. Mild: whole numbers. Medium: unit rates and missing values. Spicy: decimals and multi-step word problems. Two wrong tries show the steps.</p>
     <div id="prac"></div>
   </div>
-  <div class="card">
+  <div class="card teacher">
     <h2>Printable worksheet</h2>
-    <p class="small" style="margin-top:0">8 random problems. Teacher view adds an answer key on page 2.</p>
-    <div class="btns"><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
     <div id="ws"></div>
   </div>
 </div></section>
@@ -110,7 +108,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261206q"></script>
+<script src="../../assets/vm.js?v=20261206r"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -172,26 +170,29 @@ frRefresh=VM.frames($('frames'),(cx={})=>{const A=+a.value,B=+b.value;
 const R=VM.rnd,P=VM.pick;
 const TR=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20]];
 const r1=n=>+n.toFixed(1);
-function gen(){
- const t=R(0,3);
- if(t===0){const [x,y,z]=P(TR);
+function gen(lv){
+ lv=lv||1;
+ if(lv===1){const [x,y,z]=P([[3,4,5],[6,8,10],[9,12,15]]);
   return{q:`A ladder leans against an adobe wall. Its foot is ${x} ft from the wall and it reaches ${y} ft up. How long is the ladder?`,fig:F.tri(`${x} ft`,`${y} ft`,'?',x,y),a:z,unit:'ft',hint:'the ladder is the hypotenuse. Square both legs and add.',
    steps:[`${x}² + ${y}² = ${x*x} + ${y*y} = ${z*z}`,`c = √${z*z} = ${z} ft`]}}
- if(t===1){const [x,y,z]=P(TR);
-  return{q:`A ${z}-ft kite string at Reid Park reaches a point ${x} ft across the grass from the person holding it. How high is the kite?`,fig:F.tri(`${x} ft`,'?',`${z} ft`,x,y),a:y,unit:'ft',hint:'you know the hypotenuse. Subtract: c² − a².',
-   steps:[`b² = ${z}² − ${x}² = ${z*z} − ${x*x} = ${y*y}`,`b = √${y*y} = ${y} ft`]}}
- if(t===2){const [x,y,z]=P(TR.filter(r=>r[0]<=6&&r[1]<=8)),p=[R(0,1),R(0,1)],q=[p[0]+x,p[1]+y];
+ if(lv===2){if(Math.random()<.5){const [x,y,z]=P(TR);
+   return{q:`A ${z}-ft kite string at Reid Park reaches a point ${x} ft across the grass from the person holding it. How high is the kite?`,fig:F.tri(`${x} ft`,'?',`${z} ft`,x,y),a:y,unit:'ft',hint:'you know the hypotenuse. Subtract: c² − a².',
+    steps:[`b² = ${z}² − ${x}² = ${z*z} − ${x*x} = ${y*y}`,`b = √${y*y} = ${y} ft`]}}
+  const [x,y,z]=P(TR.filter(r=>r[0]<=6&&r[1]<=8)),p=[R(0,1),R(0,1)],q=[p[0]+x,p[1]+y];
   return{q:`Find the distance from A(${p[0]}, ${p[1]}) to B(${q[0]}, ${q[1]}).`,fig:F.grid(p,q,9),a:z,unit:'units',hint:'count how far right and how far up. Those are the legs.',
    steps:[`Legs: ${x} right and ${y} up.`,`AB = √(${x*x} + ${y*y}) = √${z*z} = ${z}`]}}
- const x=R(2,7),y=R(2,7);if(Number.isInteger(Math.hypot(x,y)))return gen();
- const c=Math.hypot(x,y);
- return{q:`A rectangular garden bed is ${x} ft by ${y} ft. How long is the diagonal path across it? Round to the nearest tenth.`,fig:F.tri(`${x} ft`,`${y} ft`,'?',x,y),a:r1(c),unit:'ft',hint:'the diagonal is the hypotenuse. Then round.',
-  steps:[`${x}² + ${y}² = ${x*x+y*y}`,`c = √${x*x+y*y} ≈ ${r1(c)} ft`]};
+ if(Math.random()<.5){const x=R(2,7),y=R(2,7);if(Number.isInteger(Math.hypot(x,y)))return gen(3);const c=Math.hypot(x,y);
+  return{q:`A rectangular garden bed is ${x} ft by ${y} ft. How long is the diagonal path across it? Round to the nearest tenth.`,fig:F.tri(`${x} ft`,`${y} ft`,'?',x,y),a:r1(c),unit:'ft',hint:'the diagonal is the hypotenuse. Then round.',
+   steps:[`${x}² + ${y}² = ${x*x+y*y}`,`c = √${x*x+y*y} ≈ ${r1(c)} ft`]}}
+ const z=R(9,15),x=R(3,7),y=Math.sqrt(z*z-x*x);if(Number.isInteger(y))return gen(3);
+ return{q:`A ${z}-ft ladder leans against the wall of a school gym. Its foot is ${x} ft from the wall. How high up the wall does it reach? Round to the nearest tenth.`,fig:F.tri(`${x} ft`,'?',`${z} ft`,x,y),a:r1(y),unit:'ft',hint:'subtract: c² − a², take the square root, then round.',
+  steps:[`b² = ${z*z} − ${x*x} = ${z*z-x*x}`,`b = √${z*z-x*x} ≈ ${r1(y)} ft`]};
 }
 VM.practice($('prac'),gen);
 const rebuild=VM.worksheet($('ws'),{title:'The Pythagorean Theorem',std:'Grade 8 · AZ 8.G.B.7, 8.G.B.8',gen});
 $('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
-$('wsNew').addEventListener('click',()=>{rebuild();$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
 $('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
 
 // exit ticket: 3 random questions with pictures; wrong options are common mistakes

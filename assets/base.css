@@ -1,3 +1,6 @@
+@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Lexend;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/lexend-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Lexend;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/lexend-latin-800-normal.woff2) format('woff2')}
 /* VisibleMath shared styles
    IDEA: graph paper on a student's desk. Paper white, grid blue, graphite ink, red marker accent.
    TYPE: Lexend (designed for reading ease). */
@@ -65,7 +68,8 @@ ol.notes{padding-left:1.2em;margin:0}ol.notes li{margin:.5em 0}
 .modes button{border:0;background:transparent;color:var(--ink);padding:8px 12px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
 .modes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 body[data-mode=student] .teacher{display:none!important}
-body[data-mode=present] .teacher,body[data-mode=present] .ell,body[data-mode=present] .extra,body[data-mode=present] .foot,body[data-mode=present] .bar nav{display:none!important}
+body[data-mode=present] .teacher,body[data-mode=present] .ell,body[data-mode=present] .foot,body[data-mode=present] .bar nav{display:none!important}
+body[data-mode=student] .nostudent{display:none!important}
 @media(min-width:900px){body[data-mode=present] main{zoom:1.2}}body[data-mode=present] .top h1{font-size:clamp(34px,5vw,56px)}
 .spk{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--grid);background:var(--paper);color:var(--line);cursor:pointer;vertical-align:middle;flex:none}
 .spk:hover{border-color:var(--line)}
@@ -143,3 +147,21 @@ body[data-mode=present] .teacher,body[data-mode=present] .ell,body[data-mode=pre
 .ftri text{font-size:16px;font-weight:800}.ftri .la{fill:var(--line)}.ftri .lb{fill:var(--gold,#b7791f)}.ftri .lc{fill:var(--mark)}
 .fgrid .legs{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:5 4}.fgrid .hyp{stroke:var(--mark);stroke-width:3.5}
 :root{--gold:light-dark(#b7791f,#f0b44c)}
+
+/* v3: bar tools, answers toggle, levels, footer */
+.bartools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tb{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:8px 12px;border-radius:10px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tb:hover{border-color:var(--line)}#vm-ans[aria-pressed=true]{border-color:var(--mark);color:var(--mark)}
+.pans{display:none;font-weight:800;color:var(--line);margin:6px 0 0}
+body.show-ans .pans{display:block}body.show-ans .psteps{display:block!important}
+body.show-ans .opts button[data-c]{border-color:var(--line);background:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
+body.show-ans .opts button[data-c]::after{content:" ✓";color:var(--line);font-weight:800}
+body[data-mode=student].show-ans .pans,body[data-mode=student].show-ans .opts button[data-c]::after{display:none}
+body[data-mode=student].show-ans .opts button[data-c]{box-shadow:none;background:var(--paper);border-color:var(--grid)}
+.lvls{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.lvl{font:inherit;font-size:14px;font-weight:700;min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);cursor:pointer}
+.lvl[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lvl:nth-child(3)[aria-pressed=true]{background:var(--mark);border-color:var(--mark);color:#fff}
+.footgrid p{margin:.3em 0}.foot a{color:inherit}
+tr[tabindex]:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
+@media(max-width:600px){.bartools{width:100%}.modes{margin-left:auto}}

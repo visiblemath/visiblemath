@@ -21,17 +21,29 @@ window.VM = (() => {
     bar.className = 'bar';
     bar.innerHTML = `<a class="brand" href="${root}index.html">Visible<span>Math</span></a>
       <nav aria-label="Grades"><a href="${root}index.html#grade-6">Grade 6</a><a href="${root}index.html#grade-7">Grade 7</a><a href="${root}index.html#grade-8">Grade 8</a><a href="${root}about.html">About</a></nav>
-      ${tool ? `<div class="modes" role="group" aria-label="View mode"><button type="button" data-m="teacher">Teacher</button><button type="button" data-m="student">Student</button><button type="button" data-m="present">Present</button></div>` : ''}`;
+      ${tool ? `<div class="bartools"><button type="button" class="tb teacher" id="vm-copy">Copy student link</button><a class="tb teacher" id="vm-gc" target="_blank" rel="noopener">Share to Classroom</a><button type="button" class="tb nostudent" id="vm-ans" aria-pressed="false">Show answers</button><div class="modes" role="group" aria-label="View mode"><button type="button" data-m="teacher">Teacher</button><button type="button" data-m="student">Student</button><button type="button" data-m="present">Present</button></div></div>` : ''}`;
     document.body.prepend(bar);
     const f = document.createElement('footer');
     f.className = 'band foot';
-    f.innerHTML = `<div class="wrap">VisibleMath — free interactive math tools covering the major work of Grades 6–8, aligned to the Arizona Mathematics Standards. No login, no student data collected. Created by Trung Nghia (Nathan) Nguyen, math &amp; ELL teacher.</div>`;
+    f.innerHTML = `<div class="wrap footgrid"><p>VisibleMath — free interactive math tools covering the major work of Grades 6–8, aligned to the Arizona Mathematics Standards. No login. No student data collected.</p><p>Created by <a href="${root}about.html">Trung Nghia (Nathan) Nguyen</a>, math &amp; ELL teacher · <a href="${root}privacy.html">Privacy</a></p></div>`;
     const s = document.querySelector('body > script');
     document.body.insertBefore(f, s || null);
     if (tool) {
       bar.querySelector('.modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
       addEventListener('hashchange', () => setMode(location.hash.slice(1)));
       setMode(location.hash.slice(1));
+      const link = location.origin + location.pathname + '#student';
+      document.getElementById('vm-gc').href = 'https://classroom.google.com/share?url=' + encodeURIComponent(link) + '&title=' + encodeURIComponent(document.title + ' · VisibleMath');
+      document.getElementById('vm-copy').addEventListener('click', async e => {
+        const b = e.currentTarget;
+        try { await navigator.clipboard.writeText(link); b.textContent = 'Copied!'; tip('Student link copied. Paste it into Classroom, Canvas or an email.'); }
+        catch (err) { tip('Copy this student link: ' + link); }
+        setTimeout(() => { b.textContent = 'Copy student link'; }, 2000);
+      });
+      document.getElementById('vm-ans').addEventListener('click', e => {
+        const on = document.body.classList.toggle('show-ans');
+        e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Hide answers' : 'Show answers';
+      });
     }
   }
 
@@ -221,7 +233,7 @@ window.VM = (() => {
     function build() {
       cur = (typeof qs === 'function' ? qs().map(norm).map(shuffle) : qs.map(norm));
       right.clear(); scoreEl.textContent = '';
-      el.innerHTML = cur.map((q, i) => `<div class="q"><p>${i + 1}. ${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<div class="opts">${q.opts.map((o, j) => `<button type="button" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+      el.innerHTML = cur.map((q, i) => `<div class="q"><p>${i + 1}. ${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<div class="opts">${q.opts.map((o, j) => `<button type="button" data-q="${i}" data-o="${j}"${j === q.ans ? ' data-c' : ''}>${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
     }
     if (typeof qs === 'function') {
       el.insertAdjacentHTML('beforebegin', `<div class="btns" style="margin:4px 0 6px"><button type="button" class="btn">New exit ticket</button></div>`);
@@ -307,20 +319,29 @@ window.VM = (() => {
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
   const num = n => Number.isInteger(n) ? String(n) : String(+n.toFixed(2));
+  const LEVELS = ['Mild', 'Medium', 'Spicy'];
   function practice(el, gen) {
-    let cur, tries = 0, streak = 0;
-    el.innerHTML = `<div class="pq" aria-live="polite"></div><div class="qfig pfig" hidden></div>
+    let cur, tries = 0, streak = 0, level = 1;
+    el.innerHTML = `<div class="lvls" role="group" aria-label="Difficulty">${LEVELS.map((l, i) => `<button type="button" class="lvl" data-l="${i + 1}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
+      <div class="pq" aria-live="polite"></div><div class="qfig pfig" hidden></div>
       <form class="pform"><label class="sr" for="pin">Your answer</label><input id="pin" inputmode="decimal" autocomplete="off" placeholder="Your answer"><span class="punit"></span><button class="btn" type="submit">Check</button><button class="btn" type="button" data-new>New problem</button></form>
-      <div class="pfb" aria-live="polite"></div><ol class="psteps" hidden></ol><p class="small pstreak"></p>`;
+      <div class="pfb" aria-live="polite"></div><p class="pans"></p><ol class="psteps" hidden></ol><p class="small pstreak"></p>`;
     const $ = s => el.querySelector(s);
     function next() {
-      cur = gen(); tries = 0;
+      cur = gen(level); tries = 0;
       $('.pq').textContent = cur.q; $('.punit').textContent = cur.unit || '';
       $('.pfig').innerHTML = cur.fig || ''; $('.pfig').hidden = !cur.fig;
       el.vmAnswer = cur.a;
+      $('.pans').textContent = 'Answer: ' + num(cur.a) + ' ' + (cur.unit || '');
       $('#pin').value = ''; $('.pfb').textContent = ''; $('.pfb').className = 'pfb';
       $('.psteps').hidden = true; $('.psteps').innerHTML = cur.steps.map(s => `<li>${esc(s)}</li>`).join('');
     }
+    el.querySelector('.lvls').addEventListener('click', e => {
+      const b = e.target.closest('.lvl'); if (!b) return;
+      level = +b.dataset.l; streak = 0; $('.pstreak').textContent = '';
+      el.querySelectorAll('.lvl').forEach(x => x.setAttribute('aria-pressed', x === b));
+      next();
+    });
     $('.pform').addEventListener('submit', e => {
       e.preventDefault();
       const v = parseFloat($('#pin').value.replace(/[$,\s]/g, ''));
@@ -328,7 +349,7 @@ window.VM = (() => {
       const ok = Math.abs(v - cur.a) < 0.011; tries++;
       if (ok) { streak++; $('.pfb').textContent = 'Correct! ' + num(cur.a) + ' ' + (cur.unit || ''); $('.pfb').className = 'pfb yes'; $('.psteps').hidden = false; }
       else { streak = 0; $('.pfb').className = 'pfb no'; $('.pfb').textContent = tries < 2 ? 'Not yet. Hint: ' + cur.hint : 'Here is how to solve it:'; if (tries >= 2) $('.psteps').hidden = false; }
-      $('.pstreak').textContent = streak > 1 ? `Streak: ${streak} in a row` : '';
+      $('.pstreak').textContent = streak > 1 ? `Streak: ${streak} in a row` + (streak >= 3 && level < 3 ? ' — ready for ' + LEVELS[level] + '?' : '') : '';
     });
     el.querySelector('[data-new]').addEventListener('click', next);
     next();
@@ -337,10 +358,11 @@ window.VM = (() => {
   // ---------- printable worksheet ----------
   function worksheet(el, opt) {
     const n = opt.n || 8;
-    function build() {
-      const ps = Array.from({ length: n }, opt.gen);
+    function build(level) {
+      level = +level || 0;
+      const ps = Array.from({ length: n }, (_, i) => opt.gen(level || (i % 3) + 1));
       el.innerHTML = `<div class="ws-head"><b>${esc(opt.title)}</b><span>Name: ____________________ &nbsp; Date: __________</span></div>
-        <p class="small">${esc(opt.std)} · visiblemath.org</p>
+        <p class="small">${esc(opt.std)} · ${level ? LEVELS[level - 1] : 'Mild, Medium and Spicy'} · visiblemath.org</p>
         <ol class="ws-list">${ps.map(p => `<li>${esc(p.q)}${p.fig ? `<div class="qfig">${p.fig}</div>` : ''}<div class="ws-ans">Answer: ______________ ${esc(p.unit || '')}</div></li>`).join('')}</ol>
         <div class="ws-key teacher"><h3>Answer key</h3><ol>${ps.map(p => `<li>${num(p.a)} ${esc(p.unit || '')}</li>`).join('')}</ol></div>`;
     }
@@ -348,6 +370,16 @@ window.VM = (() => {
     return build;
   }
 
+  // clickable table rows: reachable with Tab, chosen with Enter or Space
+  function rowKeys(tbody) {
+    const mark = () => tbody.querySelectorAll('tr').forEach(r => { r.tabIndex = 0; });
+    new MutationObserver(mark).observe(tbody, { childList: true }); mark();
+    tbody.addEventListener('keydown', e => {
+      const r = e.target.closest('tr'); if (!r || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault(); r.click();
+      const k = Object.keys(r.dataset)[0]; const again = k && tbody.querySelector(`tr[data-${k}="${r.dataset[k]}"]`); if (again) again.focus();
+    });
+  }
   const money = n => '$' + n.toFixed(2);
-  return { esc, chrome, setMode, say, speakable, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money };
+  return { esc, rowKeys, chrome, setMode, say, speakable, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money };
 })();

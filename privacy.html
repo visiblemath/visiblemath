@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy · VisibleMath</title>
+<meta name="description" content="VisibleMath privacy: no accounts, no student data, no cookies, no analytics, no ads.">
+<link rel="stylesheet" href="assets/base.css?v=20261206r">
+</head>
+<body>
+
+<style>
+.priv{max-width:760px}
+.priv p,.priv li{font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:20px 0 28px}
+.facts div{background:var(--soft);border-radius:12px;padding:14px 16px;font-weight:700}
+.facts span{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}
+.priv h2{margin-top:1.4em}
+</style>
+<main class="band"><div class="wrap priv">
+  <h1>Privacy</h1>
+  <p>VisibleMath is built so that a teacher can share it with students without any privacy review worries. In short: <b>students are never asked for anything, and nothing about them is collected.</b></p>
+
+  <div class="facts">
+    <div>No accounts<span>No sign-up, no login, no passwords.</span></div>
+    <div>No student data<span>No names, emails, answers or scores are sent anywhere.</span></div>
+    <div>No cookies or trackers<span>No analytics, no ads, no third-party scripts.</span></div>
+    <div>Self-contained<span>Fonts and code are served from visiblemath.org itself.</span></div>
+  </div>
+
+  <h2>What stays on the student's own device</h2>
+  <ul>
+    <li>Answers typed into Practice and the Exit ticket are checked inside the browser and are gone when the page is closed.</li>
+    <li>If someone chooses a voice and speed for the read-aloud buttons, that choice is saved in the browser's local storage on that device only, so it is remembered next time. It never leaves the device and can be cleared by clearing the browser's site data.</li>
+  </ul>
+
+  <h2>Read-aloud voices</h2>
+  <p>The speaker buttons use the voices built into the student's own device or browser. Some browsers offer "online" or "natural" voices; with those, the browser maker processes the words being read (for example, "For every 3 cups of watermelon…") to produce speech. These are the page's math sentences, not personal information. Choosing a voice without "Online" or "Natural" in its name keeps speech on the device.</p>
+
+  <h2>Hosting</h2>
+  <p>VisibleMath is hosted on Cloudflare Pages. Like any web host, Cloudflare handles basic technical information such as IP addresses in order to deliver pages and protect the site from attacks. VisibleMath does not add analytics, advertising or tracking of any kind.</p>
+
+  <h2>Links to other sites</h2>
+  <p>The "Share to Classroom" button opens Google Classroom's own share page in a new tab, and only when a teacher presses it. What happens there is covered by Google's policies.</p>
+
+  <h2>Questions</h2>
+  <p>VisibleMath is made by Trung Nghia (Nathan) Nguyen. See the <a href="about.html">About page</a> for more.</p>
+  <p class="small">Last updated: December 2026.</p>
+</div></main>
+
+<script src="assets/vm.js?v=20261206r"></script>
+<script>{VM.chrome('')}</script>
+</body>
+</html>

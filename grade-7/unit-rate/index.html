@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit Rate Explorer</title>
 <meta name="description" content="Grade 7 proportional relationships (AZ 7.RP.A.2): table, graph and equation y = kx, synced. ELL supports, practice, worksheet and exit tickets.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/base.css?v=20261206q">
+<link rel="stylesheet" href="../../assets/base.css?v=20261206r">
 </head>
 <body>
 
@@ -76,13 +74,13 @@
 <section class="band extra" aria-labelledby="prh"><div class="wrap two">
   <div class="card">
     <h2 id="prh">Practice</h2>
-    <p class="small" style="margin-top:0">New problems every time. Two wrong tries show the steps.</p>
+    <p class="small" style="margin-top:0">Choose a level. Mild: whole numbers. Medium: unit rates and missing values. Spicy: decimals and multi-step word problems. Two wrong tries show the steps.</p>
     <div id="prac"></div>
   </div>
-  <div class="card">
+  <div class="card teacher">
     <h2>Printable worksheet</h2>
-    <p class="small" style="margin-top:0">8 random problems. Teacher view adds an answer key on page 2.</p>
-    <div class="btns"><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
     <div id="ws"></div>
   </div>
 </div></section>
@@ -106,7 +104,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261206q"></script>
+<script src="../../assets/vm.js?v=20261206r"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -146,6 +144,7 @@ function update(){
 }
 [K,Xs].forEach(e=>e.addEventListener('input',update));fee.addEventListener('change',update);
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){Xs.value=r.dataset.x;update()}});
+VM.rowKeys($('tb'));
 const ro=new ResizeObserver(draw);ro.observe(fig);update();
 
 VM.voicePicker($('voices'));
@@ -162,25 +161,34 @@ frRefresh=VM.frames($('frames'),(c={})=>{const kk=+K.value,xx=+Xs.value,f=fee.ch
  {k:'m',x:'w',y:'m',is:'k',why:'k',k0:'m',y10:'m',calc:'k',how:'k'});
 
 const R=VM.rnd,P=VM.pick,F=VM.fig;
-function gen(){
- const t=R(0,3);
- if(t===0){const k=P([1.5,2,2.5,3,3.5,4.5]),xs=[2,4,6];
-  return{q:'The table shows a proportional relationship. What is the constant of proportionality, k?',fig:F.table(['x','y'],xs.map(x=>[x,num(k*x)])),a:k,unit:'',hint:'divide y by x in any row.',
-   steps:[`Pick a row: ${num(k*xs[0])} ÷ ${xs[0]} = ${num(k)}.`,`Check another row: ${num(k*xs[1])} ÷ ${xs[1]} = ${num(k)}. So k = ${num(k)}.`]}}
- if(t===1){const r=P([0.5,0.75,1.25,1.5]),h=R(2,4);
-  return{q:`During a Tucson monsoon storm, rain falls at a steady rate: ${num(r*h)} inches in ${h} hours. How many inches fall per hour?`,a:r,unit:'inches per hour',hint:'divide the inches by the hours.',
-   steps:[`${num(r*h)} ÷ ${h} = ${num(r)} inches per hour.`]}}
- if(t===2){const k=P([1.5,2.5,3,3.5,4]),x=R(3,9);
-  return{q:`The cost of x tacos is y = ${num(k)}x. How much do ${x} tacos cost?`,a:k*x,unit:'dollars',hint:'replace x with the number of tacos and multiply.',
-   steps:[`y = ${num(k)} × ${x}`,`y = $${(k*x).toFixed(2)}`]}}
- const k=P([2,2.5,3,4]),x0=R(2,4);
- return{q:'The graph shows a proportional relationship. What is k?',fig:F.graph({k,xmax:6,ymax:Math.ceil(k*6/5)*5,pts:[[x0,k*x0,`(${x0}, ${num(k*x0)})`]],ylab:'$'}),a:k,unit:'',hint:'use the marked point: divide y by x.',
-  steps:[`The point is (${x0}, ${num(k*x0)}).`,`k = ${num(k*x0)} ÷ ${x0} = ${num(k)}`]};
+function gen(lv){
+ lv=lv||1;
+ if(lv===1){if(Math.random()<.5){const k=R(2,6),xs=[2,4,6];
+   return{q:'The table shows a proportional relationship. What is the constant of proportionality, k?',fig:F.table(['x','y'],xs.map(x=>[x,k*x])),a:k,unit:'',hint:'divide y by x in any row.',
+    steps:[`Pick a row: ${k*xs[0]} ÷ ${xs[0]} = ${k}.`,`Check another row: ${k*xs[1]} ÷ ${xs[1]} = ${k}. So k = ${k}.`]}}
+  const k=R(2,5),x=R(3,9);
+  return{q:`The cost of x tacos is y = ${k}x. How much do ${x} tacos cost?`,a:k*x,unit:'dollars',hint:'replace x with the number of tacos and multiply.',steps:[`y = ${k} × ${x}`,`y = $${k*x}`]}}
+ if(lv===2){const t=R(0,2);
+  if(t===0){const k=P([1.5,2.5,3.5,4.5]),xs=[2,4,6];
+   return{q:'The table shows a proportional relationship. What is k?',fig:F.table(['x','y'],xs.map(x=>[x,num(k*x)])),a:k,unit:'',hint:'divide y by x in any row.',
+    steps:[`${num(k*xs[0])} ÷ ${xs[0]} = ${num(k)}`,`So k = ${num(k)}.`]}}
+  if(t===1){const r=P([0.5,0.75,1.25,1.5]),h=R(2,4);
+   return{q:`During a Tucson monsoon storm, rain falls at a steady rate: ${num(r*h)} ${r*h===1?'inch':'inches'} in ${h} hours. How many inches fall per hour?`,a:r,unit:'inches per hour',hint:'divide the inches by the hours.',steps:[`${num(r*h)} ÷ ${h} = ${num(r)} inches per hour.`]}}
+  const k=P([2,2.5,3,4]),x0=R(2,4);
+  return{q:'The graph shows a proportional relationship. What is k?',fig:F.graph({k,xmax:6,ymax:Math.ceil(k*6/5)*5,pts:[[x0,k*x0,`(${x0}, ${num(k*x0)})`]],ylab:'$'}),a:k,unit:'',hint:'use the marked point: divide y by x.',
+   steps:[`The point is (${x0}, ${num(k*x0)}).`,`k = ${num(k*x0)} ÷ ${x0} = ${num(k)}`]}}
+ if(Math.random()<.5){const k=P([2.25,2.5,2.75,3.25]),q=R(3,7),n=R(9,14);
+  return{q:`${q} tacos cost $${(k*q).toFixed(2)}. At the same price per taco, how much do ${n} tacos cost?`,fig:F.icons(q,'taco','$'+(k*q).toFixed(2)),a:k*n,unit:'dollars',hint:'find k (the price of 1 taco), then use y = kx.',
+   steps:[`k = $${(k*q).toFixed(2)} ÷ ${q} = $${k.toFixed(2)}`,`y = ${k.toFixed(2)} × ${n} = $${(k*n).toFixed(2)}`]}}
+ const ka=P([2.25,2.5,2.75]),kb=ka+P([0.25,0.5]),q=R(4,6);
+ return{q:`Stand A charges y = ${num(ka)}x for x tacos. Stand B sells ${q} tacos for $${(kb*q).toFixed(2)}. How much more does Stand B charge per taco?`,a:kb-ka,unit:'dollars',hint:'Stand A\'s k is in its equation. Find Stand B\'s k by dividing.',
+  steps:[`Stand A: k = ${num(ka)}`,`Stand B: k = $${(kb*q).toFixed(2)} ÷ ${q} = ${num(kb)}`,`${num(kb)} − ${num(ka)} = ${num(+(kb-ka).toFixed(2))}`]};
 }
 VM.practice($('prac'),gen);
 const rebuild=VM.worksheet($('ws'),{title:'Proportional Relationships',std:'Grade 7 · AZ 7.RP.A.2',gen});
 $('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
-$('wsNew').addEventListener('click',()=>{rebuild();$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
 $('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
 
 const uniq=o=>new Set(o).size===o.length;
