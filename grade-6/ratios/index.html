@@ -7,7 +7,7 @@
 <meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/base.css?v=20261206k">
+<link rel="stylesheet" href="../../assets/base.css?v=20261206l">
 </head>
 <body>
 
@@ -112,12 +112,13 @@
       <li><b>Explore (10 min):</b> Each partner pair owns one way (tape, number line, table). They explain to another pair how their way shows the same answer.</li>
       <li><b>Discuss:</b> "Where do you see the 3 : 2 in each way? Where do you see the unit rate?" Push for the vertical line on the double number line and one row of the table.</li>
       <li><b>Misconception:</b> adding the same amount (3 : 2 → 5 : 4) instead of multiplying. Ask students to check it with the tape diagram.</li>
+      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 new questions with pictures. Wrong choices are the common mistakes (adding instead of multiplying, flipping the ratio).</li>
       <li><b>Present mode</b> hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
     </ol>
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261206k"></script>
+<script src="../../assets/vm.js?v=20261206l"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -173,10 +174,10 @@ const R=VM.rnd,P=VM.pick;
 function gen(){
  const t=R(0,3);
  if(t===0){const a=R(2,5),b=R(1,4),k=R(2,8);
-  return{q:`An agua fresca recipe uses ${a} cups of watermelon juice for every ${b} cups of water. How many cups of water go with ${a*k} cups of watermelon juice?`,a:b*k,unit:'cups',hint:`how many groups of ${a} are in ${a*k}?`,
+  return{q:`An agua fresca recipe uses ${a} cups of watermelon juice for every ${b} cups of water. How many cups of water go with ${a*k} cups of watermelon juice?`,fig:VM.fig.tape([['Melon',a,'m'],['Water',b,'w']]),a:b*k,unit:'cups',hint:`how many groups of ${a} are in ${a*k}?`,
    steps:[`${a*k} ÷ ${a} = ${k}, so the recipe is made ${k} times.`,`Water: ${b} × ${k} = ${b*k} cups.`]}}
  if(t===1){const p=P([1.5,2,2.25,2.5,3,3.5]),q=R(2,8);
-  return{q:`A taco stand on South 4th Avenue sells ${q} tacos for $${(p*q).toFixed(2)}. What is the price of 1 taco?`,a:p,unit:'dollars',hint:'divide the total price by the number of tacos.',
+  return{q:`A taco stand on South 4th Avenue sells ${q} tacos for $${(p*q).toFixed(2)}. What is the price of 1 taco?`,fig:VM.fig.icons(q,'taco','$'+(p*q).toFixed(2)),a:p,unit:'dollars',hint:'divide the total price by the number of tacos.',
    steps:[`Unit rate = total ÷ number of tacos.`,`$${(p*q).toFixed(2)} ÷ ${q} = $${p.toFixed(2)} per taco.`]}}
  if(t===2){const r=R(8,15),h=R(2,4);
   return{q:`A cyclist on The Loop bike path rides ${r*h} miles in ${h} hours at a steady speed. How many miles does she ride in 1 hour?`,a:r,unit:'miles per hour',hint:'find the miles for 1 hour.',
@@ -191,10 +192,30 @@ $('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open'
 $('wsNew').addEventListener('click',()=>{rebuild();$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
 $('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
 
-VM.quiz($('quiz'),$('score'),[
- ['1. A recipe uses 2 cups of rice for 5 cups of water. Which ratio is equivalent?',['4 : 7','6 : 15','5 : 2'],1,'multiply both numbers by the same number.'],
- ['2. 4 tacos cost $10. What is the unit price?',['$2.50 per taco','$0.40 per taco','$40 per taco'],0,'divide the cost by the number of tacos.'],
- ['3. On a double number line, the top line shows 3, 6, 9. The bottom shows 2, 4, ? What is the missing number?',['5','6','8'],1,'each step adds one more batch of 2.']]);
+// exit ticket: 3 random questions, each with a picture; options shuffled; distractors = common mistakes
+const F=VM.fig,money=v=>'$'+v.toFixed(2);
+const uniq=o=>new Set(o).size===o.length;
+const TYPES=[
+ ()=>{const a=R(2,4),b=R(1,3),k=R(2,4);if(a===b)return null;
+  return{q:'This tape diagram shows an agua fresca recipe. Which ratio of melon to water is equivalent?',fig:F.tape([['Melon',a,'m'],['Water',b,'w']]),
+   opts:[`${a*k} : ${b*k}`,`${a+k} : ${b+k}`,`${b*k} : ${a*k}`,`${a*k} : ${b*k+1}`],ans:0,hint:'multiply both amounts by the same number. Adding the same number does not keep the ratio.'}},
+ ()=>{const p=P([1.5,2,2.5,3]),q=R(3,6),T=p*q;
+  return{q:`${q} tacos cost ${money(T)}. What is the price of 1 taco?`,fig:F.icons(q,'taco',money(T)),
+   opts:[money(p)+' per taco',money(q/T)+' per taco',money(T)+' per taco',money(p*2)+' per taco'],ans:0,hint:'divide the total cost by the number of tacos.'}},
+ ()=>{const a=R(2,5),b=R(2,5);if(a===b)return null;
+  return{q:'What number goes in the blank on the double number line?',fig:F.dnl('Melon (c)',[0,a,2*a,3*a,4*a],'Water (c)',[0,b,2*b,'?',4*b]),
+   opts:[String(3*b),String(2*b+a),String(3*a),String(2*b+1)],ans:0,hint:'each step to the right adds one more batch.'}},
+ ()=>{const a=R(2,5),b=R(2,6),k=R(4,8);if(a===b)return null;
+  return{q:'What number is missing in the ratio table?',fig:F.table(['Batches','Melon (c)','Water (c)'],[[1,a,b],[2,2*a,2*b],[k,'?',k*b]]),
+   opts:[String(k*a),String(k*b),String(a+k),String(k*a+1)],ans:0,hint:`how many cups of melon are in 1 batch? Multiply by ${k}.`}},
+ ()=>{const p1=P([2,2.5,3]),p2=p1+P([0.25,0.5]),q1=R(3,5),q2=R(2,4);
+  return{q:`Stand A sells ${q1} tacos for ${money(p1*q1)}. Stand B sells ${q2} tacos for ${money(p2*q2)}. Which is the better buy?`,
+   fig:'<div style="display:grid;gap:8px"><b style="font-size:14px">Stand A</b>'+F.icons(q1,'taco',money(p1*q1))+'<b style="font-size:14px">Stand B</b>'+F.icons(q2,'taco',money(p2*q2))+'</div>',
+   opts:[`Stand A (${money(p1)} per taco)`,`Stand B (${money(p2)} per taco)`,'They cost the same per taco'],ans:0,hint:'find the price of 1 taco at each stand, then compare.'}}];
+function ticket(){const order=TYPES.map((_,i)=>i).sort(()=>Math.random()-.5),out=[];
+ for(const i of order){let q=null;for(let t=0;t<20&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket);
 }
 </script>
 </body>

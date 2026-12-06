@@ -188,19 +188,64 @@ window.VM = (() => {
   }
 
   // ---------- exit ticket: [[question, [options], correctIndex, hint], ...] ----------
+  // qs: array of [question, [options], correctIndex, hint]  (fixed ticket)
+  //  or a function returning [{q, fig, opts:[...], ans: index, hint}]  (new random ticket each time)
   function quiz(el, scoreEl, qs) {
-    const right = new Set();
-    el.innerHTML = qs.map((q, i) => `<div class="q"><p>${esc(q[0])}</p><div class="opts">${q[1].map((o, j) => `<button type="button" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+    const right = new Set(); let cur = [];
+    const norm = q => Array.isArray(q) ? { q: q[0], opts: q[1], ans: q[2], hint: q[3] } : q;
+    function shuffle(q) {
+      const idx = q.opts.map((_, i) => i).sort(() => Math.random() - .5);
+      return { ...q, opts: idx.map(i => q.opts[i]), ans: idx.indexOf(q.ans) };
+    }
+    function build() {
+      cur = (typeof qs === 'function' ? qs().map(norm).map(shuffle) : qs.map(norm));
+      right.clear(); scoreEl.textContent = '';
+      el.innerHTML = cur.map((q, i) => `<div class="q"><p>${i + 1}. ${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<div class="opts">${q.opts.map((o, j) => `<button type="button" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+    }
+    if (typeof qs === 'function') {
+      el.insertAdjacentHTML('beforebegin', `<div class="btns" style="margin:4px 0 6px"><button type="button" class="btn">New exit ticket</button></div>`);
+      el.previousElementSibling.querySelector('button').addEventListener('click', build);
+    }
     el.addEventListener('click', e => {
       const b = e.target.closest('button[data-q]'); if (!b) return;
-      const i = +b.dataset.q, ok = +b.dataset.o === qs[i][2];
+      const i = +b.dataset.q, ok = +b.dataset.o === cur[i].ans;
       b.parentNode.querySelectorAll('button').forEach(x => x.classList.remove('ok', 'bad'));
       b.classList.add(ok ? 'ok' : 'bad');
-      b.parentNode.nextElementSibling.textContent = ok ? 'Correct!' : 'Try again. Hint: ' + qs[i][3];
+      b.parentNode.nextElementSibling.textContent = ok ? 'Correct!' : 'Try again. Hint: ' + cur[i].hint;
       ok ? right.add(i) : right.delete(i);
-      scoreEl.textContent = `Score: ${right.size} / ${qs.length}`;
+      scoreEl.textContent = `Score: ${right.size} / ${cur.length}`;
     });
+    build();
   }
+
+  // ---------- small pictures for questions (HTML/SVG strings, work on screen and in print) ----------
+  // colours: 'm' = red accent, 'w' = blue line colour
+  const fig = {
+    // tape([['Melon', 3, 'm'], ['Water', 2, 'w']], '?') -> rows of equal boxes, each labelled
+    tape(rows, label) {
+      const m = Math.max(...rows.map(r => r[1]));
+      return `<div class="ftape">${rows.map(r => `<span>${esc(r[0])}</span><div style="grid-template-columns:repeat(${m},minmax(0,1fr))">${Array.from({ length: r[1] }, () => `<i class="${r[2]}">${esc(label == null ? '' : label)}</i>`).join('')}</div>`).join('')}</div>`;
+    },
+    // dnl('Melon (c)', [0,3,6,9], 'Water (c)', [0,2,4,'?'])
+    dnl(t1, top, t2, bot) {
+      const n = top.length, W = 320, L = 70, R = 14, X = i => L + i * (W - L - R) / (n - 1);
+      let s = `<svg viewBox="0 0 ${W} 96" class="fdnl" role="img" aria-label="Double number line"><text x="2" y="34" class="fm">${esc(t1)}</text><text x="2" y="72" class="fw">${esc(t2)}</text><line x1="${L}" y1="30" x2="${W - R}" y2="30"/><line x1="${L}" y1="68" x2="${W - R}" y2="68"/>`;
+      top.forEach((v, i) => { const x = X(i), q1 = v === '?', q2 = bot[i] === '?';
+        s += `<line x1="${x}" y1="24" x2="${x}" y2="36"/><line x1="${x}" y1="62" x2="${x}" y2="74"/><text x="${x}" y="17" text-anchor="middle" class="${q1 ? 'fq' : 'fm'}">${esc(v)}</text><text x="${x}" y="91" text-anchor="middle" class="${q2 ? 'fq' : 'fw'}">${esc(bot[i])}</text>`; });
+      return s + '</svg>';
+    },
+    // table(['Batches','Melon','Water'], [[1,3,2],[2,6,4],[5,'?',10]])
+    table(head, rows) {
+      return `<table class="ftab"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td class="${c === '?' ? 'fq' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    },
+    // icons(5, 'taco') -> a row of simple drawn items, with an optional price tag
+    icons(n, kind, tag) {
+      const one = kind === 'taco'
+        ? '<svg viewBox="0 0 40 26" width="40" height="26" aria-hidden="true"><path d="M3 23 A17 17 0 0 1 37 23 Z" fill="#f2c14e" stroke="#b7791f" stroke-width="2"/><path d="M9 21 q4 -6 8 -2 q4 -6 8 -2 q4 -5 7 1" fill="none" stroke="#3a9d4a" stroke-width="3" stroke-linecap="round"/></svg>'
+        : '<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="currentColor"/></svg>';
+      return `<div class="ficons">${Array.from({ length: n }, () => one).join('')}${tag ? `<span class="ftag">${esc(tag)}</span>` : ''}</div>`;
+    }
+  };
 
   // ---------- random practice ----------
   // gen() -> {q: text, a: number, unit: text, steps: [text], hint: text}
@@ -209,13 +254,14 @@ window.VM = (() => {
   const num = n => Number.isInteger(n) ? String(n) : String(+n.toFixed(2));
   function practice(el, gen) {
     let cur, tries = 0, streak = 0;
-    el.innerHTML = `<div class="pq" aria-live="polite"></div>
+    el.innerHTML = `<div class="pq" aria-live="polite"></div><div class="qfig pfig" hidden></div>
       <form class="pform"><label class="sr" for="pin">Your answer</label><input id="pin" inputmode="decimal" autocomplete="off" placeholder="Your answer"><span class="punit"></span><button class="btn" type="submit">Check</button><button class="btn" type="button" data-new>New problem</button></form>
       <div class="pfb" aria-live="polite"></div><ol class="psteps" hidden></ol><p class="small pstreak"></p>`;
     const $ = s => el.querySelector(s);
     function next() {
       cur = gen(); tries = 0;
       $('.pq').textContent = cur.q; $('.punit').textContent = cur.unit || '';
+      $('.pfig').innerHTML = cur.fig || ''; $('.pfig').hidden = !cur.fig;
       $('#pin').value = ''; $('.pfb').textContent = ''; $('.pfb').className = 'pfb';
       $('.psteps').hidden = true; $('.psteps').innerHTML = cur.steps.map(s => `<li>${esc(s)}</li>`).join('');
     }
@@ -239,7 +285,7 @@ window.VM = (() => {
       const ps = Array.from({ length: n }, opt.gen);
       el.innerHTML = `<div class="ws-head"><b>${esc(opt.title)}</b><span>Name: ____________________ &nbsp; Date: __________</span></div>
         <p class="small">${esc(opt.std)} · visiblemath.org</p>
-        <ol class="ws-list">${ps.map(p => `<li>${esc(p.q)}<div class="ws-ans">Answer: ______________ ${esc(p.unit || '')}</div></li>`).join('')}</ol>
+        <ol class="ws-list">${ps.map(p => `<li>${esc(p.q)}${p.fig ? `<div class="qfig">${p.fig}</div>` : ''}<div class="ws-ans">Answer: ______________ ${esc(p.unit || '')}</div></li>`).join('')}</ol>
         <div class="ws-key teacher"><h3>Answer key</h3><ol>${ps.map(p => `<li>${num(p.a)} ${esc(p.unit || '')}</li>`).join('')}</ol></div>`;
     }
     build();
@@ -247,5 +293,5 @@ window.VM = (() => {
   }
 
   const money = n => '$' + n.toFixed(2);
-  return { esc, chrome, setMode, say, voicePicker, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money };
+  return { esc, chrome, setMode, say, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money };
 })();
