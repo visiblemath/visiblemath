@@ -75,7 +75,7 @@ window.VM = (() => {
 
   // words: [[english, spanish, simple definition], ...]
   function vocab(el, words) {
-    el.innerHTML = words.map(w => `<div class="v"><div class="vh"><h3>${esc(w[0])}</h3>${spk(w[0] + '. ' + w[2], 'en-US', 'Listen in English: ' + w[0])}</div><div class="es">Español: ${esc(w[1])} ${spk(w[1], 'es-US', 'Escuchar en español: ' + w[1])}</div><p>${esc(w[2])}</p></div>`).join('');
+    el.innerHTML = words.map(w => `<div class="v"><div class="vh"><h3>${esc(w[0])}</h3>${spk(w[0] + '. ' + w[2], 'en-US', 'Listen in English: ' + w[0])}</div><div class="es">Español: ${esc(w[1])} ${spk(w[1], 'es-US', 'Escuchar en español: ' + w[1])}</div><p>${esc(w[2]).replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2')}</p></div>`).join('');
   }
   // adds a listen button to each sentence frame inside el.
   // A frame with data-ex="For every {a} cups..." is read as a complete model sentence,
@@ -98,17 +98,29 @@ window.VM = (() => {
       const v = vals ? vals() : {};
       live.forEach(s => { const k = s.dataset.k; s.textContent = k in v ? v[k] : ''; s.className = 'blank fill ' + (cls[k] || ''); });
     }
+    // keep a blank together with the punctuation right after it, so "2." never splits across lines
+    el.querySelectorAll('.blank').forEach(bl => {
+      const t = bl.nextSibling;
+      if (t && t.nodeType === 3 && /^[.,:;!?]/.test(t.textContent)) {
+        const w = document.createElement('span'); w.className = 'nw';
+        bl.replaceWith(w); w.append(bl, t.textContent[0]); t.textContent = t.textContent.slice(1);
+      }
+    });
     el.querySelectorAll('li').forEach(li => {
+      // speaker first, sentence beside it: the button never ends up alone on a new line
+      const ft = document.createElement('span'); ft.className = 'ft';
+      while (li.firstChild) ft.append(li.firstChild);
+      li.append(ft);
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'spk'; b.innerHTML = SPK;
       b.setAttribute('aria-label', li.dataset.ex ? 'Listen to an example sentence' : 'Listen to this sentence');
       b.addEventListener('click', () => {
         let t;
         if (li.dataset.ex) { const v = vals ? vals() : {}; t = li.dataset.ex.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); }
-        else t = Array.from(li.childNodes).filter(n => n !== b).map(n => n.nodeType === 1 && n.classList.contains('blank') ? ', ... ' : n.textContent).join('').replace(/\s+/g, ' ').trim();
+        else { const c = ft.cloneNode(true); c.querySelectorAll('.blank').forEach(x => x.replaceWith(', ... ')); t = c.textContent.replace(/\s+/g, ' ').trim(); }
         say(t, 'en-US');
       });
-      li.append(' ', b);
+      li.prepend(b);
     });
     refresh();
     return refresh;
