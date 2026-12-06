@@ -4,6 +4,7 @@ Static site (plain HTML/CSS/JS, no build step). Push to `main` of visiblemath/vi
 Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), Arizona Mathematics Standards, English with ELL support (Spanish).
 
 ## Working rules (save tokens)
+- Spec step: show Kevin the spec, and give him 2–3 WOW options as clickable choices (AskUserQuestion), one marked (Recommended). Build only after he picks.
 - One tool per chat. Read only: this file, the template, the tool being worked on, and `assets/vm.js` when an API detail is needed. Do not read other tools.
 - Template = `grade-6/ratios/index.html` (v3). New tool: copy it, then replace the content.
 - Edit with small diffs. Never paste whole files back into the chat.
@@ -56,9 +57,10 @@ VM.quiz($('quiz'), $('score'), ticket);
 VM.register({id: '7.RP.A.2-unit-rate', grade: 7, std: ['7.RP.A.2'], title: 'Unit Rate Explorer', gen, ticket});
 ```
 - Never ship a `gen` without `wrong`. Inside `gen`, retry until `a` and the 3 wrongs are all different and tidy (≤ 2 decimals).
+- `ticket()` must be random on every build: ≥ 6 question types, pick 3 at random, new numbers each time (VM.quiz shuffles choices). Never a fixed question set — students would memorize it.
 - Text answers (Yes/No, which equation…) go in `ticket()`, not `gen()`.
 - No game code in tool pages.
-- Older tools (ratios, sea-level, unit-rate, pythagorean) do not have `wrong` + `VM.register` yet: add them the next time that tool is edited.
+- Older tools (ratios, sea-level, pythagorean) do not have `wrong` + `VM.register` yet: add them the next time that tool is edited.
 
 ## Done checklist (each tool)
 - AZ standard tags right; the 3 ways stay in sync; works at 360px, in Present mode and in print preview.
