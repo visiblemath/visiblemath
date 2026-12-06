@@ -102,10 +102,10 @@ body[data-mode=present] main{zoom:1.2}body[data-mode=present] .top h1{font-size:
 #vm-tip{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);max-width:min(92vw,520px);background:var(--ink);color:var(--paper);padding:12px 16px;border-radius:12px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s;z-index:50}
 #vm-tip.on{transform:translate(-50%,0)}
 
-.frames ul{list-style:none;padding-left:0}
-.frames li{display:flex;gap:10px;align-items:flex-start;margin:.6em 0}
-.frames li .spk{margin-top:-4px}
-.frames .ft{flex:1;line-height:2}
+.frames.vmfr ul{list-style:none;padding-left:0}
+.frames.vmfr li{display:flex;gap:10px;align-items:flex-start;margin:.6em 0}
+.frames.vmfr li .spk{margin-top:-4px}
+.frames.vmfr .ft{flex:1;line-height:2}
 .nw{white-space:nowrap}
 .blank.fill{padding:0 2px}
 .blank[data-ph]{min-width:7.5em;text-align:center;font-size:13px;color:var(--mute);font-style:italic;line-height:1.4}

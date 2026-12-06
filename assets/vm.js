@@ -85,6 +85,7 @@ window.VM = (() => {
   // Returns refresh(), to call whenever the tool changes. A "Hide numbers" button lets students try first.
   function frames(el, vals, cls) {
     cls = cls || {};
+    el.classList.add('vmfr');
     const live = el.querySelectorAll('.blank[data-k]');
     if (live.length) {
       el.insertAdjacentHTML('beforebegin', `<div class="frtools"><button type="button" class="btn" aria-pressed="false">Hide numbers</button><span class="small">Numbers match the tool above. Hide them to let students try first.</span></div>`);
