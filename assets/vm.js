@@ -381,5 +381,14 @@ window.VM = (() => {
     });
   }
   const money = n => '$' + n.toFixed(2);
-  return { esc, rowKeys, chrome, setMode, say, speakable, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money };
+
+  // ---------- game socket: each tool registers its question bank (see CLAUDE.md) ----------
+  // register({id, grade, std:[...], title, gen, ticket}); a game engine reads VM.tools or listens for 'vm:tool'
+  const tools = [];
+  function register(t) {
+    tools.push(t);
+    try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
+    return t;
+  }
+  return { esc, rowKeys, chrome, setMode, say, speakable, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money, register, tools };
 })();
