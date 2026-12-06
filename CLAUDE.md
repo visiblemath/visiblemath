@@ -19,6 +19,12 @@ Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), 
 - `about.html`, `privacy.html`.
 - Tool path: `grade-N/<slug>/index.html`; site root from a tool = `'../../'`; page starts with `VM.chrome('../../', true)`.
 
+## Arizona standards (source of truth)
+- `standards/az-math-6-8.json` = every AZ Grade 6–8 math standard code (adopted 2016, ADE files updated 2025): cluster, `essential` flag, sub-parts, short summary. Pick tags ONLY from this file — never from Common Core sites or from memory.
+- `summary` is our own short wording, not ADE's. If a page quotes a standard, copy the official text from the ADE file linked in `sources`.
+- Prefer Essential Standards (`essential: true`) when choosing new tools; mark them on the page/homepage.
+- Before every tool commit: `node standards/check.mjs` must pass.
+
 ## Page structure (in this order)
 1. `header.band.top`: tags (Grade N · AZ std … · Traditional · Creative · WOW), h1 = the problem in a Tucson context, one-line intro.
 2. Controls card (sliders/inputs) + one big live result.
@@ -63,6 +69,6 @@ VM.register({id: '7.RP.A.2-unit-rate', grade: 7, std: ['7.RP.A.2'], title: 'Unit
 - Older tools (ratios, sea-level, pythagorean) do not have `wrong` + `VM.register` yet: add them the next time that tool is edited.
 
 ## Done checklist (each tool)
-- AZ standard tags right; the 3 ways stay in sync; works at 360px, in Present mode and in print preview.
+- AZ standard tags right (`node standards/check.mjs` passes); the 3 ways stay in sync; works at 360px, in Present mode and in print preview.
 - Run `gen(1..3)` 20× each in node or the console: no NaN, `wrong.length === 3`, `a` not in `wrong`.
 - Homepage entry added; `?v=` bumped if shared files changed; committed and pushed.

@@ -1,0 +1,862 @@
+{
+ "_about": "Arizona Mathematics Standards (adopted Dec 2016), Grades 6-8, as published by the Arizona Department of Education (files updated 2025). Codes, clusters and Essential flags taken from the ADE files below. 'summary' is a short plain-English summary written for VisibleMath, NOT the official wording: copy official wording from the ADE file when a page quotes a standard.",
+ "verified": "Codes and Essential flags read from ADE files on 2026-12-07; sub-part letters (parts) still to be checked line by line against the official files.",
+ "sources": {
+  "6": "https://www.azed.gov/sites/default/files/2025/05/Math%20Grade%206%20Final%202025.docx",
+  "7": "https://www.azed.gov/sites/default/files/2025/05/Math%20Grade%207%20Final%202025.docx",
+  "8": "https://www.azed.gov/sites/default/files/2025/05/Math%20Grade%208%20Final%202025.docx"
+ },
+ "domains": {
+  "RP": "Ratios and Proportional Relationships",
+  "NS": "The Number System",
+  "EE": "Expressions and Equations",
+  "F": "Functions",
+  "G": "Geometry",
+  "SP": "Statistics and Probability"
+ },
+ "clusters": {
+  "6.RP.A": "Understand ratio concepts and use ratio reasoning to solve problems",
+  "6.NS.A": "Divide fractions by fractions",
+  "6.NS.B": "Compute fluently with multi-digit numbers and find common factors and multiples",
+  "6.NS.C": "Apply and extend understanding of numbers to the system of rational numbers",
+  "6.EE.A": "Apply and extend arithmetic to algebraic expressions",
+  "6.EE.B": "Reason about and solve one-variable equations and inequalities",
+  "6.EE.C": "Represent and analyze relationships between dependent and independent variables",
+  "6.G.A": "Solve problems involving area, surface area, and volume",
+  "6.SP.A": "Develop understanding of statistical variability",
+  "6.SP.B": "Summarize and describe distributions",
+  "7.RP.A": "Analyze proportional relationships and use them to solve problems",
+  "7.NS.A": "Apply and extend understanding of operations with fractions to rational numbers",
+  "7.EE.A": "Use properties of operations to generate equivalent expressions",
+  "7.EE.B": "Solve problems using numerical and algebraic expressions and equations",
+  "7.G.A": "Draw, construct, and describe geometric figures and their relationships",
+  "7.G.B": "Solve problems involving angle measure, area, surface area, and volume",
+  "7.SP.A": "Use random sampling to draw inferences about a population",
+  "7.SP.B": "Draw informal comparative inferences about two populations",
+  "7.SP.C": "Investigate chance processes and develop probability models",
+  "8.NS.A": "Irrational numbers and rational approximations",
+  "8.EE.A": "Radicals and integer exponents",
+  "8.EE.B": "Proportional relationships, lines, and linear equations",
+  "8.EE.C": "Linear equations, inequalities, and systems of linear equations",
+  "8.F.A": "Define, evaluate, and compare functions",
+  "8.F.B": "Use functions to model relationships",
+  "8.G.A": "Congruence and similarity",
+  "8.G.B": "The Pythagorean Theorem",
+  "8.G.C": "Volume of cylinders, cones, and spheres",
+  "8.SP.A": "Patterns of association in bivariate data",
+  "8.SP.B": "Chance processes and probability models"
+ },
+ "practices": {
+  "MP.1": "Make sense of problems and persevere in solving them",
+  "MP.2": "Reason abstractly and quantitatively",
+  "MP.3": "Construct viable arguments and critique the reasoning of others",
+  "MP.4": "Model with mathematics",
+  "MP.5": "Use appropriate tools strategically",
+  "MP.6": "Attend to precision",
+  "MP.7": "Look for and make use of structure",
+  "MP.8": "Look for and express regularity in repeated reasoning"
+ },
+ "standards": [
+  {
+   "code": "6.RP.A.1",
+   "grade": 6,
+   "domain": "RP",
+   "cluster": "6.RP.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Ratio as a comparison of two quantities; ratio language"
+  },
+  {
+   "code": "6.RP.A.2",
+   "grade": 6,
+   "domain": "RP",
+   "cluster": "6.RP.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Unit rate a/b for a ratio a:b; rate language"
+  },
+  {
+   "code": "6.RP.A.3",
+   "grade": 6,
+   "domain": "RP",
+   "cluster": "6.RP.A",
+   "essential": true,
+   "parts": [
+    "6.RP.A.3a",
+    "6.RP.A.3b",
+    "6.RP.A.3c",
+    "6.RP.A.3d",
+    "6.RP.A.3e"
+   ],
+   "summary": "Ratio and rate reasoning: equivalent-ratio tables, unit rates, percents, unit conversion"
+  },
+  {
+   "code": "6.NS.A.1",
+   "grade": 6,
+   "domain": "NS",
+   "cluster": "6.NS.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Divide fractions by fractions with models and equations"
+  },
+  {
+   "code": "6.NS.B.2",
+   "grade": 6,
+   "domain": "NS",
+   "cluster": "6.NS.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Fluently divide multi-digit numbers with the standard algorithm"
+  },
+  {
+   "code": "6.NS.B.3",
+   "grade": 6,
+   "domain": "NS",
+   "cluster": "6.NS.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Fluently add, subtract, multiply, divide multi-digit decimals"
+  },
+  {
+   "code": "6.NS.B.4",
+   "grade": 6,
+   "domain": "NS",
+   "cluster": "6.NS.B",
+   "essential": false,
+   "parts": [
+    "6.NS.B.4a",
+    "6.NS.B.4b",
+    "6.NS.B.4c"
+   ],
+   "summary": "GCF, LCM, and the distributive property with common factors"
+  },
+  {
+   "code": "6.NS.C.5",
+   "grade": 6,
+   "domain": "NS",
+   "cluster": "6.NS.C",
+   "essential": true,
+   "parts": [],
+   "summary": "Positive and negative numbers for opposite quantities in context"
+  },
+  {
+   "code": "6.NS.C.6",
+   "grade": 6,
+   "domain": "NS",
+   "cluster": "6.NS.C",
+   "essential": true,
+   "parts": [
+    "6.NS.C.6a",
+    "6.NS.C.6b",
+    "6.NS.C.6c"
+   ],
+   "summary": "Rational numbers on number lines and the coordinate plane; opposites and reflections"
+  },
+  {
+   "code": "6.NS.C.7",
+   "grade": 6,
+   "domain": "NS",
+   "cluster": "6.NS.C",
+   "essential": false,
+   "parts": [
+    "6.NS.C.7a",
+    "6.NS.C.7b",
+    "6.NS.C.7c",
+    "6.NS.C.7d"
+   ],
+   "summary": "Order and absolute value of rational numbers"
+  },
+  {
+   "code": "6.NS.C.8",
+   "grade": 6,
+   "domain": "NS",
+   "cluster": "6.NS.C",
+   "essential": true,
+   "parts": [],
+   "summary": "Graph points in all four quadrants; distance between points with a shared coordinate"
+  },
+  {
+   "code": "6.EE.A.1",
+   "grade": 6,
+   "domain": "EE",
+   "cluster": "6.EE.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Numerical expressions with whole-number exponents"
+  },
+  {
+   "code": "6.EE.A.2",
+   "grade": 6,
+   "domain": "EE",
+   "cluster": "6.EE.A",
+   "essential": true,
+   "parts": [
+    "6.EE.A.2a",
+    "6.EE.A.2b",
+    "6.EE.A.2c"
+   ],
+   "summary": "Write, read, and evaluate algebraic expressions"
+  },
+  {
+   "code": "6.EE.A.3",
+   "grade": 6,
+   "domain": "EE",
+   "cluster": "6.EE.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Generate equivalent expressions with properties of operations"
+  },
+  {
+   "code": "6.EE.A.4",
+   "grade": 6,
+   "domain": "EE",
+   "cluster": "6.EE.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Identify equivalent expressions"
+  },
+  {
+   "code": "6.EE.B.5",
+   "grade": 6,
+   "domain": "EE",
+   "cluster": "6.EE.B",
+   "essential": true,
+   "parts": [],
+   "summary": "Solving an equation or inequality as finding values that make it true; substitution"
+  },
+  {
+   "code": "6.EE.B.6",
+   "grade": 6,
+   "domain": "EE",
+   "cluster": "6.EE.B",
+   "essential": true,
+   "parts": [],
+   "summary": "Variables for an unknown number or any number in a set"
+  },
+  {
+   "code": "6.EE.B.7",
+   "grade": 6,
+   "domain": "EE",
+   "cluster": "6.EE.B",
+   "essential": true,
+   "parts": [],
+   "summary": "Solve x + p = q, x - p = q, px = q, x/p = q (non-negative rational numbers)"
+  },
+  {
+   "code": "6.EE.B.8",
+   "grade": 6,
+   "domain": "EE",
+   "cluster": "6.EE.B",
+   "essential": true,
+   "parts": [],
+   "summary": "Write and graph inequalities x > c, x < c, x >= c, x <= c"
+  },
+  {
+   "code": "6.EE.C.9",
+   "grade": 6,
+   "domain": "EE",
+   "cluster": "6.EE.C",
+   "essential": false,
+   "parts": [],
+   "summary": "Dependent and independent variables with equations, tables, graphs"
+  },
+  {
+   "code": "6.G.A.1",
+   "grade": 6,
+   "domain": "G",
+   "cluster": "6.G.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Area of triangles, quadrilaterals, polygons by composing/decomposing"
+  },
+  {
+   "code": "6.G.A.2",
+   "grade": 6,
+   "domain": "G",
+   "cluster": "6.G.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Volume of right rectangular prisms with fractional edge lengths"
+  },
+  {
+   "code": "6.G.A.3",
+   "grade": 6,
+   "domain": "G",
+   "cluster": "6.G.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Draw polygons in the coordinate plane; side lengths from coordinates"
+  },
+  {
+   "code": "6.G.A.4",
+   "grade": 6,
+   "domain": "G",
+   "cluster": "6.G.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Nets of 3-D figures; surface area"
+  },
+  {
+   "code": "6.SP.A.1",
+   "grade": 6,
+   "domain": "SP",
+   "cluster": "6.SP.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Recognize statistical questions (they anticipate variability)"
+  },
+  {
+   "code": "6.SP.A.2",
+   "grade": 6,
+   "domain": "SP",
+   "cluster": "6.SP.A",
+   "essential": false,
+   "parts": [],
+   "summary": "A distribution has a center, spread, and overall shape"
+  },
+  {
+   "code": "6.SP.A.3",
+   "grade": 6,
+   "domain": "SP",
+   "cluster": "6.SP.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Measure of center vs measure of variation"
+  },
+  {
+   "code": "6.SP.B.4",
+   "grade": 6,
+   "domain": "SP",
+   "cluster": "6.SP.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Display data on a number line: dot plots, histograms, box plots"
+  },
+  {
+   "code": "6.SP.B.5",
+   "grade": 6,
+   "domain": "SP",
+   "cluster": "6.SP.B",
+   "essential": true,
+   "parts": [
+    "6.SP.B.5a",
+    "6.SP.B.5b",
+    "6.SP.B.5c",
+    "6.SP.B.5d"
+   ],
+   "summary": "Summarize numerical data sets in context: count, attribute, center, variability"
+  },
+  {
+   "code": "7.RP.A.1",
+   "grade": 7,
+   "domain": "RP",
+   "cluster": "7.RP.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Unit rates from ratios of fractions (including complex fractions)"
+  },
+  {
+   "code": "7.RP.A.2",
+   "grade": 7,
+   "domain": "RP",
+   "cluster": "7.RP.A",
+   "essential": true,
+   "parts": [
+    "7.RP.A.2a",
+    "7.RP.A.2b",
+    "7.RP.A.2c",
+    "7.RP.A.2d"
+   ],
+   "summary": "Recognize and represent proportional relationships: tables, graphs, equations, context"
+  },
+  {
+   "code": "7.RP.A.3",
+   "grade": 7,
+   "domain": "RP",
+   "cluster": "7.RP.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Multi-step ratio and percent problems with proportional relationships"
+  },
+  {
+   "code": "7.NS.A.1",
+   "grade": 7,
+   "domain": "NS",
+   "cluster": "7.NS.A",
+   "essential": true,
+   "parts": [
+    "7.NS.A.1a",
+    "7.NS.A.1b",
+    "7.NS.A.1c",
+    "7.NS.A.1d"
+   ],
+   "summary": "Add and subtract rational numbers; number line"
+  },
+  {
+   "code": "7.NS.A.2",
+   "grade": 7,
+   "domain": "NS",
+   "cluster": "7.NS.A",
+   "essential": true,
+   "parts": [
+    "7.NS.A.2a",
+    "7.NS.A.2b",
+    "7.NS.A.2c",
+    "7.NS.A.2d"
+   ],
+   "summary": "Multiply and divide rational numbers; convert to decimals"
+  },
+  {
+   "code": "7.NS.A.3",
+   "grade": 7,
+   "domain": "NS",
+   "cluster": "7.NS.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Real-world problems with the four operations on rational numbers"
+  },
+  {
+   "code": "7.EE.A.1",
+   "grade": 7,
+   "domain": "EE",
+   "cluster": "7.EE.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Add, subtract, factor, expand linear expressions with rational coefficients"
+  },
+  {
+   "code": "7.EE.A.2",
+   "grade": 7,
+   "domain": "EE",
+   "cluster": "7.EE.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Rewrite expressions in equivalent forms to see the problem in a new way"
+  },
+  {
+   "code": "7.EE.B.3",
+   "grade": 7,
+   "domain": "EE",
+   "cluster": "7.EE.B",
+   "essential": true,
+   "parts": [],
+   "summary": "Multi-step problems with rational numbers in any form; check reasonableness"
+  },
+  {
+   "code": "7.EE.B.4",
+   "grade": 7,
+   "domain": "EE",
+   "cluster": "7.EE.B",
+   "essential": true,
+   "parts": [
+    "7.EE.B.4a",
+    "7.EE.B.4b"
+   ],
+   "summary": "Write and solve equations and inequalities from word problems; graph solutions"
+  },
+  {
+   "code": "7.G.A.1",
+   "grade": 7,
+   "domain": "G",
+   "cluster": "7.G.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Scale drawings: actual lengths and areas; reproduce at a different scale"
+  },
+  {
+   "code": "7.G.A.2",
+   "grade": 7,
+   "domain": "G",
+   "cluster": "7.G.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Draw triangles from given conditions: unique, more than one, or none"
+  },
+  {
+   "code": "7.G.A.3",
+   "grade": 7,
+   "domain": "G",
+   "cluster": "7.G.A",
+   "essential": false,
+   "parts": [],
+   "summary": "2-D cross-sections of 3-D figures"
+  },
+  {
+   "code": "7.G.B.4",
+   "grade": 7,
+   "domain": "G",
+   "cluster": "7.G.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Area and circumference of a circle"
+  },
+  {
+   "code": "7.G.B.5",
+   "grade": 7,
+   "domain": "G",
+   "cluster": "7.G.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Supplementary, complementary, vertical, adjacent angles: equations for unknown angles"
+  },
+  {
+   "code": "7.G.B.6",
+   "grade": 7,
+   "domain": "G",
+   "cluster": "7.G.B",
+   "essential": true,
+   "parts": [],
+   "summary": "Area, volume, surface area of 2-D and 3-D objects (triangles, polygons, cubes, right prisms)"
+  },
+  {
+   "code": "7.SP.A.1",
+   "grade": 7,
+   "domain": "SP",
+   "cluster": "7.SP.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Random samples give valid inferences about a population"
+  },
+  {
+   "code": "7.SP.A.2",
+   "grade": 7,
+   "domain": "SP",
+   "cluster": "7.SP.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Use random samples to make inferences; gauge variation in estimates"
+  },
+  {
+   "code": "7.SP.B.3",
+   "grade": 7,
+   "domain": "SP",
+   "cluster": "7.SP.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Compare two distributions: overlap and difference of centers vs variability"
+  },
+  {
+   "code": "7.SP.B.4",
+   "grade": 7,
+   "domain": "SP",
+   "cluster": "7.SP.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Compare two populations with measures of center and variability of samples"
+  },
+  {
+   "code": "7.SP.C.5",
+   "grade": 7,
+   "domain": "SP",
+   "cluster": "7.SP.C",
+   "essential": false,
+   "parts": [],
+   "summary": "Probability is a number from 0 to 1 for likelihood"
+  },
+  {
+   "code": "7.SP.C.6",
+   "grade": 7,
+   "domain": "SP",
+   "cluster": "7.SP.C",
+   "essential": false,
+   "parts": [],
+   "summary": "Approximate probability from long-run relative frequency"
+  },
+  {
+   "code": "7.SP.C.7",
+   "grade": 7,
+   "domain": "SP",
+   "cluster": "7.SP.C",
+   "essential": true,
+   "parts": [
+    "7.SP.C.7a",
+    "7.SP.C.7b"
+   ],
+   "summary": "Probability models (uniform and not uniform); compare with observed frequencies"
+  },
+  {
+   "code": "8.NS.A.1",
+   "grade": 8,
+   "domain": "NS",
+   "cluster": "8.NS.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Irrational numbers; decimal expansions"
+  },
+  {
+   "code": "8.NS.A.2",
+   "grade": 8,
+   "domain": "NS",
+   "cluster": "8.NS.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Rational approximations of irrational numbers; place on a number line"
+  },
+  {
+   "code": "8.NS.A.3",
+   "grade": 8,
+   "domain": "NS",
+   "cluster": "8.NS.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Between any two distinct numbers there are rational and irrational numbers"
+  },
+  {
+   "code": "8.EE.A.1",
+   "grade": 8,
+   "domain": "EE",
+   "cluster": "8.EE.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Properties of integer exponents"
+  },
+  {
+   "code": "8.EE.A.2",
+   "grade": 8,
+   "domain": "EE",
+   "cluster": "8.EE.A",
+   "essential": false,
+   "parts": [
+    "8.EE.A.2a",
+    "8.EE.A.2b"
+   ],
+   "summary": "Square roots and cube roots"
+  },
+  {
+   "code": "8.EE.A.3",
+   "grade": 8,
+   "domain": "EE",
+   "cluster": "8.EE.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Powers of 10 to estimate and compare very large or very small quantities"
+  },
+  {
+   "code": "8.EE.A.4",
+   "grade": 8,
+   "domain": "EE",
+   "cluster": "8.EE.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Operations with scientific notation; choose units"
+  },
+  {
+   "code": "8.EE.B.5",
+   "grade": 8,
+   "domain": "EE",
+   "cluster": "8.EE.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Graph proportional relationships; unit rate is the slope"
+  },
+  {
+   "code": "8.EE.B.6",
+   "grade": 8,
+   "domain": "EE",
+   "cluster": "8.EE.B",
+   "essential": true,
+   "parts": [],
+   "summary": "Slope with similar triangles; y = mx and y = mx + b"
+  },
+  {
+   "code": "8.EE.C.7",
+   "grade": 8,
+   "domain": "EE",
+   "cluster": "8.EE.C",
+   "essential": true,
+   "parts": [
+    "8.EE.C.7a",
+    "8.EE.C.7b"
+   ],
+   "summary": "Solve linear equations and inequalities in one variable; one, none, or infinitely many solutions"
+  },
+  {
+   "code": "8.EE.C.8",
+   "grade": 8,
+   "domain": "EE",
+   "cluster": "8.EE.C",
+   "essential": true,
+   "parts": [
+    "8.EE.C.8a",
+    "8.EE.C.8b",
+    "8.EE.C.8c"
+   ],
+   "summary": "Systems of two linear equations: graphs, algebra, real-world problems"
+  },
+  {
+   "code": "8.F.A.1",
+   "grade": 8,
+   "domain": "F",
+   "cluster": "8.F.A",
+   "essential": true,
+   "parts": [],
+   "summary": "A function assigns exactly one output to each input"
+  },
+  {
+   "code": "8.F.A.2",
+   "grade": 8,
+   "domain": "F",
+   "cluster": "8.F.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Compare functions represented in different ways"
+  },
+  {
+   "code": "8.F.A.3",
+   "grade": 8,
+   "domain": "F",
+   "cluster": "8.F.A",
+   "essential": true,
+   "parts": [],
+   "summary": "y = mx + b is linear; examples of nonlinear functions"
+  },
+  {
+   "code": "8.F.B.4",
+   "grade": 8,
+   "domain": "F",
+   "cluster": "8.F.B",
+   "essential": true,
+   "parts": [],
+   "summary": "Build linear function models; rate of change and initial value"
+  },
+  {
+   "code": "8.F.B.5",
+   "grade": 8,
+   "domain": "F",
+   "cluster": "8.F.B",
+   "essential": true,
+   "parts": [],
+   "summary": "Describe a functional relationship qualitatively from a graph"
+  },
+  {
+   "code": "8.G.A.1",
+   "grade": 8,
+   "domain": "G",
+   "cluster": "8.G.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Properties of rotations, reflections, translations"
+  },
+  {
+   "code": "8.G.A.2",
+   "grade": 8,
+   "domain": "G",
+   "cluster": "8.G.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Congruence through a sequence of rigid motions"
+  },
+  {
+   "code": "8.G.A.3",
+   "grade": 8,
+   "domain": "G",
+   "cluster": "8.G.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Effect of dilations, translations, rotations, reflections on coordinates"
+  },
+  {
+   "code": "8.G.A.4",
+   "grade": 8,
+   "domain": "G",
+   "cluster": "8.G.A",
+   "essential": true,
+   "parts": [],
+   "summary": "Similarity through rigid motions and dilations"
+  },
+  {
+   "code": "8.G.A.5",
+   "grade": 8,
+   "domain": "G",
+   "cluster": "8.G.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Angle sum, exterior angles, transversals, angle-angle similarity"
+  },
+  {
+   "code": "8.G.B.6",
+   "grade": 8,
+   "domain": "G",
+   "cluster": "8.G.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Explain a proof of the Pythagorean Theorem and its converse"
+  },
+  {
+   "code": "8.G.B.7",
+   "grade": 8,
+   "domain": "G",
+   "cluster": "8.G.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Use the Pythagorean Theorem for unknown side lengths"
+  },
+  {
+   "code": "8.G.B.8",
+   "grade": 8,
+   "domain": "G",
+   "cluster": "8.G.B",
+   "essential": false,
+   "parts": [],
+   "summary": "Use the Pythagorean Theorem for distance in the coordinate plane"
+  },
+  {
+   "code": "8.G.C.9",
+   "grade": 8,
+   "domain": "G",
+   "cluster": "8.G.C",
+   "essential": false,
+   "parts": [],
+   "summary": "Volume of cones, cylinders, spheres"
+  },
+  {
+   "code": "8.SP.A.1",
+   "grade": 8,
+   "domain": "SP",
+   "cluster": "8.SP.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Scatter plots; patterns of association"
+  },
+  {
+   "code": "8.SP.A.2",
+   "grade": 8,
+   "domain": "SP",
+   "cluster": "8.SP.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Fit a straight line informally to a scatter plot"
+  },
+  {
+   "code": "8.SP.A.3",
+   "grade": 8,
+   "domain": "SP",
+   "cluster": "8.SP.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Use a linear model: interpret slope and intercept in context"
+  },
+  {
+   "code": "8.SP.A.4",
+   "grade": 8,
+   "domain": "SP",
+   "cluster": "8.SP.A",
+   "essential": false,
+   "parts": [],
+   "summary": "Two-way tables for categorical data"
+  },
+  {
+   "code": "8.SP.B.5",
+   "grade": 8,
+   "domain": "SP",
+   "cluster": "8.SP.B",
+   "essential": true,
+   "parts": [
+    "8.SP.B.5a",
+    "8.SP.B.5b",
+    "8.SP.B.5c"
+   ],
+   "summary": "Probability of compound events: sample spaces, lists, tables, tree diagrams, simulations"
+  }
+ ]
+}
