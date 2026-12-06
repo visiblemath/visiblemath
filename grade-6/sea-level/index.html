@@ -4,78 +4,136 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Above and Below Sea Level</title>
-<meta name="description" content="Interactive Grade 6 tool for positive and negative numbers, ordering and absolute value (AZ 6.NS.C.5, 6.NS.C.7) with ELL supports.">
+<meta name="description" content="Grade 6 positive and negative numbers, opposites, ordering and absolute value (AZ 6.NS.C.5, 6.NS.C.6, 6.NS.C.7): number line, words-to-numbers and a Rocky Point mirror sea, synced. ELL supports, practice and worksheet.">
 <link rel="stylesheet" href="../../assets/base.css?v=20261207a">
 </head>
 <body>
 
 <header class="band top"><div class="wrap">
-  <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.NS.C.5</span><span class="tag">AZ 6.NS.C.7</span><span class="tag">Integers &amp; absolute value</span></div>
-  <h1>Above and below sea level</h1>
-  <p>0 is sea level. Each step is 1 meter. Move point A and point B up and down. Compare them, and find how far each one is from sea level.</p>
+  <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.NS.C.5</span><span class="tag">AZ 6.NS.C.6</span><span class="tag">AZ 6.NS.C.7</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Above and below sea level at Rocky Point</h1>
+  <p>A Tucson family drives to Rocky Point for the day. A pelican flies above the water. A diver swims below it. Sea level is 0 ft. Who is farther from sea level? How far apart are they? Move A and B. All three ways change together.</p>
 </div></header>
 
 <style>
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600}.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
-.abs td:first-child,.abs th:first-child{text-align:left}
-.abs td:last-child,.abs th:last-child{white-space:normal}
-@media(max-width:600px){.abs th:nth-child(4),.abs td:nth-child(4){display:none}}
+.big{font-size:clamp(28px,4.6vw,42px);font-weight:800;font-variant-numeric:tabular-nums}
+.big .m{color:var(--mark)}.big .w{color:var(--line)}
+.sumline{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.rates{display:flex;flex-wrap:wrap;gap:8px}.rates span{background:var(--soft);border-radius:10px;padding:6px 12px;font-size:15px}
+.rates b{font-variant-numeric:tabular-nums}.rates .m{color:var(--mark)}.rates .w{color:var(--line)}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.nl{position:relative;min-height:170px}.nl>svg{position:absolute;inset:0;width:100%;height:100%}
+.mathl{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-variant-numeric:tabular-nums}
+.mathl li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;background:var(--soft);border-radius:10px;padding:8px 12px}
+.mathl small{color:var(--mute);font-size:13px;min-width:110px}.mathl b{font-size:19px}
+.m{color:var(--mark)}.w{color:var(--line)}
+.tr{width:100%;border-collapse:separate;border-spacing:0 6px}
+.tr td{background:var(--soft);padding:8px 10px;vertical-align:middle;font-size:15px}
+.tr td:first-child{border-radius:10px 0 0 10px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tr td:last-child{border-radius:0 10px 10px 0;width:40px;text-align:center}
+.tr td.cov{cursor:pointer;color:transparent;background:repeating-linear-gradient(135deg,var(--soft) 0 8px,var(--grid) 8px 16px)}
+.tr td.cov *{visibility:hidden}
+.say{border:0;background:none;font-size:18px;cursor:pointer;padding:2px 4px;line-height:1}
+.scene{position:relative}.scene svg{width:100%;height:auto;display:block;touch-action:none;border-radius:12px;font-family:Lexend,system-ui,sans-serif}
+.scene .pt{cursor:grab;outline:none}.scene .pt:focus-visible .halo{stroke-width:5;stroke-dasharray:4 3}
+.scene .pt.drag{cursor:grabbing}
+.wave{animation:wv 5s linear infinite}@keyframes wv{to{transform:translateX(-60px)}}
+.bub{animation:bb 2.6s ease-in infinite;opacity:0}@keyframes bb{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-46px);opacity:0}}
+.spark{animation:sp 1.2s ease-in-out infinite alternate}@keyframes sp{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.wave,.bub,.spark{animation:none}.bub{opacity:.6}}
+.wnote{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:600}
+.wnote.ok{color:var(--line)}
+@media print{.scene svg{max-height:520px}}
 </style>
-<main class="band" style="padding-top:12px"><div class="wrap tool">
-  <div class="card fig" id="fig" style="padding:0;overflow:hidden" aria-label="Vertical number line from -10 to 10 with sea level at 0"><svg id="svg" role="img"></svg></div>
-  <div class="side">
-    <div class="card">
-      <div class="eq" id="cmp">−3 &lt; 5</div>
-      <div class="verdict yes" id="say"></div>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="ctlrow">
+      <div><label class="ctl" for="a">A (red): <span id="av"></span></label><input id="a" type="range" min="-50" max="50" step="1" value="-18"></div>
+      <div><label class="ctl" for="b">B (blue): <span id="bv"></span></label><input id="b" type="range" min="-50" max="50" step="1" value="12"></div>
     </div>
-    <div class="card">
-      <label class="ctl" for="a">Point A: <span id="av"></span></label>
-      <input id="a" type="range" min="-10" max="10" step="1" value="-3">
-      <label class="ctl" for="b">Point B: <span id="bv"></span></label>
-      <input id="b" type="range" min="-10" max="10" step="1" value="5">
-      <div class="btns" style="margin-top:8px">
-        <button class="btn" id="opp" type="button">Make B the opposite of A</button>
-        <button class="btn" id="dist" type="button" aria-pressed="false">Show distance from 0</button>
-      </div>
+    <div class="btns" style="margin-top:8px">
+      <button class="btn" type="button" id="opp">Make B the opposite of A</button>
+      <button class="btn" type="button" id="swap">Swap A and B</button>
+      <button class="btn" type="button" id="rand">Random</button>
     </div>
-    <div class="card">
-      <table class="abs"><thead><tr><th>Point</th><th>Value</th><th>Absolute value</th><th>Meaning</th></tr></thead><tbody id="tb"></tbody></table>
-      <p class="small" style="margin:10px 0 0">Distance between A and B: <b id="gap"></b></p>
+    <div class="sumline" style="margin-top:10px">
+      <div class="big" id="big" aria-live="polite"></div>
+      <div class="rates" id="rates"></div>
     </div>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Number line and symbols <span class="wayk">Traditional</span></h2>
+        <div class="nl" id="nl"><svg id="nsvg" role="img" aria-label="Horizontal number line from -50 to 50 with points A and B"></svg></div>
+        <ul class="mathl" id="mathl"></ul>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Words ↔ numbers <span class="wayk">Creative</span></h2>
+        <p class="small" style="margin:0">Every math sentence is also an English sentence. Cover one side and say the other side.</p>
+        <div class="btns"><button class="btn" type="button" id="covW" aria-pressed="false">Cover words</button><button class="btn" type="button" id="covN" aria-pressed="false">Cover numbers</button><button class="btn" type="button" id="readAll">🔊 Read all</button></div>
+        <table class="tr"><tbody id="words"></tbody></table>
+        <p class="small" style="margin:0">Tap a covered box to check your answer.</p>
+      </section>
+    </div>
+    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Rocky Point mirror sea <span class="wayk wow">WOW!</span></h2>
+      <p class="small" style="margin:0">Drag A and B up and down. Sea level is a mirror: a number and its opposite are reflections. The ropes show absolute value, the distance to sea level.</p>
+      <div class="btns"><button class="btn on" type="button" id="mir" aria-pressed="true">🪞 Mirror on</button><button class="btn" type="button" id="mirB">Put B on A's reflection</button></div>
+      <div class="scene"><svg id="sea" viewBox="0 0 360 600" role="img" aria-label="Ocean scene at Rocky Point. Sea level is 0 feet. Drag A and B."></svg></div>
+      <div class="wnote" id="wnote" aria-live="polite"></div>
+    </section>
   </div>
 </div></main>
 
 <section class="band ell" aria-labelledby="ellh"><div class="wrap">
   <h2 id="ellh">Language support (ELL)</h2>
-  <p style="margin:0;color:var(--mute)">Key words with Spanish cognates, and sentence frames for talking with a partner.</p>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
   <div class="vocab" id="vocab"></div>
-  <div class="frames">
+  <div class="frames" id="frames">
     <div class="card"><h3>Say it (speaking frames)</h3><ul>
-      <li>Point A is <span class="blank"></span> meters above / below sea level.</li>
-      <li><span class="blank"></span> is greater than <span class="blank"></span> because it is higher on the number line.</li>
-      <li>The opposite of <span class="blank"></span> is <span class="blank"></span>.</li>
+      <li data-ex="{an} is {ad} feet {aside} sea level.">The <span class="blank" data-k="an"></span> is <span class="blank" data-k="ad"></span> feet <span class="blank" data-k="aside"></span> sea level.</li>
+      <li data-ex="{hi} is greater than {lo} because it is higher on the number line."><span class="blank" data-k="hi"></span> is greater than <span class="blank" data-k="lo"></span> because it is higher on the number line.</li>
+      <li data-ex="The opposite of {a} is {oa}.">The opposite of <span class="blank" data-k="a"></span> is <span class="blank" data-k="oa"></span>.</li>
     </ul></div>
     <div class="card"><h3>Write it (reasoning frames)</h3><ul>
-      <li>The absolute value of <span class="blank"></span> is <span class="blank"></span> because it is <span class="blank"></span> steps from 0.</li>
-      <li>−8 is less than −2, but |−8| is greater than |−2| because <span class="blank"></span>.</li>
+      <li data-ex="The absolute value of {a} is {aa} because it is {aa} feet from sea level.">The absolute value of <span class="blank" data-k="a"></span> is <span class="blank" data-k="aa"></span> because it is <span class="blank" data-k="aa"></span> feet from sea level.</li>
+      <li data-ex="A and B are {d} feet apart because {why}.">A and B are <span class="blank" data-k="d"></span> feet apart because <span class="blank" data-k="why" data-long></span>.</li>
+      <li data-ex="I used the mirror sea because it shows that opposites are the same distance from 0.">I used the <span class="blank" data-sel="way" data-opts="mirror sea|number line|words table"></span> because it shows <span class="blank" data-k="whyw" data-long></span>.</li>
     </ul></div>
   </div>
 </div></section>
 
-<section class="band" aria-labelledby="exh"><div class="wrap two">
+<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: integers and opposites. Medium: distance and order. Spicy: decimals, fractions and real Arizona places. Use the ± button for negative answers. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
   <div>
     <h2 id="exh">Exit ticket</h2>
     <div id="quiz"></div>
     <p class="fb" id="score" aria-live="polite"></p>
   </div>
-  <div class="card">
+  <div class="card teacher">
     <h2>Teacher notes</h2>
     <ol class="notes">
-      <li><b>Standards:</b> AZ 6.NS.C.5 — use positive and negative numbers for real-world quantities (above/below sea level). AZ 6.NS.C.7 — order rational numbers and understand absolute value as distance from 0.</li>
-      <li><b>Launch (5 min):</b> "A bird is 6 m above the sea. A fish is 6 m below. Who is farther from the water's surface?" Use "Make B the opposite of A" to check.</li>
-      <li><b>Explore (10 min):</b> Partners find two points where A is <i>less than</i> B but A has the <i>greater</i> absolute value.</li>
-      <li><b>Key misconception:</b> students often think −8 &gt; −2 because 8 &gt; 2. The vertical line makes "higher means greater" visible.</li>
-      <li><b>ELL:</b> Teach "above / below" with gestures first; then the frames.</li>
+      <li><b>Standards:</b> AZ 6.NS.C.5: use positive and negative numbers for real-world quantities (above/below sea level, temperature, money owed). 6.NS.C.6: opposites are on opposite sides of 0, and −(−a) = a. 6.NS.C.7: order and compare numbers, and absolute value as distance from 0.</li>
+      <li><b>Launch (5 min):</b> "A pelican is 12 ft above the water. A diver is 18 ft below. Who is farther from the water? How far apart are they?" Students guess first. Then show the mirror sea.</li>
+      <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: symbols and a number line. Way 2 (creative) makes students say each symbol in English, so cover one column and let partners translate. Way 3 (WOW) shows the big idea: sea level is a mirror, so a number and its opposite are reflections, and the rope (absolute value) is the same length on both sides.</li>
+      <li><b>Partner challenge:</b> "Find A and B where A is <i>less than</i> B, but A is <i>farther</i> from sea level." Then: "Make them 30 ft apart in two different ways."</li>
+      <li><b>Misconceptions:</b> (1) −20 &gt; −5 "because 20 &gt; 5". The vertical sea shows that the diver at −20 is lower. (2) Subtracting to find a distance across 0 (18 − 12 = 6 instead of 18 + 12 = 30). The ropes show the two parts. (3) "Absolute value means take away the sign" without the meaning of distance.</li>
+      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 10 question types with new numbers. Wrong choices are the common mistakes.</li>
+      <li><b>Present mode</b> hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
     </ol>
   </div>
 </div></section>
@@ -84,49 +142,259 @@
 <script>
 {
 const $=id=>document.getElementById(id);
-VM.chrome('../../');
-const a=$('a'),b=$('b'),svg=$('svg'),fig=$('fig');let showD=false;
-const neg=n=>n<0?'−'+Math.abs(n):String(n);
-const where=n=>n>0?`${n} m above sea level`:n<0?`${-n} m below sea level`:'at sea level';
-VM.vocab($('vocab'),[
- ['negative number','número negativo','A number less than 0. It has a minus sign: −4.'],
- ['opposite','opuesto','Same distance from 0, other side. The opposite of 5 is −5.'],
- ['absolute value','valor absoluto','How far a number is from 0. |−7| = 7.'],
- ['sea level','nivel del mar','The top of the ocean. We call it 0.'],
- ['greater than / less than','mayor que / menor que','> means greater, < means less. Higher on the line is greater.']]);
+VM.chrome('../../',true);
+const A=$('a'),B=$('b'),R=VM.rnd,P=VM.pick,num=VM.num;let frRefresh=()=>{};
+const neg=n=>n<0?'−'+num(-n):num(n);
+const ab=n=>`|${neg(n)}|`;
+const where=v=>v>0?`${v} ft above sea level`:v<0?`${-v} ft below sea level`:'at sea level';
+// who is at each height (changes as you drag)
+const KIND=v=>v>=21?['🚁','helicopter']:v>0?['🐦','pelican']:v===0?['⛵','boat']:v>=-20?['🤿','diver']:v>=-35?['🐢','sea turtle']:['🐙','octopus'];
+const nm=(v,l)=>{const k=KIND(v)[1];return k[0].toUpperCase()+k.slice(1)+' '+l};
+function dist(a,b){const d=Math.abs(a-b);
+ if(a===b)return{d,eq:`${neg(a)} − ${neg(b)} = 0`,why:'they are at the same place'};
+ if(a===0||b===0){const x=a||b;return{d,eq:`${ab(x)} = ${d}`,why:`one is at sea level and the other is ${d} feet from it`}}
+ if((a<0)!==(b<0)){return{d,eq:`${Math.abs(a)} + ${Math.abs(b)} = ${d}`,why:`they are on different sides of sea level, so ${Math.abs(a)} + ${Math.abs(b)} = ${d}`}}
+ const hi=Math.max(Math.abs(a),Math.abs(b)),lo=Math.min(Math.abs(a),Math.abs(b));
+ return{d,eq:`${hi} − ${lo} = ${d}`,why:`they are on the same side of sea level, so ${hi} − ${lo} = ${d}`}}
 
-function draw(){
- const A=+a.value,B=+b.value,W=fig.clientWidth,H=fig.clientHeight;
- const top=24,bot=H-24,Y=v=>top+(10-v)/20*(bot-top),cx=Math.max(70,W*0.38);
- let s=`<rect x="0" y="${Y(0)}" width="${W}" height="${H-Y(0)}" fill="var(--soft)"/>`;
- s+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>`;
- s+=`<text x="${W-12}" y="${Y(0)-8}" text-anchor="end" font-size="13" font-weight="600" fill="var(--line)">sea level (0)</text>`;
- s+=`<line x1="${cx}" y1="${top}" x2="${cx}" y2="${bot}" stroke="var(--ink)" stroke-width="2"/>`;
- for(let v=-10;v<=10;v++){const y=Y(v),big=v%5===0;s+=`<line x1="${cx-(big?10:6)}" y1="${y}" x2="${cx+(big?10:6)}" y2="${y}" stroke="var(--ink)" stroke-width="${big?2:1}"/>`;if(big||W>520)s+=`<text x="${cx-16}" y="${y+4}" text-anchor="end" font-size="${big?14:12}" fill="var(--mute)">${neg(v)}</text>`}
- if(showD){[[A,'var(--mark)',cx+26],[B,'var(--line)',cx+52]].forEach(([v,c,x])=>{if(v)s+=`<line x1="${x}" y1="${Y(0)}" x2="${x}" y2="${Y(v)}" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity=".55"/><text x="${x+8}" y="${(Y(0)+Y(v))/2+5}" font-size="14" font-weight="800" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${Math.abs(v)}</text>`})}
- const dot=(v,c,lbl,dx)=>`<circle cx="${cx}" cy="${Y(v)}" r="10" fill="${c}" stroke="var(--paper)" stroke-width="3"/><text x="${cx+dx}" y="${Y(v)+5}" font-size="16" font-weight="800" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="4" ${dx<0?'text-anchor="end"':''}>${lbl} = ${neg(v)}</text>`;
- s+= A===B ? dot(A,'var(--mark)','A = B',showD?90:22) : dot(A,'var(--mark)','A',showD?90:22)+dot(B,'var(--line)','B',showD?90:22);
+// ---------- Way 1: horizontal number line ----------
+function nline(){
+ const a=+A.value,b=+B.value,svg=$('nsvg'),W=$('nl').clientWidth,H=$('nl').clientHeight;
+ const L=18,Rr=18,y=H*0.42,X=v=>L+(v+50)/100*(W-L-Rr),lab=W<480?20:10;
+ let s=`<line x1="${L-6}" y1="${y}" x2="${W-Rr+6}" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`;
+ for(let v=-50;v<=50;v+=5){const x=X(v),big=v%lab===0;
+  s+=`<line x1="${x}" y1="${y-(big?9:5)}" x2="${x}" y2="${y+(big?9:5)}" stroke="var(--ink)" stroke-width="${big?2:1}"/>`;
+  if(big)s+=`<text x="${x}" y="${y+26}" text-anchor="middle" font-size="12" fill="${v?'var(--mute)':'var(--ink)'}" font-weight="${v?400:800}">${neg(v)}</text>`}
+ // absolute value brackets: 0 to each point
+ const br=(v,c,yy,t)=>v?`<line x1="${X(0)}" y1="${yy}" x2="${X(v)}" y2="${yy}" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity=".6"/><line x1="${X(0)}" y1="${yy-6}" x2="${X(0)}" y2="${yy+6}" stroke="${c}" stroke-width="2"/><line x1="${X(v)}" y1="${yy-6}" x2="${X(v)}" y2="${yy+6}" stroke="${c}" stroke-width="2"/><text x="${(X(0)+X(v))/2}" y="${yy+17}" text-anchor="middle" font-size="13" font-weight="800" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${t}</text>`:'';
+ s+=br(a,'var(--mark)',y+42,`${ab(a)} = ${Math.abs(a)}`)+br(b,'var(--line)',y+72,`${ab(b)} = ${Math.abs(b)}`);
+ // distance between A and B
+ if(a!==b){const x1=X(Math.min(a,b)),x2=X(Math.max(a,b)),yy=y-40;
+  s+=`<path d="M${x1} ${yy+8} V${yy} H${x2} V${yy+8}" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="${(x1+x2)/2}" y="${yy-6}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${Math.abs(a-b)} ft apart</text>`}
+ const dot=(v,c,l,up)=>`<circle cx="${X(v)}" cy="${y}" r="8" fill="${c}" stroke="var(--paper)" stroke-width="2.5"/><text x="${X(v)}" y="${y+(up?-14:-14)}" text-anchor="middle" font-size="14" font-weight="800" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${l}</text>`;
+ s+=a===b?dot(a,'var(--mark)','A = B'):dot(a,'var(--mark)','A')+dot(b,'var(--line)','B');
  svg.innerHTML=s;
 }
-function update(){
- const A=+a.value,B=+b.value;
- $('av').textContent=neg(A)+' ('+where(A)+')';$('bv').textContent=neg(B)+' ('+where(B)+')';
- const sym=A<B?'<':A>B?'>':'=';
- $('cmp').textContent=`${neg(A)} ${sym} ${neg(B)}`;
- $('say').textContent=A===B?'A and B are at the same place.':A<B?'A is lower than B, so A is less than B.':'A is higher than B, so A is greater than B.';
- $('tb').innerHTML=[['A',A],['B',B]].map(([n,v])=>`<tr><td>${n}</td><td>${neg(v)}</td><td>|${neg(v)}| = ${Math.abs(v)}</td><td>${Math.abs(v)} m from sea level</td></tr>`).join('');
- $('gap').textContent=Math.abs(A-B)+' m';
- draw();
-}
-a.addEventListener('input',update);b.addEventListener('input',update);
-$('opp').addEventListener('click',()=>{b.value=-a.value;update()});
-$('dist').addEventListener('click',e=>{showD=!showD;e.currentTarget.classList.toggle('on',showD);e.currentTarget.setAttribute('aria-pressed',showD);draw()});
-const ro=new ResizeObserver(draw);ro.observe(fig);update();
 
-VM.quiz($('quiz'),$('score'),[
- ['1. A diver is 12 m below sea level. Which number shows this?',['12','−12','|12|'],1,'below sea level means a negative number.'],
- ['2. Which is true?',['−8 > −2','−8 < −2','−8 = −2'],1,'on a vertical number line, which one is lower?'],
- ['3. Which number has the greatest absolute value?',['−9','5','−3'],0,'absolute value is the distance from 0, so ignore the sign.']]);
+// ---------- Way 3: Rocky Point mirror sea ----------
+const SEA=$('sea'),Y=v=>300-v*5.2,VAL=y=>Math.max(-50,Math.min(50,Math.round((300-y)/5.2)));
+let mirror=true;
+const mixL=(p,b)=>`color-mix(in srgb,var(--line) ${p}%,${b||'var(--paper)'})`;
+const backdrop=`<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${mixL(38)}"/><stop offset="1" style="stop-color:${mixL(8)}"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${mixL(45)}"/><stop offset=".55" style="stop-color:${mixL(78,'var(--ink)')}"/><stop offset="1" style="stop-color:${mixL(45,'var(--ink)')}"/></linearGradient>
+ <linearGradient id="rays" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--paper);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--paper);stop-opacity:0"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="360" height="300" fill="url(#sky)"/>
+<circle cx="312" cy="58" r="22" fill="var(--gold)"/><circle cx="312" cy="58" r="32" fill="var(--gold)" opacity=".25"/>
+<g fill="var(--paper)" opacity=".85"><ellipse cx="80" cy="70" rx="30" ry="9"/><ellipse cx="100" cy="62" rx="18" ry="9"/><ellipse cx="220" cy="118" rx="26" ry="7"/></g>
+<path d="M260 300 L278 262 L292 272 L306 248 L330 268 L360 256 V300 Z" fill="${mixL(20,'var(--gold)')}" opacity=".8"/>
+<rect x="0" y="300" width="360" height="300" fill="url(#water)"/>
+<path d="M90 300 L60 560 L120 560 Z M200 300 L180 560 L235 560 Z" fill="url(#rays)"/>
+<path d="M0 568 Q40 556 80 566 T160 564 T250 566 T360 562 V600 H0 Z" fill="var(--gold)" opacity=".55"/>
+<g fill="none" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M300 566 q-6 -20 4 -38" stroke="${mixL(50,'var(--gold)')}"/><path d="M312 566 q8 -16 -2 -30" stroke="${mixL(50,'var(--gold)')}"/></g>
+<g class="wave"><path d="M-10 300 ${Array.from({length:8},(_,i)=>`q15 -7 30 0 q15 7 30 0`).join(' ')}" fill="none" stroke="var(--paper)" stroke-width="3" opacity=".9"/></g>`;
+function ruler(){let s=`<line x1="40" y1="${Y(50)}" x2="40" y2="${Y(-50)}" stroke="var(--ink)" stroke-width="2" opacity=".75"/>`;
+ for(let v=-50;v<=50;v+=5){const big=v%10===0;s+=`<line x1="${big?32:35}" y1="${Y(v)}" x2="40" y2="${Y(v)}" stroke="var(--ink)" stroke-width="${big?2:1}" opacity=".75"/>`;
+  if(big&&v)s+=`<text x="29" y="${Y(v)+4}" text-anchor="end" font-size="11" font-weight="600" fill="${v>0?'var(--ink)':'var(--paper)'}" paint-order="stroke" stroke="${v>0?'var(--paper)':'var(--ink)'}" stroke-width="3">${neg(v)}</text>`}
+ return s+`<text x="6" y="${Y(50)-12}" font-size="11" font-weight="800" fill="var(--ink)">ft</text>`}
+function sea(){
+ const a=+A.value,b=+B.value,xa=140,xb=222;
+ let s=backdrop+ruler();
+ s+=`<line x1="40" y1="300" x2="360" y2="300" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5" opacity=".7"/>`;
+ s+=`<text x="48" y="294" font-size="12" font-weight="800" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="3">0 ft · sea level${mirror?' · mirror':''}</text>`;
+ // mirror ghosts (reflections) at the opposite value
+ if(mirror)[[a,xa,'var(--mark)',-1],[b,xb,'var(--line)',1]].forEach(([v,x,c,sd])=>{if(!v)return;
+  s+=`<line x1="${x}" y1="${Y(v)}" x2="${x}" y2="${Y(-v)}" stroke="${c}" stroke-width="1.5" stroke-dasharray="2 5" opacity=".7"/>`;
+  s+=`<g transform="translate(${x} ${Y(-v)}) scale(1 -1)" opacity=".38"><text y="10" text-anchor="middle" font-size="28">${KIND(v)[0]}</text></g>`;
+  s+=`<text x="${x+sd*20}" y="${Y(-v)+4}" text-anchor="${sd>0?'start':'end'}" font-size="11" font-weight="700" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="3">opposite ${neg(-v)}</text>`});
+ // ropes = absolute value
+ const rope=(v,x,c,side)=>v?`<line x1="${x}" y1="300" x2="${x}" y2="${Y(v)}" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity=".85"/><text x="${x+side*20}" y="${(300+Y(v))/2+5}" text-anchor="${side>0?'start':'end'}" font-size="13" font-weight="800" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${ab(v)} = ${Math.abs(v)}</text>`:'';
+ s+=rope(a,xa,'var(--mark)',-1)+rope(b,xb,'var(--line)',1);
+ // distance bracket on the right
+ if(a!==b){const y1=Y(Math.max(a,b)),y2=Y(Math.min(a,b));
+  s+=`<path d="M326 ${y1} H336 V${y2} H326" fill="none" stroke="var(--ink)" stroke-width="2"/><text transform="translate(350 ${(y1+y2)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${Math.abs(a-b)} ft apart</text>`}
+ // the two characters (draggable)
+ const far=Math.abs(a)===Math.abs(b)?null:Math.abs(a)>Math.abs(b)?'a':'b';
+ const pt=(v,x,c,l,id)=>{let g=`<g class="pt" data-p="${id}" tabindex="0" role="slider" aria-label="${l}" aria-valuemin="-50" aria-valuemax="50" aria-valuenow="${v}" aria-valuetext="${neg(v)} feet, ${where(v)}">`;
+  if(v<0)g+=`<g opacity=".8">${[0,1,2].map(i=>`<circle class="bub" style="animation-delay:${i*.8}s" cx="${x+10+i*3}" cy="${Y(v)-20}" r="${2+i}" fill="none" stroke="var(--paper)" stroke-width="1.5"/>`).join('')}</g>`;
+  g+=`<circle class="halo" cx="${x}" cy="${Y(v)}" r="21" fill="var(--paper)" fill-opacity=".55" stroke="${c}" stroke-width="3"/>`;
+  g+=`<text x="${x}" y="${Y(v)+10}" text-anchor="middle" font-size="26">${KIND(v)[0]}</text>`;
+  g+=`<text x="${x}" y="${Y(v)-28}" text-anchor="middle" font-size="14" font-weight="800" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${l} = ${neg(v)} ft</text>`;
+  if(far===id)g+=`<text class="spark" x="${x+(id==='a'?-30:30)}" y="${Y(v)+5}" text-anchor="middle" font-size="16">⭐</text>`;
+  return g+'</g>'};
+ if(a===b)s+=pt(a,xa,'var(--mark)','A','a')+pt(b,xb,'var(--line)','B','b');
+ else s+=pt(a,xa,'var(--mark)','A','a')+pt(b,xb,'var(--line)','B','b');
+ if(a===-b&&a!==0)s+=`<text class="spark" x="181" y="320" text-anchor="middle" font-size="13" font-weight="800" fill="var(--gold)" paint-order="stroke" stroke="var(--ink)" stroke-width="3">✨ perfect mirror ✨</text>`;
+ const foc=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#sea .pt');
+ const fid=foc&&foc.dataset.p;
+ SEA.innerHTML=s;
+ if(fid)SEA.querySelector(`.pt[data-p="${fid}"]`).focus({preventScroll:true});
+ // note
+ const n=$('wnote');
+ if(a===-b&&a!==0){n.textContent=`Perfect mirror! ${neg(a)} and ${neg(b)} are opposites. Both ropes are ${Math.abs(a)} ft long.`;n.className='wnote ok'}
+ else if(a===b){n.textContent='A and B are at the same place, so they are 0 ft apart.';n.className='wnote'}
+ else if(!far){n.textContent=`Both ropes are ${Math.abs(a)} ft. A and B are the same distance from sea level.`;n.className='wnote'}
+ else{const F=far==='a'?a:b,N=far==='a'?b:a;n.textContent=`⭐ ${nm(F,far.toUpperCase())} is farther from sea level: rope ${Math.abs(F)} ft > ${Math.abs(N)} ft.`+(F<N?` But ${neg(F)} is still less than ${neg(N)}, because it is lower.`:'');n.className='wnote'}
+}
+// drag on the scene
+let drag=null;
+SEA.addEventListener('pointerdown',e=>{const g=e.target.closest('.pt');if(!g)return;drag=g.dataset.p;SEA.setPointerCapture(e.pointerId);g.classList.add('drag');e.preventDefault()});
+SEA.addEventListener('pointermove',e=>{if(!drag)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(SEA.getScreenCTM().inverse());
+ const el=drag==='a'?A:B,v=VAL(p.y);if(+el.value!==v){el.value=v;update()}});
+const stop=()=>{drag=null};SEA.addEventListener('pointerup',stop);SEA.addEventListener('pointercancel',stop);
+SEA.addEventListener('keydown',e=>{const g=e.target.closest('.pt');if(!g)return;const el=g.dataset.p==='a'?A:B,st={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1,PageUp:5,PageDown:-5}[e.key];
+ if(st==null)return;e.preventDefault();el.value=Math.max(-50,Math.min(50,+el.value+st));update()});
+$('mir').addEventListener('click',e=>{mirror=!mirror;e.currentTarget.classList.toggle('on',mirror);e.currentTarget.setAttribute('aria-pressed',mirror);e.currentTarget.textContent=mirror?'🪞 Mirror on':'🪞 Mirror off';sea()});
+$('mirB').addEventListener('click',()=>{B.value=-A.value;update()});
+
+// ---------- Way 2: words <-> numbers ----------
+let cov='';
+function words(){
+ const a=+A.value,b=+B.value,nA=nm(a,'A'),nB=nm(b,'B'),D=dist(a,b);
+ const cmp=a<b?'<':a>b?'>':'=',acmp=Math.abs(a)<Math.abs(b)?'<':Math.abs(a)>Math.abs(b)?'>':'=';
+ const rows=[
+  [`<span class="m">A = ${neg(a)}</span>`,`${nA} is ${where(a)}.`],
+  [`<span class="w">B = ${neg(b)}</span>`,`${nB} is ${where(b)}.`],
+  [`<span class="m">${neg(a)}</span> ${cmp} <span class="w">${neg(b)}</span>`,a===b?`${nA} and ${nB} are at the same height.`:`${nA} is ${a<b?'lower':'higher'} than ${nB.toLowerCase()}, so ${neg(a)} is ${a<b?'less':'greater'} than ${neg(b)}.`],
+  [`<span class="m">${ab(a)}</span> ${acmp} <span class="w">${ab(b)}</span>`,acmp==='='?'They are the same distance from sea level.':`${acmp==='>'?nA:nB} is farther from sea level.`],
+  [`<span class="m">${neg(a)}</span> and <span class="w">${neg(-a)}</span>`,a?`${neg(a)} and ${neg(-a)} are opposites: same distance from 0, other side.`:'0 is its own opposite.'],
+  [`${D.eq} ft`,`They are ${D.d} ft apart.`]];
+ $('words').innerHTML=rows.map(([n,w])=>`<tr><td class="${cov==='n'?'cov':''}" data-c>${n}</td><td class="${cov==='w'?'cov':''}" data-c>${w}</td><td><button type="button" class="say" data-say="${VM.esc(w)}" data-lang="en-US" aria-label="Listen">🔊</button></td></tr>`).join('');
+}
+$('words').addEventListener('click',e=>{const t=e.target.closest('td.cov');if(t)t.classList.remove('cov')});
+const covBtn=(id,k)=>$(id).addEventListener('click',()=>{cov=cov===k?'':k;$('covW').setAttribute('aria-pressed',cov==='w');$('covN').setAttribute('aria-pressed',cov==='n');$('covW').classList.toggle('on',cov==='w');$('covN').classList.toggle('on',cov==='n');words()});
+covBtn('covW','w');covBtn('covN','n');
+$('readAll').addEventListener('click',()=>VM.say([...$('words').querySelectorAll('.say')].map(b=>b.dataset.say).join(' ')));
+
+// ---------- shared update ----------
+function update(){
+ const a=+A.value,b=+B.value,D=dist(a,b),cmp=a<b?'<':a>b?'>':'=';
+ $('av').textContent=`${neg(a)} ft (${where(a)})`;$('bv').textContent=`${neg(b)} ft (${where(b)})`;
+ $('big').innerHTML=`<span class="m">${neg(a)}</span> ${cmp} <span class="w">${neg(b)}</span>`;
+ const far=Math.abs(a)===Math.abs(b)?'same distance':Math.abs(a)>Math.abs(b)?'<span class="m">A</span>':'<span class="w">B</span>';
+ $('rates').innerHTML=`<span><span class="m">${ab(a)}</span> = <b>${Math.abs(a)}</b></span><span><span class="w">${ab(b)}</span> = <b>${Math.abs(b)}</b></span><span>Apart: <b>${D.d} ft</b></span><span>Farther from 0: <b>${far}</b></span>`;
+ const acmp=Math.abs(a)<Math.abs(b)?'<':Math.abs(a)>Math.abs(b)?'>':'=';
+ $('mathl').innerHTML=`<li><small>Compare</small><b><span class="m">${neg(a)}</span> ${cmp} <span class="w">${neg(b)}</span></b></li>
+  <li><small>Absolute value</small><b><span class="m">${ab(a)} = ${Math.abs(a)}</span>, <span class="w">${ab(b)} = ${Math.abs(b)}</span></b><span class="small">${Math.abs(a)} ${acmp} ${Math.abs(b)}</span></li>
+  <li><small>Opposite of A</small><b>−(<span class="m">${neg(a)}</span>) = ${neg(-a)}</b></li>
+  <li><small>Distance A to B</small><b>${D.eq} ft</b></li>`;
+ nline();words();sea();frRefresh();
+}
+[A,B].forEach(x=>x.addEventListener('input',update));
+$('opp').addEventListener('click',()=>{B.value=-A.value;update()});
+$('swap').addEventListener('click',()=>{const t=A.value;A.value=B.value;B.value=t;update()});
+$('rand').addEventListener('click',()=>{let a,b;do{a=R(-50,50);b=R(-50,50)}while(a===b);A.value=a;B.value=b;update()});
+new ResizeObserver(nline).observe($('nl'));
+
+// ---------- ELL ----------
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['sea level','nivel del mar','The top of the ocean. We call it 0 feet.'],
+ ['above / below','arriba de / debajo de','Above is higher than 0. Below is lower than 0.'],
+ ['positive number','número positivo','A number greater than 0, like 12.'],
+ ['negative number','número negativo','A number less than 0. It has a minus sign, like −18.'],
+ ['opposite','opuesto','Same distance from 0, other side. The opposite of 12 is −12.'],
+ ['absolute value','valor absoluto','How far a number is from 0. |−18| = 18.'],
+ ['distance','distancia','How far apart two things are. Distance is never negative.'],
+ ['elevation','elevación','How high or low a place is, compared to sea level.']]);
+const WHYW={'mirror sea':'that opposites are the same distance from 0','number line':'that numbers to the right are greater','words table':'what each symbol means in English'};
+frRefresh=VM.frames($('frames'),(c={})=>{const a=+A.value,b=+B.value,D=dist(a,b);
+ return{an:KIND(a)[1]+' A',ad:Math.abs(a),aside:a>0?'above':a<0?'below':'at',a:neg(a),oa:neg(-a),aa:Math.abs(a),hi:neg(Math.max(a,b)),lo:neg(Math.min(a,b)),d:D.d,why:D.why,whyw:WHYW[c.way]||WHYW['mirror sea']}},
+ {an:'m',ad:'m',a:'m',aa:'m',oa:'m',aside:'m',d:'k',why:'k',whyw:'k',hi:'k',lo:'k'});
+update();
+
+// ---------- small number line picture for questions (prints) ----------
+function nlf(min,max,step,pts){
+ const W=320,L=16,X=v=>L+(v-min)/(max-min)*(W-2*L),n=(max-min)/step,every=n>12?2:1;
+ let s=`<svg viewBox="0 0 ${W} 64" class="fdnl" role="img" aria-label="Number line"><line x1="${L-6}" y1="36" x2="${W-L+6}" y2="36"/>`;
+ for(let i=0;i<=n;i++){const v=min+i*step;s+=`<line x1="${X(v)}" y1="30" x2="${X(v)}" y2="42"/>`;if(i%every===0||v===0)s+=`<text x="${X(v)}" y="58" text-anchor="middle" class="${v?'':'fq'}" style="font-size:12px;${v?'fill:var(--mute)':''}">${neg(v)}</text>`}
+ pts.forEach(([v,l,c])=>{s+=`<circle cx="${X(v)}" cy="36" r="6" class="${c}"/><text x="${X(v)}" y="20" text-anchor="middle" class="${c}">${l}</text>`});
+ return s+'</svg>'}
+
+// ---------- practice generator ----------
+const FR=[[1,4],[1,2],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10]];
+const PLACES=[['the Mount Lemmon summit',9157,'9,157'],['Flagstaff',6900,'about 6,900'],['Tucson',2400,'about 2,400'],['Phoenix',1100,'about 1,100']];
+function gen0(lv){
+ lv=lv||1;const t=R(0,3);
+ if(lv===1){
+  if(t===0){const d=R(5,45);return{q:`A sea turtle swims ${d} ft below sea level at Rocky Point. Its position is −${d} ft. How many feet is it from sea level?`,fig:nlf(-50,0,5,[[-d,'turtle','fm']]),a:d,w:[-d,0,2*d,50-d],unit:'ft',hint:'absolute value is the distance from 0. Distance is never negative.',steps:[`The turtle is at −${d}.`,`|−${d}| = ${d}, so it is ${d} ft from sea level.`]}}
+  if(t===1){const v=P([-1,1])*R(3,40);return{q:`What is the opposite of ${neg(v)}?`,a:-v,w:[v,0,Math.abs(v)+1,-(Math.abs(v)+1),2*v],unit:'',hint:'the opposite is the same distance from 0, on the other side.',steps:[`${neg(v)} is ${Math.abs(v)} steps ${v<0?'below':'above'} 0.`,`Go ${Math.abs(v)} steps on the other side: ${neg(-v)}.`]}}
+  if(t===2){const d=R(4,30),c=P([['A pelican flies {d} ft above the water.',1,'ft'],['A diver swims {d} ft below sea level.',-1,'ft'],['At night it is {d}°F below zero in Flagstaff.',-1,'°F'],['Maya owes her brother {d} dollars.',-1,'dollars'],['Sam saves {d} dollars.',1,'dollars']]);
+   return{q:c[0].replace('{d}',d)+' Write this as a positive or negative number.',a:c[1]*d,w:[-c[1]*d,0,c[1]*(d+10),c[1]*d*10],unit:c[2],hint:'above, saving and warmer are positive. Below, owing and colder are negative.',steps:[`The words say ${c[1]>0?'above or saving':'below, owing or below zero'}.`,`So the number is ${neg(c[1]*d)}.`]}}
+  let p=R(3,40),q=R(2,39);if(p===q)return gen0(1);if(q>p)[p,q]=[q,p];
+  return{q:`Which number is greater: −${p} or −${q}? Type the greater number.`,fig:nlf(-45,0,5,[]),a:-q,w:[-p,p,q],unit:'',hint:'the greater number is higher (or farther right) on the number line.',steps:[`−${q} is closer to 0 than −${p}.`,`On a number line, −${q} is to the right, so −${q} > −${p}.`]};
+ }
+ if(lv===2){
+  if(t===0){let p=R(5,40),d=R(5,40);if(p===d)d++;return{q:`A pelican flies ${p} ft above sea level. A diver swims ${d} ft below sea level. How many feet apart are they?`,a:p+d,w:[Math.abs(p-d),p,d,-(p+d)],unit:'ft',hint:'they are on different sides of sea level. Add the two distances to 0.',steps:[`Pelican to sea level: |${p}| = ${p} ft.`,`Diver to sea level: |−${d}| = ${d} ft.`,`${p} + ${d} = ${p+d} ft apart.`]}}
+  if(t===1){let s=R(3,20),d=R(10,45);if(d<=s)return gen0(2);return{q:`A snorkeler is at −${s} ft. A diver is at −${d} ft. How many feet apart are they?`,fig:nlf(-50,0,5,[[-d,'diver','fm'],[-s,'snorkeler','fw']]),a:d-s,w:[d+s,s-d,s,d],unit:'ft',hint:'both are below sea level. Subtract the smaller distance from the larger one.',steps:[`|−${d}| = ${d} and |−${s}| = ${s}.`,`Same side of 0, so ${d} − ${s} = ${d-s} ft.`]}}
+  if(t===2){const l=R(2,15),h=R(3,25);return{q:`One winter night in Flagstaff, the low is −${l}°F. The next afternoon the high is ${h}°F. How many degrees warmer is the afternoon?`,a:l+h,w:[Math.abs(h-l),-(l+h),h,l],unit:'°F',hint:'count from the low up to 0, then from 0 up to the high.',steps:[`From −${l} up to 0 is ${l} degrees.`,`From 0 up to ${h} is ${h} degrees.`,`${l} + ${h} = ${l+h} degrees warmer.`]}}
+  const s=new Set();while(s.size<4)s.add(P([-1,1])*R(1,45));const arr=[...s];if(!arr.some(x=>x<0))arr[0]=-Math.abs(arr[0]);const mn=Math.min(...arr),mnAbs=arr.reduce((x,y)=>Math.abs(y)<Math.abs(x)?y:x);
+  return{q:`These are the depths and heights of four things at Rocky Point: ${arr.map(neg).join(', ')} ft. Which number is the least?`,a:mn,w:[mnAbs,Math.max(...arr),-mn,arr.find(x=>x!==mn&&x<0)??mn+1],unit:'ft',hint:'the least number is the lowest one. A bigger negative is lower.',steps:[`Order from least to greatest: ${[...arr].sort((x,y)=>x-y).map(neg).join(' < ')}.`,`The least is ${neg(mn)}.`]};
+ }
+ if(t===0){const [pl,h,hs]=P(PLACES);return{q:`Badwater Basin in Death Valley is 282 ft below sea level (−282 ft). ${pl[0].toUpperCase()+pl.slice(1)} is ${hs} ft above sea level. How many feet higher is ${pl}?`,a:h+282,w:[h-282,h,282],unit:'ft',hint:'one place is below 0 and one is above 0. Add the two distances to 0.',steps:[`${pl}: ${h} ft above 0.`,`Death Valley: |−282| = 282 ft below 0.`,`${h} + 282 = ${h+282} ft.`]}}
+ if(t===1){const p=R(2,20)+P([0.5,0.25,0.75]),d=R(3,25)+P([0.5,0.25,0.75]);if(p===d)return gen0(3);return{q:`A pelican is ${num(p)} ft above sea level. A diver is ${num(d)} ft below sea level. How many feet apart are they?`,a:p+d,w:[Math.abs(p-d),-(p+d),p,d],unit:'ft',hint:'different sides of 0: add the two distances.',steps:[`|${num(p)}| = ${num(p)} and |−${num(d)}| = ${num(d)}.`,`${num(p)} + ${num(d)} = ${num(p+d)} ft.`]}}
+ if(t===2){let f=P(FR),g=P(FR);if(f[0]/f[1]===g[0]/g[1])return gen0(3);const x=f[0]/f[1],y=g[0]/g[1];
+  return{q:`Which is greater: −${f[0]}/${f[1]} or −${g[0]}/${g[1]}? Type it as a decimal.`,fig:nlf(-1,0,0.1,[]),a:-Math.min(x,y),w:[-Math.max(x,y),Math.max(x,y),Math.min(x,y)],unit:'',hint:'change both to decimals. The negative number closer to 0 is greater.',steps:[`−${f[0]}/${f[1]} = ${neg(-x)} and −${g[0]}/${g[1]} = ${neg(-y)}.`,`${neg(-Math.min(x,y))} is closer to 0, so it is greater.`]}}
+ const x=R(12,40)+P([0.25,0.5,0.75]),y=R(3,11)+P([0.25,0.5,0.75,0]);
+ return{q:`Leo's snack-bar account shows −$${x.toFixed(2)}. Ana's shows −$${y.toFixed(2)}. How many more dollars does Leo owe than Ana?`,a:x-y,w:[x+y,y-x,x],unit:'dollars',hint:'a balance of −$5 means you owe $5. Compare the amounts owed.',steps:[`Leo owes |−${x.toFixed(2)}| = $${x.toFixed(2)}.`,`Ana owes $${y.toFixed(2)}.`,`$${x.toFixed(2)} − $${y.toFixed(2)} = $${(x-y).toFixed(2)}.`]};
+}
+// wrong answers: the first 3 tidy, distinct common mistakes (≤ 2 decimals), never equal to the answer
+function gen(lv){for(let t=0;t<40;t++){const it=gen0(lv),r2=v=>Math.round(v*100)/100,a=r2(it.a),seen=new Set([a]),wrong=[];
+  for(const v of it.w){const x=r2(v);if(Number.isFinite(x)&&!seen.has(x)){seen.add(x);wrong.push(x)}if(wrong.length===3)break}
+  delete it.w;if(wrong.length===3&&Number.isFinite(a))return Object.assign(it,{a,wrong})}}
+VM.practice($('prac'),gen);
+// ± key: phone number pads have no minus sign
+{const f=$('prac').querySelector('.pform'),inp=f.querySelector('input'),pm=document.createElement('button');
+ pm.type='button';pm.className='btn';pm.textContent='±';pm.setAttribute('aria-label','Change the sign of my answer');
+ pm.addEventListener('click',()=>{const v=inp.value.replace(/^[−–]/,'-').trim();inp.value=v.startsWith('-')?v.slice(1):'-'+v;inp.focus()});
+ f.insertBefore(pm,f.querySelector('button[type=submit]'));
+ f.addEventListener('submit',()=>{inp.value=inp.value.replace(/^[−–]/,'-')},true);}
+const rebuild=VM.worksheet($('ws'),{title:'Above and Below Sea Level',std:'Grade 6 · AZ 6.NS.C.5–7',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+// ---------- exit ticket: 10 types, 3 at random, new numbers each time ----------
+const uniq=o=>new Set(o).size===o.length;
+const TYPES=[
+ // 1 situation -> signed number
+ ()=>{const d=R(4,40),[t,s]=P([[`A diver swims ${d} ft below sea level.`,-1],[`A pelican flies ${d} ft above sea level.`,1],[`It is ${d}°F below zero in Flagstaff.`,-1],[`Maya owes $${d}.`,-1],[`A hiker climbs ${d} ft up a trail on Mount Lemmon.`,1]]);
+  return{q:`${t} Which number shows this?`,opts:[neg(s*d),neg(-s*d),'0'],ans:0,hint:'above, up and saving are positive. Below, owing and colder are negative.'}},
+ // 2 compare two negatives
+ ()=>{let p=R(3,45),q=R(2,44);if(p<=q)return null;
+  return{q:'Which is true?',fig:nlf(-50,0,5,[]),opts:[`−${p} < −${q}`,`−${p} > −${q}`,`−${p} = −${q}`],ans:0,hint:'which one is lower, or farther left on the number line?'}},
+ // 3 greatest absolute value
+ ()=>{const big=R(20,45),m=R(5,big-3),n=R(2,m-1);if(n===m)return null;  return{q:'Which number is farthest from sea level (has the greatest absolute value)?',opts:[neg(-big),neg(m),neg(-n)],ans:0,hint:'absolute value is the distance from 0. Look at the size, not the sign.'}},
+ // 4 opposite
+ ()=>{const v=P([-1,1])*R(3,40);return{q:`What is the opposite of ${neg(v)}?`,opts:[neg(-v),neg(v),'0',`1/${Math.abs(v)}`],ans:0,hint:'same distance from 0, on the other side.'}},
+ // 5 order least to greatest
+ ()=>{const s=new Set();while(s.size<4)s.add(P([-1,1])*R(1,40));const a=[...s];if(a.every(x=>x>0)||a.every(x=>x<0))return null;
+  const asc=[...a].sort((x,y)=>x-y),byAbs=[...a].sort((x,y)=>Math.abs(x)-Math.abs(y)),desc=[...asc].reverse();
+  const neg1=[...a.filter(x=>x<0).sort((x,y)=>y-x),...a.filter(x=>x>0).sort((x,y)=>x-y)];
+  return{q:`Order from least to greatest: ${a.map(neg).join(', ')}`,opts:[asc,byAbs,desc,neg1].map(r=>r.map(neg).join(', ')),ans:0,hint:'the most negative number is the least. Positive numbers come last.'}},
+ // 6 distance across sea level
+ ()=>{const p=R(5,35),d=R(5,35);if(p===d)return null;
+  return{q:`A pelican is at ${p} ft. A diver is at −${d} ft. How far apart are they?`,opts:[`${p+d} ft`,`${Math.abs(p-d)} ft`,`${p} ft`,`${d} ft`],ans:0,hint:'different sides of sea level: add the two distances to 0.'}},
+ // 7 read a point
+ ()=>{const st=P([1,2,5]),k=P([-1,1])*R(2,4),v=k*st;
+  return{q:'What number is at point P?',fig:nlf(-5*st,5*st,st,[[v,'P','fm']]),opts:[neg(v),neg(-v),neg(v+st),neg(v-st)],ans:0,hint:`count the steps from 0. Each step is ${st}.`}},
+ // 8 farther from sea level
+ ()=>{const p=R(5,40),t=R(5,40);if(p===t)return null;const far=p>t?'The pelican':'The sea turtle',near=p>t?'The sea turtle':'The pelican';
+  return{q:`A pelican is at ${p} ft. A sea turtle is at −${t} ft. Who is farther from sea level?`,opts:[far,near,'They are the same distance'],ans:0,hint:'compare the absolute values: |'+p+'| and |−'+t+'|.'}},
+ // 9 less than but farther
+ ()=>{const p=R(10,45),q=R(2,p-2);
+  return{q:`Which statement is true about −${p} and −${q}?`,opts:[`−${p} < −${q}, but |−${p}| > |−${q}|`,`−${p} > −${q}, and |−${p}| > |−${q}|`,`−${p} < −${q}, and |−${p}| < |−${q}|`],ans:0,hint:'the lower number can be farther from 0.'}},
+ // 10 Flagstaff temperature change
+ ()=>{const l=R(2,15),h=R(3,25);if(l===h)return null;
+  return{q:`In Flagstaff the low is −${l}°F and the high is ${h}°F. How many degrees warmer is the high?`,opts:[`${l+h}°F`,`${Math.abs(h-l)}°F`,`${h}°F`,`−${l+h}°F`],ans:0,hint:'count up from the low to 0, then from 0 to the high.'}}];
+function ticket(){const order=TYPES.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let t=0;t<30&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket);
+VM.register({id:'6.NS.C.7-sea-level',grade:6,std:['6.NS.C.5','6.NS.C.6','6.NS.C.7'],title:'Above and Below Sea Level',gen,ticket});
 }
 </script>
 </body>
