@@ -68,17 +68,17 @@
 
 <section class="band ell" aria-labelledby="ellh"><div class="wrap">
   <h2 id="ellh">Language support (ELL)</h2>
-  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish.</p>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. On a sentence frame, it reads a complete example using the numbers in the tool right now.</p>
   <div class="vocab" id="vocab"></div>
   <div class="frames" id="frames">
     <div class="card"><h3>Say it (speaking frames)</h3><ul>
-      <li>For every <span class="blank"></span> cups of watermelon, there are <span class="blank"></span> cups of water.</li>
-      <li>The ratio of watermelon to water is <span class="blank"></span> to <span class="blank"></span>.</li>
-      <li>There is <span class="blank"></span> cup of watermelon for each 1 cup of water.</li>
+      <li data-ex="For every {a} cups of watermelon, there are {b} cups of water.">For every <span class="blank"></span> cups of watermelon, there are <span class="blank"></span> cups of water.</li>
+      <li data-ex="The ratio of watermelon to water is {a} to {b}.">The ratio of watermelon to water is <span class="blank"></span> to <span class="blank"></span>.</li>
+      <li data-ex="There are {u} cups of watermelon for each 1 cup of water.">There is <span class="blank"></span> cup of watermelon for each 1 cup of water.</li>
     </ul></div>
     <div class="card"><h3>Write it (reasoning frames)</h3><ul>
-      <li><span class="blank"></span> : <span class="blank"></span> is equivalent to <span class="blank"></span> : <span class="blank"></span> because I multiplied both by <span class="blank"></span>.</li>
-      <li>I used the <span class="blank"></span> because it shows <span class="blank"></span>.</li>
+      <li data-ex="{a} to {b} is equivalent to {an} to {bn} because I multiplied both numbers by {n}."><span class="blank"></span> : <span class="blank"></span> is equivalent to <span class="blank"></span> : <span class="blank"></span> because I multiplied both by <span class="blank"></span>.</li>
+      <li data-ex="I used the ratio table because it shows every batch in one place.">I used the <span class="blank"></span> because it shows <span class="blank"></span>.</li>
     </ul></div>
   </div>
 </div></section>
@@ -163,7 +163,7 @@ VM.vocab($('vocab'),[
  ['equivalent ratios','razones equivalentes','Ratios that mean the same thing. 3 : 2 and 9 : 6.'],
  ['tape diagram','diagrama de cinta','Boxes in a row. Each box is the same size.'],
  ['double number line','recta numérica doble','Two number lines that line up, one for each amount.']]);
-VM.frames($('frames'));
+VM.frames($('frames'),()=>{const a=+A.value,b=+B.value,n=+N.value;return{a,b,n,an:a*n,bn:b*n,u:num(a/b)}});
 
 // practice generator (Tucson contexts, US units)
 const R=VM.rnd,P=VM.pick;

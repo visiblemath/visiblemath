@@ -57,12 +57,22 @@ window.VM = (() => {
   function vocab(el, words) {
     el.innerHTML = words.map(w => `<div class="v"><div class="vh"><h3>${esc(w[0])}</h3>${spk(w[0] + '. ' + w[2], 'en-US', 'Listen in English: ' + w[0])}</div><div class="es">Español: ${esc(w[1])} ${spk(w[1], 'es-US', 'Escuchar en español: ' + w[1])}</div><p>${esc(w[2])}</p></div>`).join('');
   }
-  // adds a listen button to each sentence frame inside el (blanks read as "blank")
-  function frames(el) {
+  // adds a listen button to each sentence frame inside el.
+  // A frame with data-ex="For every {a} cups..." is read as a complete model sentence,
+  // with {tokens} filled from vals() at the moment of the click (matches the tool's current state).
+  // A frame without data-ex reads its words with a short pause at each blank.
+  function frames(el, vals) {
     el.querySelectorAll('li').forEach(li => {
-      const t = li.textContent.replace(/\s+/g, ' ').trim();
-      const text = Array.from(li.childNodes).map(n => n.nodeType === 1 && n.classList.contains('blank') ? ' blank ' : n.textContent).join('').replace(/\s+/g, ' ').trim();
-      li.insertAdjacentHTML('beforeend', ' ' + spk(text || t, 'en-US', 'Listen to this sentence'));
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'spk'; b.innerHTML = SPK;
+      b.setAttribute('aria-label', li.dataset.ex ? 'Listen to an example sentence' : 'Listen to this sentence');
+      b.addEventListener('click', () => {
+        let t;
+        if (li.dataset.ex) { const v = vals ? vals() : {}; t = li.dataset.ex.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); }
+        else t = Array.from(li.childNodes).filter(n => n !== b).map(n => n.nodeType === 1 && n.classList.contains('blank') ? ', ... ' : n.textContent).join('').replace(/\s+/g, ' ').trim();
+        say(t, 'en-US');
+      });
+      li.append(' ', b);
     });
   }
 
