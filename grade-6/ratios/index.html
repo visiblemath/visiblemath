@@ -7,13 +7,13 @@
 <meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/base.css?v=20261206p">
+<link rel="stylesheet" href="../../assets/base.css?v=20261206q">
 </head>
 <body>
 
 <header class="band top"><div class="wrap">
-  <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.RP.A.3</span><span class="tag">AZ 6.RP.A.2</span><span class="tag">1 problem · 3 ways</span></div>
-  <h1>Agua fresca ratios: one recipe, three ways to see it</h1>
+  <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.RP.A.3</span><span class="tag">AZ 6.RP.A.2</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Agua fresca ratios: same ratio, same taste</h1>
   <p>A taco stand in Tucson mixes watermelon juice with water to make agua fresca. Change the recipe and the number of batches. All three ways change together.</p>
 </div></header>
 
@@ -24,12 +24,21 @@
 .big .m{color:var(--melon)}.big .w{color:var(--water)}.big .eqs{color:var(--mute);font-weight:400}
 .rates{display:flex;flex-wrap:wrap;gap:8px}.rates span{background:var(--soft);border-radius:10px;padding:6px 12px;font-size:15px}
 .rates b{font-variant-numeric:tabular-nums}
-.tape{display:grid;gap:8px 10px;grid-template-columns:auto minmax(0,1fr);align-items:center}
-.tape .lab{font-weight:600;font-size:14px}
-.cells{display:grid;gap:3px}
-.cells i{display:grid;place-items:center;height:44px;border-radius:6px;font-style:normal;font-weight:800;color:#fff;font-size:15px}
-.cells.m i{background:var(--melon)}.cells.w i{background:var(--water)}
-.tapenote{font-size:15px;color:var(--mute);margin:0}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.scale{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:clamp(20px,3vw,26px);font-weight:800;font-variant-numeric:tabular-nums}
+.scale .m{color:var(--melon)}.scale .w{color:var(--water)}.scale .x{font-size:15px;font-weight:700;color:var(--mark);background:var(--soft);border-radius:99px;padding:2px 10px}
+.wow3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:end}
+.jugbox{text-align:center}.jugbox svg{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}
+.jugbox b{display:block;font-size:15px;margin-top:4px}.jugbox span{font-size:14px;color:var(--mute)}
+.liq{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s ease,fill .25s ease}
+.taste{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:10px 14px}
+.taste b{font-size:18px}.taste .ok{color:var(--line)}.taste .bad{color:var(--mark)}
+.meter{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#cfe8f3,#e8475a)}
+.meter i{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--ink)}.meter i.t{background:var(--line);opacity:.8}
+.jugbtns{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){.liq{transition:none}}
+@media(max-width:560px){.wow3{grid-template-columns:1fr 1fr}}
 .dnl{position:relative;min-height:190px}.dnl>svg{position:absolute;inset:0;width:100%;height:100%}
 .rt td:first-child,.rt th:first-child{text-align:left}
 .rt td.m{color:var(--melon)}.rt td.w{color:var(--water)}
@@ -51,17 +60,29 @@
 
   <div class="ways">
     <div class="stack2">
-      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Tape diagram</h2>
-        <div class="tape" id="tape"></div>
-        <p class="tapenote" id="tapenote"></p>
+      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Ratio table <span class="wayk">Traditional</span></h2>
+        <div class="scale" id="scale"></div>
+        <table class="rt"><thead><tr><th>Batches</th><th>Watermelon (c)</th><th>Water (c)</th><th>Total (c)</th></tr></thead><tbody id="tb"></tbody></table>
+        <p class="small" style="margin:4px 0 0">Tap a row to jump to that many batches.</p>
       </section>
-      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Double number line</h2>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Double number line <span class="wayk">Creative</span></h2>
         <div class="dnl" id="dnl"><svg id="dsvg" role="img" aria-label="Double number line of watermelon cups and water cups"></svg></div>
       </section>
     </div>
-    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Ratio table</h2>
-      <table class="rt"><thead><tr><th>Batches</th><th>Watermelon (c)</th><th>Water (c)</th><th>Total (c)</th></tr></thead><tbody id="tb"></tbody></table>
-      <p class="small" style="margin:4px 0 0">Tap a row to jump to that many batches.</p>
+    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Taste test <span class="wayk wow">WOW!</span></h2>
+      <p class="small" style="margin:0">Same ratio, same taste. Fill the big jug, then compare its color and taste with one batch of the recipe.</p>
+      <div class="wow3">
+        <div class="jugbox"><svg id="cup" viewBox="0 0 120 150" role="img" aria-label="One batch of the recipe"></svg><b>1 batch (recipe)</b><span id="cupnote"></span></div>
+        <div class="jugbox"><svg id="jug" viewBox="0 0 160 200" role="img" aria-label="Big jug"></svg><b>Big jug</b><span id="jugnote"></span></div>
+        <div class="taste" aria-live="polite"><b id="taste"></b><div style="flex:1;min-width:180px"><div class="meter" title="watery to strong"><i class="t" id="mt"></i><i id="mj"></i></div><div class="small" style="position:relative;display:flex;justify-content:space-between;margin-top:6px"><span>watery</span><span style="position:absolute;left:55%;transform:translateX(-50%)">recipe</span><span>strong</span></div></div></div>
+        <div class="btns jugbtns">
+          <button class="btn" type="button" id="jm">+1 cup melon</button>
+          <button class="btn" type="button" id="jw">+1 cup water</button>
+          <button class="btn" type="button" id="jn">Pour the batches</button>
+          <button class="btn" type="button" id="jadd">Mistake: +2 of each</button>
+          <button class="btn" type="button" id="jr">Empty</button>
+        </div>
+      </div>
     </section>
   </div>
 </div></main>
@@ -79,7 +100,7 @@
     </ul></div>
     <div class="card"><h3>Write it (reasoning frames)</h3><ul>
       <li data-ex="{a} to {b} is equivalent to {an} to {bn} because I multiplied both numbers by {n}."><span class="nw"><span class="blank" data-k="a"></span> to <span class="blank" data-k="b"></span></span> is equivalent to <span class="nw"><span class="blank" data-k="an"></span> to <span class="blank" data-k="bn"></span></span> because I multiplied both by <span class="blank" data-k="n"></span>.</li>
-      <li data-ex="I used the ratio table because it shows every batch in one place.">I used the <span class="blank" data-sel="way" data-opts="ratio table|tape diagram|double number line"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li data-ex="I used the ratio table because it shows every batch in one place.">I used the <span class="blank" data-sel="way" data-opts="ratio table|double number line|taste test"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
     </ul></div>
   </div>
 </div></section>
@@ -109,16 +130,16 @@
     <ol class="notes">
       <li><b>Standards:</b> AZ 6.RP.A.3 — use ratio and rate reasoning with tables, tape diagrams and double number lines. Supports 6.RP.A.2 (unit rate).</li>
       <li><b>Launch (5 min):</b> "The stand uses 3 cups of watermelon for every 2 cups of water. They need a big jug: 9 cups of watermelon. How much water?" Students guess, then set 3 batches.</li>
-      <li><b>Explore (10 min):</b> Each partner pair owns one way (tape, number line, table). They explain to another pair how their way shows the same answer.</li>
-      <li><b>Discuss:</b> "Where do you see the 3 : 2 in each way? Where do you see the unit rate?" Push for the vertical line on the double number line and one row of the table.</li>
-      <li><b>Misconception:</b> adding the same amount (3 : 2 → 5 : 4) instead of multiplying. Ask students to check it with the tape diagram.</li>
+      <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: multiply both amounts by the same number. Way 2 (creative) lines the amounts up. Way 3 (WOW) lets students <i>see</i> why: pour the batches, then press "Mistake: +2 of each" and watch the color and taste change.</li>
+      <li><b>Discuss:</b> "Where do you see 3 : 2 in each way?" In the table it is row 1, on the number line it is the first tick, in the jug it is the color. "Why does 5 : 4 taste different?"</li>
+      <li><b>Misconception:</b> adding the same amount (3 : 2 → 5 : 4) instead of multiplying. The taste test makes this visible: the jug turns too watery or too strong.</li>
       <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 new questions with pictures. Wrong choices are the common mistakes (adding instead of multiplying, flipping the ratio).</li>
       <li><b>Present mode</b> hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
     </ol>
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261206p"></script>
+<script src="../../assets/vm.js?v=20261206q"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -126,11 +147,51 @@ VM.chrome('../../',true);
 const A=$('a'),B=$('b'),N=$('n'),num=VM.num;let frRefresh=()=>{};
 const cups=v=>`${num(v)} ${v===1?'cup':'cups'}`;
 
-function tape(a,b,n){
- const m=Math.max(a,b),row=(k,cls)=>`<div class="cells ${cls}" style="grid-template-columns:repeat(${m},minmax(0,1fr))">${Array.from({length:k},()=>`<i>${n}</i>`).join('')}</div>`;
- $('tape').innerHTML=`<span class="lab">Watermelon</span>${row(a,'m')}<span class="lab">Water</span>${row(b,'w')}`;
- $('tapenote').textContent=`Each box is ${cups(n)}. Watermelon: ${a} × ${n} = ${a*n} cups. Water: ${b} × ${n} = ${b*n} cups.`;
+// WOW: pitcher taste test. Liquid color = share of melon; same ratio -> same color and taste.
+const WATER=[207,232,243],MELON=[232,71,90];
+const mix=f=>`rgb(${WATER.map((w,i)=>Math.round(w+(MELON[i]-w)*f)).join(',')})`;
+// exaggerate small differences from the recipe so students can SEE a wrong mix (the meter shows the same scale)
+const look=(f,f0)=>Math.max(0,Math.min(1,0.55+(f-f0)*6));
+let jm=0,jw=0,pouring=0;
+const JMAX=48;
+function vessel(svg,kind,m,w,cap,f0){
+ const tot=m+w,f=tot?look(m/tot,f0):0,lvl=Math.min(1,tot/cap);
+ const shape=kind==='jug'?'M30 20 H130 L138 190 Q138 196 132 196 H28 Q22 196 22 190 Z':'M20 20 H100 L94 140 Q93 146 87 146 H33 Q27 146 26 140 Z';
+ const box=kind==='jug'?{x:22,y:20,w:116,h:176}:{x:20,y:20,w:80,h:126};
+ const id=svg.id+'c';
+ svg.innerHTML=`<defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs>
+  <g clip-path="url(#${id})"><rect class="liq" x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" fill="${mix(f)}" style="transform:scaleY(${lvl})"/></g>
+  <path d="${shape}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+  ${kind==='jug'?'<path d="M130 50 q26 0 26 30 q0 30 -22 34" fill="none" stroke="var(--ink)" stroke-width="4"/>':''}`;
 }
+function jugUpdate(){
+ const a=+A.value,b=+B.value,n=+N.value,f0=a/(a+b),tot=jm+jw,f=tot?jm/tot:0;
+ vessel($('cup'),'cup',a,b,Math.max(a+b,6),f0);
+ vessel($('jug'),'jug',jm,jw,JMAX,f0);
+ $('cupnote').textContent=`${a} melon : ${b} water`;
+ $('jugnote').textContent=tot?`${jm} melon : ${jw} water`:'empty';
+ const t=$('taste'),same=tot&&jm*b===jw*a;
+ if(!tot){t.textContent='Fill the jug to taste it.';t.className=''}
+ else if(same){const k=jm/a;t.textContent=Number.isInteger(k)&&jw===b*k?(k===1?`Same taste! This is exactly one batch: ${a} : ${b}.`:`Same taste! ${jm} : ${jw} is equivalent to ${a} : ${b} (both × ${k}).`):`Same taste! ${jm} : ${jw} is equivalent to ${a} : ${b}`;t.className='ok'}
+ else{t.textContent=f>f0?'Too strong: too much melon for this water.':'Too watery: too much water for this melon.';t.className='bad'}
+ $('mt').style.left=`calc(${(look(f0,f0)*100).toFixed(1)}% - 2px)`;$('mj').style.left=`calc(${(look(f,f0)*100).toFixed(1)}% - 2px)`;$('mj').style.display=tot?'':'none';
+ $('jn').textContent=`Pour ${n} ${n===1?'batch':'batches'}`;
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pour(steps){ // steps: array of 'm' or 'w', poured one cup at a time
+ clearInterval(pouring);
+ const go=()=>{const s=steps.shift();if(!s){clearInterval(pouring);return}
+  if(jm+jw>=JMAX){clearInterval(pouring);$('taste').textContent='The jug is full! Empty it to start again.';$('taste').className='bad';return}
+  s==='m'?jm++:jw++;jugUpdate()};
+ if(reduce){while(steps.length)go();return}
+ pouring=setInterval(go,110);go();
+}
+$('jm').addEventListener('click',()=>pour(['m']));
+$('jw').addEventListener('click',()=>pour(['w']));
+$('jadd').addEventListener('click',()=>pour(['m','m','w','w']));
+$('jr').addEventListener('click',()=>{clearInterval(pouring);jm=0;jw=0;jugUpdate()});
+$('jn').addEventListener('click',()=>{const a=+A.value,b=+B.value,n=+N.value,st=[];jm=0;jw=0;
+ for(let i=0;i<n;i++){for(let j=0;j<a;j++)st.push('m');for(let j=0;j<b;j++)st.push('w')}pour(st)});
 function dnl(){
  const a=+A.value,b=+B.value,n=+N.value,svg=$('dsvg'),W=$('dnl').clientWidth,H=$('dnl').clientHeight;
  const L=W<520?78:104,R=24,y1=H*0.28,y2=H*0.64,X=k=>L+k/6*(W-L-R);
@@ -151,7 +212,8 @@ function update(){
  $('av').textContent=cups(a);$('bv').textContent=cups(b);$('nv').textContent=n;
  $('big').innerHTML=`<span class="m">${a}</span> : <span class="w">${b}</span> <span class="eqs">=</span> <span class="m">${a*n}</span> : <span class="w">${b*n}</span>`;
  $('rates').innerHTML=`<span><b>${num(a/b)}</b> c melon per 1 c water</span><span><b>${num(b/a)}</b> c water per 1 c melon</span>`;
- tape(a,b,n);dnl();frRefresh();
+ $('scale').innerHTML=`<span><span class="m">${a}</span> : <span class="w">${b}</span></span><span class="x">× ${n}</span><span><span class="m">${a*n}</span> : <span class="w">${b*n}</span></span>`;
+ dnl();jugUpdate();frRefresh();
  $('tb').innerHTML=[1,2,3,4,5,6].map(k=>`<tr class="${k===n?'hi':''}" data-k="${k}"><td>${k}</td><td class="m">${k*a}</td><td class="w">${k*b}</td><td>${k*(a+b)}</td></tr>`).join('');
 }
 [A,B,N].forEach(x=>x.addEventListener('input',update));
@@ -166,7 +228,7 @@ VM.vocab($('vocab'),[
  ['equivalent ratios','razones equivalentes','Ratios that mean the same thing. 3 : 2 and 9 : 6.'],
  ['tape diagram','diagrama de cinta','Boxes in a row. Each box is the same size.'],
  ['double number line','recta numérica doble','Two number lines that line up, one for each amount.']]);
-const WHY={'ratio table':'every batch in one place','tape diagram':'how many cups are in each box','double number line':'the two amounts lining up for each batch'};
+const WHY={'ratio table':'every batch in one place','double number line':'the two amounts lining up for each batch','taste test':'that the same ratio always makes the same taste'};
 frRefresh=VM.frames($('frames'),(c={})=>{const a=+A.value,b=+B.value,n=+N.value;return{a,b,n,an:a*n,bn:b*n,u:num(a/b),why:WHY[c.way]||WHY['ratio table']}},{a:'m',an:'m',u:'m',b:'w',bn:'w',n:'k',why:'k'});
 
 // practice generator (Tucson contexts, US units)
