@@ -91,6 +91,27 @@ window.VM = (() => {
     el.querySelector('#vm-try').addEventListener('click', () => say('Hi! For every 3 cups of watermelon, there are 2 cups of water.', 'en-US'));
   }
 
+  // turn math notation into words a voice can read: 4² -> "4 squared", √25 -> "the square root of 25"
+  function speakable(t) {
+    return String(t)
+      .replace(/\|\s*([−-]?\s*[\d.]+)\s*\|/g, ' the absolute value of $1 ')
+      .replace(/√\s*\(([^)]+)\)/g, ' the square root of $1 ')
+      .replace(/√\s*([\d.]+)/g, ' the square root of $1 ')
+      .replace(/([\w)])²/g, '$1 squared').replace(/([\w)])³/g, '$1 cubed')
+      .replace(/([\w)$])\s[−-]\s/g, '$1 minus ')
+      .replace(/(^|[\s(=,:])[−-](?=\s*\$?\d)/g, '$1negative ')
+      .replace(/\s\+\s/g, ' plus ')
+      .replace(/°/g, ' degrees')
+      .replace(/×/g, ' times ').replace(/÷/g, ' divided by ')
+      .replace(/≈/g, ' is about ').replace(/≠/g, ' is not equal to ')
+      .replace(/≤/g, ' is less than or equal to ').replace(/≥/g, ' is greater than or equal to ')
+      .replace(/\s<\s/g, ' is less than ').replace(/\s>\s/g, ' is greater than ')
+      .replace(/(\d)\s*:\s*(\d)/g, '$1 to $2')
+      .replace(/\s=\s/g, ' equals ')
+      .replace(/\b([kmab])x\b/g, '$1 x').replace(/(\d)x\b/g, '$1 x')
+      .replace(/\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)/g, ' $1 comma $2 ')
+      .replace(/\s+/g, ' ').trim();
+  }
   function say(text, lang) {
     let s;
     try { s = window.speechSynthesis; } catch (e) {}
@@ -99,7 +120,7 @@ window.VM = (() => {
       // iOS Safari drops an utterance spoken right after cancel(), so only cancel when something is playing
       if (s.speaking || s.pending) s.cancel();
       if (s.paused) s.resume();
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance((lang || 'en-US').startsWith('en') ? speakable(text) : text);
       u.lang = lang || 'en-US'; u.rate = rate(); u.volume = 1;
       const v = pickVoice(u.lang);
       if (v) { try { u.voice = v; } catch (e) {} }
@@ -238,6 +259,40 @@ window.VM = (() => {
     table(head, rows) {
       return `<table class="ftab"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td class="${c === '?' ? 'fq' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     },
+    // graph({k:2.5, b:0, xmax:6, ymax:20, pts:[[1,2.5]], ylab:'$'}) -> small line graph
+    graph(o) {
+      const W = 320, H = 200, L = 34, B = 26, T = 10, R = 12, xm = o.xmax || 6, ym = o.ymax || 20, b0 = o.b || 0;
+      const X = x => L + x / xm * (W - L - R), Y = y => H - B - y / ym * (H - B - T);
+      let s = `<svg viewBox="0 0 ${W} ${H}" class="fgraph" role="img" aria-label="Line graph">`;
+      for (let x = 0; x <= xm; x++) s += `<line class="g" x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${H - B}"/><text x="${X(x)}" y="${H - 8}" text-anchor="middle">${x}</text>`;
+      const step = o.ystep || Math.max(1, Math.round(ym / 5));
+      for (let y = 0; y <= ym; y += step) s += `<line class="g" x1="${L}" y1="${Y(y)}" x2="${W - R}" y2="${Y(y)}"/><text x="${L - 5}" y="${Y(y) + 4}" text-anchor="end">${(o.ylab || '') + y}</text>`;
+      s += `<line class="ax" x1="${L}" y1="${Y(0)}" x2="${W - R}" y2="${Y(0)}"/><line class="ax" x1="${L}" y1="${Y(0)}" x2="${L}" y2="${T}"/>`;
+      const xe = Math.min(xm, (ym - b0) / o.k);
+      s += `<line class="ln" x1="${X(0)}" y1="${Y(b0)}" x2="${X(xe)}" y2="${Y(b0 + o.k * xe)}"/>`;
+      (o.pts || []).forEach(p => { s += `<circle class="pt" cx="${X(p[0])}" cy="${Y(p[1])}" r="6"/>` + (p[2] ? `<text class="pl" x="${X(p[0]) + 9}" y="${Y(p[1]) - 8}">${esc(p[2])}</text>` : ''); });
+      return s + '</svg>';
+    },
+    // tri('3 ft', '4 ft', '?') -> right triangle; legs a (bottom) and b (side); w,h set the shape
+    tri(a, b, c, w, h) {
+      w = w || 4; h = h || 3;
+      const sc = Math.min(200 / w, 120 / h), x0 = 50, y0 = 150, x1 = x0 + w * sc, y1 = y0 - h * sc;
+      return `<svg viewBox="0 0 ${Math.max(300, x1 + 60)} 180" class="ftri" role="img" aria-label="Right triangle">
+        <polygon points="${x0},${y0} ${x1},${y0} ${x0},${y1}"/><polyline class="ra" points="${x0 + 12},${y0} ${x0 + 12},${y0 - 12} ${x0},${y0 - 12}"/>
+        <text x="${(x0 + x1) / 2}" y="${y0 + 22}" text-anchor="middle" class="la">${esc(a)}</text>
+        <text x="${x0 - 8}" y="${(y0 + y1) / 2 + 5}" text-anchor="end" class="lb">${esc(b)}</text>
+        <text x="${(x0 + x1) / 2 + 14}" y="${(y0 + y1) / 2 - 6}" class="lc">${esc(c)}</text></svg>`;
+    },
+    // grid([1,2],[5,5], 8) -> coordinate plane with two points and the right triangle between them
+    grid(p, q, n) {
+      n = n || 8; const S = 26, O = 26, size = O + n * S + 10, X = x => O + x * S, Y = y => size - O - y * S + 10;
+      let s = `<svg viewBox="0 0 ${size} ${size + 10}" class="fgrid" role="img" aria-label="Coordinate plane">`;
+      for (let i = 0; i <= n; i++) s += `<line class="g" x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${Y(n)}"/><line class="g" x1="${X(0)}" y1="${Y(i)}" x2="${X(n)}" y2="${Y(i)}"/><text x="${X(i)}" y="${Y(0) + 16}" text-anchor="middle">${i}</text>` + (i ? `<text x="${X(0) - 6}" y="${Y(i) + 4}" text-anchor="end">${i}</text>` : '');
+      s += `<line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(n)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(n)}"/>`;
+      s += `<polyline class="legs" points="${X(p[0])},${Y(p[1])} ${X(q[0])},${Y(p[1])} ${X(q[0])},${Y(q[1])}"/><line class="hyp" x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}"/>`;
+      [[p, 'A', 6, 22], [q, 'B', 8, -10]].forEach(([pt, l, dx, dy]) => s += `<circle class="pt" cx="${X(pt[0])}" cy="${Y(pt[1])}" r="6"/><text class="pl" x="${X(pt[0]) + dx}" y="${Y(pt[1]) + dy}">${l}(${pt[0]}, ${pt[1]})</text>`);
+      return s + '</svg>';
+    },
     // icons(5, 'taco') -> a row of simple drawn items, with an optional price tag
     icons(n, kind, tag) {
       const one = kind === 'taco'
@@ -262,6 +317,7 @@ window.VM = (() => {
       cur = gen(); tries = 0;
       $('.pq').textContent = cur.q; $('.punit').textContent = cur.unit || '';
       $('.pfig').innerHTML = cur.fig || ''; $('.pfig').hidden = !cur.fig;
+      el.vmAnswer = cur.a;
       $('#pin').value = ''; $('.pfb').textContent = ''; $('.pfb').className = 'pfb';
       $('.psteps').hidden = true; $('.psteps').innerHTML = cur.steps.map(s => `<li>${esc(s)}</li>`).join('');
     }
@@ -293,5 +349,5 @@ window.VM = (() => {
   }
 
   const money = n => '$' + n.toFixed(2);
-  return { esc, chrome, setMode, say, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money };
+  return { esc, chrome, setMode, say, speakable, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money };
 })();
