@@ -116,9 +116,14 @@ window.VM = (() => {
       b.type = 'button'; b.className = 'spk'; b.innerHTML = SPK;
       b.setAttribute('aria-label', li.dataset.ex ? 'Listen to an example sentence' : 'Listen to this sentence');
       b.addEventListener('click', () => {
-        let t;
-        if (li.dataset.ex) { const v = vals ? vals() : {}; t = li.dataset.ex.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m); }
-        else { const c = ft.cloneNode(true); c.querySelectorAll('.blank').forEach(x => x.replaceWith(', ... ')); t = c.textContent.replace(/\s+/g, ' ').trim(); }
+        refresh(); // read exactly what is on screen right now
+        const hidden = el.classList.contains('hidenums');
+        const c = ft.cloneNode(true);
+        c.querySelectorAll('.blank').forEach(x => {
+          const v = x.dataset.k ? (hidden ? ', ... ' : x.textContent) : (x.dataset.eg || ', ... ');
+          x.replaceWith(v);
+        });
+        let t = (ft.querySelector('.blank[data-eg]') ? 'For example: ' : '') + c.textContent.replace(/\s+/g, ' ').replace(/(\d)\s*:\s*(\d)/g, '$1 to $2').trim();
         say(t, 'en-US');
       });
       li.prepend(b);
