@@ -109,6 +109,49 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
   if (out.length) fail++;
 }
 
+// ---------- 2c. homepage search: same matcher as /game (VM.search) — whole words, domains, code pieces ----------
+{
+  const out = [], page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  page.on('pageerror', e => out.push(e.message));
+  await page.goto(base + 'index.html');
+  const shown = async q => { await page.fill('#q', q); return page.$$eval('#list a.card.t', as => as.map(a => ({ href: a.getAttribute('href'), std: [...a.querySelectorAll('.tag')].map(t => t.textContent.replace(/^AZ /, '')) }))); };
+  const dom = s => s.split('.')[1];
+  for (const [q, ok, min] of [
+    ['ee', c => c.std.some(s => dom(s) === 'EE'), 3], ['rp', c => c.std.some(s => dom(s) === 'RP'), 2], ['g', c => c.std.some(s => dom(s) === 'G'), 1],
+    ['f', c => c.std.some(s => dom(s) === 'F'), 1], ['ns', c => c.std.some(s => dom(s) === 'NS'), 2],
+    ['7.ee', c => c.std.some(s => s.startsWith('7.EE')), 2], ['8.f', c => c.std.some(s => s.startsWith('8.F')), 1], ['8.ee.c', c => c.std.some(s => s.startsWith('8.EE.C')), 2],
+    ['AZ 6.RP.A.3', c => c.std.includes('6.RP.A.3'), 1], ['thermometer', c => /rational-numbers/.test(c.href), 1], ['7 ee', c => c.std.some(s => s.startsWith('7.EE')), 2]]) {
+    const r = await shown(q);
+    if (r.length < min) out.push(`"${q}" shows ${r.length} tools (expected ≥ ${min})`);
+    const wrong = r.filter(c => !ok(c));
+    if (wrong.length) out.push(`"${q}" also shows ${wrong.map(c => c.href).join(', ')} (false match)`);
+  }
+  if ((await shown('zzqx')).length) out.push('"zzqx" should show no tools');
+  await page.close();
+  console.log((out.length ? '✗ ' : '✓ ') + 'homepage search: domains (ee ≠ "see"), code pieces (7.ee, 8.f), keywords' + (out.length ? '\n   ' + out.join('\n   ') : ''));
+  if (out.length) fail++;
+}
+
+// ---------- 2d. exit-ticket tool codes: 2 capital letters, unique, listed in docs/LESSON_GUIDELINES.md §4 ----------
+const LG = fs.readFileSync(path.join(ROOT, 'docs/LESSON_GUIDELINES.md'), 'utf8');
+const codes = {};
+for (const t of tools) {
+  const m = fs.readFileSync(path.join(ROOT, t), 'utf8').match(/VM\.quiz\([^;]*\{code:'([^']*)'/);
+  codes[t] = m ? m[1] : null;
+}
+{
+  const out = [];
+  for (const [t, c] of Object.entries(codes)) {
+    if (!c) { out.push(`${t}: VM.quiz has no {code} (Form Code + Print (4-per-page) missing)`); continue; }
+    if (!/^[A-Z]{2}$/.test(c)) out.push(`${t}: code "${c}" must be 2 capital letters`);
+    const same = Object.entries(codes).filter(([u, d]) => d === c && u !== t).map(([u]) => u);
+    if (same.length) out.push(`${t}: code ${c} also used by ${same.join(', ')}`);
+    if (!new RegExp('\\| ' + c + ' \\|').test(LG)) out.push(`${t}: code ${c} is not in the Form Code table in docs/LESSON_GUIDELINES.md §4`);
+  }
+  console.log((out.length ? '✗ ' : '✓ ') + `exit-ticket Form Codes: ${Object.values(codes).join(' ')} (2 letters, unique, documented)` + (out.length ? '\n   ' + out.join('\n   ') : ''));
+  if (out.length) fail++;
+}
+
 for (const t of tools) {
   const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
   const errs = [];
@@ -139,6 +182,8 @@ for (const t of tools) {
     // format leak: the right option must not be the only one shaped differently (units, $, number of decimals)
     const shape = s => { s = String(s).replace(/\d+(\.\d+)?/g, m => m.includes('.') ? 'D' : 'N').replace(/−/g, '-'); return signedOK ? s.replace(/-/g, '') : s; };   // whole vs decimal, units, $ (sign is content in signed-number tools)
     const leak = (opts, ans) => { if (opts.length < 3 || !opts.every(o => /\d/.test(o))) return false; const sh = opts.map(shape), others = sh.filter((_, i) => i !== ans); return others.every(x => x === others[0]) && sh[ans] !== others[0]; };
+    const minusBad = s => /(^|[\s(=,:])-\s?\d|\d\s-\s\d|[=(]\s?-[a-z]/.test(String(s));   // −3, never -3 (math text)
+    const oneX = s => /(?<![\d.])1[a-z](?![\w²])/.test(String(s).replace(/\(1x = x\)/g, ''));           // "y = 1x + 3" → "y = x + 3"
     const fmt = (v, unit) => unit === 'dollars' ? VM.money(Math.abs(v)) : VM.num(v) + (unit ? ' ' + unit : '');
 
     for (let lv = 1; lv <= 3; lv++) for (let i = 0; i < 150; i++) {
@@ -148,6 +193,10 @@ for (const t of tools) {
       if (!Array.isArray(it.why) || it.why.length !== 3 || !it.why.every(Boolean)) bad('gen why', it.q);
       if (!Array.isArray(it.tips) || !it.tips.length) bad('gen tips', it.q);
       if (!it.steps || !it.steps.length) bad('gen steps', it.q);
+      else if (it.steps.length < 2) bad('gen steps: one line only (GUIDELINES §9: step by step + Check)', it.q);
+      { const all = [it.q, ...(it.steps || []), ...(it.why || []), ...(it.tips || []), it.hint || ''];
+        if (all.some(minusBad)) bad('hyphen used as a minus sign (write − U+2212)', all.find(minusBad));
+        if (all.some(oneX)) bad('coefficient 1 written as 1x (write x)', all.find(oneX)); }
       if (!it.hint || it.hint[0] !== it.hint[0].toLowerCase()) bad('gen hint lowercase', it.hint);
       if (junk([it.q, ...(it.steps || []), ...(it.why || []), ...(it.tips || []), it.hint || ''])) bad('gen NaN/undefined/long decimals', it.q);
       if (cents([it.q, ...(it.steps || []), ...(it.why || []), ...(it.tips || []), it.hint || ''])) bad('gen money without cents ($x.5)', [it.q, ...(it.steps || []), ...(it.tips || [])].join(' | '));
@@ -172,6 +221,9 @@ for (const t of tools) {
       if (!Array.isArray(q.tips) || !q.tips.length) bad('ticket tips', q.q);
       if (q.optFigs && q.optFigs.length !== q.opts.length) bad('ticket optFigs', q.q);
       if (junk([q.q, ...q.opts, ...(q.why || []), ...(q.tips || []), q.hint || ''])) bad('ticket NaN/undefined/long decimals', q.q);
+      { const all = [q.q, ...q.opts, ...(q.why || []), ...(q.tips || []), q.hint || ''];
+        if (all.some(minusBad)) bad('ticket: hyphen used as a minus sign (write − U+2212)', all.find(minusBad));
+        if (all.some(oneX)) bad('ticket: coefficient 1 written as 1x (write x)', all.find(oneX)); }
       if (cents([q.q, ...q.opts, ...(q.why || []), ...(q.tips || []), q.hint || ''])) bad('ticket money without cents ($x.5)', q.q);
       if (leak(q.opts, q.ans)) bad('right option format differs from the others', q.opts.join(' / '));
     }
@@ -206,8 +258,49 @@ for (const t of tools) {
         if (tot > 300 && arr.some(c => c / tot < lo || c / tot > hi)) bad(`answer position (${n} choices)`, arr.map(c => Math.round(100 * c / tot) + '%').join(' '));
       }
     } else bad('exit ticket', 'no #quiz with a "New exit ticket" button');
+    // lesson features (docs/LESSON_GUIDELINES.md, from the Agua fresca pilot)
+    const mcs = document.querySelectorAll('.card.teacher .miscon .mc');
+    if (mcs.length !== 2) bad('Common Misconceptions', `${mcs.length} items (need exactly 2)`);
+    mcs.forEach((m, i) => { const b = m.querySelector('button'); if (!b) bad('Common Misconceptions', `item ${i + 1} has no "Show it in the tool" demo button`); else b.click(); });
+    const hs = document.querySelectorAll('#hintp .hsteps > li');
+    if (hs.length !== 3) bad('Need a hint?', `${hs.length} steps (need 3)`);
+    hs.forEach((l, i) => { if (!l.querySelector('[lang="en"]') || !l.querySelector('[lang="es"]')) bad('Need a hint?', `step ${i + 1} needs an English and a Spanish twin`); });
+    const cq = document.querySelectorAll('#chalp .chq');
+    if (cq.length !== 2) bad('Challenge', `${cq.length} prompts (need 2)`);
+    cq.forEach((c, i) => { if (!c.querySelector('[lang="en"]') || !c.querySelector('[lang="es"]') || !c.querySelector('details.nostudent')) bad('Challenge', `prompt ${i + 1} needs EN + ES text and a teacher answer (details.nostudent)`); });
+    if (!document.body.classList.contains('vm-proj')) bad('Projector Mode', 'body has no class vm-proj');
+    const talk = document.querySelector('main section.card.talk.proj-max .frames.vmfr');
+    if (!talk) bad('Projector Mode', 'no "Talk about it" card (section.card.talk.proj-max with VM.frames)');
+    else if (!talk.querySelector('li[lang="es"]')) bad('Talk about it', 'frame has no Spanish twin');
+    // practice: never the same template twice in a row (VM.practice)
+    const pr = document.getElementById('prac');
+    if (pr) {
+      const key = s => s.replace(/[−-]?\$?\d[\d,.]*/g, '#').replace(/\b[A-Z][a-z]+\b/g, 'A');
+      for (const lv of pr.querySelectorAll('.lvl')) {
+        lv.click(); let prev = key(pr.querySelector('.pq').textContent), rep = 0, kinds = new Set([prev]);
+        for (let i = 0; i < 40; i++) { pr.querySelector('[data-new]').click(); const k = key(pr.querySelector('.pq').textContent); kinds.add(k); if (k === prev) rep++; prev = k; }
+        if (rep && kinds.size > 1) bad('practice', `${lv.textContent}: same template twice in a row ${rep}× in 40 (VM.practice should prevent it)`);
+      }
+    } else bad('practice', 'no #prac');
     return { out, info };
   });
+  // teacher view at 360 and 430 px: Print (4-per-page) + Form Code stay together on one line; vocab speakers aligned
+  if (!errs.length) for (const w of [360, 430]) {
+    const pg = await browser.newPage({ viewport: { width: w, height: 800 } });
+    await pg.goto(base + t); await pg.waitForFunction(() => window.VM && VM.tools.length);
+    const lay = await pg.evaluate(() => {
+      const o = [], g = document.querySelector('.printgrp'), fc = g && g.querySelector('.formcode'), pb = g && g.querySelector('button');
+      if (!g || !fc || !pb) return ['Print (4-per-page) + Form Code group (.printgrp) missing'];
+      if (!/^Form [A-Z]{2}-\d{3}$/.test(fc.textContent.trim())) o.push(`Form Code text "${fc.textContent.trim()}" (want "Form XX-123")`);
+      const a = pb.getBoundingClientRect(), b = fc.getBoundingClientRect();
+      if (Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) > 4 || b.height > 30) o.push('Form Code is not on the same line as Print (4-per-page)');
+      if (b.right > innerWidth) o.push('Form Code is cut off at the right edge');
+      document.querySelectorAll('.v .es').forEach(e => { const s = e.querySelector('.spk'); if (!s) return o.push(`vocab "${e.textContent.trim()}" has no Spanish speaker`); const r = e.getBoundingClientRect(), k = s.getBoundingClientRect(); if (k.right < r.right - 2) o.push(`vocab "${e.textContent.trim()}": Spanish speaker not aligned right`); });
+      return o;
+    });
+    lay.forEach(x => errs.push(`${w}px: ${x}`));
+    await pg.close();
+  }
   // §9 step by step: walkthroughs move one step per click ("Next step"), never on a timer
   // (a timer that is not a walkthrough, e.g. a pour animation, ends its line with `// §9 ok: <reason>`)
   const src = fs.readFileSync(path.join(ROOT, t.endsWith('/') ? t + 'index.html' : t), 'utf8').split('\n').filter(l => !l.includes('// §9 ok:')).join('\n');

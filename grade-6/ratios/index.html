@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agua Fresca Ratios</title>
 <meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3, 6.RP.A.2, 6.RP.A.1): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207y">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208a">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -200,12 +200,13 @@
         <h4>2. Reversing the order of a ratio</h4>
         <dl><dt>What students do</dt><dd>Write 3 : 2 instead of 2 : 3 or swap watermelon and water when reading the ratio table.</dd>
         <dt>I would ask</dt><dd>"Which number stands for watermelon and which stands for water? Point to the labels in the table before reading the ratio aloud."</dd></dl>
+        <button class="btn" type="button" id="mc2">Show 3 : 2 (swapped) in the jug</button>
       </div>
     </div>
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207z"></script>
+<script src="../../assets/vm.js?v=20261208a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -297,6 +298,7 @@ function demo(steps){A.value=2;B.value=3;update();clearInterval(pouring);jm=0;jw
 const rep=(k,n)=>Array(n).fill(k);
 $('ch6').addEventListener('click',()=>demo([...rep('m',6),...rep('w',6)]));
 $('mc1').addEventListener('click',()=>demo(['m','m','w','w','w','m','m','w','w']));
+$('mc2').addEventListener('click',()=>demo(['m','m','m','w','w']));   // 3 watermelon : 2 water, the recipe read backward
 
 VM.voicePicker($('voices'));
 VM.vocab($('vocab'),[
@@ -331,7 +333,7 @@ function gen0(lv){
     steps:['Unit rate = total ÷ number of tacos.',`$${(p*q).toFixed(2)} ÷ ${q} = $${p.toFixed(2)} per taco.`]}}
   if(t===1){const r=R(8,15),h=R(2,4);
    return{q:`A cyclist on The Loop bike path rides ${r*h} miles in ${h} hours at a steady speed. How many miles does she ride in 1 hour?`,a:r,w:[r*h*h,r*h-h,r*h,h],ww:['You multiplied by the hours. To find 1 hour, divide.','You subtracted the hours. Divide the miles by the hours.','That is the total distance, not 1 hour.','That is the number of hours.'],unit:'miles per hour',hint:'find the miles for 1 hour.',
-     tips:[`Miles per hour = miles ÷ hours = ${r*h} ÷ ${h}.`,`Check: ${r} miles each hour × ${h} hours = ${r*h} miles.`],steps:[`${r*h} miles ÷ ${h} hours = ${r} miles per hour.`]}}
+     tips:[`Miles per hour = miles ÷ hours = ${r*h} ÷ ${h}.`,`Check: ${r} miles each hour × ${h} hours = ${r*h} miles.`],steps:[`To find 1 hour, divide both quantities by ${h}.`,`${r*h} miles ÷ ${h} hours = ${r} miles per hour.`,`Check: ${r} × ${h} = ${r*h} miles ✓`]}}
   const a=2,b=P([3,5]),m=P([5,7,9]);
   return{q:`A recipe uses ${cups(a)} of watermelon juice for every ${cups(b)} of water. How many cups of water go with ${cups(m)} of watermelon juice?`,fig:VM.fig.dnl('Melon (c)',[0,a,2*a,'…',m],'Water (c)',[0,b,2*b,'…','?']),a:b*m/a,w:[a*m/b,m+b-a,b*m,m],ww:['You flipped the ratio. Use water ÷ melon.',W_ADD,`You forgot to divide by ${a}. That is the water for ${m} batches, not ${cups(m)}.`,'That is the melon, not the water.'],unit:'cups',hint:`find the water for 1 cup of melon first: ${b} ÷ ${a}.`,
     tips:[UNIT+` Water for 1 cup of melon: ${b} ÷ ${a} = ${num(b/a)}.`,`Or halve first: ${a} melon → ${b} water, so 1 melon → ${num(b/a)} water.`,`Check: there is more water than melon (${b} > ${a}), so the answer must be more than ${m}.`],

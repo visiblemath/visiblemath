@@ -222,7 +222,7 @@ window.VM = (() => {
 
   // words: [[english, spanish, simple definition], ...]
   function vocab(el, words) {
-    el.innerHTML = words.map(w => `<div class="v"><div class="vh"><h3>${esc(w[0])}</h3>${spk(w[0] + '. ' + w[2], 'en-US', 'Listen in English: ' + w[0])}</div><div class="es">Español: ${esc(w[1])} ${spk(w[1], 'es-US', 'Escuchar en español: ' + w[1])}</div><p>${esc(w[2]).replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2')}</p></div>`).join('');
+    el.innerHTML = words.map(w => `<div class="v"><div class="vh"><h3>${esc(w[0])}</h3>${spk(w[0] + '. ' + w[2], 'en-US', 'Listen in English: ' + w[0])}</div><div class="es">Español: ${esc(w[1])} ${spk(w[1], 'es-US', 'Escuchar en español: ' + w[1])}</div><p>${esc(w[2]).replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2').replace(/(\S) ([=+×÷−]) (?=\S)/g, '$1\u00a0$2\u00a0')}</p></div>`).join('');
   }
   // adds a listen button to each sentence frame inside el.
   // A frame with data-ex="For every {a} cups..." is read as a complete model sentence,
@@ -333,7 +333,7 @@ window.VM = (() => {
     function build() {
       cur = (typeof qs === 'function' ? qs().map(norm).map(shuffle) : qs.map(norm));
       right.clear(); scoreEl.textContent = '';
-      if (opt && opt.code) { form = opt.code + '-' + rnd(100, 999); const fc = el.parentNode.querySelector('.formcode'); if (fc) fc.textContent = 'Form ' + form; }
+      if (opt && opt.code) { form = opt.code + '-' + rnd(100, 999); const fc = el.parentNode.querySelector('.formcode'); if (fc) fc.innerHTML = `<small>Form</small> ${esc(form)}`; }
       el.innerHTML = cur.map((q, i) => `<div class="q"><p>${i + 1}. ${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<div class="opts${q.optFigs ? ' figopts' : ''}">${q.opts.map((o, j) => `<button type="button" data-q="${i}" data-o="${j}"${j === q.ans ? ' data-c' : ''}>${q.optFigs ? `<span class="qfig">${q.optFigs[j] || ''}</span>` : ''}${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
     }
     if (typeof qs === 'function') {
@@ -345,8 +345,13 @@ window.VM = (() => {
         pb.type = 'button'; pb.className = 'btn teacher'; pb.textContent = 'Print (4-per-page)';
         pb.title = 'Page 1: 4 copies of this ticket to cut apart. Page 2: answer key with the same Form Code.';
         pb.addEventListener('click', () => printTickets(cur, form, opt));
-        const fc = document.createElement('span'); fc.className = 'formcode teacher'; fc.title = 'Form Code: printed on each ticket and on the answer key';
-        el.previousElementSibling.append(pb, fc);
+        // Form Code = tool code (2 letters, unique per tool, list in docs/LESSON_GUIDELINES.md §4) + a number for this
+        // ticket. Kept beside the Print button in one unbreakable group, so the two never split on a phone.
+        const fc = document.createElement('span'); fc.className = 'formcode';
+        fc.title = `Form Code: printed on each ticket and on its answer key. ${opt.code} = ${opt.title}; the number changes with every new ticket.`;
+        const grp = document.createElement('span'); grp.className = 'printgrp teacher'; grp.append(pb, fc);
+        pb.className = 'btn';
+        el.previousElementSibling.append(grp);
       }
     } else el.insertAdjacentElement('beforebegin', ansBtn(el, 'answers'));
     el.addEventListener('click', e => {
@@ -575,11 +580,47 @@ window.VM = (() => {
     }
   };
 
+
+  // ---------- tool search (homepage catalog + /game setup share this one matcher) ----------
+  // t = {title, desc, kw, std: ['6.RP.A.3'…], grade}. Every word of the query must match (AND). A word matches:
+  //  6 / 7 / 8 → that grade · a domain (rp, ns, ee, g, f, sp) → any standard with that domain, every grade ·
+  //  a code piece with a dot or digit (7.ee, ns.c, 8.g.b, 6.rp.a.3) → any standard containing it, from the start of a part ·
+  //  otherwise any WORD of the tool's text by prefix (propor → proportional; "ee" never matches inside "see"),
+  //  or through CONCEPTS. "AZ" is ignored.
+  const search = (() => {
+    const CONCEPTS = {   // teacher words → exact phrases the tools use (used only when the word itself is not in a tool)
+      slope: ['rate of change', 'linear function'], proportional: ['proportional', 'constant of proportionality'], proportion: ['proportional'],
+      integer: ['integers'], integers: ['integers'], ratio: ['ratio'], rate: ['unit rate', 'rate of change'],
+      pythagoras: ['pythagorean'], equation: ['equation'], fraction: ['rational numbers'], fractions: ['rational numbers'],
+      decimal: ['rational numbers'], decimals: ['rational numbers'], percent: ['percent'], linear: ['linear function'],
+      triangle: ['right triangle'], absolute: ['absolute value'], graph: ['graph'], intercept: ['initial value', 'y-intercept']
+    };
+    // AZ domains (the letters in 6.NS.C.5). Typing a domain (ns, rp, ee, g, f, sp) finds every unit with it, in any grade.
+    const DOMAINS = { RP: 'Ratios & proportions', NS: 'Number system', EE: 'Expressions & equations', G: 'Geometry', F: 'Functions', SP: 'Statistics & probability' };
+    const domOf = c => (String(c).split('.')[1] || '').toUpperCase();
+    const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/<[^>]+>/g, ' ');
+    const hay = t => t._h || (t._h = norm([t.title, t.desc, t.kw, t.std.join(' '), `grade ${t.grade} g${t.grade} ${t.grade}th`].join(' ')));
+    const inStd = (t, w) => t.std.some(c => ('.' + norm(c)).includes('.' + w));
+    function match(t, q) {
+      const words = norm(q).split(/[\s,;]+/).map(w => w.replace(/^\.+|\.+$/g, '')).filter(w => w && w !== 'az');
+      if (!words.length) return true;
+      const h = hay(t), list = h.split(/[^a-z0-9.]+/);
+      return words.every(w => {
+        if (/^[678]$/.test(w)) return t.grade === +w;
+        if (DOMAINS[w.toUpperCase()]) return t.std.some(c => domOf(c) === w.toUpperCase());
+        if (/[.\d]/.test(w) && inStd(t, w)) return true;
+        if (list.some(x => x.startsWith(w))) return true;
+        return (CONCEPTS[w] || []).some(phrase => h.includes(phrase));
+      });
+    }
+    return { match, DOMAINS, domOf, norm, CONCEPTS };
+  })();
+
   // ---------- random practice ----------
   // gen() -> {q: text, a: number, unit: text, steps: [text], hint: text}
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-  const num = n => Number.isInteger(n) ? String(n) : String(+n.toFixed(2));
+  const num = n => n < 0 ? '−' + num(-n) : Number.isInteger(n) ? String(n) : String(+n.toFixed(2));   // true minus sign: −3, never -3
   const LEVELS = ['Mild', 'Medium', 'Spicy'];
   function practice(el, gen) {
     let cur, tries = 0, streak = 0, level = 1;
@@ -589,8 +630,12 @@ window.VM = (() => {
       <div class="pfb" aria-live="polite"></div><p class="pans"></p><ol class="psteps" hidden></ol><p class="small pstreak"></p>`;
     const $ = s => el.querySelector(s);
     $('.ansslot').replaceWith(ansBtn(el, 'answer'));
+    // never the same question template twice in a row (numbers and names blanked out)
+    const tkey = q => String(q).replace(/[−-]?\$?\d[\d,.]*/g, '#').replace(/\b[A-Z][a-z]+\b/g, 'A');
     function next() {
-      cur = gen(level); tries = 0;
+      const last = cur && tkey(cur.q);
+      for (let i = 0; i < 25; i++) { cur = gen(level); if (tkey(cur.q) !== last) break; }
+      tries = 0;
       $('.pq').textContent = cur.q; $('.punit').textContent = cur.unit || '';
       $('.pfig').innerHTML = cur.fig || ''; $('.pfig').hidden = !cur.fig;
       el.vmAnswer = cur.a;
@@ -652,5 +697,5 @@ window.VM = (() => {
     try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
     return t;
   }
-  return { esc, rowKeys, chrome, mini, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, supports, practice, worksheet, rnd, pick, num, money, register, tools };
+  return { search, esc, rowKeys, chrome, mini, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, supports, practice, worksheet, rnd, pick, num, money, register, tools };
 })();
