@@ -112,10 +112,27 @@
     const join = location.origin + '/play/?pin=' + S.pin;
     $('joinurl').textContent = location.host + '/play';
     $('joinlink').href = join;
-    try { const qr = qrcode(0, 'M'); qr.addData(join); qr.make(); $('qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true, alt: 'QR code: ' + join }); } catch (e) { $('qr').hidden = true; }
+    try { $('qrcode').innerHTML = qrSVG(join); } catch (e) { $('qr').hidden = true; }
     $('lobbyTools').textContent = S.banks.map(b => b.title).join(' · ');
     connect();
     show('lobby');
+  }
+
+  // pretty QR: round dots, rounded red eyes, VM badge in the middle (level H keeps it scannable)
+  function qrSVG(text) {
+    const qr = qrcode(0, 'H'); qr.addData(text); qr.make();
+    const n = qr.getModuleCount(), m = 3, W = n + 2 * m;
+    const eye = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+    let L = Math.floor(n * 0.22); if (L % 2 === 0) L++;
+    const lo = (n - L) / 2, logo = (r, c) => r >= lo - 0.5 && r < lo + L + 0.5 && c >= lo - 0.5 && c < lo + L + 0.5;
+    let dots = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
+      if (qr.isDark(r, c) && !eye(r, c) && !logo(r, c)) dots += `M${c + m + 0.5} ${r + m + 0.08}a.42 .42 0 1 1 0 .84a.42 .42 0 1 1 0-.84z`;
+    const eyes = [[0, 0], [0, n - 7], [n - 7, 0]].map(([r, c]) =>
+      `<rect x="${c + m + 0.5}" y="${r + m + 0.5}" width="6" height="6" rx="1.9" fill="none" stroke="var(--mark)" stroke-width="1"/><rect x="${c + m + 2}" y="${r + m + 2}" width="3" height="3" rx="0.9" fill="var(--ink)"/>`).join('');
+    const x = lo + m, cx = x + L / 2;
+    const badge = `<rect x="${x}" y="${x}" width="${L}" height="${L}" rx="${L * 0.24}" fill="var(--mark)"/><text x="${cx}" y="${cx + L * 0.17}" text-anchor="middle" font-family="Lexend,system-ui,sans-serif" font-weight="800" font-size="${L * 0.48}" fill="#fff">VM</text>`;
+    return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="QR code to join the game"><rect width="${W}" height="${W}" rx="3" fill="#fff"/><path d="${dots}" fill="var(--ink)"/>${eyes}${badge}</svg>`;
   }
 
   function connect() {
