@@ -42,6 +42,9 @@ for (const q of ['ns', 'NS', 'AZ NS', 'ns.c', '.ns']) { r = await search(q); ok(
 r = await search('rp'); ok(r.sort().join() === 'ratios,unit-rate', 'rp → 6.RP + 7.RP: ' + r);
 r = await search('6 ns'); ok(r.join() === 'sea-level', 'two tokens "6 ns" → ' + r);
 r = await search('7 ns'); ok(r.join() === 'rational-numbers', 'two tokens "7 ns" → ' + r);
+r = await search('7.EE'); ok(r.includes('two-step-equations') && !r.includes('equations'), 'standard 7.EE → ' + r);
+r = await search('equation'); ok(r.includes('two-step-equations') && r.includes('equations'), 'keyword equation → ' + r);
+r = await search('work backward'); ok(r.join() === 'two-step-equations', 'two words "work backward" → ' + r);
 r = await search('ratio table'); ok(r.join() === 'ratios', 'two words "ratio table" → ' + r);
 r = await search('sea level'); ok(r.join() === 'sea-level', 'context "sea level" → ' + r);
 for (const [q, want] of [['taco', 'ratios'], ['thermometer', 'rational-numbers'], ['rational', 'rational-numbers'], ['pythagorean', 'pythagorean']]) { r = await search(q); ok(r.includes(want), `context word ${q} → ` + r); }
@@ -57,7 +60,7 @@ ok((await shown()).length === total, 'Esc clears the search');
 
 // grade filter + empty state + reset
 await page.click('#fgrade [data-v="7"]');
-r = await shown(); ok(r.length === 2 && r.every(h => ['unit-rate', 'rational-numbers'].includes(h)), 'Grade 7 filter → ' + r);
+r = await shown(); ok(r.length === 3 && r.every(h => ['unit-rate', 'rational-numbers', 'two-step-equations'].includes(h)), 'Grade 7 filter → ' + r);
 ok(await page.$$eval('#picks .pgrp:not([hidden])', g => g.map(x => x.dataset.g).join()) === '7', 'other grade headings hide');
 await page.fill('#fq', 'pythagorean');
 ok(await page.isVisible('#fempty') && (await shown()).length === 0, 'Grade 7 + pythagorean → empty state with Reset filters');

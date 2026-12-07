@@ -136,7 +136,7 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   Spanish (US), same meaning as the English. `tests/check-tools.mjs` checks it.
 
 ## 7. Sanity rules (checked by code)
-- Lengths, prices, rates, areas > 0 (only signed-number tools such as sea level, rational numbers, and linear functions with a falling rate of change may have negatives; those tools add a ± button next to the practice answer box, because phone decimal keypads have no minus key).
+- Lengths, prices, rates, areas > 0 (only signed-number tools such as sea level, rational numbers, two-step equations and inequalities (7.EE.B.4: p, q, r are rational numbers, so x can be negative), and linear functions with a falling rate of change may have negatives; those tools add a ± button next to the practice answer box, because phone decimal keypads have no minus key). Inside a signed tool, a money, distance or count question still keeps its answer and wrong answers > 0 (in 7.EE.B.4: `pos: 1` on the item).
 - Pythagorean: hypotenuse answers satisfy max(a, b) < c < a + b; a leg is shorter than the hypotenuse.
 - The last steps must reach the answer; every number in a smart way must come from this question (or simple facts: squares, ±1, ×10, small numbers).
 - No long decimals (0.30000000004) anywhere; options of one question share the same format.
@@ -192,6 +192,7 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Animated homepage thumbnail for every tool, Grades 6–8 (§8) (done: ratios, sea-level, unit-rate, pythagorean).
 - 2026-12-07 — Spanish sentence frames with an EN | ES toggle on every tool (§6) (done: ratios, sea-level, unit-rate, pythagorean).
 - 2026-12-07 — Negative answers allowed for 8.F.B tools (falling rate of change), with a ± button on the practice input (§7).
+- 2026-12-07 — Negative answers allowed for 7.EE.B.4 tools (two-step equations / inequalities with rational p, q, r), ± button on the practice input; money/distance items stay positive (§7, `tests/check-tools.mjs`) (done: two-step-equations).
 - 2026-12-07 — Lesson features from the Agua fresca pilot (docs/LESSON_GUIDELINES.md); "Present" is now "Projector" (Esc exits) on every tool (done: all 7 tools).
 - 2026-12-07 — Class report v2 (from the 41-student pilot report): Re-teach first box with top mistakes, headline numbers, "How the class answered" bars, one shared solution (`VMFB.solution`: steps or Key step) on board/report/files, Hide names (demo / principal mode), self-contained printable report file with JSON copy; fixed blank printing of downloaded files and dark-mode printing. Money with cents + noun agreement + tape-diagram rule (§7) (done: unit-rate money, ratios "1 cup", `VM.fig.tape`).
 - 2026-12-07 — Report fixes from the 68-student pilot: versioned CSS in downloads (stale-cache bug), Download for sharing, typed answers normalized in the table + JSON, "Likely…" reasons for unknown typed mistakes.
