@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pecan Balance: One-Step Equations</title>
+<meta name="description" content="Grade 6 one-step equations (AZ 6.EE.B.7, 6.EE.B.5, 6.EE.B.6): undo steps, tape diagram and a balance scale, synced. Solve x + p = q, x − p = q, px = q and x ÷ p = q. ELL supports, practice and worksheet.">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207m">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.EE.B.7</span><span class="tag">AZ 6.EE.B.5</span><span class="tag">AZ 6.EE.B.6</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Pecan balance: solve one-step equations</h1>
+  <p>A farmers market in Tucson sells pecans from Green Valley. A mystery bag of pecans weighs x pounds. Put it on a balance scale with 1-pound weights, then do the same thing to both sides to find x. All three ways change together.</p>
+</div></header>
+
+<style>
+.big{font-size:clamp(28px,4.6vw,42px);font-weight:800;font-variant-numeric:tabular-nums}
+.big .m,.eqs .m{color:var(--mark)}.big .w,.eqs .w{color:var(--line)}
+.sumline{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.rates{display:flex;flex-wrap:wrap;gap:8px}.rates span{background:var(--soft);border-radius:10px;padding:6px 12px;font-size:15px}
+.rates b{font-variant-numeric:tabular-nums}.rates .m{color:var(--mark)}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.eqt.lvl:nth-child(3)[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.types{margin:0 0 10px}
+.story{margin:10px 0 0;color:var(--mute)}
+/* way 1: undo steps, lined up at the = sign; wraps on small phones instead of clipping */
+.eqs{display:grid;grid-template-columns:minmax(0,max-content) auto minmax(0,max-content);gap:4px 10px;justify-content:center;align-items:baseline;margin:6px 0 10px;font-size:clamp(20px,3.2vw,28px);font-weight:800;font-variant-numeric:tabular-nums}
+.eqs>span{overflow-wrap:anywhere}.eqs>span:nth-child(3n+1){text-align:right}
+.eqs .op{color:var(--line);font-size:.8em}.eqs .ans{background:var(--soft);border-radius:8px;padding:0 6px}
+.steps{margin:0;padding-left:20px}.steps li{margin:4px 0}
+.chk{margin:8px 0 0;font-weight:700}
+/* way 2: tape diagram */
+.tlab{font-size:13px;color:var(--mute);margin:8px 0 3px}
+/* way 3: balance scale */
+.scalebox svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.mv{transition:transform .6s cubic-bezier(.45,0,.25,1)}
+.read{text-align:center;font-size:clamp(20px,3vw,26px);font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0}
+.read .m{color:var(--mark)}.read .bad{color:var(--mark)}
+.scmsg{background:var(--soft);border-radius:12px;padding:10px 14px;margin:6px 0 10px;font-weight:600}
+.scmsg.ok{color:var(--line)}.scmsg.bad{color:var(--mark)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);justify-content:center;margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+@media(prefers-reduced-motion:reduce){.mv{transition:none}}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="lvls types" role="group" aria-label="Kind of equation" id="types">
+      <button type="button" class="lvl eqt" data-t="add" aria-pressed="true">x + p = q</button>
+      <button type="button" class="lvl eqt" data-t="sub" aria-pressed="false">x − p = q</button>
+      <button type="button" class="lvl eqt" data-t="mul" aria-pressed="false">px = q</button>
+      <button type="button" class="lvl eqt" data-t="div" aria-pressed="false">x ÷ p = q</button>
+    </div>
+    <div class="ctlrow">
+      <div><label class="ctl" for="p">The number p: <span id="pv"></span></label><input id="p" type="range" min="1" max="9" step="1" value="4"></div>
+      <div><label class="ctl" for="s" id="sl">Mystery bag x: <span id="sv"></span></label><input id="s" type="range" min="1" max="12" step="1" value="7"></div>
+      <div><label class="ctl"><input type="checkbox" id="hide"> Hide x</label></div>
+    </div>
+    <div class="sumline" style="margin-top:10px">
+      <div class="big" id="big" aria-live="polite"></div>
+      <div class="rates" id="rates"></div>
+    </div>
+    <p class="story" id="story"></p>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Undo steps <span class="wayk">Traditional</span></h2>
+        <div class="eqs" id="eqs" aria-live="polite"></div>
+        <ol class="steps small" id="steps"></ol>
+        <p class="chk" id="chk"></p>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Tape diagram <span class="wayk">Creative</span></h2>
+        <div id="tape"></div>
+        <p class="small" id="tapenote" style="margin:8px 0 0"></p>
+      </section>
+    </div>
+    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Balance scale <span class="wayk wow">WOW!</span></h2>
+      <p class="small" style="margin:0">An equation is a balanced scale. Do the same thing to both sides and it stays balanced. Do it to one side only and watch it tip.</p>
+      <div class="scalebox"><svg id="sc" viewBox="0 64 360 182" role="img" aria-label="Balance scale"></svg></div>
+      <div class="legend"><span><i style="background:var(--mark)"></i>bag of pecans = x lb</span><span><i style="background:var(--line)"></i>weight = 1 lb</span><span><i style="background:var(--gold);border-radius:99px"></i>balloon lifts 1 lb</span></div>
+      <p class="read" id="read" aria-live="polite"></p>
+      <p class="scmsg" id="scmsg" aria-live="polite"></p>
+      <div class="btns" id="moves"></div>
+    </section>
+  </div>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Say it (speaking frames)</h3><ul>
+      <li data-ex="The equation is {eq}.">The equation is <span class="blank" data-k="eq"></span>.</li>
+      <li lang="es">La ecuación es <span class="blank" data-k="eq"></span>.</li>
+      <li data-ex="x stands for {meaning}.">x stands for <span class="blank" data-k="mean" data-long></span>.</li>
+      <li lang="es">x representa <span class="blank" data-k="meanEs" data-long></span>.</li>
+      <li data-ex="To undo {op}, I {inv} on both sides.">To undo <span class="blank" data-k="op"></span>, I <span class="blank" data-k="inv" data-long></span> on both sides.</li>
+      <li lang="es">Para deshacer <span class="blank" data-k="op"></span>, <span class="blank" data-k="invEs" data-long></span> en los dos lados.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li data-ex="x = {x} is the solution because {chk}.">x = <span class="blank" data-k="x"></span> is the solution because <span class="blank" data-k="chk"></span>.</li>
+      <li lang="es">x = <span class="blank" data-k="x"></span> es la solución porque <span class="blank" data-k="chk"></span>.</li>
+      <li data-ex="I used the balance scale because it shows that both sides must stay equal.">I used the <span class="blank" data-sel="way" data-opts="undo steps|tape diagram|balance scale"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Usé <span class="blank" data-sel="way" data-opts="los pasos para deshacer|el diagrama de cinta|la balanza"></span> porque ahí veo <span class="blank" data-k="whyEs" data-long></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: solve an equation with whole numbers. Medium: Tucson word problems. Spicy: decimals and money. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standards:</b> AZ 6.EE.B.7 — <q>Solve mathematical problems and problems in real-world context by writing and solving equations of the form x + p = q, x - p = q, px = q, and x/p = q for cases in which p, q and x are all non-negative rational numbers.</q><br>AZ 6.EE.B.5 — <q>Understand solving an equation or inequality as a process of reasoning to find the value(s) of the variables that make that equation or inequality true. Use substitution to determine whether a given number in a specified set makes an equation or inequality true.</q><br>AZ 6.EE.B.6 — <q>Use variables to represent numbers and write expressions when solving mathematical problems and problems in real-world context; understand that a variable can represent an unknown number or any number in a specified set.</q></li>
+      <li><b>Launch (5 min):</b> Turn on "Hide x". Show x + 4 = 11 on the scale. "The bag and 4 weights balance 11 weights. How heavy is the bag?" Students guess, then explain how they know.</li>
+      <li><b>Explore (10 min):</b> Way 1 (traditional) is the written method: undo the operation on both sides, then check by substitution. Way 2 (creative) shows the equation as a whole and its parts. Way 3 (WOW) lets students <i>see</i> why both sides change: press a move marked "only the left side" and the scale tips.</li>
+      <li><b>Discuss:</b> "Where do you see the 4 in each way?" In the steps it is − 4, in the tape it is the blue part, on the scale it is the weights you take off. Switch to px = q: "Why do we divide now, not subtract?"</li>
+      <li><b>Misconceptions:</b> doing the same operation instead of the inverse (x + 4 = 11 → x = 15), changing only one side, and subtracting p in px = q. Balloons in x − p = q show that x is <i>more</i> than q. Each wrong answer in practice and in the exit ticket is one of these mistakes, with a reason.</li>
+      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 7 question types with new numbers: substitution, matching a story or a tape to an equation, the first step, the balance picture, and decimal word problems.</li>
+      <li><b>Present mode</b> hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js?v=20261207m"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const P_=$('p'),S_=$('s'),HIDE=$('hide'),num=VM.num,money=VM.money;let frRefresh=()=>{};
+let type='add';
+// slider ranges per equation type. s = the second slider: the mystery x (add, mul) or the right side q (sub, div),
+// so every equation has whole-number weights that fit on the scale.
+const CFG={add:{p:[1,9,4],s:'x',sr:[1,12,7]},sub:{p:[1,9,4],s:'q',sr:[1,12,6]},mul:{p:[2,6,3],s:'x',sr:[1,9,6]},div:{p:[2,5,3],s:'q',sr:[1,8,4]}};
+const state=()=>{const p=+P_.value,v=+S_.value,c=CFG[type];let x,q;
+ if(c.s==='x'){x=v;q=type==='add'?x+p:p*x}else{q=v;x=type==='sub'?q+p:p*q}
+ return{p,q,x,t:type}};
+// equation text: E('add',4,11) -> "x + 4 = 11"; L = the left side only
+const L=(t,p,X='x')=>t==='add'?`${X} + ${num(p)}`:t==='sub'?`${X} − ${num(p)}`:t==='mul'?(X==='x'?`${num(p)}x`:`${num(p)} × ${X}`):`${X} ÷ ${num(p)}`;
+const E=(t,p,q,X)=>`${L(t,p,X)} = ${num(q)}`;
+const INV={add:'sub',sub:'add',mul:'div',div:'mul'};
+const SYM={add:'+',sub:'−',mul:'×',div:'÷'};
+const verb=(o,p)=>({add:`add ${p}`,sub:`subtract ${p}`,mul:`multiply by ${p}`,div:`divide by ${p}`})[o];
+const verbEs=(o,p)=>({add:`sumo ${p}`,sub:`resto ${p}`,mul:`multiplico por ${p}`,div:`divido entre ${p}`})[o];
+
+// ---------- balance scale drawing (used by the WOW way and by question pictures) ----------
+// load on one plate: plate top centre (cx, top). f = bags (1/p, 1 or p), u = 1-lb weights (negative = balloons)
+function load(cx,top,f,u,p){
+ let s='',x0=cx-66,bw=0,ctop=top;
+ if(f>0.999){const n=Math.round(f);for(let i=0;i<n;i++){const x=x0+i*22,y=top-32;
+   s+=`<path d="M${x+6} ${y+6}L${x+4} ${y}H${x+16}L${x+14} ${y+6}Z" fill="var(--mark)"/><rect x="${x}" y="${y+5}" width="20" height="27" rx="6" fill="var(--mark)"/><text x="${x+10}" y="${y+24}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--paper)">x</text>`}
+  bw=n*22;ctop=top-34}
+ else if(f>0){const w=44,y=top-32,sw=w/p;
+  s+=`<rect x="${x0}" y="${y+5}" width="${w}" height="27" rx="6" fill="none" stroke="var(--mark)" stroke-width="2" stroke-dasharray="4 3"/><rect x="${x0}" y="${y+5}" width="${sw}" height="27" rx="4" fill="var(--mark)"/>`;
+  for(let i=1;i<p;i++)s+=`<line x1="${x0+i*sw}" y1="${y+7}" x2="${x0+i*sw}" y2="${y+30}" stroke="var(--mark)" stroke-width="1.5"/>`;
+  s+=`<text x="${x0+w/2}" y="${y-2}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--mark)">x ÷ ${p}</text>`;bw=w+6;ctop=top-48}
+ if(u>0){const avail=132-bw,side=avail>=39,xs=side?x0+bw:x0,per=side?Math.floor(avail/13):10,base=side?top:ctop;
+  for(let i=0;i<u;i++){const c=i%per,r=Math.floor(i/per);s+=`<rect x="${xs+c*13}" y="${base-12-r*13}" width="12" height="12" rx="2" fill="var(--line)"/>`}
+  ctop=Math.min(ctop,base-Math.ceil(u/per)*13-2)}
+ if(u<0){const n=-u;for(let i=0;i<n;i++){const c=i%9,r=Math.floor(i/9),bx=x0+8+c*15,by=ctop-22-r*17;
+   s+=`<line x1="${bx}" y1="${by+7}" x2="${bx}" y2="${ctop}" stroke="var(--mute)" stroke-width="1"/><circle cx="${bx}" cy="${by}" r="6.5" fill="var(--gold)"/>`}}
+ return s;
+}
+const BEAM='<line x1="75" y1="196" x2="285" y2="196" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>';
+const BASE='<path d="M180 196L160 234H200Z" fill="var(--ink)"/><rect x="140" y="234" width="80" height="7" rx="3" fill="var(--ink)"/><circle cx="180" cy="196" r="5" fill="var(--paper)"/>';
+const PLATE=cx=>`<line x1="${cx}" y1="192" x2="${cx}" y2="196" stroke="var(--ink)" stroke-width="4"/><rect x="${cx-70}" y="186" width="140" height="6" rx="3" fill="var(--mute)"/>`;
+// a balanced scale as a static picture for questions
+const scaleFig=(f,u,r,p)=>`<svg viewBox="0 64 360 182" role="img" aria-label="Balance scale"><g>${BEAM}</g>${PLATE(75)}${load(75,186,f,u,p)}${PLATE(285)}${load(285,186,0,r,p)}${BASE}</svg>`;
+const start=(t,p,q)=>t==='add'?{f:1,u:p,r:q}:t==='sub'?{f:1,u:-p,r:q}:t==='mul'?{f:p,u:0,r:q}:{f:1/p,u:0,r:q};
+const figFor=(t,p,q)=>{const s=start(t,p,q);return Number.isInteger(p)&&Number.isInteger(q)&&q<=40&&p<=9&&(t!=='mul'||p<=6)&&(t!=='div'||p<=5)?scaleFig(s.f,s.u,s.r,p):''};
+
+// ---------- tape diagram (HTML, also used as a question picture) ----------
+const SEG=(v,lab,c)=>`<div style="flex:${v} 1 0;min-width:26px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;white-space:nowrap;background:${c==='m'?'var(--mark)':c==='w'?'var(--line)':'var(--soft)'};color:${c?'var(--paper)':'var(--ink)'};border:2px solid ${c==='m'?'var(--mark)':c==='w'?'var(--line)':'var(--mute)'}">${lab}</div>`;
+const ROW=s=>`<div style="display:flex;gap:3px">${s}</div>`;
+const TL=t=>`<div style="font-size:13px;color:var(--mute);margin:6px 0 3px">${t}</div>`;
+function tapeFig(t,p,q,x,X){X=X==null?num(x):X;const P=num(p),Q=num(q),rep=(n,s)=>Array.from({length:n},()=>s).join('');
+ if(t==='add')return TL('whole')+ROW(SEG(q,Q,''))+TL('parts')+ROW(SEG(x,X,'m')+SEG(p,P,'w'));
+ if(t==='sub')return TL('whole')+ROW(SEG(x,X,'m'))+TL('parts')+ROW(SEG(q,Q,'')+SEG(p,P,'w'));
+ if(t==='mul')return TL('whole')+ROW(SEG(q,Q,''))+TL(`${P} equal parts`)+ROW(rep(p,SEG(1,X,'m')));
+ return TL('whole')+ROW(SEG(x,X,'m'))+TL(`${P} equal parts`)+ROW(rep(p,SEG(1,Q,'')));
+}
+
+// ---------- WOW: balance scale you act on ----------
+let sc=null,msg={t:'',c:''};
+const sv=$('sc');
+sv.innerHTML=`<g id="beam" class="mv" style="transform-origin:180px 196px">${BEAM}</g><g id="panL" class="mv"></g><g id="panR" class="mv"></g>${BASE}`;
+function side(f,u,p){ // left side as text: 3x, x ÷ 3, x + 4, x − 4 …
+ let s=f>0.999?(Math.round(f)===1?'x':Math.round(f)+'x'):`x ÷ ${p}`;
+ if(u>0)s+=` + ${u}`;if(u<0)s+=` − ${-u}`;return s}
+function drawScale(){
+ const {p,x}=state(),{f,u,r}=sc,Lw=f*x+u,d=r-Lw,eq=Math.abs(d)<1e-9;
+ const th=eq?0:Math.sign(d)*Math.min(12,5+Math.abs(d)*.6),rad=th*Math.PI/180,dx=105*(1-Math.cos(rad)),dy=105*Math.sin(rad);
+ $('beam').style.transform=`rotate(${th}deg)`;
+ $('panL').style.transform=`translate(${dx}px,${-dy}px)`;$('panR').style.transform=`translate(${-dx}px,${dy}px)`;
+ $('panL').innerHTML=PLATE(75)+load(75,186,f,u,p);
+ $('panR').innerHTML=PLATE(285)+load(285,186,0,r,p);
+ const R=r<0?`0 − ${-r}`:String(r);
+ $('read').innerHTML=`<span class="m">${side(f,u,p)}</span> <span class="${eq?'':'bad'}">${eq?'=':'≠'}</span> ${R}`;
+ sv.setAttribute('aria-label',`Balance scale: left side ${side(f,u,p)}, right side ${R}. ${eq?'Balanced.':'Tipped.'}`);
+ const m=$('scmsg');m.innerHTML=VM.esc(msg.t).replace(/(Check: )(.+ ✓)$/,'$1<span class="nw">$2</span>');m.className='scmsg '+msg.c;
+}
+function resetScale(){const {t,p,q}=state();sc={...start(t,p,q),tip:false};msg={t:'Choose a move. Keep the scale balanced and get the bag alone.',c:''};drawScale()}
+function apply(op,k,both){
+ const {p,x,t,q}=state(),n={...sc},f=(v)=>op==='add'?v+k:op==='sub'?v-k:op==='mul'?v*k:v/k;
+ n.u=f(n.u);if(both)n.r=f(n.r);if(op==='mul'||op==='div')n.f=op==='mul'?n.f*k:n.f/k;
+ const okF=[1/p,1,p].some(v=>Math.abs(v-n.f)<1e-9),whole=Number.isInteger(+n.u.toFixed(9))&&Number.isInteger(+n.r.toFixed(9));
+ if(!okF||!whole||Math.abs(n.u)>27||n.r>60||n.r<-27){msg={t:`That move makes x harder to find, not easier. Undo ${SYM[t]} ${p} with ${SYM[INV[t]]} ${p}.`,c:'bad'};drawScale();return}
+ n.u=Math.round(n.u);n.r=Math.round(n.r);sc=n;
+ const bal=Math.abs(n.f*x+n.u-n.r)<1e-9,alone=Math.abs(n.f-1)<1e-9&&n.u===0;
+ if(!bal)msg={t:`Tipped! You changed only one side. What you do to one side, do to the other.`,c:'bad'};
+ else if(alone)msg={t:`Balanced, and the bag is alone: x = ${n.r}. Check: ${L(t,p,n.r)} = ${q} ✓`,c:'ok'};
+ else msg={t:`Still balanced, but x is not alone yet: ${side(n.f,n.u,p)} = ${n.r}. Undo ${SYM[t]} ${p} with ${SYM[INV[t]]} ${p}.`,c:''};
+ drawScale();
+}
+function moves(){const {t,p}=state(),inv=INV[t],wrongOp=t==='add'?'add':t==='div'?'div':'sub';
+ const lab=(o,k)=>({add:`+ ${k}`,sub:`− ${k}`,mul:`× ${k}`,div:`÷ ${k}`})[o];
+ $('moves').innerHTML=`<button class="btn" type="button" data-o="${inv}" data-b="1">${lab(inv,p)} on both sides</button><button class="btn" type="button" data-o="${wrongOp}" data-b="1">${lab(wrongOp,p)} on both sides</button><button class="btn" type="button" data-o="${inv}" data-b="0">${lab(inv,p)}: only the left side</button><button class="btn" type="button" data-r>Start over</button>`}
+$('moves').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-r'))return resetScale();apply(b.dataset.o,+P_.value,b.dataset.b==='1')});
+
+// ---------- tool state ----------
+const STORY={add:(p,q)=>`A mystery bag of pecans (x lb) and ${p} one-pound weights balance ${q} one-pound weights.`,
+ sub:(p,q)=>`A mystery bag of pecans (x lb) has ${p} balloons tied to it. Each balloon lifts 1 lb. It balances ${q} one-pound weights.`,
+ mul:(p,q)=>`${p} mystery bags of pecans, all the same weight (x lb each), balance ${q} one-pound weights.`,
+ div:(p,q)=>`A mystery bag of pecans is cut into ${p} equal parts. One part (x ÷ ${p} lb) balances ${q} one-pound weights.`};
+function syncRange(){ // set slider ranges for this type (and the copies in the quick-controls bar)
+ const c=CFG[type];[[P_,c.p],[S_,c.sr]].forEach(([el,[a,b,v]],i)=>{el.min=a;el.max=b;el.value=v;const m=document.querySelectorAll('#vmmini input[type=range]')[i];if(m){m.min=a;m.max=b;m.value=v}});
+ $('sl').firstChild.textContent=c.s==='x'?'Mystery bag x: ':'Right side q: ';
+}
+function update(keepScale){
+ const {p,q,x,t}=state(),hid=HIDE.checked,X=hid?'?':num(x),inv=INV[t];
+ $('pv').textContent=p;$('sv').textContent=CFG[t].s==='x'?`${x} lb`:q;
+ $('big').innerHTML=t==='mul'?`<span class="w">${p}</span><span class="m">x</span> = ${q}`:`<span class="m">x</span> ${SYM[t]} <span class="w">${p}</span> = ${q}`;
+ $('rates').innerHTML=`<span>Solution: <b class="m">x = ${X}</b></span>`+(hid?'':`<span>Check: <b>${L(t,p,x)} = ${q}</b> ✓</span>`);
+ $('story').textContent=STORY[t](p,q);
+ // way 1
+ const lx=t==='mul'?`${p}x`:L(t,p),op=`${SYM[inv]} ${p}`;
+ $('eqs').innerHTML=`<span>${lx.replace('x','<span class="m">x</span>')}</span><span>=</span><span>${q}</span>`+
+  `<span>${lx.replace('x','<span class="m">x</span>')} <span class="op">${op}</span></span><span>=</span><span>${q} <span class="op">${op}</span></span>`+
+  `<span><span class="m">x</span></span><span>=</span><span class="ans">${X}</span>`;
+ $('steps').innerHTML=[`The equation has ${SYM[t]} ${p} next to x.`,`Undo it with the inverse: ${verb(inv,p)}. Do it to <b>both sides</b>.`,hid?'Then x is alone. What is x?':`Then x is alone: x = ${x}.`].map(s=>`<li>${s}</li>`).join('');
+ $('chk').textContent=hid?'Check: put your answer in for x. Both sides must be equal.':`Check: ${L(t,p,x)} = ${q} ✓  (substitution)`;
+ // way 2
+ $('tape').innerHTML=tapeFig(t,p,q,x,X);
+ $('tapenote').textContent=t==='add'?`The whole is ${q}. One part is ${p}. The missing part is ${q} − ${p}${hid?'.':` = ${x}.`}`:
+  t==='sub'?`x is the whole. Take away ${p} and ${q} is left. So the whole is ${q} + ${p}${hid?'.':` = ${x}.`}`:
+  t==='mul'?`${q} is cut into ${p} equal parts. Each part is x = ${q} ÷ ${p}${hid?'.':` = ${x}.`}`:
+  `x is cut into ${p} equal parts of ${q}. So x = ${p} × ${q}${hid?'.':` = ${x}.`}`;
+ moves();if(!keepScale)resetScale();else drawScale();
+ frRefresh();
+}
+$('types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;
+ document.querySelectorAll('#types button').forEach(x=>x.setAttribute('aria-pressed',x===b));syncRange();update()});
+[P_,S_].forEach(x=>x.addEventListener('input',()=>update()));
+HIDE.addEventListener('change',()=>update(true));
+syncRange();update();
+
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['equation','ecuación','Two amounts that are equal, with an = sign. x + 4 = 11.'],
+ ['variable','variable','A letter, like x, that stands for a number.'],
+ ['solve','resolver','Find the number that makes the equation true.'],
+ ['solution','solución','The number that makes the equation true.'],
+ ['inverse operation','operación inversa','An operation that undoes another. − undoes +. ÷ undoes ×.'],
+ ['both sides','ambos lados','The left side and the right side of the = sign.'],
+ ['balance','balanza','A scale that stays level when both sides weigh the same.'],
+ ['substitute','sustituir','Put a number in place of the letter to check it.']]);
+const MEAN={add:'the weight of the bag',sub:'the weight of the bag',mul:'the weight of one bag',div:'the weight of the whole bag'};
+const MEAN_ES={add:'el peso de la bolsa',sub:'el peso de la bolsa',mul:'el peso de una bolsa',div:'el peso de la bolsa entera'};
+const WHY={'undo steps':'each step written down, and I can check it','tape diagram':'the whole and its parts','balance scale':'that both sides must stay equal'};
+const WHY_ES={'undo steps':'cada paso por escrito y lo puedo comprobar','tape diagram':'el todo y sus partes','balance scale':'que los dos lados deben quedar iguales'};
+frRefresh=VM.frames($('frames'),(c={})=>{const {t,p,q,x}=state(),inv=INV[t];
+ return{eq:E(t,p,q),mean:MEAN[t],meanEs:MEAN_ES[t],op:`${SYM[t]} ${p}`,inv:verb(inv,p),invEs:verbEs(inv,p),x,chk:`${L(t,p,x)} = ${q}`,why:WHY[c.way]||WHY['undo steps'],whyEs:WHY_ES[c.way]||WHY_ES['undo steps']}},
+ {eq:'k',op:'w',inv:'k',invEs:'k',x:'m',chk:'k',mean:'k',meanEs:'k',why:'k',whyEs:'k'});
+
+// ---------- question bank (Tucson contexts, US units) ----------
+const R=VM.rnd,PK=VM.pick;
+const CHECK=(t,p,q,x)=>`Check: put ${num(x)} in for x. ${L(t,p,num(x))} = ${num(q)}.`;
+// steps for each kind of equation
+const STEPS=(t,p,q,x,f=num)=>t==='add'?[`Subtract ${f(p)} from both sides: x = ${f(q)} − ${f(p)}.`,`x = ${f(x)}`]:
+ t==='sub'?[`Add ${f(p)} to both sides: x = ${f(q)} + ${f(p)}.`,`x = ${f(x)}`]:
+ t==='mul'?[`Divide both sides by ${num(p)}: x = ${f(q)} ÷ ${num(p)}.`,`x = ${f(x)}`]:
+ [`Multiply both sides by ${num(p)}: x = ${f(q)} × ${num(p)}.`,`x = ${f(x)}`];
+function gen0(lv){
+ lv=lv||1;
+ if(lv===1){const t=PK(['add','add','sub','mul','div']);
+  if(t==='add'){const p=R(2,9),x=R(2,15),q=x+p;
+   return{q:`Solve for x: x + ${p} = ${q}`,fig:figFor(t,p,q),a:x,w:[q+p,q,x+1,p],ww:[`You added ${p}. Undo + ${p} with − ${p}.`,`That is the right side. Take ${p} away from it first.`,`You counted back from ${q} and counted ${q} too. Start at ${q-1}.`,`That is the number added to x, not x.`],unit:'',hint:`what number plus ${p} makes ${q}?`,
+    steps:STEPS(t,p,q,x),tips:[`Fact family: x + ${p} = ${q}, so ${q} − ${p} = x.`,`Eliminate: x + ${p} = ${q}, so x is less than ${q}. Cross out ${q+p}.`,CHECK(t,p,q,x)]}}
+  if(t==='sub'){const p=R(2,9),q=R(2,12),x=q+p;
+   return{q:`Solve for x: x − ${p} = ${q}`,fig:figFor(t,p,q),a:x,w:[Math.abs(q-p),q,x-1,p],ww:[`You subtracted. Undo − ${p} with + ${p}.`,`That is the right side. x is bigger: ${p} was taken away from it.`,`You counted on from ${q} and counted ${q} too. Start at ${q+1}.`,`That is the number taken away, not x.`],unit:'',hint:`what number minus ${p} leaves ${q}?`,
+    steps:STEPS(t,p,q,x),tips:[`Think backward: ${p} was taken away, so put it back. ${q} + ${p}.`,`Eliminate: x − ${p} = ${q}, so x is more than ${q}.`,CHECK(t,p,q,x)]}}
+  if(t==='mul'){const p=R(2,9),x=R(2,9),q=p*x;
+   return{q:`Solve for x: ${p}x = ${q}`,fig:figFor(t,p,q),a:x,w:[q-p,q*p,q],ww:[`You subtracted ${p}. ${p}x means ${p} × x, so divide by ${p}.`,`You multiplied by ${p}. Undo × ${p} with ÷ ${p}.`,`That is the right side. ${p} groups of x make ${q}, so x is smaller.`],unit:'',hint:`${p}x means ${p} × x. What times ${p} is ${q}?`,
+    steps:STEPS(t,p,q,x),tips:[`Times table: ${p} × ${x} = ${q}.`,`Eliminate: x must be less than ${q}. Cross out ${q*p}.`,`Check: ${p} × ${x} = ${q}.`]}}
+  const p=R(2,6),q=R(2,9),x=p*q;
+  return{q:`Solve for x: x ÷ ${p} = ${q}`,fig:figFor(t,p,q),a:x,w:[q+p,q,q%p?null:q/p,q*(p-1)],ww:[`You added ${p}. Undo ÷ ${p} with × ${p}.`,`That is the right side. x is the whole, so it is bigger than ${q}.`,`You divided by ${p} again. Undo ÷ ${p} with × ${p}.`,`You used ${p-1} parts. There are ${p} equal parts.`],unit:'',hint:`x is cut into ${p} equal parts of ${q}. How much is the whole?`,
+   steps:STEPS(t,p,q,x),tips:[`Picture ${p} equal parts of ${q}: ${q} × ${p}.`,`Eliminate: x ÷ ${p} = ${q}, so x is more than ${q}.`,`Check: ${x} ÷ ${p} = ${q}.`]};}
+ if(lv===2){const k=R(0,4);
+  if(k===0){const p=R(12,25),x=R(60,85),q=x+p;
+   return{q:`At 7 a.m. the temperature in Tucson was x °F. By noon it went up ${p} degrees. At noon it was ${q} °F. Solve x + ${p} = ${q} to find the temperature at 7 a.m.`,fig:'',a:x,w:[q+p,q,p],ww:[`You added ${p}. It went up to reach ${q}, so it was lower before: subtract.`,'That is the noon temperature, not the 7 a.m. temperature.',`That is how many degrees it went up.`],unit:'°F',hint:`go back down ${p} degrees from ${q}.`,
+    steps:STEPS('add',p,q,x),tips:[`Undo "went up ${p}": go down ${p}. ${q} − ${p}.`,`Eliminate: the morning was cooler than noon, so x is less than ${q}.`,CHECK('add',p,q,x)]}}
+  if(k===1){const p=R(8,20),q=R(6,20),x=q+p;if(p===q)return gen0(2);
+   return{q:`Leo fills his water bottle before a hike in Sabino Canyon. He drinks ${p} ounces. He has ${q} ounces left. Solve x − ${p} = ${q} to find how many ounces he started with.`,fig:tapeFig('sub',p,q,x,'?'),a:x,w:[Math.abs(q-p),q,p],ww:['You subtracted. He drank some, so he had more at the start: add.','That is what is left, not what he started with.','That is how much he drank.'],unit:'ounces',hint:`he had ${q} left after drinking ${p}. Put the ${p} back.`,
+    steps:STEPS('sub',p,q,x),tips:[`Start = drank + left: ${p} + ${q}.`,`Eliminate: he started with more than ${q} ounces.`,CHECK('sub',p,q,x)]}}
+  if(k===2){const p=PK([4,5,6,8,10]),x=R(6,15),q=p*x;
+   return{q:`A Tucson class washes cars for ${money(p)} each. They earn ${money(q)} in all. Solve ${p}x = ${q} to find how many cars they washed.`,fig:'',a:x,w:[q-p,q*p,q],ww:[`You subtracted ${p}. ${p}x means ${p} × x, so divide.`,`You multiplied. Undo × ${p} with ÷ ${p}.`,'That is the money, not the number of cars.'],unit:'cars',hint:`how many groups of ${money(p)} make ${money(q)}?`,
+    steps:STEPS('mul',p,q,x),tips:[`Count by ${p}s, or divide: ${q} ÷ ${p}.`,`Estimate: ${p} × 10 = ${p*10}. Is ${q} more or less than that?`,`Check: ${p} × ${x} = ${q}.`]}}
+  if(k===3){const p=R(3,8),q=R(6,16),x=p*q;
+   return{q:`Ana pours a bag of mesquite flour into ${p} equal jars. Each jar holds ${q} ounces. Solve x ÷ ${p} = ${q} to find how many ounces were in the bag.`,fig:tapeFig('div',p,q,x,'?'),a:x,w:[q+p,q,q*(p-1),q%p?null:q/p],ww:[`You added ${p}. Undo ÷ ${p} with × ${p}.`,'That is one jar, not the whole bag.',`You counted ${p-1} jars. There are ${p} jars.`,`You divided again. Undo ÷ ${p} with × ${p}.`],unit:'ounces',hint:`the bag fills ${p} jars of ${q} ounces.`,
+    steps:STEPS('div',p,q,x),tips:[`Whole = parts × size: ${p} × ${q}.`,`Eliminate: the bag holds more than one jar, so x is more than ${q}.`,`Check: ${x} ÷ ${p} = ${q}.`]}}
+  const p=R(2,6),x=PK([9,10,11,12,13,14,15]),q=p*x;
+  return{q:`${p} tickets to a show at the Tucson Children's Museum cost ${money(q)}. Each ticket costs the same. Solve ${p}x = ${q} to find the price of 1 ticket.`,fig:'',a:x,w:[q-p,q*p,q],ww:[`You subtracted ${p}. ${p}x means ${p} × x, so divide by ${p}.`,`You multiplied. Undo × ${p} with ÷ ${p}.`,`That is the cost of ${p} tickets, not 1.`],unit:'dollars',hint:`share ${money(q)} equally among ${p} tickets.`,
+   steps:STEPS('mul',p,q,x,money),tips:[`1 ticket = total ÷ tickets = ${money(q)} ÷ ${p}.`,`Check: ${p} × ${money(x)} = ${money(q)}.`]};}
+ const k=R(0,4);
+ if(k===0){const p=R(1,3)+PK([.5,.75]),x=R(1,4)+PK([.25,.5]),q=+(x+p).toFixed(2),qc=Math.round(q*100)%100,pc=Math.round(p*100)%100;
+  const bug=Math.floor(q)-Math.floor(p)+Math.abs(qc-pc)/100;
+  return{q:`A churro and a ${money(p)} agua fresca cost ${money(q)} in all. Solve x + ${num(p)} = ${num(q)} to find the price of the churro.`,fig:'',a:x,w:[q+p,qc<pc?bug:null,q,p],ww:[`You added ${money(p)}. Undo + with −.`,`You took the smaller cents from the bigger cents. Trade 1 dollar for 100 cents first.`,'That is the total, not the churro.','That is the price of the drink.'],unit:'dollars',hint:`take ${money(p)} away from ${money(q)}.`,
+   steps:STEPS('add',p,q,x,money),tips:[`Count up from ${money(p)} to ${money(q)}.`,`Check: ${money(x)} + ${money(p)} = ${money(q)}.`]}}
+ if(k===1){const p=PK([2.5,3.5,4.5,5.5]),x=PK([2,3,4,6,1.5]),q=+(p*x).toFixed(2);
+  return{q:`Pecans cost $${p.toFixed(2)} per pound at a Tucson farmers market. Rosa pays $${q.toFixed(2)}. Solve ${num(p)}x = ${num(q)} to find how many pounds she buys.`,fig:'',a:x,w:[q-p,q*p,q],ww:[`You subtracted ${num(p)}. ${num(p)}x means ${num(p)} × x, so divide.`,`You multiplied. Undo × ${num(p)} with ÷ ${num(p)}.`,'That is the money, not the pounds.'],unit:'pounds',hint:`how many groups of ${money(p)} make ${money(q)}?`,
+   steps:STEPS('mul',p,q,x),tips:[`Estimate: 1 pound is ${money(p)}, so ${money(q)} buys about ${Math.round(q/p)} pounds.`,`Check: ${num(p)} × ${num(x)} = ${num(q)}.`]}}
+ if(k===2){const p=PK([2,3,4]),q=PK([1.5,2.5,0.75,1.25,3.5]),x=+(p*q).toFixed(2);
+  return{q:`A team of ${p} runners runs a relay on The Loop bike path. Each runner runs ${num(q)} miles. Solve x ÷ ${p} = ${num(q)} to find the length of the whole route.`,fig:tapeFig('div',p,q,x,'?'),a:x,w:[q+p,q,q*(p-1),q/p],ww:[`You added ${p}. Undo ÷ ${p} with × ${p}.`,'That is one runner, not the whole route.',`You counted ${p-1} runners. There are ${p}.`,`You divided again. Undo ÷ ${p} with × ${p}.`],unit:'miles',hint:`${p} equal parts of ${num(q)} miles make the route.`,
+   steps:STEPS('div',p,q,x),tips:[`Whole = ${p} × ${num(q)}. Or add ${Array(p).fill(num(q)).join(' + ')}.`,`Check: ${num(x)} ÷ ${p} = ${num(q)}.`]}}
+ if(k===3){const p=PK([1.25,1.5,1.75,2.25]),q=R(1,6)+PK([.25,.5,.75,0]),x=+(q+p).toFixed(2);if(q===p)return gen0(3);
+  return{q:`Sam pays ${money(p)} for a paleta and has ${money(q)} left. Solve x − ${num(p)} = ${num(q)} to find how much money Sam had at first.`,fig:'',a:x,w:[Math.abs(q-p),q,p],ww:['You subtracted. Sam spent money, so Sam had more at first: add.','That is what is left, not what Sam had.','That is the price of the paleta.'],unit:'dollars',hint:`put the ${money(p)} back with the ${money(q)}.`,
+   steps:STEPS('sub',p,q,x,money),tips:[`Had = spent + left: ${money(p)} + ${money(q)}.`,`Check: ${money(x)} − ${money(p)} = ${money(q)}.`]}}
+ const p=PK([0.4,0.75,1.2,0.6]),x=PK([0.5,0.8,1.25,1.5]),q=+(x+p).toFixed(2);
+ return{q:`During the monsoon, it rained some on Monday in Tucson. On Tuesday it rained ${num(p)} inches. The two days had ${num(q)} inches in all. Solve x + ${num(p)} = ${num(q)} to find the rain on Monday.`,fig:tapeFig('add',p,q,x,'?'),a:x,w:[q+p,q,p],ww:[`You added ${num(p)}. Undo + with −.`,'That is the rain for both days.','That is the rain on Tuesday.'],unit:'inches',hint:`take ${num(p)} away from ${num(q)}.`,
+  steps:STEPS('add',p,q,x),tips:[`Line up the decimal points: ${num(q)} − ${num(p)}.`,`Check: ${num(x)} + ${num(p)} = ${num(q)}.`]};
+}
+// wrong answers: the first 3 tidy, positive, distinct common mistakes (≤ 2 decimals), with their why
+const tidy=v=>v!=null&&Number.isFinite(v)&&Math.abs(v*100-Math.round(v*100))<1e-6;
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));   // the right answer must not be the only whole number / only decimal
+function gen(lv){for(let t=0;t<80;t++){const it=gen0(lv),r2=v=>Math.round(v*100)/100,a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+  it.w.forEach((v,i)=>{if(!tidy(v))return;const x=r2(v);if(wrong.length<3&&x>0&&!seen.has(x)){seen.add(x);wrong.push(x);why.push((it.ww||[])[i]||'')}});
+  delete it.w;delete it.ww;if(wrong.length===3&&fair(a,wrong))return Object.assign(it,{a,wrong,why})}}
+VM.practice($('prac'),gen);
+const rebuild=VM.worksheet($('ws'),{title:'One-Step Equations',std:'Grade 6 · AZ 6.EE.B.7, 6.EE.B.5, 6.EE.B.6',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+// ---------- exit ticket: 7 question types, 3 drawn at random; new numbers every time; distractors = common mistakes ----------
+const uniq=o=>new Set(o).size===o.length;
+const fmt=(v,u)=>u==='dollars'?money(v):num(v)+(u?' '+u:'');
+const FORMS=['add','sub','mul','div'];
+const MEANS={add:p=>`x + ${p} means ${p} more were added.`,sub:p=>`x − ${p} means ${p} were taken away.`,mul:p=>`${p}x means ${p} equal groups of x.`,div:p=>`x ÷ ${p} means x is split into ${p} equal parts.`};
+const pq=t=>{const p=t==='mul'||t==='div'?R(2,6):R(2,9),x=t==='div'?p*R(2,8):t==='mul'?R(2,9):t==='sub'?R(p+2,p+12):R(2,15);
+ const q=t==='add'?x+p:t==='sub'?x-p:t==='mul'?p*x:x/p;return{p,q,x}};
+const TYPES=[
+ // 1 substitution: which value makes it true? (from a set)
+ ()=>{const it=gen(1);const eq=it.q.replace('Solve for x: ','');
+  return{q:`Which value of x makes ${eq} true?`,fig:'',opts:[it.a,...it.wrong].map(String),ans:0,hint:'substitute each choice for x. Only one makes both sides equal.',why:['',...it.why],tips:['Substitute: put each choice in for x and do the math. The true one makes both sides equal.',...it.tips.slice(0,1)]}},
+ // 2 which equation matches the story?
+ ()=>{const t=PK(FORMS),{p,q}=pq(t);
+  const S={add:`Kai had some paletas. He bought ${p} more. Now he has ${q} paletas.`,sub:`Kai had some paletas. He gave away ${p}. Now he has ${q} paletas.`,mul:`Kai buys ${p} boxes of paletas. Each box has the same number. He gets ${q} paletas.`,div:`Kai shares his paletas equally into ${p} bags. Each bag has ${q} paletas.`};
+  const o=[t,...FORMS.filter(f=>f!==t)];
+  const X={add:'he had at first',sub:'he had at first',mul:'in each box',div:'he had before sharing'};
+  return{q:`${S[t]} x is the number of paletas ${X[t]}. Which equation matches the story?`,fig:'',opts:o.map(f=>E(f,p,q)),ans:0,hint:'find the action word: more, gave away, each box, equally.',why:['',...o.slice(1).map(f=>MEANS[f](p)+' That is not what happens in the story.')],tips:['Act it out: what happens to x in the story? That operation goes in the equation.']}},
+ // 3 what is the first step?
+ ()=>{const t=PK(FORMS),{p,q}=pq(t),inv=INV[t];
+  const both=o=>({add:`Add ${p} to both sides`,sub:`Subtract ${p} from both sides`,mul:`Multiply both sides by ${p}`,div:`Divide both sides by ${p}`})[o];
+  const other=t==='add'||t==='sub'?(t==='add'?'div':'mul'):'sub';
+  return{q:`What is the best first step to solve ${E(t,p,q)}?`,fig:'',opts:[both(inv),both(t),({add:`Add ${p} to the left side only`,sub:`Subtract ${p} from the left side only`,mul:`Multiply only the left side by ${p}`,div:`Divide only the left side by ${p}`})[inv],both(other)],ans:0,hint:`what operation is next to x? Use the one that undoes it.`,
+   why:['',`That does the same thing again. Undo ${SYM[t]} ${p} with ${SYM[inv]} ${p}.`,'Change both sides, or the equation is not balanced anymore.',`${SYM[t]} ${p} is not undone by ${SYM[other]} ${p}.`],tips:[`Undo: + and − undo each other. × and ÷ undo each other.`,'Whatever you do to one side, do to the other side.']}},
+ // 4 balance picture
+ ()=>{const t=PK(['add','mul','sub']),{p,q,x}=t==='mul'?(()=>{const p=R(2,4),x=R(2,6);return{p,q:p*x,x}})():(()=>{const p=R(2,6),x=R(2,9);return{p,q:t==='add'?x+p:x-p,x}})();
+  if(q<1)return null;
+  const w=t==='add'?[q+p,q,p]:t==='sub'?[q,Math.abs(q-p),p]:[q-p,q,p];
+  return{q:`The scale is balanced. Each bag weighs x lb. Each small block weighs 1 lb.${t==='sub'?' Each balloon lifts 1 lb.':''} What is x?`,fig:figFor(t,p,q),opts:[x,...w].map(v=>v+' lb'),ans:0,hint:t==='mul'?`share the ${q} blocks equally among the ${p} bags.`:t==='add'?`take ${p} blocks off both sides.`:`the balloons pull up ${p} lb, so the bag is ${p} lb more than ${q}.`,
+   why:['',t==='add'?'You added the blocks on the left. Take them off both sides.':t==='sub'?`That is the right side. The balloons lift ${p} lb, so x is more.`:`You subtracted ${p}. Share ${q} equally among ${p} bags.`,t==='add'?'That is the right side. Take off the left blocks too.':t==='sub'?'You took the balloons away from the blocks. Add them instead.':'That is all the blocks. It is the weight of all the bags.',t==='mul'?'That is the number of bags.':t==='add'?'That is the number of blocks with the bag.':'That is the number of balloons.'],
+   tips:[`Write the equation from the picture: ${E(t,p,q)}.`,'Check: put your x back on the scale. Both sides must weigh the same.']}},
+ // 5 is this value a solution? (substitution)
+ ()=>{const t=PK(FORMS),{p,q,x}=pq(t),n=PK([x,x,x+PK([1,2,p]),Math.max(1,x-PK([1,2]))]);if(n<=0||(t==='div'&&n%1))return null;
+  const val=t==='add'?n+p:t==='sub'?n-p:t==='mul'?p*n:n/p,d=val-q;
+  const o=['Yes. It makes both sides equal.','No. The left side is too big.','No. The left side is too small.'],ans=d===0?0:d>0?1:2;
+  return{q:`Is x = ${n} a solution of ${E(t,p,q)}?`,fig:'',opts:[o[ans],...o.filter((_,i)=>i!==ans)],ans:0,hint:`put ${n} in for x and do the math.`,
+   why:['',...o.filter((_,i)=>i!==ans).map(()=>`Substitute: ${L(t,p,n)} = ${num(val)}. `+(d===0?'Both sides are equal.':`That is ${d>0?'more':'less'} than ${num(q)}, so the left side is too ${d>0?'big':'small'}.`))],tips:[`Substitute: ${L(t,p,n)} = ${num(val)}. Compare it with ${num(q)}.`]}},
+ // 6 which equation does the tape diagram show?
+ ()=>{const t=PK(FORMS),{p,q,x}=pq(t);if(t==='mul'&&p>5)return null;const o=[t,...FORMS.filter(f=>f!==t)];
+  return{q:'Which equation does the tape diagram show?',fig:tapeFig(t,p,q,x,'x'),opts:o.map(f=>E(f,p,q)),ans:0,hint:'is x the whole or a part? Are the parts equal?',why:['',...o.slice(1).map(f=>MEANS[f](p)+' The tape does not show that.')],tips:['Whole and parts: if x is a part, the whole is on the right side. If x is the whole, it is on the left.']}},
+ // 7 decimal / money word problem
+ ()=>{const it=gen(3);return{q:it.q,fig:it.fig,opts:[it.a,...it.wrong].map(v=>fmt(v,it.unit)),ans:0,hint:it.hint,why:['',...it.why],tips:it.tips.slice(0,2)}}];
+function ticket(){const order=TYPES.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let t=0;t<30&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket);
+VM.register({id:'6.EE.B.7-equations',grade:6,std:['6.EE.B.7','6.EE.B.5','6.EE.B.6'],title:'Pecan balance: solve one-step equations',gen,ticket});
+}
+</script>
+</body>
+</html>
