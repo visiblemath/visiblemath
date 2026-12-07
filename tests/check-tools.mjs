@@ -124,7 +124,7 @@ for (const t of tools) {
     const near = (x, y) => Math.abs(x - y) < 0.006;
     const junk = a => /NaN|undefined|Infinity|\[object|\d\.\d{4,}/.test(a.join(' '));
     const cents = a => /\$\d[\d,]*\.\d(?!\d)/.test(a.join(' '));   // money must show cents: $24.50, never $24.5 (GUIDELINES §7)
-    const signedOK = g.std.some(s => s.startsWith('6.NS.C') || s.startsWith('7.NS') || s.startsWith('7.EE.B.4') || s.startsWith('8.F.B') || s.startsWith('8.EE.C.8'));   // tools where negative answers are normal (7.EE.B.4: rational p, q, r; 8.F.B: falling rates of change; 8.EE.C.8: systems with any intersection point)
+    const signedOK = g.std.some(s => s.startsWith('6.NS.C') || s.startsWith('7.NS') || s.startsWith('7.EE.B.4') || s.startsWith('8.F.B') || s.startsWith('8.EE.C.7') || s.startsWith('8.EE.C.8'));   // tools where negative answers are normal (7.EE.B.4: rational p, q, r; 8.F.B: falling rates of change; 8.EE.C.7: linear equations with rational coefficients; 8.EE.C.8: systems with any intersection point)
     const pyth = g.std.includes('8.G.B.7');
     // numbers a smart way may use: everything in the question + simple derived numbers + small constants
     function allowed(it) {

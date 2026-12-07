@@ -67,7 +67,7 @@ the tool's `update()`.
   **Print (4-per-page)** button (teacher only). Page 1 = 4 copies of the ticket on screen, each with the Form Code;
   page 2 = Teacher answer key with the same code: quick A/B/C letters, answer, solution (first tip), why each
   wrong choice is wrong.
-- Pick a 2-letter code per tool (initials of the title) and keep it unique on the homepage. In use: AF ratios, SL sea level, PB pecan balance, TM taco money, ML Mount Lemmon, RP Reid Park, RT rain tank, DT Desert Trail gear packs, PF Pima County Fair inequalities, TH Tumamoc Hill hikers (systems).
+- Pick a 2-letter code per tool (initials of the title) and keep it unique on the homepage. In use: AF ratios, SL sea level, PB pecan balance, TM taco money, ML Mount Lemmon, RP Reid Park, RT rain tank, DT Desert Trail gear packs, PF Pima County Fair inequalities, TH Tumamoc Hill hikers (systems), GS Tucson Gem Show (linear equations).
 - `#vmtix` is laid out in inches and shrunk with `zoom` until one ticket fits a quarter of a Letter page; tape
   boxes print with an outline and forced colour. Test: print preview shows exactly 2 pages.
 

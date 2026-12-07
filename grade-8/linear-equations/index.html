@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tucson Gem Show: One, None, or Infinitely Many Solutions</title>
+<meta name="description" content="Grade 8 linear equations in one variable (AZ 8.EE.C.7): distribute, combine like terms, cancel matching gems on two trays, and build equations with one, no, or infinitely many solutions. ELL supports, practice and worksheet.">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207y">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body class="vm-proj">
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 8</span><span class="tag">AZ 8.EE.C.7</span><span class="tag">Essential</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Tucson Gem Show: one, none, or infinitely many solutions?</h1>
+  <p>At the Tucson Gem Show, every bag holds the same secret number of gems, x. Change the equation. All three ways change together.</p>
+</div></header>
+
+<style>
+.big{font-size:clamp(24px,4.4vw,38px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}
+.big .vd{display:block;font-size:clamp(16px,2.6vw,21px);font-weight:700;color:var(--mute)}
+.m{color:var(--mark)}.w{color:var(--line)}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.eqline{font-size:clamp(19px,2.8vw,24px);font-weight:800;font-variant-numeric:tabular-nums;margin:2px 0 8px}
+.walk{margin:6px 0 0;padding-left:22px}.walk li{margin:6px 0;line-height:1.45}
+.walk li.new{background:var(--soft);border-radius:8px;padding:4px 8px;margin-left:-8px}
+.trayfig svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.build{display:grid;gap:12px}
+.beq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:clamp(22px,3.4vw,30px);font-weight:800}
+.slot{min-width:46px;height:50px;border-radius:12px;border:3px dashed var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:clamp(22px,3.4vw,28px);cursor:pointer;padding:0 6px}
+.slot.sel{border-style:solid;border-color:var(--mark);box-shadow:0 0 0 3px var(--soft)}
+.slot.xk{color:var(--mark)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tile{width:42px;height:42px;border-radius:10px;border:2px solid var(--ink);background:var(--soft);color:var(--ink);font:inherit;font-size:18px;font-weight:800;cursor:grab;touch-action:none}
+.tile:active{cursor:grabbing}
+.ghost{position:fixed;z-index:50;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:10px;border:2px solid var(--mark);background:var(--paper);display:grid;place-items:center;font-size:20px;font-weight:800}
+.stamp{border:3px solid currentColor;border-radius:14px;padding:10px 14px;text-align:center}
+.stamp b{display:block;font-size:clamp(20px,3vw,26px);letter-spacing:.03em}
+.stamp span{display:block;font-size:16px;margin-top:4px}
+.stamp.one{color:var(--mark)}.stamp.none{color:var(--ink)}.stamp.inf{color:var(--line)}
+.stamp span{color:var(--ink)}
+.stamp.pop{animation:stp .35s ease-out}
+@keyframes stp{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.stamp.pop{animation:none}}
+.targets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;list-style:none;padding:0;margin:0}
+.targets li{border:2px solid var(--grid);border-radius:10px;padding:6px 10px;font-size:15px}
+.targets li.done{border-color:var(--line);background:var(--soft)}
+.targets li.done::before{content:'✓ ';font-weight:800;color:var(--line)}
+.targets li:not(.done)::before{content:'○ ';color:var(--mute)}
+.ctlrow .ctl b{font-variant-numeric:tabular-nums}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <p class="small" style="margin:0 0 6px">The equation: <b>p(x + q) + r = sx + t</b>. x = the number of gems in one bag.</p>
+    <div class="ctlrow">
+      <div><label class="ctl" for="p">p, groups on the left: <b id="pv"></b></label><input id="p" type="range" min="1" max="5" step="1" value="3"></div>
+      <div><label class="ctl" for="q">q, gems added to each group: <b id="qv"></b></label><input id="q" type="range" min="0" max="6" step="1" value="2"></div>
+      <div><label class="ctl" for="r">r, loose gems on the left: <b id="rv"></b></label><input id="r" type="range" min="0" max="9" step="1" value="1"></div>
+      <div><label class="ctl" for="s">s, bags on the right: <b id="sv"></b></label><input id="s" type="range" min="0" max="9" step="1" value="2"></div>
+      <div><label class="ctl" for="t">t, loose gems on the right: <b id="tv"></b></label><input id="t" type="range" min="0" max="12" step="1" value="12"></div>
+    </div>
+    <div class="big" id="big" aria-live="polite" style="margin-top:10px"></div>
+  </div>
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Distribute first. Multiply BOTH terms in the brackets by <b data-k="p"></b>: <b data-k="p"></b> × x = <b data-k="px"></b> and <b data-k="p"></b> × <b data-k="q"></b> = <b data-k="pq"></b>.</span><span lang="es">Primero distribuye. Multiplica LOS DOS términos del paréntesis por <b data-k="p"></b>: <b data-k="p"></b> × x = <b data-k="px"></b> y <b data-k="p"></b> × <b data-k="q"></b> = <b data-k="pq"></b>.</span></li>
+        <li><span lang="en">Combine the numbers on the left: <b data-k="pq"></b> + <b data-k="r"></b> = <b data-k="C"></b>. Now the equation is <b data-k="simp"></b>.</span><span lang="es">Combina los números de la izquierda: <b data-k="pq"></b> + <b data-k="r"></b> = <b data-k="C"></b>. Ahora la ecuación es <b data-k="simp"></b>.</span></li>
+        <li><span lang="en">Compare the x terms. Different x terms: solve for x. The same x terms: they cancel, so compare the numbers (<b data-k="C"></b> and <b data-k="t"></b>). Check it with the gem trays.</span><span lang="es">Compara los términos con x. Si son diferentes, resuelve para x. Si son iguales, se cancelan: compara los números (<b data-k="C"></b> y <b data-k="t"></b>). Compruébalo con las bandejas de gemas.</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">Fill the box: <b>4(x + 1) + 2 = 4x + □</b>. Which number gives infinitely many solutions? Which numbers give no solution? Can any number give exactly one solution? Explain.</p>
+        <p lang="es">Completa el cuadro: <b>4(x + 1) + 2 = 4x + □</b>. ¿Qué número da infinitas soluciones? ¿Qué números dan ninguna solución? ¿Algún número da exactamente una solución? Explica.</p>
+        <button class="btn nostudent" type="button" id="ch1"><span lang="en">Check it in the tool</span><span lang="es">Compruébalo en la herramienta</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>Distribute: 4(x + 1) + 2 = 4x + 4 + 2 = 4x + 6. The box 6 gives 4x + 6 = 4x + 6: infinitely many solutions. Any other number gives 6 = that number, which is false: no solution. No number gives one solution, because both sides have 4x, so the x terms always cancel.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">Leo solves <b>2(x + 3) = 2x + 6</b>. He gets 6 = 6 and writes "x = 6". Is he right? What does 6 = 6 really mean? Test x = 1 and x = 10.</p>
+        <p lang="es">Leo resuelve <b>2(x + 3) = 2x + 6</b>. Obtiene 6 = 6 y escribe "x = 6". ¿Tiene razón? ¿Qué significa de verdad 6 = 6? Prueba x = 1 y x = 10.</p>
+        <button class="btn" type="button" id="ch2"><span lang="en">Build 2(x + 3) = 2x + 6</span><span lang="es">Construye 2(x + 3) = 2x + 6</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>No. 6 = 6 has no x in it. It is always true, so EVERY x works: infinitely many solutions. x = 1: 2(1 + 3) = 8 and 2 × 1 + 6 = 8. x = 10: 2(10 + 3) = 26 and 2 × 10 + 6 = 26. Both sides are the same expression, 2x + 6.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Step-by-step algebra <span class="wayk">Traditional</span></h2>
+        <div class="eqline" id="w1eq"></div>
+        <ol class="walk" id="w1list" aria-live="polite"></ol>
+        <div class="btns"><button class="btn" type="button" id="w1next">Next step ▸</button><button class="btn" type="button" id="w1reset">Start over</button><button class="btn nostudent" type="button" id="w1all">Show all</button></div>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Gem trays <span class="wayk">Creative</span></h2>
+        <p class="small proj-hide" style="margin:0">Both trays hold the same number of gems. Taking the same thing from both trays keeps them equal.</p>
+        <div class="trayfig" id="trays"></div>
+        <ol class="walk" id="w2list" aria-live="polite"></ol>
+        <div class="btns"><button class="btn" type="button" id="w2next">Next step ▸</button><button class="btn" type="button" id="w2reset">Start over</button></div>
+      </section>
+    </div>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Equation builder <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">Build your own equation. Tap a box, then tap a number tile, or drag a tile onto a box. The stamp tells you how many solutions it has. Can you hit every target?</p>
+      <div class="build">
+        <div class="beq" role="group" aria-label="Equation with number boxes">
+          <button class="slot" type="button" data-k="p" aria-label="p"></button><span>(x +</span><button class="slot" type="button" data-k="q" aria-label="q"></button><span>) +</span><button class="slot" type="button" data-k="r" aria-label="r"></button><span>=</span><button class="slot xk" type="button" data-k="s" aria-label="s"></button><span>x +</span><button class="slot" type="button" data-k="t" aria-label="t"></button>
+        </div>
+        <p class="small" id="bmsg" aria-live="polite" style="margin:0;text-align:center"></p>
+        <div class="tiles" id="tiles" role="group" aria-label="Number tiles"></div>
+        <div class="stamp" id="stamp" aria-live="polite"></div>
+        <div><h3 style="margin:0 0 6px;font-size:17px">Targets <span class="small" id="tcount"></span></h3><ul class="targets" id="targets"></ul></div>
+        <div class="btns"><button class="btn" type="button" id="bsurp">Surprise me</button><button class="btn" type="button" id="bclear">Clear targets</button></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">How can you tell how many solutions an equation has?</p>
+      <p lang="es" class="talkq">¿Cómo sabes cuántas soluciones tiene una ecuación?</p>
+      <ul>
+        <li data-ex="After I simplify, I get {end}. This means {mean}.">After I simplify, I get <span class="blank" data-k="end"></span>. This means <span class="blank" data-k="mean" data-long></span>.</li>
+        <li lang="es">Después de simplificar, obtengo <span class="blank" data-k="end"></span>. Esto significa que <span class="blank" data-k="meanEs" data-long></span>.</li>
+      </ul>
+    </div></div>
+  </section>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Say it (one frame per step)</h3><ul>
+      <li data-ex="First I distribute: {p} times x plus {q} is {px} + {pq}.">First I distribute: <span class="blank" data-k="p"></span>(x + <span class="blank" data-k="q"></span>) is <span class="blank" data-k="px"></span> + <span class="blank" data-k="pq"></span>.</li>
+      <li lang="es">Primero distribuyo: <span class="blank" data-k="p"></span>(x + <span class="blank" data-k="q"></span>) es <span class="blank" data-k="px"></span> + <span class="blank" data-k="pq"></span>.</li>
+      <li data-ex="Next I combine like terms: {pq} + {r} = {C}.">Next I combine like terms: <span class="blank" data-k="pq"></span> + <span class="blank" data-k="r"></span> = <span class="blank" data-k="C"></span>.</li>
+      <li lang="es">Luego combino términos semejantes: <span class="blank" data-k="pq"></span> + <span class="blank" data-k="r"></span> = <span class="blank" data-k="C"></span>.</li>
+      <li data-ex="Then I move the x terms to one side: {xmove}.">Then I move the x terms to one side: <span class="blank" data-k="xmove" data-long></span>.</li>
+      <li lang="es">Después paso los términos con x a un lado: <span class="blank" data-k="xmoveEs" data-long></span>.</li>
+      <li data-ex="Then I move the numbers to the other side: {nmove}.">Then I move the numbers to the other side: <span class="blank" data-k="nmove" data-long></span>.</li>
+      <li lang="es">Después paso los números al otro lado: <span class="blank" data-k="nmoveEs" data-long></span>.</li>
+      <li data-ex="The last equation is {end}, so the equation has {kind}.">The last equation is <span class="blank" data-k="end"></span>, so the equation has <span class="blank" data-k="kind" data-long></span>.</li>
+      <li lang="es">La última ecuación es <span class="blank" data-k="end"></span>, así que la ecuación tiene <span class="blank" data-k="kindEs" data-long></span>.</li>
+      <li data-ex="Check: when x is {xc}, the left side is {lv} and the right side is {rv}.">Check: when x is <span class="blank" data-k="xc"></span>, the left side is <span class="blank" data-k="lv"></span> and the right side is <span class="blank" data-k="rv"></span>.</li>
+      <li lang="es">Compruebo: cuando x es <span class="blank" data-k="xc"></span>, el lado izquierdo es <span class="blank" data-k="lv"></span> y el lado derecho es <span class="blank" data-k="rv"></span>.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li data-ex="I used the step-by-step algebra because it shows every step with its own numbers.">I used the <span class="blank" data-sel="way" data-opts="step-by-step algebra|gem trays|equation builder"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Usé <span class="blank" data-sel="way" data-opts="el álgebra paso a paso|las bandejas de gemas|el constructor de ecuaciones"></span> porque muestra <span class="blank" data-k="whyEs" data-long></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: x on both sides. Medium: distribute and combine like terms. Spicy: decimals, inequalities and word problems. Use ± for a negative answer. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standard:</b> AZ 8.EE.C.7 — <q>Fluently solve linear equations and inequalities in one variable.</q><br>AZ 8.EE.C.7a — <q>Give examples of linear equations in one variable with one solution, infinitely many solutions, or no solution. Show which of these possibilities is the case by successively transforming the given equation into simpler forms, until an equivalent equation of the form x = a, a = a, or a = b results (where a and b are different numbers).</q><br>AZ 8.EE.C.7b — <q>Solve linear equations and inequalities with rational number coefficients, including solutions that require expanding expressions using the distributive property and collecting like terms.</q></li>
+      <li><b>Launch (5 min):</b> "Jada has 3 bags of gems and 7 loose gems. Leo has 2 bags and 12 loose gems. They have the same number of gems. How many are in a bag?" Students guess, then press Next step on the gem trays.</li>
+      <li><b>Explore (10 min):</b> Way 1 (traditional) shows every step with its own numbers and ends with a Check. Way 2 (creative) shows WHY: take the same bags and gems from both trays. Way 3 (WOW): students build equations to hit the targets. The stamp gives x = a, a = a or a = b.</li>
+      <li><b>Discuss:</b> "What do all your 'No solution' equations have in common? And your 'Infinitely many' ones?" (Same x terms. Different numbers → none. Same numbers → infinitely many.) "Can 3x + 7 = 4x + 7 have one solution?" (Yes: x = 0.)</li>
+      <li><b>Need a hint? / Challenge:</b> the hint shows one step at a time with the numbers on the sliders. The challenge asks students to work backward (fill the box) or fix a mistake (6 = 6 is not "x = 6"). Answers are hidden in student links.</li>
+      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 8 question types with new numbers. Wrong choices are the common mistakes (distributing to one term, adding x terms, reading a = a as x = a).</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the algebra steps, the equation builder and "Talk about it" in big text. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+    </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Reading 6 = 6 as "x = 6" (or 0 = 0 as "x = 0")</h4>
+        <dl><dt>What students do</dt><dd>Solve 2(x + 3) = 2x + 6, get 6 = 6 (or 0 = 0 after subtracting 6), and write "x = 6" or "x = 0".</dd>
+        <dt>I would ask</dt><dd>"Is there an x in 6 = 6? Try x = 1 and x = 10 on both sides. What does the gem tray look like after you take away the same bags and gems?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show 2(x + 3) = 2x + 6</button>
+      </div>
+      <div class="mc">
+        <h4>2. Distributing to the first term only</h4>
+        <dl><dt>What students do</dt><dd>Write 3(x + 2) + 1 as 3x + 2 + 1 = 3x + 3. Then 3(x + 2) + 1 = 3x + 7 looks like "3 = 7, no solution", but it really has infinitely many solutions.</dd>
+        <dt>I would ask</dt><dd>"How many groups of (bag + 2 gems) are on the left tray? How many gems is that? Unpack the groups in the gem trays and count."</dd></dl>
+        <button class="btn" type="button" id="mc2">Show 3(x + 2) + 1 = 3x + 7</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js?v=20261207z"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const num=VM.num,R=VM.rnd,P=VM.pick;
+let frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
+// ---------- number and expression helpers ----------
+const r2=v=>Math.round(v*100)/100;
+const tidy=v=>Number.isFinite(v)&&Math.abs(v*100-Math.round(v*100))<1e-7;   // ≤ 2 decimals
+const N=v=>(v=r2(v))<0?'−'+num(-v):num(v);                        // signed, with a real minus sign
+const PN=v=>v<0?'('+N(v)+')':N(v);                                 // in brackets when negative
+const xt=c=>(c=r2(c))===1?'x':c===-1?'−x':`${N(c)}x`;
+function ex(c,k){c=r2(c);k=r2(k);   // c x + k
+ if(c===0)return N(k);
+ if(k===0)return xt(c);
+ return `${xt(c)} ${k<0?'−':'+'} ${num(Math.abs(k))}`}
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+function fr(n,d){   // n ÷ d as text: whole, ≤ 2 decimals, or a fraction ≈ decimal
+ if(!Number.isInteger(n)||!Number.isInteger(d)){n=Math.round(n*100);d=Math.round(d*100)}
+ if(d<0){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;
+ if(d===1)return N(n);
+ if(tidy(n/d))return N(n/d);
+ return `${n<0?'−':''}${Math.abs(n)}/${d} ≈ ${N(n/d)}`}
+const gems=v=>`${num(v)} ${v===1?'gem':'gems'}`,bags=v=>`${num(v)} ${v===1?'bag':'bags'}`;
+
+// ---------- state: p(x + q) + r = s x + t ----------
+const K=['p','q','r','s','t'],EL={};K.forEach(k=>EL[k]=$(k));
+function st(){const p=+EL.p.value,q=+EL.q.value,r=+EL.r.value,s=+EL.s.value,t=+EL.t.value,pq=p*q,C=pq+r,k=p-s;
+ return{p,q,r,s,t,pq,C,k,n:t-C,kind:k?'one':C===t?'inf':'none'}}
+const lhs=S=>`${S.p}(x + ${S.q})${S.r?` + ${S.r}`:''}`;
+const KIND={one:'One solution',none:'No solution',inf:'Infinitely many solutions'};
+function verdict(S){return S.kind==='one'?`One solution: x = ${fr(S.n,S.k)}`:S.kind==='none'?`No solution: ${S.C} = ${S.t} is never true`:`Infinitely many solutions: ${S.C} = ${S.t} is always true`}
+// check values for a solution x = n/k: left p(x + q) + r = (p·n + C·k)/k, right s·x + t = (s·n + t·k)/k
+function checkVals(S){if(S.kind!=='one')return{xc:'1',lv:N(S.p*(1+S.q)+S.r),rv:N(S.s+S.t)};
+ return{xc:fr(S.n,S.k),lv:fr(S.p*S.n+S.C*S.k,S.k),rv:fr(S.s*S.n+S.t*S.k,S.k)}}
+
+// ---------- Way 1: step-by-step algebra, one step per click (GUIDELINES §9) ----------
+function w1Lines(S){const {p,q,r,s,t,pq,C,k}=S,L=[];
+ L.push(`Distribute ${p} to BOTH terms in the brackets: ${p} × x = ${xt(p)} and ${p} × ${q} = ${pq}. Now: ${ex(p,pq)}${r?` + ${r}`:''} = ${ex(s,t)}.`);
+ L.push(r?`Combine like terms on the left (numbers with numbers): ${pq} + ${r} = ${C}. Now: ${ex(p,C)} = ${ex(s,t)}.`:`Combine like terms: there are no loose numbers to add (r = 0), so ${pq} stays. Now: ${ex(p,C)} = ${ex(s,t)}.`);
+ if(k===0){
+  L.push(`Subtract ${xt(p)} from both sides (the opposite of + ${xt(p)} is − ${xt(p)}): ${xt(p)} − ${xt(s)} = 0x. The x's cancel and leave ${C} = ${t}.`);
+  if(S.kind==='none'){L.push(`${C} = ${t} is <b>never true</b>, and there is no x left to change it. So there is <b>no solution</b> (the form a = b).`);
+   L.push(`Check with x = 1: left ${p}(1 + ${q})${r?` + ${r}`:''} = ${p*(1+q)+r}, right ${s} × 1 + ${t} = ${s+t}. ${p*(1+q)+r} ≠ ${s+t} ✗. Every x gives a gap of ${Math.abs(C-t)}.`)}
+  else{L.push(`${C} = ${t} is <b>always true</b>, for every x. So there are <b>infinitely many solutions</b> (the form a = a). Both sides are the same expression, ${ex(p,C)}.`);
+   L.push(`Check with x = 1: left ${p}(1 + ${q})${r?` + ${r}`:''} = ${p*(1+q)+r}, right ${s} × 1 + ${t} = ${s+t} ✓. Try x = 10: both give ${10*p+C} ✓.`)}
+  return L}
+ if(k>0){L.push(s?`Subtract ${xt(s)} from both sides (the opposite of + ${xt(s)} is − ${xt(s)}): ${xt(p)} − ${xt(s)} = ${xt(k)}. Now: ${ex(k,C)} = ${t}.`:`There is no x on the right (s = 0), so the x term is already on one side: ${ex(k,C)} = ${t}.`);
+  L.push(C?`Subtract ${C} from both sides (the opposite of + ${C} is − ${C}): ${xt(k)} = ${t} − ${C} = ${N(S.n)}.`:`There is no number next to ${xt(k)}: ${xt(k)} = ${t}.`)}
+ else{L.push(`Subtract ${xt(p)} from both sides (the opposite of + ${xt(p)} is − ${xt(p)}): ${xt(s)} − ${xt(p)} = ${xt(-k)}. Now: ${C} = ${ex(-k,t)}.`);
+  L.push(t?`Subtract ${t} from both sides (the opposite of + ${t} is − ${t}): ${C} − ${t} = ${N(C-t)}, so ${N(C-t)} = ${xt(-k)}.`:`There is no number next to ${xt(-k)}: ${C} = ${xt(-k)}.`)}
+ const kk=Math.abs(k),nn=k>0?S.n:C-t;
+ L.push(kk===1?`The x is already alone: <b>x = ${fr(S.n,k)}</b> (the form x = a). One solution.`:`Divide both sides by ${kk} (the opposite of × ${kk} is ÷ ${kk}): x = ${N(nn)} ÷ ${kk} = <b>${fr(S.n,k)}</b> (the form x = a). One solution.`);
+ const c=checkVals(S);
+ L.push(`Check x = ${c.xc} in the first equation: left ${p}(x + ${q})${r?` + ${r}`:''} = ${c.lv}, right ${ex(s,t)} = ${c.rv} ✓`);
+ return L}
+let w1i=0,w1L=[];
+function w1draw(){const L=w1L,n=Math.min(w1i+1,L.length);
+ $('w1list').innerHTML=L.slice(0,n).map((s,i)=>`<li class="${i===n-1&&n>1?'new':''}">${s}</li>`).join('');
+ $('w1next').disabled=n>=L.length}
+$('w1next').addEventListener('click',()=>{w1i++;w1draw()});
+$('w1reset').addEventListener('click',()=>{w1i=0;w1draw()});
+$('w1all').addEventListener('click',()=>{w1i=w1L.length;w1draw()});
+
+// ---------- Way 2: gem trays (bags = x, red; loose gems, blue) ----------
+const BAG=(x,y,o)=>`<g${o||''}><path d="M${x-8} ${y+7}Q${x} ${y+2} ${x+8} ${y+7}L${x+12} ${y+26}Q${x} ${y+33} ${x-12} ${y+26}Z" fill="var(--mark)" fill-opacity=".16" stroke="var(--mark)" stroke-width="2" stroke-linejoin="round"/><path d="M${x-5} ${y+6}L${x-9} ${y+1}M${x+5} ${y+6}L${x+9} ${y+1}" stroke="var(--mark)" stroke-width="2" stroke-linecap="round"/><text x="${x}" y="${y+24}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mark)">x</text></g>`;
+const GEM=(x,y,o)=>`<polygon${o||''} points="${x},${y+2} ${x+7},${y+9} ${x},${y+17} ${x-7},${y+9}" fill="var(--line)" fill-opacity=".8" stroke="var(--line)" stroke-width="1.5" stroke-linejoin="round"/>`;
+const CROSS=(x,y,w,h)=>`<path d="M${x-w/2} ${y}L${x+w/2} ${y+h}M${x+w/2} ${y}L${x-w/2} ${y+h}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>`;
+// items: {t:'bag'|'gem'|'grp', n: gems in a group, out: crossed out}. Flow layout inside a 300-wide tray.
+function trayBody(items,y0){const W=300,X0=16;let x=X0,y=y0,rowH=0,s='';
+ const size=it=>it.t==='bag'?[32,36]:it.t==='gem'?[18,36]:[44+it.n*18,46];
+ for(const it of items){const [w,h]=size(it);if(x+w>X0+W-8){x=X0;y+=rowH+4;rowH=0}
+  const op=it.out?' opacity=".3"':'';
+  if(it.t==='bag'){s+=BAG(x+16,y+2,op);if(it.out)s+=CROSS(x+16,y+6,22,26)}
+  else if(it.t==='gem'){s+=GEM(x+9,y+9,op);if(it.out)s+=CROSS(x+9,y+12,14,14)}
+  else{s+=`<rect x="${x+1}" y="${y}" width="${w-4}" height="${h-2}" rx="9" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4"/>`+BAG(x+20,y+5);for(let i=0;i<it.n;i++)s+=GEM(x+44+i*18,y+12)}
+  x+=w;rowH=Math.max(rowH,h)}
+ return{s,h:y+rowH-y0}}
+function trayFig(L,Rr,labL,labR){let y=6,s='';
+ const one=(items,lab)=>{s+=`<text x="16" y="${y+14}" font-size="14" font-weight="700" fill="var(--ink)">${lab}</text>`;y+=22;const b=trayBody(items,y+6);
+  s+=`<rect x="6" y="${y}" width="308" height="${b.h+14}" rx="12" fill="var(--soft)" stroke="var(--grid)" stroke-width="2"/>`+b.s;y+=b.h+14};
+ one(L,labL);s+=`<text x="160" y="${y+26}" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)">=</text>`;y+=34;one(Rr,labR);
+ return `<svg viewBox="0 0 320 ${y+6}" role="img" aria-label="${labL} and ${labR}: bags of x gems and loose gems">${s}</svg>`}
+const rep=(n,o)=>Array.from({length:n},()=>({...o}));
+let w2i=0;
+function w2items(S,stage){const {p,q,r,s,t,C}=S,m=Math.min(p,s),g=Math.min(C,t);
+ if(stage===0)return[[...rep(p,{t:'grp',n:q}),...rep(r,{t:'gem'})],[...rep(s,{t:'bag'}),...rep(t,{t:'gem'})]];
+ const L=[...rep(p,{t:'bag'}),...rep(C,{t:'gem'})],Rr=[...rep(s,{t:'bag'}),...rep(t,{t:'gem'})];
+ if(stage>=2){for(let i=0;i<m;i++){L[i].out=true;Rr[i].out=true}}
+ if(stage>=3){for(let i=0;i<g;i++){L[p+i].out=true;Rr[s+i].out=true}}
+ return[L,Rr]}
+function w2Lines(S){const {p,q,r,s,t,pq,C}=S,m=Math.min(p,s),g=Math.min(C,t),lb=p-m,rb=s-m,lg=C-g,rg=t-g,L=[];
+ L.push(`Left tray: ${p} ${p===1?'group':'groups'}, each with 1 bag and ${gems(q)}, plus ${gems(r)} loose. Right tray: ${bags(s)} and ${gems(t)}. Both trays hold the same number of gems.`);
+ L.push(`Unpack the groups: ${p} × (1 bag + ${gems(q)}) = ${bags(p)} and ${p} × ${q} = ${gems(pq)}. With the ${r} loose: ${pq} + ${r} = ${C}. Left tray: ${bags(p)} + ${gems(C)}.`);
+ L.push(m?`Take ${bags(m)} away from EACH tray (the same on both sides keeps them equal). Left: ${p} − ${m} = ${bags(lb)}. Right: ${s} − ${m} = ${bags(rb)}.`:`There are no bags on the right, so no bags can be taken from both trays. Left keeps ${bags(lb)}.`);
+ L.push(g?`Take ${gems(g)} away from EACH tray. Left: ${C} − ${g} = ${gems(lg)}. Right: ${t} − ${g} = ${gems(rg)}.`:`One tray has no loose gems, so no gems can be taken from both trays.`);
+ let end;
+ if(!lb&&!rb)end=lg===rg?`Both trays are empty: 0 = 0, always true. ANY number of gems per bag works: <b>infinitely many solutions</b>. Check: x = 1 gives ${p*(1+q)+r} gems on each tray ✓.`
+  :`No bags are left, but ${gems(lg)} ≠ ${gems(rg)}. That is never true, whatever is in the bags: <b>no solution</b>. Check: x = 1 gives ${p*(1+q)+r} and ${s+t} gems ✗.`;
+ else{const b=lb||rb,gg=lb?rg:lg,same=(lb&&lg)||(rb&&rg),x=fr(same?-(lg||rg):gg,b),c=checkVals(S);
+  end=same?`${bags(b)} + ${gems(lg||rg)} = 0 gems. Real bags cannot do that, so the number per bag is negative: x = −${lg||rg} ÷ ${b} = <b>${x}</b>. The algebra in Way 1 still finds it. Check: both sides give ${c.lv} ✓.`
+   :`So ${bags(b)} = ${gems(gg)}. Each bag holds ${gg} ÷ ${b} = <b>${x}</b> gems: one solution. Check: left ${c.lv}, right ${c.rv} gems ✓.`}
+ L.push(end);return L}
+function w2draw(){const S=st(),stage=Math.min(w2i,4),[L,Rr]=w2items(S,Math.min(stage,3)),lines=w2Lines(S);
+ $('trays').innerHTML=trayFig(L,Rr,`Left: ${lhs(S)}`,`Right: ${ex(S.s,S.t)}`);
+ $('w2list').innerHTML=lines.slice(0,stage+1).map((s,i)=>`<li class="${i===stage&&stage?'new':''}">${s}</li>`).join('');
+ $('w2next').disabled=stage>=4}
+$('w2next').addEventListener('click',()=>{w2i++;w2draw()});
+$('w2reset').addEventListener('click',()=>{w2i=0;w2draw()});
+
+// ---------- Way 3 WOW: equation builder with targets ----------
+const TG=[
+ {id:'one',en:'One solution',ok:S=>S.kind==='one',tip:'Different x terms on the two sides.'},
+ {id:'none',en:'No solution',ok:S=>S.kind==='none',tip:'Same x terms, different numbers: a = b.'},
+ {id:'inf',en:'Infinitely many solutions',ok:S=>S.kind==='inf',tip:'Both sides simplify to the same expression: a = a.'},
+ {id:'x3',en:'Exactly x = 3',ok:S=>S.kind==='one'&&S.n/S.k===3,tip:'You found it!'},
+ {id:'neg',en:'A negative solution',ok:S=>S.kind==='one'&&S.n/S.k<0,tip:'x can be negative.'},
+ {id:'frac',en:'A solution that is not a whole number',ok:S=>S.kind==='one'&&!Number.isInteger(S.n/S.k),tip:'x can be a fraction.'}];
+const done=new Set();let sel='t',lastKind='',dragEnd=0,drag=null,armed=false;
+$('tiles').innerHTML=Array.from({length:13},(_,i)=>`<button class="tile" type="button" data-v="${i}">${i}</button>`).join('');
+const slots=[...document.querySelectorAll('.slot')];
+function place(k,v){const e=EL[k];
+ if(v<+e.min||v>+e.max){$('bmsg').textContent=`The ${k} box takes ${e.min} to ${e.max}. Try another tile.`;return}
+ e.value=v;armed=true;$('bmsg').textContent=`${k} = ${v}.`;update()}
+slots.forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.k;$('bmsg').textContent=`Box ${sel} is chosen. Now tap a number tile.`;wowDraw()}));
+$('tiles').addEventListener('pointerdown',e=>{const b=e.target.closest('.tile');if(!b)return;drag={v:+b.dataset.v,x0:e.clientX,y0:e.clientY,g:null};try{b.setPointerCapture(e.pointerId)}catch(_){}});
+$('tiles').addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.g&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8){drag.g=document.createElement('div');drag.g.className='ghost';drag.g.textContent=drag.v;document.body.appendChild(drag.g)}
+ if(drag.g){drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px'}});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;if(!d.g)return;d.g.remove();dragEnd=performance.now();
+ const el=e.type==='pointerup'&&document.elementFromPoint(e.clientX,e.clientY),sl=el&&el.closest('.slot');
+ if(sl){sel=sl.dataset.k;place(sel,d.v)}else $('bmsg').textContent='Drop the tile on a box.'};
+$('tiles').addEventListener('pointerup',endDrag);$('tiles').addEventListener('pointercancel',endDrag);
+$('tiles').addEventListener('click',e=>{if(performance.now()-dragEnd<500)return;const b=e.target.closest('.tile');if(b)place(sel,+b.dataset.v)});
+$('bsurp').addEventListener('click',()=>{K.forEach(k=>EL[k].value=R(+EL[k].min,+EL[k].max));armed=true;$('bmsg').textContent='A random equation. What does the stamp say?';update()});
+$('bclear').addEventListener('click',()=>{done.clear();$('bmsg').textContent='Targets cleared.';wowDraw()});
+function wowDraw(){const S=st();
+ slots.forEach(b=>{b.textContent=S[b.dataset.k];b.classList.toggle('sel',b.dataset.k===sel);b.setAttribute('aria-label',`${b.dataset.k} = ${S[b.dataset.k]}${b.dataset.k===sel?', chosen':''}`)});
+ const sp=$('stamp'),end=S.kind==='one'?`x = ${fr(S.n,S.k)}`:`${S.C} = ${S.t}`;
+ sp.className='stamp '+S.kind;
+ sp.innerHTML=`<b>${KIND[S.kind].toUpperCase()}</b><span>Simplified: ${ex(S.p,S.C)} = ${ex(S.s,S.t)} → ${end}${S.kind==='inf'?' (always true)':S.kind==='none'?' (never true)':''}</span>`;
+ if(lastKind&&lastKind!==S.kind){void sp.offsetWidth;sp.classList.add('pop')}lastKind=S.kind;
+ const fresh=armed?TG.filter(g=>g.ok(S)&&!done.has(g.id)):[];fresh.forEach(g=>done.add(g.id));
+ if(fresh.length)$('bmsg').textContent=`Target done: ${fresh.map(g=>g.en).join(', ')} ✓ ${fresh[0].tip}`;
+ $('targets').innerHTML=TG.map(g=>`<li class="${done.has(g.id)?'done':''}">${g.en}</li>`).join('');
+ $('tcount').textContent=`(${done.size} of ${TG.length} done)`}
+
+// ---------- update everything ----------
+function update(){const S=st();
+ K.forEach(k=>$(k+'v').textContent=S[k]);
+ $('big').innerHTML=`<span class="m">${lhs(S)}</span> = <span class="w">${ex(S.s,S.t)}</span><span class="vd">${verdict(S)}</span>`;
+ $('w1eq').innerHTML=`<span class="m">${lhs(S)}</span> = <span class="w">${ex(S.s,S.t)}</span>`;
+ w1L=w1Lines(S);w1i=0;w1draw();w2i=0;w2draw();wowDraw();
+ frRefresh();supRefresh();talkRefresh()}
+K.forEach(k=>EL[k].addEventListener('input',()=>{armed=true;update()}));
+update();
+$('bmsg').textContent='Tap a box, then tap a number tile. Or drag a tile onto a box.';
+
+// differentiation: Need a hint? (live numbers) + Challenge, EN | ES
+supRefresh=VM.supports($('diff'),()=>{const S=st();return{p:S.p,q:S.q,r:S.r,pq:S.pq,C:S.C,t:S.t,px:xt(S.p),simp:`${ex(S.p,S.C)} = ${ex(S.s,S.t)}`}});
+// shared values for the frames
+function fv(){const S=st(),{p,q,r,s,t,pq,C,k}=S,c=checkVals(S);
+ const xmove=k===0?`${xt(p)} − ${xt(s)} = 0x, so the x's cancel`:k>0?`${xt(p)} − ${xt(s)} = ${xt(k)}`:`${xt(s)} − ${xt(p)} = ${xt(-k)}`;
+ const xmoveEs=k===0?`${xt(p)} − ${xt(s)} = 0x, así que las x se cancelan`:xmove;
+ const nmove=k===0?'no x is left, so there is nothing to move':k>0?`${t} − ${C} = ${N(t-C)}`:`${C} − ${t} = ${N(C-t)}`;
+ const nmoveEs=k===0?'no queda ninguna x, así que no hay nada que pasar':nmove;
+ const end=k?`x = ${fr(S.n,k)}`:`${C} = ${t}`;
+ const kind={one:'one solution',none:'no solution',inf:'infinitely many solutions'}[S.kind],kindEs={one:'una solución',none:'ninguna solución',inf:'infinitas soluciones'}[S.kind];
+ const mean={one:`exactly one number works, x = ${fr(S.n,k)}`,none:'no number works, because it is never true',inf:'every number works, because it is always true'}[S.kind];
+ const meanEs={one:`solo un número funciona, x = ${fr(S.n,k)}`,none:'ningún número funciona, porque nunca es verdad',inf:'todos los números funcionan, porque siempre es verdad'}[S.kind];
+ return{p,q,r,pq,C,px:xt(p),xmove,xmoveEs,nmove,nmoveEs,end,kind,kindEs,mean,meanEs,...c}}
+talkRefresh=VM.frames($('talk'),fv,{end:'m',mean:'k',meanEs:'k'});
+const misDemo=(v,el)=>{K.forEach((k,i)=>EL[k].value=v[i]);update();w1i=w1L.length;w1draw();w2i=4;w2draw();
+ $(el).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('mc1').addEventListener('click',()=>misDemo([2,3,0,2,6],'w1'));
+$('mc2').addEventListener('click',()=>misDemo([3,2,1,3,7],'w2'));
+$('ch1').addEventListener('click',()=>misDemo([4,1,2,4,6],'w3'));
+$('ch2').addEventListener('click',()=>{K.forEach((k,i)=>EL[k].value=[2,3,0,2,6][i]);update();$('w3').scrollIntoView({block:'center'})});
+
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['equation','ecuación','Two expressions with an equal sign between them. 3x + 7 = 2x + 12.'],
+ ['variable','variable','A letter for a number we do not know yet, like x.'],
+ ['coefficient','coeficiente','The number that multiplies x. In 3x, the coefficient is 3.'],
+ ['like terms','términos semejantes','Terms you can add: x terms with x terms, numbers with numbers.'],
+ ['distributive property','propiedad distributiva','Multiply each term in the brackets: 3(x + 2) = 3x + 6.'],
+ ['solution','solución','A number for x that makes the equation true.'],
+ ['no solution','ninguna solución','No number works. You end with a false line like 7 = 12.'],
+ ['infinitely many solutions','infinitas soluciones','Every number works. You end with a true line like 7 = 7.'],
+ ['equivalent equations','ecuaciones equivalentes','Equations with the same solutions. Doing the same thing to both sides keeps them equivalent.'],
+ ['inequality','desigualdad','A math sentence with <, >, ≤ or ≥ instead of =.']]);
+const WHY={'step-by-step algebra':'every step with its own numbers','gem trays':'why I can take the same thing from both sides','equation builder':'how the numbers decide one, none, or infinitely many solutions'};
+const WHY_ES={'step-by-step algebra':'cada paso con sus propios números','gem trays':'por qué puedo quitar lo mismo de los dos lados','equation builder':'cómo los números deciden si hay una, ninguna o infinitas soluciones'};
+frRefresh=VM.frames($('frames'),(c={})=>({...fv(),why:WHY[c.way]||WHY['step-by-step algebra'],whyEs:WHY_ES[c.way]||WHY_ES['step-by-step algebra']}),{p:'k',q:'w',pq:'w',r:'w',C:'w',px:'m',xmove:'m',xmoveEs:'m',nmove:'w',nmoveEs:'w',end:'m',kind:'k',kindEs:'k',xc:'m',lv:'k',rv:'k',why:'k',whyEs:'k'});
+
+// ---------- practice generator: 9 templates (3 per level), never the same template twice in a row ----------
+// solve a x + b = c x + d (a ≠ c) one step per line; returns {L, x}
+function solveLines(a,b,c,d,rel){rel=rel||'=';const L=[];let k,n;
+ if(a>c){k=r2(a-c);
+  L.push(c?`Subtract ${xt(c)} from both sides (the opposite of + ${xt(c)} is − ${xt(c)}): ${xt(a)} − ${xt(c)} = ${xt(k)}, so ${ex(k,b)} ${rel} ${N(d)}.`:`The x term is only on the left: ${ex(k,b)} ${rel} ${N(d)}.`);
+  n=r2(d-b);
+  L.push(b?`${b>0?`Subtract ${num(b)} from`:`Add ${num(-b)} to`} both sides (the opposite of ${b>0?'+':'−'} ${num(Math.abs(b))} is ${b>0?'−':'+'} ${num(Math.abs(b))}): ${xt(k)} ${rel} ${N(d)} ${b>0?'−':'+'} ${num(Math.abs(b))} = ${N(n)}.`:`There is no number next to ${xt(k)}: ${xt(k)} ${rel} ${N(n)}.`)}
+ else{k=r2(c-a);
+  L.push(a?`Subtract ${xt(a)} from both sides (the opposite of + ${xt(a)} is − ${xt(a)}): ${xt(c)} − ${xt(a)} = ${xt(k)}, so ${N(b)} ${rel} ${ex(k,d)}.`:`The x term is only on the right: ${N(b)} ${rel} ${ex(k,d)}.`);
+  n=r2(b-d);
+  L.push(d?`${d>0?`Subtract ${num(d)} from`:`Add ${num(-d)} to`} both sides (the opposite of ${d>0?'+':'−'} ${num(Math.abs(d))} is ${d>0?'−':'+'} ${num(Math.abs(d))}): ${N(b)} ${d>0?'−':'+'} ${num(Math.abs(d))} = ${N(n)}, so ${N(n)} ${rel} ${xt(k)}.`:`There is no number next to ${xt(k)}: ${N(n)} ${rel} ${xt(k)}.`)}
+ if(k!==1)L.push(`Divide both sides by ${num(k)} (the opposite of × ${num(k)} is ÷ ${num(k)}): x = ${N(n)} ÷ ${num(k)} = ${fr(n,k)}.`);
+ return{L,x:n/k}}
+const W_ADDX='You added the x terms. To move an x term, subtract it from both sides.';
+const W_DIV=(k,v)=>`You stopped at ${xt(k)} = ${N(v)}. Divide both sides by ${num(k)} to get x alone.`;
+const W_ONE=(p,q)=>`You multiplied only the x by ${num(p)}. Distribute to BOTH terms: ${num(p)} × ${q} too.`;
+const TIP_CHECK=(l,lv,rr,rv)=>`Check: put the answer back in. ${l} = ${lv} and ${rr} = ${rv}, the same.`;
+function gen0(lv,tt){
+ if(lv===1){
+  if(tt===0){const a=R(3,9),c=R(1,a-2),x=R(2,9),b=R(1,12),k=a-c,d=k*x+b,S=solveLines(a,b,c,d);
+   return{q:`Solve for x: ${ex(a,b)} = ${ex(c,d)}.`,fig:'',a:x,unit:'',
+    w:[(d-b)/(a+c),(d+b)/k,d-b,(d-b)/a],ww:[W_ADDX,`You added ${b} to the right side. To undo + ${b}, subtract ${b}.`,W_DIV(k,d-b),`You divided by ${a}. First combine the x terms: ${a}x − ${xt(c)} = ${xt(k)}.`],
+    hint:`subtract ${xt(c)} from both sides so x is on one side only.`,steps:[...S.L,`Check: ${a} × ${x} + ${b} = ${a*x+b} and ${c} × ${x} + ${d} = ${c*x+d} ✓`],
+    tips:[`Move the smaller x term: subtract ${xt(c)}, so the x term stays positive (${xt(k)}).`,TIP_CHECK(`${a} × ${x} + ${b}`,a*x+b,`${c} × ${x} + ${d}`,c*x+d)]}}
+  if(tt===1){const a=R(3,5),c=R(1,a-2),x=R(2,6),b=R(1,8),k=a-c,d=k*x+b,S=solveLines(a,b,c,d);
+   const items=(nb,ng)=>[...rep(nb,{t:'bag'}),...rep(ng,{t:'gem'})];
+   return{pos:1,q:`At the Tucson Gem Show, Jada has ${a} bags of geodes and ${b} loose geodes. Leo has ${bags(c)} and ${d} loose geodes. Every bag holds the same number of geodes. Jada and Leo have the same number of geodes. How many geodes are in each bag?`,
+    fig:trayFig(items(a,b),items(c,d),'Jada','Leo'),a:x,unit:'geodes',
+    w:[(d-b)/(a+c),d-b,(d+b)/k,d/a],ww:[`You added the bags (${a} + ${c}). Take ${bags(c)} away from both people instead.`,W_DIV(k,d-b),`You added Jada's ${b} loose geodes to Leo's. Take them away from both sides.`,`You shared Leo's ${d} geodes among Jada's ${a} bags. First take away what matches.`],
+    hint:`take ${bags(c)} and ${b} loose geodes away from both people. What is left?`,steps:[`Write it: ${ex(a,b)} = ${ex(c,d)}.`,...S.L,`Check: Jada ${a} × ${x} + ${b} = ${a*x+b}, Leo ${c} × ${x} + ${d} = ${c*x+d} ✓`],
+    tips:[`Picture the trays: take ${bags(c)} from each person, then ${b} loose geodes from each. ${bags(k)} = ${d-b} geodes.`,TIP_CHECK(`Jada ${a} × ${x} + ${b}`,a*x+b,`Leo ${c} × ${x} + ${d}`,c*x+d)]}}
+  const a=R(3,9),c=R(1,a-2),x=R(2,9),b=R(1,12),k=a-c,d=k*x-b,S=solveLines(a,-b,c,d);
+  return{q:`Solve for x: ${ex(a,-b)} = ${ex(c,d)}.`,fig:'',a:x,unit:'',
+   w:[(d-b)/k,(d+b)/(a+c),d+b,(d-b)/(a+c)],ww:[`You subtracted ${b}. To undo − ${b}, add ${b} to both sides.`,W_ADDX,W_DIV(k,d+b),`Two mistakes: you added the x terms and subtracted ${b}.`],
+   hint:`subtract ${xt(c)} from both sides, then undo − ${b} by adding ${b}.`,steps:[...S.L,`Check: ${a} × ${x} − ${b} = ${a*x-b} and ${c} × ${x} ${d<0?'−':'+'} ${Math.abs(d)} = ${c*x+d} ✓`],
+   tips:[`The opposite of − ${b} is + ${b}: ${N(d)} + ${b} = ${d+b}.`,TIP_CHECK(`${a} × ${x} − ${b}`,a*x-b,`${c} × ${x} ${d<0?'−':'+'} ${Math.abs(d)}`,c*x+d)]}}
+ if(lv===2){
+  if(tt===0){const p=R(2,6),s=R(1,8),q=R(1,6),x=R(-5,9);if(s===p||!x)return null;const k=p-s,pq=p*q,t=k*x+pq,S=solveLines(p,pq,s,t);
+   return{q:`Solve for x: ${p}(x + ${q}) = ${ex(s,t)}.`,fig:'',a:x,unit:'',
+    w:[(t-q)/k,(t-pq)/(p+s),Math.sign(k)*(t-pq),(t+pq)/k],ww:[W_ONE(p,q),W_ADDX,W_DIV(Math.abs(k),Math.sign(k)*(t-pq)),`You added ${pq} instead of subtracting it. The opposite of + ${pq} is − ${pq}.`],
+    hint:`distribute first: ${p} × x and ${p} × ${q}.`,steps:[`Distribute ${p}: ${p} × x = ${p}x and ${p} × ${q} = ${pq}, so ${ex(p,pq)} = ${ex(s,t)}.`,...S.L,`Check: ${p}(${N(x)} + ${q}) = ${p} × ${N(x+q)} = ${p*(x+q)} and ${s} × ${PN(x)} ${t<0?'−':'+'} ${Math.abs(t)} = ${s*x+t} ✓`],
+    tips:[`Distribute to BOTH terms: ${p}(x + ${q}) = ${p}x + ${pq}, not ${p}x + ${q}.`,TIP_CHECK(`${p}(${N(x)} + ${q})`,p*(x+q),`${s} × ${PN(x)} ${t<0?'−':'+'} ${Math.abs(t)}`,s*x+t)]}}
+  if(tt===1){const p=R(2,5),r=R(1,4),s=R(1,8),q=R(1,6),x=R(-4,9),a=p+r;if(s===a||s===p||!x)return null;const pq=p*q,t=(a-s)*x-pq,S=solveLines(a,-pq,s,t);
+   return{q:`Solve for x: ${p}(x − ${q}) + ${xt(r)} = ${ex(s,t)}.`,fig:'',a:x,unit:'',
+    w:[(t+pq)/(p-s),(t-pq)/(a-s),(t+q)/(a-s),Math.sign(a-s)*(t+pq)],ww:[`You forgot the + ${xt(r)}. Combine it with ${p}x first: ${p}x + ${xt(r)} = ${xt(a)}.`,`Sign mistake: ${p} × (− ${q}) = − ${pq}, not + ${pq}.`,W_ONE(p,q),W_DIV(Math.abs(a-s),Math.sign(a-s)*(t+pq))],
+    hint:`distribute ${p} to x and to − ${q}, then combine ${p}x + ${xt(r)}.`,steps:[`Distribute ${p}: ${p} × x = ${p}x and ${p} × (− ${q}) = − ${pq}, so ${p}x − ${pq} + ${xt(r)} = ${ex(s,t)}.`,`Combine like terms: ${p}x + ${xt(r)} = ${xt(a)}, so ${ex(a,-pq)} = ${ex(s,t)}.`,...S.L,`Check: left ${p}(${N(x)} − ${q}) + ${r} × ${PN(x)} = ${p*(x-q)+r*x}, right ${s} × ${PN(x)} ${t<0?'−':'+'} ${Math.abs(t)} = ${s*x+t} ✓`],
+    tips:[`Collect like terms before you move anything: ${p}x and ${xt(r)} are both x terms, ${p}x + ${xt(r)} = ${xt(a)}.`,`Watch the sign: ${p} × (− ${q}) = − ${pq}.`]}}
+  const a=R(2,6),c=a+R(1,5),x=-R(1,9),b=R(1,15),d=b+(a-c)*x,k=c-a,S=solveLines(a,b,c,d);
+  return{q:`Solve for x: ${ex(a,b)} = ${ex(c,d)}. (The answer can be negative.)`,fig:'',a:x,unit:'',
+   w:[-x,(b-d)/(a+c),b-d,(b+d)/k],ww:[`Sign mistake: ${b} − ${d} = ${N(b-d)}, a negative number, so x is negative too.`,W_ADDX,W_DIV(k,b-d),`You added ${d} instead of subtracting it.`],
+   hint:`subtract ${xt(a)} from both sides, then watch the sign of ${b} − ${d}.`,steps:[...S.L,`Check: ${a} × ${PN(x)} + ${b} = ${a*x+b} and ${c} × ${PN(x)} + ${d} = ${c*x+d} ✓`],
+   tips:[`Estimate the sign: ${b} − ${d} is negative and ${k} is positive, so x must be negative.`,TIP_CHECK(`${a} × ${PN(x)} + ${b}`,a*x+b,`${c} × ${PN(x)} + ${d}`,c*x+d)]}}
+ // ----- Spicy -----
+ if(tt===0){const h=P([0.5,1.5,2.5]),s=P([0.25,0.75,1.25]),x=4*R(1,6)*P([1,1,-1]),q=R(2,8),hq=r2(h*q),k=r2(h-s),t=r2(k*x+hq),S=solveLines(h,hq,s,t);
+  return{q:`Solve for x: ${num(h)}(x + ${q}) = ${ex(s,t)}.`,fig:'',a:x,unit:'',
+   w:[(t-q)/k,Math.sign(k)*(t-hq),(t-hq)/(h+s),(t+hq)/k],ww:[W_ONE(h,q),W_DIV(Math.abs(k),r2(Math.sign(k)*(t-hq))),W_ADDX,`You added ${num(hq)} instead of subtracting it.`],
+   hint:`distribute ${num(h)} to x and to ${q}, then move the x terms.`,steps:[`Distribute ${num(h)}: ${num(h)} × x = ${num(h)}x and ${num(h)} × ${q} = ${num(hq)}, so ${ex(h,hq)} = ${ex(s,t)}.`,...S.L,`Check: ${num(h)}(${N(x)} + ${q}) = ${N(r2(h*(x+q)))} and ${num(s)} × ${PN(x)} ${t<0?'−':'+'} ${num(Math.abs(t))} = ${N(r2(s*x+t))} ✓`],
+   tips:['Clear the decimals: multiply every term by 4 first. Then all the numbers are whole.',`Watch the x terms: ${num(h)}x − ${num(s)}x = ${N(k)}x.`]}}
+ if(tt===1){const flip=Math.random()<.5,k0=R(-4,7),b=R(1,12);
+  if(!flip){const a=R(3,8),c=R(1,a-1),d=b+(a-c)*k0,S=solveLines(a,b,c,d,'<');
+   return{q:`What is the greatest integer x that makes ${ex(a,b)} < ${ex(c,d)} true?`,fig:'',a:k0-1,unit:'',
+    w:[k0,k0+1,d-b,k0-2],ww:[`At x = ${k0} both sides are equal, and "<" does not allow equal. Go one lower.`,`You went the wrong way. x < ${k0}, so the answer is below ${k0}.`,W_DIV(a-c,d-b),'That works, but it is not the greatest integer. Go one higher.'],
+    hint:`solve it like an equation: x < some number. Then step one integer down.`,
+    steps:[...S.L.slice(0,2),a-c===1?`x is already alone (1x = x), so the sign stays: x < ${N(k0)}.`:`Divide by ${a-c}, a positive number, so the sign stays: x < ${N(k0)}.`,`The greatest integer less than ${N(k0)} is ${N(k0-1)}. Check x = ${N(k0-1)}: ${a*(k0-1)+b} < ${c*(k0-1)+d} ✓. x = ${N(k0)}: ${a*k0+b} < ${c*k0+d} ✗ (equal).`],
+    tips:[`Test the boundary: at x = ${N(k0)} both sides are ${a*k0+b}, so x = ${N(k0)} is NOT a solution.`,'Dividing by a positive number keeps the sign the same.']}}
+  const a=R(1,4),c=a+R(1,3),d=b+(a-c)*k0,k=a-c;
+  return{q:`What is the greatest integer x that makes ${ex(a,b)} > ${ex(c,d)} true?`,fig:'',a:k0-1,unit:'',
+   w:[k0+1,k0,k0-2,d-b],ww:[`You did not flip the sign. Dividing by ${k}, a negative number, turns > into <.`,`At x = ${N(k0)} both sides are equal, and ">" does not allow equal.`,'That works, but it is not the greatest integer. Go one higher.',`You stopped before dividing by ${k}.`],
+   hint:`after you divide by a negative number, flip the sign.`,
+   steps:[`Subtract ${xt(c)} from both sides: ${xt(a)} − ${xt(c)} = ${xt(k)}, so ${ex(k,b)} > ${N(d)}.`,`Subtract ${b} from both sides: ${xt(k)} > ${N(d)} − ${b} = ${N(d-b)}.`,`Divide by ${N(k)}. Dividing by a negative number flips the sign: x < ${N(d-b)} ÷ ${PN(k)} = ${N(k0)}.`,`The greatest integer less than ${N(k0)} is ${N(k0-1)}. Check x = ${N(k0-1)}: ${a*(k0-1)+b} > ${c*(k0-1)+d} ✓.`],
+   tips:['Divide by a negative → flip the sign (> becomes <).',`Test x = ${N(k0-1)}: ${a*(k0-1)+b} > ${c*(k0-1)+d}, true.`]}}
+ const p=R(3,5),s=R(1,p-1),x=R(4,15),q=R(1,4),k=p-s,pq=p*q,t=k*x+pq,S=solveLines(p,pq,s,t);
+ return{pos:1,q:`At the Tucson Gem Show, Ana buys ${p} gem kits. Each kit costs x dollars, and each kit also gets a $${q} gift box. Ben buys ${s} ${s===1?'kit':'kits'} with no boxes and pays $${t} for shipping. They pay the same amount. How much does one kit cost?`,fig:'',a:x,unit:'dollars',
+  w:[(t-q)/k,t-pq,(t-pq)/(p+s),x+q],ww:[W_ONE(p,q),W_DIV(k,t-pq),W_ADDX,`That is one kit plus its $${q} box. The question asks for the kit only.`],
+  hint:`write what each person pays: Ana ${p}(x + ${q}), Ben ${ex(s,t)}. Set them equal.`,steps:[`Ana: ${p}(x + ${q}). Ben: ${ex(s,t)}. Same amount: ${p}(x + ${q}) = ${ex(s,t)}.`,`Distribute ${p}: ${p} × x = ${p}x and ${p} × ${q} = ${pq}, so ${ex(p,pq)} = ${ex(s,t)}.`,...S.L,`Check: Ana ${p} × (${x} + ${q}) = $${p*(x+q)}, Ben ${s} × ${x} + ${t} = $${s*x+t} ✓`],
+  tips:[`Each of the ${p} kits gets a box: that is ${p} × ${q} = $${pq} in boxes, not $${q}.`,`Check: Ana pays $${p*(x+q)} and Ben pays $${s*x+t}.`]}}
+const MI=x=>typeof x==='string'?x.replace(/(^|[^\w.])-(?=\d)/g,'$1−'):x,MIx=it=>{['q','hint'].forEach(k=>it[k]=MI(it[k]));['steps','tips','why','opts'].forEach(k=>{if(Array.isArray(it[k]))it[k]=it[k].map(MI)});return it};
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));   // the right answer must not be the only whole number / only decimal
+const lastT={};
+function gen(lv){lv=lv||1;let tt;do{tt=R(0,2)}while(tt===lastT[lv]);lastT[lv]=tt;
+ for(let i=0;i<300;i++){const it=gen0(lv,tt);if(!it||!tidy(it.a))continue;const a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+  it.w.forEach((v,j)=>{if(wrong.length>=3||!tidy(v))return;const x=r2(v)||0;if(it.pos&&x<=0)return;if(seen.has(x))return;seen.add(x);wrong.push(x);why.push(it.ww[j])});
+  if(wrong.length===3&&fair(a,wrong)){delete it.w;delete it.ww;return MIx(Object.assign(it,{a,wrong,why}))}}}
+VM.practice($('prac'),gen);
+// ± key: phone number pads have no minus sign (Medium and Spicy can have negative answers)
+{const pin=$('pin'),pm=document.createElement('button');pm.type='button';pm.className='btn';pm.textContent='±';pm.setAttribute('aria-label','Make the answer negative or positive');
+ pm.addEventListener('click',()=>{const v=pin.value.trim().replace(/^[−–]/,'-');pin.value=v.startsWith('-')?v.slice(1):'-'+v;pin.focus()});
+ pin.addEventListener('input',()=>{const v=pin.value.replace(/[−–]/g,'-');if(v!==pin.value)pin.value=v});pin.after(pm);}
+const rebuild=VM.worksheet($('ws'),{title:'Linear Equations in One Variable',std:'Grade 8 · AZ 8.EE.C.7',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+// ---------- exit ticket: 8 types, 3 drawn at random, new numbers every time ----------
+const uniq=o=>new Set(o).size===o.length;
+const RULE='Simplify both sides. Different x terms → one solution. Same x terms: same numbers → infinitely many, different numbers → no solution.';
+const TK=[
+ // 1 classify after simplifying
+ ()=>{const kind=P(['one','none','inf']),p=R(2,6),q=R(1,6),r=R(0,6),C=p*q+r;let s=p,t=C;
+  if(kind==='none')t=C+P([-3,-2,-1,1,2,3,4]);if(kind==='one')s=p+P([-1,1,2]);if(t<0||s<1)return null;
+  const L=['One solution','No solution','Infinitely many solutions'],i={one:0,none:1,inf:2}[kind],opts=[L[i],...L.filter((_,j)=>j!==i)];
+  const right={one:`The x terms are different (${xt(p)} and ${xt(s)}), so they do not cancel: exactly one x works.`,none:`The x terms cancel and leave ${C} = ${t}, which is never true.`,inf:`Both sides are the same: ${ex(p,C)} = ${ex(s,t)}. Every x works.`}[kind];
+  return{q:`How many solutions does ${p}(x + ${q})${r?` + ${r}`:''} = ${ex(s,t)} have?`,fig:'',opts,ans:0,hint:`simplify the left side first: ${p}(x + ${q})${r?` + ${r}`:''} = ${ex(p,C)}.`,
+   why:opts.map((o,j)=>j?`Simplify first. ${right}`:''),tips:[RULE]}},
+ // 2 fill the box (build an equation of a given kind)
+ ()=>{const p=R(2,6),q=R(1,6),pq=p*q;
+  if(Math.random()<.5){const opts=[pq,q,p+q,pq+1].map(String);
+   return{q:`Which number in the box gives ${p}(x + ${q}) = ${p}x + □ infinitely many solutions?`,fig:'',opts,ans:0,hint:`distribute: ${p}(x + ${q}) = ${p}x + ${p} × ${q}.`,
+    why:['',W_ONE(p,q),`You added ${p} and ${q}. Distribute means multiply: ${p} × ${q} = ${pq}.`,`${p}x + ${pq+1} is never equal to ${p}x + ${pq}: that gives no solution.`],tips:[`Infinitely many solutions = both sides are the same expression: ${p}x + ${pq}.`]}}
+  const t=pq+P([-2,-1,1,2,3]);if(t<0)return null;const opts=[p,p+1,pq,q].map(String);
+  return{q:`Which number in the box gives ${p}(x + ${q}) = □x + ${t} NO solution?`,fig:'',opts,ans:0,hint:`distribute first: ${p}x + ${pq}. No solution needs the same x terms and different numbers.`,
+   why:['',`${xt(p+1)} is different from ${p}x, so one x works: one solution.`,`${pq}x is different from ${p}x, so one x works: one solution.`,`${xt(q)} is different from ${p}x, so one x works: one solution.`],tips:[RULE]}},
+ // 3 find the first mistake in the work
+ ()=>{const p=R(3,6),s=R(1,p-2),q=R(1,5),x=R(2,8),k=p-s,pq=p*q,t=k*x+pq,e=R(1,3);
+  const L1=e===1?`${p}x + ${q} = ${ex(s,t)}`:`${p}x + ${pq} = ${ex(s,t)}`,c1=e===1?q:pq,kk=e===2?p+s:k;
+  const L2=`${ex(kk,c1)} = ${t}`,L3=`${xt(kk)} = ${e===3?t+c1:t-c1}`,L4=`x = ${fr(e===3?t+c1:t-c1,kk)}`;
+  const fig=`<div style="display:grid;gap:4px;font-size:15px;font-weight:600"><p style="margin:0">Step 1: ${L1}</p><p style="margin:0">Step 2: ${L2}</p><p style="margin:0">Step 3: ${L3}</p><p style="margin:0">Step 4: ${L4}</p></div>`;
+  const fix={1:`${p} × ${q} = ${pq}, so Step 1 should be ${p}x + ${pq} = ${ex(s,t)}.`,2:`${p}x − ${xt(s)} = ${xt(k)}, not ${xt(p+s)}.`,3:`To undo + ${pq}, subtract it: ${t} − ${pq} = ${t-pq}.`}[e];
+  const opts=[`Step ${e}`,...[1,2,3].filter(j=>j!==e).map(j=>`Step ${j}`),'No mistake'];
+  return{q:`Sam solved ${p}(x + ${q}) = ${ex(s,t)}. In which step is his first mistake?`,fig,opts,ans:0,hint:'check each line against the line before it. What was done to both sides?',
+   why:opts.map((o,j)=>!j?'':o==='No mistake'?`There is a mistake. ${fix}`:+o.slice(5)<e?`${o} is correct. Look later in the work.`:`${o} only follows the earlier mistake. ${fix}`),
+   tips:[`Check the answer in the first equation: x = ${x} works, so any other answer has a mistake.`,'Distribute to both terms, subtract x terms, and use the opposite operation each time.']}},
+ // 4 which equation has no solution
+ ()=>{const mk=(p,q,s,t)=>`${p}(x + ${q}) = ${ex(s,t)}`;
+  const a=[R(2,6),R(1,5)],b=[R(2,6),R(1,5)],c=[R(3,6),R(1,5)],d=[R(2,6),R(1,5)],dl=P([-2,-1,1,2,3]);
+  const none=mk(a[0],a[1],a[0],a[0]*a[1]+dl),inf=mk(b[0],b[1],b[0],b[0]*b[1]),one1=mk(c[0],c[1],c[0]-1,c[0]*c[1]+dl),one2=mk(d[0],d[1],d[0]+1,d[0]*d[1]);
+  if(a[0]*a[1]+dl<=0)return null;const opts=[none,inf,one1,one2];
+  return{q:'Which equation has NO solution?',fig:'',opts,ans:0,hint:'distribute each left side. Look for the same x terms with different numbers.',
+   why:['',`After you distribute, both sides are the same: infinitely many solutions.`,`The x terms are different (${c[0]}x and ${xt(c[0]-1)}), so it has one solution.`,`The x terms are different (${d[0]}x and ${xt(d[0]+1)}), so it has one solution (x = 0).`],tips:[RULE]}},
+ // 5 what does the last line mean
+ ()=>{const v=R(2,9),w=v+R(1,5),kind=R(0,2);
+  if(kind===0)return{q:`Ana simplifies an equation and gets ${v} = ${v}. What does this mean?`,fig:'',opts:['Infinitely many solutions: every x works',`x = ${v}`,'x = 0','No solution'],ans:0,hint:`is there an x in ${v} = ${v}? Is it true?`,
+   why:['',`${v} = ${v} has no x in it, so it does not say x = ${v}. It is always true, so every x works.`,`${v} − ${v} = 0 does not mean x = 0. The x's are gone and the line is always true.`,'"No solution" comes from a FALSE line like 7 = 12. This line is true.'],tips:['a = a (always true) → infinitely many solutions. a = b (false) → no solution.']};
+  if(kind===1)return{q:`Ana simplifies an equation and gets ${v} = ${w}. What does this mean?`,fig:'',opts:['No solution: no x works',`x = ${w-v}`,'x = 0','Infinitely many solutions'],ans:0,hint:`is ${v} = ${w} ever true?`,
+   why:['',`You subtracted ${w} − ${v}. But there is no x left: ${v} = ${w} is just false.`,'There is no x in the line, so it cannot say x = 0.','"Infinitely many" comes from a TRUE line like 7 = 7. This line is false.'],tips:['a = b with different numbers is never true → no solution.']};
+  return{q:`Ana simplifies an equation and gets x = ${v}. What does this mean?`,fig:'',opts:[`One solution: x = ${v} is the only number that works`,'No solution','Infinitely many solutions',`${v} solutions`],ans:0,hint:'x = a number means exactly one number works.',
+   why:['','There is a solution: x = '+v+'. Put it back in to check.','Only one number works, not every number.',`${v} is the value of x, not the number of solutions.`],tips:['x = a → one solution. Check it by putting it back into the first equation.']}},
+ // 6 solve with the distributive property
+ ()=>{const p=R(3,6),s=R(1,p-1),q=R(1,5),x=R(-4,8);if(!x)return null;const k=p-s,pq=p*q,t=k*x-pq;
+  const cand=[[(t+q)/k,W_ONE(p,q)],[(t-pq)/k,`Sign mistake: ${p} × (− ${q}) = − ${pq}, so add ${pq} to both sides.`],[t+pq,W_DIV(k,t+pq)],[(t+pq)/(p+s),W_ADDX]].filter(([v])=>Number.isInteger(v)&&v!==x);
+  const seen=new Set([x]),wr=[];for(const c of cand)if(!seen.has(c[0])&&wr.length<3){seen.add(c[0]);wr.push(c)}if(wr.length<3)return null;
+  return{q:`Solve: ${p}(x − ${q}) = ${ex(s,t)}`,fig:'',opts:[`x = ${N(x)}`,...wr.map(c=>`x = ${N(c[0])}`)],ans:0,hint:`distribute: ${p} × x and ${p} × (− ${q}) = − ${pq}.`,
+   why:['',...wr.map(c=>c[1])],tips:[`${p}(x − ${q}) = ${p}x − ${pq}. Then subtract ${xt(s)} and add ${pq}.`,`Check: ${p}(${N(x)} − ${q}) = ${p*(x-q)} and ${s} × ${PN(x)} ${t<0?'−':'+'} ${Math.abs(t)} = ${s*x+t}.`]}},
+ // 7 which value makes the inequality true
+ ()=>{const k0=R(-3,6),b=R(1,10);
+  if(Math.random()<.5){const a=R(3,7),c=R(1,a-1),d=b+(a-c)*k0;
+   return{q:`Which value of x makes ${ex(a,b)} > ${ex(c,d)} true?`,fig:'',opts:[k0+1,k0,k0-1,k0-2].map(v=>N(v)),ans:0,hint:`solve it like an equation: ${xt(a-c)} > ${N(d-b)}, so x > ${N(k0)}.`,
+    why:['',`At x = ${N(k0)} both sides are equal (${a*k0+b}). ">" needs the left side bigger.`,`x must be greater than ${N(k0)}.`,`x must be greater than ${N(k0)}.`],tips:[`Test it: x = ${N(k0+1)} gives ${a*(k0+1)+b} > ${c*(k0+1)+d}, true.`]}}
+  const a=R(1,4),c=a+R(1,3),d=b+(a-c)*k0;
+  return{q:`Which value of x makes ${ex(a,b)} > ${ex(c,d)} true?`,fig:'',opts:[k0-1,k0,k0+1,k0+2].map(v=>N(v)),ans:0,hint:`subtract ${xt(c)} from both sides. When you divide by a negative number, flip the sign: x < ${N(k0)}.`,
+   why:['',`At x = ${N(k0)} both sides are equal (${a*k0+b}). ">" needs the left side bigger.`,`You did not flip the sign. Dividing by ${N(a-c)} turns > into <, so x < ${N(k0)}.`,`You did not flip the sign. Dividing by ${N(a-c)} turns > into <, so x < ${N(k0)}.`],tips:['Divide by a negative number → flip the sign.',`Test it: x = ${N(k0-1)} gives ${a*(k0-1)+b} > ${c*(k0-1)+d}, true.`]}},
+ // 8 the next correct step
+ ()=>{const a=R(2,5),c=a+R(2,5),b=R(2,12),d=R(1,9),k=c-a;
+  const opts=[`${b} = ${xt(k)} − ${d}`,`${b} = ${xt(c+a)} − ${d}`,`${ex(a,b-d)} = ${xt(c)}`,`${b} = ${xt(k)} + ${d}`];
+  return{q:`${ex(a,b)} = ${ex(c,-d)}. Which line is a correct next step?`,fig:'',opts,ans:0,hint:`subtract ${xt(a)} from both sides.`,
+   why:['',`To move + ${xt(a)}, subtract it: ${xt(c)} − ${xt(a)} = ${xt(k)}, not ${xt(c+a)}.`,`To undo − ${d}, ADD ${d} to both sides. You subtracted on the left.`,`Subtracting ${xt(a)} does not change − ${d}. It stays − ${d}.`],tips:[`Subtract ${xt(a)} from both sides: ${xt(c)} − ${xt(a)} = ${xt(k)}.`]}}];
+function ticket(){const order=TK.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let t=0;t<40&&!(q&&uniq(q.opts));t++)q=TK[i]();if(q&&uniq(q.opts))out.push(MIx(q));if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket,{code:'GS',title:'Tucson Gem Show: linear equations',std:'Grade 8 · AZ 8.EE.C.7'});
+VM.register({id:'8.EE.C.7-linear-equations',grade:8,std:['8.EE.C.7'],title:'Tucson Gem Show: one, none, or infinitely many solutions',gen,ticket});
+}
+</script>
+</body>
+</html>
