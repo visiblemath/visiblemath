@@ -4,7 +4,7 @@
 //
 // Routes (the Pages site forwards /live/* here):
 //   POST /live/new          -> {pin, token}       host opens a room
-//   GET  /live/check/<pin>  -> {ok}               does this game exist and accept players?
+//   GET  /live/check/<pin>?name=…  -> {ok, name}   game open? name problem: ''|empty|short|letters|bad|taken
 //   GET  /live/ws/<pin>     -> WebSocket           ?role=host&token=…  or  ?role=player
 //
 // Messages (JSON):
@@ -12,7 +12,7 @@
 //                    {t:'reveal'}  {t:'end'}  {t:'kick', pid}
 //   player -> server {t:'hello', name, pid?}   {t:'answer', v}
 //   server -> host   {t:'players', list}  {t:'ans', pid, name, raw, v, ok, n, of}  {t:'scores', list}
-//   server -> player {t:'welcome', pid, name}  {t:'q', q}  {t:'got'}  {t:'result', …}  {t:'end', …}  {t:'bye', why}
+//   server -> player {t:'welcome', pid, name}  {t:'name', why}  {t:'q', q}  {t:'got'}  {t:'result', …}  {t:'end', …}  {t:'bye', why}
 
 const MAX_PLAYERS = 120;
 const ROOM_HOURS = 4;
@@ -31,7 +31,7 @@ export default {
       return json({ error: 'busy' }, 503);
     }
     const c = path.match(/^\/check\/(\d{6})$/);
-    if (c) return env.ROOM.get(env.ROOM.idFromName(c[1])).fetch('https://room/check');
+    if (c) return env.ROOM.get(env.ROOM.idFromName(c[1])).fetch('https://room/check' + url.search);
     const m = path.match(/^\/ws\/(\d{6})$/);
     if (m) {
       if (req.headers.get('Upgrade') !== 'websocket') return new Response('Expected WebSocket', { status: 426 });
@@ -43,6 +43,30 @@ export default {
 };
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+// ---------- names: no duplicates, no rude words (names show on the board) ----------
+const BAD_PART = ['fuck','fuk','shit','bitch','cunt','pussy','asshole','ashole','whore','slut','nigg','niga','fagot','faggot','retard','porn','penis','vagina','dildo','boob','horny','motherf',
+  'puta','puto','mierda','pendej','verga','chinga','cabron','maricon','culero','pinche','zorra','vergas','gilipoll','cojon'];
+const BAD_WORD = new Set(['ass','arse','dick','dik','cock','tit','tits','sex','sexy','fag','hoe','cum','nazi','hitler','rape','rapist','piss','crap','damn','hell','kkk','wtf','stfu','fu','pp','poop','butt','nude','naked','killer',
+  'culo','cono','joto','pito','mamon','perra','idiota','estupido','tonto',
+  'dit','deo','lon','cac','buoi','dm','dmm','dcm','vl','vcl','cl','clgt','cc','dkm','dmcs','ngu']);
+function norm(s) {
+  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase()
+    .replace(/[0@4]/g, m => ({ '0': 'o', '@': 'a', '4': 'a' })[m]).replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/[5$]/g, 's').replace(/7/g, 't');
+}
+export function nameProblem(name, taken) {
+  if (!name) return 'empty';
+  if (name.length < 2) return 'short';
+  if (!/\p{L}/u.test(name)) return 'letters';
+  const n = norm(name), squash = s => s.replace(/(.)\1+/g, '$1');
+  const joined = n.replace(/[^a-z]/g, ''), words = n.split(/[^a-z]+/).filter(Boolean);
+  if (BAD_PART.some(b => joined.includes(b) || squash(joined).includes(squash(b)))) return 'bad';
+  if (words.some(w => BAD_WORD.has(w) || BAD_WORD.has(squash(w))) || BAD_WORD.has(joined)) return 'bad';
+  const key = joined || n;
+  if ([...taken].some(t => (norm(t).replace(/[^a-z]/g, '') || norm(t)) === key)) return 'taken';
+  return '';
+}
+export const cleanName = s => String(s || '').replace(/[<>&"'`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
 
 // ---------- answer checking ----------
 // Accepts 12.5, 12.50, $12.50, 12,5 (decimal comma), 1,200, 25/2, 12 1/2, -3, −3, "12.5 cups".
@@ -84,7 +108,11 @@ export class Room {
       await this.ctx.storage.setAlarm(Date.now() + ROOM_HOURS * 3600e3);
       return json({ token: this.token });
     }
-    if (url.pathname === '/check') return json({ ok: !!this.token && !this.over });
+    if (url.pathname === '/check') {
+      const ok = !!this.token && !this.over;
+      const name = url.searchParams.get('name');
+      return json({ ok, name: ok && name != null ? nameProblem(cleanName(name), [...this.players.values()].map(p => p.name)) : '' });
+    }
     if (!this.token) return new Response('No game with that PIN', { status: 404 });
     const role = url.searchParams.get('role');
     if (role === 'host' && url.searchParams.get('token') !== this.token) return new Response('Bad host token', { status: 403 });
@@ -163,10 +191,9 @@ export class Room {
         }
         if (this.over) return send(ws, { t: 'bye', why: 'over' });
         if (this.players.size >= MAX_PLAYERS) return send(ws, { t: 'bye', why: 'full' });
-        let name = String(m.name || '').replace(/[<>&"'`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
-        if (!name) return send(ws, { t: 'bye', why: 'name' });
-        const taken = new Set([...this.players.values()].map(p => p.name.toLowerCase()));
-        if (taken.has(name.toLowerCase())) { let i = 2; while (taken.has(`${name} ${i}`.toLowerCase())) i++; name = `${name} ${i}`; }
+        const name = cleanName(m.name);
+        const bad = nameProblem(name, [...this.players.values()].map(p => p.name));
+        if (bad) return send(ws, { t: 'name', why: bad });
         pid = crypto.randomUUID().slice(0, 8);
         this.players.set(pid, { name, ws, score: 0, streak: 0, right: 0, done: 0 });
         send(ws, { t: 'welcome', pid, name, score: 0 });

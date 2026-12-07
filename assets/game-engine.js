@@ -112,6 +112,7 @@
     const join = location.origin + '/play/?pin=' + S.pin;
     $('joinurl').textContent = location.host + '/play';
     $('joinlink').href = join;
+    try { const qr = qrcode(0, 'M'); qr.addData(join); qr.make(); $('qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true, alt: 'QR code: ' + join }); } catch (e) { $('qr').hidden = true; }
     $('lobbyTools').textContent = S.banks.map(b => b.title).join(' · ');
     connect();
     show('lobby');

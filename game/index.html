@@ -6,7 +6,7 @@
 <title>VisibleMath Live: class math game</title>
 <meta name="description" content="A free live math game for Grades 6–8. Students join on any device with a PIN. Questions come from the VisibleMath tools, wrong answers are real student mistakes, and the teacher sees which mistake the class made.">
 <link rel="stylesheet" href="../assets/base.css?v=20261207b">
-<link rel="stylesheet" href="../assets/game.css?v=20261207d">
+<link rel="stylesheet" href="../assets/game.css?v=20261207e">
 </head>
 <body>
 
@@ -45,10 +45,12 @@
 <section id="lobby" class="gm stack hidden">
   <div class="card pinbox">
     <div>
-      <p style="margin:0;font-size:22px">Go to <a class="joinurl" id="joinlink" target="_blank" rel="noopener"><span id="joinurl"></span></a> and enter</p>
+      <p style="margin:0 0 4px;font-size:22px;font-weight:800">Scan the code, or</p>
+      <p style="margin:0;font-size:22px">go to <a class="joinurl" id="joinlink" target="_blank" rel="noopener"><span id="joinurl"></span></a> and enter</p>
       <div class="pin" id="pin" aria-label="Game PIN"></div>
       <p class="small" id="lobbyTools"></p>
     </div>
+    <div class="qr" id="qr" title="Scan to join"></div>
     <div style="text-align:right"><div class="count" id="pcount">0 players</div><button type="button" class="btn go" id="start" disabled style="margin-top:10px">Start</button></div>
   </div>
   <div class="card"><h3>Players <span class="small">(click a name to remove it)</span></h3><div class="players" id="players"></div>
@@ -102,6 +104,7 @@
 
 <script src="../assets/vm.js?v=20261207b"></script>
 <script>VM.chrome('../', false);</script>
-<script src="../assets/game-engine.js?v=20261207d"></script>
+<script src="../assets/qrcode.js?v=20261207e"></script>
+<script src="../assets/game-engine.js?v=20261207e"></script>
 </body>
 </html>

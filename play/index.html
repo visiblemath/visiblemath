@@ -6,7 +6,7 @@
 <title>Join a game · VisibleMath Live</title>
 <meta name="description" content="Join a VisibleMath Live math game with the PIN on your teacher's screen.">
 <link rel="stylesheet" href="../assets/base.css?v=20261207b">
-<link rel="stylesheet" href="../assets/game.css?v=20261207d">
+<link rel="stylesheet" href="../assets/game.css?v=20261207e">
 </head>
 <body>
 <main class="ph">
@@ -15,7 +15,8 @@
   <h1>Join a game</h1>
   <p class="small">Look at the board for the PIN.</p>
   <form id="jform" autocomplete="off">
-    <div class="field"><label for="pinIn">Game PIN</label><input class="big3" id="pinIn" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456" required></div>
+    <div class="pinset" id="pinset" hidden><span>Game PIN <span id="pinShow"></span> ✓</span><button type="button" class="btn" id="pinEdit">Change</button></div>
+    <div class="field" id="pinField"><label for="pinIn">Game PIN</label><input class="big3" id="pinIn" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="123456" required></div>
     <div class="field"><label for="nameIn">Your name</label><input class="big3" id="nameIn" maxlength="18" placeholder="First name or nickname" required></div>
     <button class="btn go" type="submit" id="jbtn">Join</button>
   </form>
@@ -92,6 +93,13 @@ function clean(html) {
   return t.innerHTML;
 }
 
+const NAME_MSG = {
+  taken: 'Someone in this game already has that name. Add your last initial, like “Ana M.”',
+  bad: 'Please choose a kind, school-friendly name.',
+  short: 'Your name needs at least 2 letters.',
+  letters: 'Please use letters in your name.',
+  empty: 'Please type your name.'
+};
 function connect() {
   const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/live/ws/${S.pin}?role=player`);
   S.ws = ws;
@@ -111,6 +119,9 @@ function onMsg(m) {
     try { sessionStorage.setItem('vm-live-' + S.pin, JSON.stringify({ pid: m.pid, name: m.name })); } catch (e) {}
     $('me').textContent = m.name; $('rScore').textContent = (m.score || 0).toLocaleString();
     if ($('join').hidden === false) show('wait');
+  } else if (m.t === 'name') {
+    S.done = true; try { S.ws.close(); } catch (e) {}
+    $('jerr').textContent = NAME_MSG[m.why] || NAME_MSG.bad; show('join'); $('nameIn').select();
   } else if (m.t === 'q') ask(m.q);
   else if (m.t === 'got') show('sent');
   else if (m.t === 'result') result(m);
@@ -203,10 +214,12 @@ $('jform').addEventListener('submit', async e => {
   if (!name) { $('jerr').textContent = 'Please type your name.'; return; }
   $('jerr').textContent = ''; $('jbtn').disabled = true; $('jbtn').textContent = 'Joining…';
   try {
-    const r = await (await fetch('/live/check/' + pin, { cache: 'no-store' })).json();
+    const r = await (await fetch('/live/check/' + pin + '?name=' + encodeURIComponent(name), { cache: 'no-store' })).json();
     if (!r.ok) throw new Error('nogame');
+    if (r.name) throw new Error('name:' + r.name);
   } catch (x) {
-    $('jerr').textContent = x.message === 'nogame' ? 'No game with that PIN. Check the board and try again.' : 'Cannot reach the game. Check your internet.';
+    $('jerr').textContent = x.message === 'nogame' ? 'No game with that PIN. Check the board and try again.' : x.message.startsWith('name:') ? NAME_MSG[x.message.slice(5)] || NAME_MSG.bad : 'Cannot reach the game. Check your internet.';
+    if (x.message.startsWith('name:')) $('nameIn').select();
     $('jbtn').disabled = false; $('jbtn').textContent = 'Join'; return;
   }
   S.pin = pin; S.name = name; S.done = false;
@@ -214,10 +227,12 @@ $('jform').addEventListener('submit', async e => {
   $('jbtn').disabled = false; $('jbtn').textContent = 'Join';
   connect();
 });
-$('leave').addEventListener('click', () => { S.done = true; try { S.ws.close(); } catch (e) {} S.pid = ''; $('pinIn').value = ''; show('join'); });
+$('leave').addEventListener('click', () => { S.done = true; try { S.ws.close(); } catch (e) {} S.pid = ''; $('pinIn').value = ''; pinLocked(false); show('join'); });
 
 const p = new URLSearchParams(location.search).get('pin');
-if (p) { $('pinIn').value = p.replace(/\D/g, '').slice(0, 6); setTimeout(() => $('nameIn').focus(), 50); }
+function pinLocked(on) { $('pinset').hidden = !on; $('pinField').hidden = on; $('pinShow').textContent = $('pinIn').value; }
+$('pinEdit').addEventListener('click', () => { pinLocked(false); $('pinIn').focus(); });
+if (p && /^\d{6}$/.test(p)) { $('pinIn').value = p; pinLocked(true); setTimeout(() => $('nameIn').focus(), 50); }
 })();
 </script>
 </body>
