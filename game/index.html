@@ -6,7 +6,7 @@
 <title>VisibleMath Live: class math game</title>
 <meta name="description" content="A free live math game for Grades 6–8. Students join on any device with a PIN. Questions come from the VisibleMath tools, wrong answers are real student mistakes, and the teacher sees which mistake the class made.">
 <link rel="stylesheet" href="../assets/base.css?v=20261207f">
-<link rel="stylesheet" href="../assets/game.css?v=20261207g">
+<link rel="stylesheet" href="../assets/game.css?v=20261207h">
 </head>
 <body>
 
@@ -95,6 +95,9 @@
     <p class="small" id="repmeta"></p>
     <p class="note" id="reteach"></p>
     <h3>Questions</h3><div id="repq"></div>
+    <div class="spread" style="margin-top:20px"><h3>Feedback: every question, step by step</h3><button type="button" class="btn noprint" id="fbDown">Download feedback (.html)</button></div>
+    <p class="small noprint">Correct answer, the most common mistake and why it happens, worked steps and smart ways. Share the file with students or open it on a Chromebook.</p>
+    <div id="fbcards"></div>
     <h3 style="margin-top:20px">Students</h3>
     <div class="rep"><table id="reptab"></table></div>
     <p class="small noprint">This report lives only in this browser tab. Download or print it before you close the tab.</p>
@@ -106,6 +109,7 @@
 <script src="../assets/vm.js?v=20261207f"></script>
 <script>VM.chrome('../', false);</script>
 <script src="../assets/qrcode.js?v=20261207e"></script>
-<script src="../assets/game-engine.js?v=20261207g"></script>
+<script src="../assets/feedback.js?v=20261207h"></script>
+<script src="../assets/game-engine.js?v=20261207h"></script>
 </body>
 </html>

@@ -187,7 +187,8 @@
           t = { ...t, opts: t.opts.map((o, i) => o.replace(/[A-D]$/, LETTERS[idx.indexOf(i)])) };
         }
         return { b, lv, kind: 'mc', text: t.q, fig: t.fig || '', unit: '', choices: idx.map(i => t.opts[i]), choiceFigs: t.optFigs ? idx.map(i => t.optFigs[i] || '') : null,
-          ans: idx.indexOf(t.ans), show: t.opts[t.ans], showFig: t.optFigs ? t.optFigs[t.ans] || '' : '', hint: t.hint || '', steps: t.steps || [], wrongVals: [], why: [] };
+          ans: idx.indexOf(t.ans), show: t.opts[t.ans], showFig: t.optFigs ? t.optFigs[t.ans] || '' : '', hint: t.hint || '', steps: t.steps || [], wrongVals: [], why: [],
+          whyC: t.why ? idx.map(i => t.why[i] || '') : null, tips: t.tips || [] };
       } catch (e) {}
     }
     let it;
@@ -195,10 +196,10 @@
     if (!goodItem(it)) return null;
     const typed = S.o.style === 'type' || (S.o.style === 'mix' && Math.random() < 0.4);
     const unit = it.unit || '';
-    const q = { b, lv, text: it.q, fig: it.fig || '', unit, show: fmt(it.a, unit), hint: it.hint || '', steps: it.steps || [], a: it.a, wrongVals: it.wrong, why: it.why || [] };
+    const q = { b, lv, text: it.q, fig: it.fig || '', unit, show: fmt(it.a, unit), hint: it.hint || '', steps: it.steps || [], a: it.a, wrongVals: it.wrong, why: it.why || [], tips: it.tips || [] };
     if (typed) return { ...q, kind: 'num' };
     const vals = shuffle([it.a, ...it.wrong]);
-    return { ...q, kind: 'mc', vals, choices: vals.map(v => fmt(v, unit)), ans: vals.indexOf(it.a) };
+    return { ...q, kind: 'mc', vals, choices: vals.map(v => fmt(v, unit)), ans: vals.indexOf(it.a), whyC: vals.map(v => v === it.a ? '' : q.why[it.wrong.indexOf(v)] || '') };
   }
 
   function ask() {
@@ -210,7 +211,7 @@
     send({
       t: 'q',
       q: { text: q.text, fig: q.fig, choices: q.kind === 'mc' ? q.choices : null, choiceFigs: q.choiceFigs || null, typed: q.kind === 'num', unit: q.unit, level: q.lv, tool: q.b.title, vocab: S.o.vocab ? q.b.vocab : [], total: S.o.n, time: S.o.timer },
-      key: q.kind === 'mc' ? { type: 'mc', ans: q.ans, level: q.lv, show: q.show, showFig: q.showFig || '', hint: q.hint, steps: q.steps } : { type: 'num', a: q.a, level: q.lv, show: q.show, hint: q.hint, steps: q.steps }
+      key: q.kind === 'mc' ? { type: 'mc', ans: q.ans, level: q.lv, show: q.show, showFig: q.showFig || '', hint: q.hint, steps: q.steps, tips: q.tips, whyC: q.whyC || [] } : { type: 'num', a: q.a, level: q.lv, show: q.show, hint: q.hint, steps: q.steps, tips: q.tips, wrong: q.wrongVals, why: q.why }
     });
     renderQ();
     show('play');
@@ -275,12 +276,14 @@
     let miss = '';
     if (q.top) {
       const pct = Math.round(100 * q.top.n / tot);
-      const why = q.kind === 'mc' && q.vals ? (q.why[q.wrongVals.indexOf(q.vals[q.top.i])] || '') : (q.why[q.wrongVals.findIndex(w => sameNum(q.top.v, w))] || '');
+      const why = q.kind === 'mc' ? ((q.whyC || [])[q.top.i] || '') : (q.why[q.wrongVals.findIndex(w => sameNum(q.top.v, w))] || '');
+      q.topWhy = why;
       miss = `<h3>Most common mistake: ${esc(q.top.label)}</h3><p style="margin:0">${q.top.n} student${q.top.n > 1 ? 's' : ''} (${pct}%) ${q.kind === 'mc' ? 'chose' : 'typed'} this.${why ? ' ' + esc(why) : ' Ask: “How did you get this?”'}</p>`;
     } else if (ans.length) miss = '<h3 style="color:var(--line)">No mistakes! Everyone who answered got it right.</h3>';
     else miss = '<h3>No answers this time.</h3>';
     const steps = q.steps.length ? `<details${q.rate !== null && q.rate < 0.6 ? ' open' : ''}><summary><b>Re-teach: worked steps</b></summary><ol class="steps">${q.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '';
-    $('rmiss').innerHTML = miss + steps;
+    const tips = q.tips && q.tips.length ? `<details><summary><b>💡 Smart ways</b></summary><ul class="steps">${q.tips.map(s => `<li>${esc(s)}</li>`).join('')}</ul></details>` : '';
+    $('rmiss').innerHTML = miss + steps + tips;
 
     // adaptive level
     let note = '';
@@ -317,6 +320,8 @@
     const weak = qs.filter(q => q.rate !== null && q.rate < 0.6);
     $('repmeta').textContent = `${new Date().toLocaleDateString(undefined, { dateStyle: 'long' })} · ${S.banks.map(b => b.title).join(' · ')} · ${L.length} student${L.length === 1 ? '' : 's'}`;
     $('reteach').textContent = weak.length ? `Re-teach first: ${weak.map(q => 'Q' + q.n).join(', ')} (under 60% correct).` : 'Every question was 60% correct or better.';
+    $('fbcards').innerHTML = qs.map(q => VMFB.card({ n: q.n, text: q.text, fig: q.fig, level: LV[q.lv], tool: q.b.title, right: q.show, rightFig: q.showFig || '',
+      hint: q.hint, steps: q.steps, tips: q.tips, cls: { rate: q.rate, top: q.top ? q.top.label : '', topWhy: q.topWhy || '' } })).join('');
     $('reptab').innerHTML = `<thead><tr><th>Student</th>${qs.map(q => `<th>Q${q.n}</th>`).join('')}<th>Correct</th><th>Score</th></tr></thead><tbody>${L.map(p => `<tr><td>${esc(p.name)}</td>${qs.map(q => { const c = cell(p, q); return `<td class="${c.c}">${esc(c.t)}</td>`; }).join('')}<td>${p.right}/${qs.length}</td><td>${p.score.toLocaleString()}</td></tr>`).join('')}</tbody>`;
   }
   function csv() {
@@ -348,6 +353,7 @@
     $('endNow').addEventListener('click', () => { if (S.log.length && confirm('End the game now and show results?')) finish(); });
     $('csv').addEventListener('click', csv);
     $('print').addEventListener('click', () => print());
+    $('fbDown').addEventListener('click', () => VMFB.download(`VisibleMath-class-feedback-${new Date().toISOString().slice(0, 10)}`, 'VisibleMath class feedback', `<h1>Class feedback</h1><p class="small">${esc($('repmeta').textContent)}</p>` + $('repq').outerHTML + $('fbcards').innerHTML + '<h2>Students</h2><div class="rep">' + $('reptab').outerHTML + '</div>', ROOT));
     $('again').addEventListener('click', () => { send({ t: 'close' }); S.ended = true; S.final = []; location.reload(); });
     addEventListener('beforeunload', e => { if (S.pin && !S.ended) { e.preventDefault(); e.returnValue = ''; } });
   }

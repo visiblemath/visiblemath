@@ -67,7 +67,7 @@ VM.register({id: '7.RP.A.2-unit-rate', grade: 7, std: ['7.RP.A.2'], title: 'Unit
 - `ticket()` must be random on every build: ≥ 6 question types, pick 3 at random, new numbers each time (VM.quiz shuffles choices). Never a fixed question set — students would memorize it.
 - Text answers (Yes/No, which equation…) go in `ticket()`, not `gen()`.
 - Picture answers ("Which graph…?"): in a `ticket()` item add `optFigs: [VM.fig…, …]` (one per option); name options `'Graph A'`, `'Graph B'`… — VM.quiz and the game re-letter them after shuffling. Figures may use only svg/table tags (the game strips scripts, links and unknown tags on student phones).
-- No game code in tool pages. The game (`game/`, `play/`, `assets/game-engine.js`, `assets/game.css`, server in `live/` + `functions/live/`) finds tools from the homepage `grades` array and opens each in a hidden iframe to use its `gen`/`ticket`. Optional in `gen`: `why: ['reason for wrong[0]', …]` — shown on the board as the mistake's explanation.
+- No game code in tool pages. The game (`game/`, `play/`, `assets/game-engine.js`, `assets/game.css`, server in `live/` + `functions/live/`) finds tools from the homepage `grades` array and opens each in a hidden iframe to use its `gen`/`ticket`. Optional in `gen` AND `ticket` items (fill them in every new tool; see grade-8/pythagorean): `why` = one short reason per wrong answer (gen: aligned with `wrong`; ticket: aligned with `opts`, '' for the right one) and `tips: ['Smart way: shortcut / estimate / check…']`. They power the after-game feedback (students + teacher can save it).
 - Older tools (sea-level) may not have `wrong` + `VM.register` yet: add them the next time that tool is edited.
 
 ## Done checklist (each tool)

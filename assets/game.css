@@ -108,3 +108,19 @@ iframe.bank{position:absolute;left:-9999px;top:0;width:800px;height:600px;visibi
 .c.pic{flex-direction:column;align-items:stretch;text-align:center}.c.pic .k{position:absolute;left:10px;top:10px}.c.pic .lab{font-size:18px}
 .cfig{display:block;position:relative;z-index:1;color:var(--line);font-size:14px}.cfig svg{width:100%;height:auto;max-height:220px}
 .ph .c.pic .cfig svg{max-height:180px}
+
+/* after-game feedback cards (phone, board, downloaded file) */
+.fb-card{background:var(--paper);border:1px solid var(--grid);border-radius:14px;padding:14px 16px;margin:12px 0;break-inside:avoid}
+.fb-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb-badge{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--soft)}.fb-badge.ok{color:var(--line)}.fb-badge.no{color:var(--mark)}
+.fb-meta{font-size:13px;color:var(--mute)}
+.fb-q{font-weight:700;font-size:18px;margin:8px 0}
+.fb-fig{max-width:340px}
+.fb-line{margin:4px 0}.fb-line span{color:var(--mute)}.fb-ok{color:var(--line)}.fb-no{color:var(--mark);text-decoration:line-through}
+.fb-why{margin:8px 0;padding:8px 12px;border-left:4px solid var(--mark);background:var(--soft);border-radius:0 8px 8px 0}
+.fb-sec{margin-top:8px}.fb-sec h4{margin:0 0 2px;font-size:15px}.fb-sec ol,.fb-sec ul{margin:0;padding-left:1.3em}.fb-sec li{margin:.25em 0}
+.fb-tips{background:color-mix(in srgb,var(--gold) 12%,var(--paper));border-radius:10px;padding:8px 12px}
+.fb-sum{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.fb-doc{background:var(--bg)}.fb-wrap{max-width:820px;margin:0 auto;padding:20px 16px 40px}.fb-foot{margin-top:24px;text-align:center}
+@media print{body.po *{visibility:hidden!important}body.po .printme,body.po .printme *{visibility:visible!important}body.po .printme{position:absolute;left:0;top:0;width:100%}body.po .printme .noprint{display:none!important}}
+.fb-fig{padding-left:34px}.fb-fig svg{overflow:visible}

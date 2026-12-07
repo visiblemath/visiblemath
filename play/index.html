@@ -6,7 +6,7 @@
 <title>Join a game · VisibleMath Live</title>
 <meta name="description" content="Join a VisibleMath Live math game with the PIN on your teacher's screen.">
 <link rel="stylesheet" href="../assets/base.css?v=20261207f">
-<link rel="stylesheet" href="../assets/game.css?v=20261207g">
+<link rel="stylesheet" href="../assets/game.css?v=20261207h">
 </head>
 <body>
 <main class="ph">
@@ -67,17 +67,26 @@
   <button type="button" class="btn" id="leave">Join another game</button>
 </section>
 
+<section id="fbk" hidden>
+  <h2 style="margin-top:24px">My feedback</h2>
+  <p class="small" id="fbSum"></p>
+  <div class="btns noprint"><button type="button" class="btn go" id="fbSave" style="width:auto">Save as PDF</button><button type="button" class="btn" id="fbDl">Download file</button></div>
+  <p class="small noprint">Wrong answers first? Read “Why it went wrong” and the smart ways. Save it for review before a test.</p>
+  <div id="fbList"></div>
+</section>
+
 </main>
 <p class="status" id="status" hidden></p>
 
 <script src="../assets/vm.js?v=20261207f"></script>
+<script src="../assets/feedback.js?v=20261207h"></script>
 <script src="../assets/glossary.js?v=20261207d"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
 const esc = VM.esc;
 const LV = ['', 'Mild', 'Medium', 'Spicy'];
-const S = { pin: '', name: '', pid: '', ws: null, retry: 0, q: null, done: false };
+const S = { pin: '', name: '', pid: '', ws: null, retry: 0, q: null, done: false, mine: '', log: [] };
 const SCREENS = ['join', 'wait', 'ask', 'sent', 'result', 'over'];
 const show = n => { SCREENS.forEach(s => $(s).hidden = s !== n); scrollTo(0, 0); };
 const status = t => { $('status').textContent = t; $('status').hidden = !t; };
@@ -131,6 +140,10 @@ function onMsg(m) {
     $('oHead').textContent = m.rank <= 3 ? `You are #${m.rank}!` : 'Game over';
     $('oText').textContent = `Rank ${m.rank} of ${m.of} · ${m.score.toLocaleString()} points. Great work!`;
     board($('oTop'), m.top);
+    const ok = S.log.filter(x => x.ok).length;
+    $('fbSum').textContent = `${S.name} · ${new Date().toLocaleDateString(undefined, { dateStyle: 'long' })} · ${ok} of ${S.log.length} correct · ${m.score.toLocaleString()} points`;
+    $('fbList').innerHTML = S.log.map(VMFB.card).join('');
+    $('fbk').hidden = !S.log.length;
     show('over');
   } else if (m.t === 'bye') {
     S.done = true;
@@ -142,7 +155,7 @@ function onMsg(m) {
 }
 
 function ask(q) {
-  S.q = q;
+  S.q = q; S.mine = '';
   $('qinfo').textContent = `Question ${q.n}${q.total ? ' of ' + q.total : ''}`;
   $('qlv').textContent = LV[q.level] || ''; $('qlv').className = 'lvlbadge l' + q.level;
   $('qtext').innerHTML = tapWords(q.text, q.vocab || []);
@@ -156,13 +169,13 @@ function ask(q) {
     $('answer').innerHTML = `<form id="tform" autocomplete="off"><div class="field"><label for="tin">Your answer</label>
       <div class="typed-in"><input class="big3" id="tin" inputmode="text" enterkeyhint="send" placeholder="${q.unit === 'dollars' ? '12.50' : '0.5 or 1/2'}" required>${q.unit ? `<span class="unit">${esc(q.unit)}</span>` : ''}</div></div>
       <button class="btn go" type="submit">Send</button><p class="small">Decimals, fractions (1/2) and mixed numbers (2 1/2) are OK.</p></form>`;
-    $('tform').addEventListener('submit', e => { e.preventDefault(); const v = $('tin').value.trim(); if (v) send({ t: 'answer', v }); });
+    $('tform').addEventListener('submit', e => { e.preventDefault(); const v = $('tin').value.trim(); if (v) { S.mine = v + (q.unit ? ' ' + q.unit : ''); send({ t: 'answer', v }); } });
   } else {
     $('answer').innerHTML = `<div class="ch">${q.choices.map((c, i) => `<button type="button" class="c${q.choiceFigs ? ' pic' : ''}" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${q.choiceFigs ? `<span class="cfig">${clean(q.choiceFigs[i])}</span>` : ''}<span class="lab">${esc(c)}</span></button>`).join('')}</div>`;
   }
   show('ask');
 }
-$('answer').addEventListener('click', e => { const b = e.target.closest('.c'); if (b) send({ t: 'answer', v: +b.dataset.i }); });
+$('answer').addEventListener('click', e => { const b = e.target.closest('.c'); if (b) { S.mine = S.q.choices[+b.dataset.i]; send({ t: 'answer', v: +b.dataset.i }); } });
 $('read').addEventListener('click', () => { const q = S.q; if (q) VM.say(q.text + (q.choices ? '. ' + q.choices.map((c, i) => 'ABCD'[i] + ': ' + c).join('. ') : '')); });
 $('words').addEventListener('click', e => { const open = $('wordlist').hidden; $('wordlist').hidden = !open; e.currentTarget.setAttribute('aria-expanded', open); });
 
@@ -198,8 +211,11 @@ function result(m) {
   $('rHead').className = m.ok ? 'ok' : 'no';
   $('rPts').textContent = m.ok ? `+${m.pts.toLocaleString()} points${m.streak >= 2 ? ` · 🔥 ${m.streak} in a row` : ''}` : (m.steps && m.steps.length ? 'Keep going. Read the steps below.' : 'Keep going!');
   $('rRight').innerHTML = 'Correct answer: <b>' + esc(m.right) + '</b>' + (m.rightFig ? `<span class="cfig" style="display:block;max-width:240px;margin-top:6px">${clean(m.rightFig)}</span>` : '');
-  $('rHow').innerHTML = (!m.ok && m.hint ? `<p><b>Hint:</b> ${esc(m.hint)}</p>` : '') +
-    (m.steps && m.steps.length ? `<details${m.ok ? '' : ' open'}><summary><b>How to solve it</b></summary><ol class="steps">${m.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '');
+  $('rHow').innerHTML = (!m.ok && m.answered && m.why ? `<p class="fb-why"><b>Why:</b> ${esc(m.why)}</p>` : '') + (!m.ok && m.hint && !m.why ? `<p><b>Hint:</b> ${esc(m.hint)}</p>` : '') +
+    (m.steps && m.steps.length ? `<details${m.ok ? '' : ' open'}><summary><b>How to solve it</b></summary><ol class="steps">${m.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '') +
+    (m.tips && m.tips.length ? `<details${m.ok ? ' open' : ''}><summary><b>💡 Smart ways</b></summary><ul class="steps">${m.tips.map(s => `<li>${esc(s)}</li>`).join('')}</ul></details>` : '');
+  if (S.q && !S.log.some(x => x.n === S.q.n)) S.log.push({ n: S.q.n, text: S.q.text, fig: clean(S.q.fig), level: LV[S.q.level] || '', tool: S.q.tool || '', mine: S.mine, ok: m.ok, answered: m.answered,
+    right: m.right, rightFig: m.rightFig ? clean(m.rightFig) : '', why: m.why, hint: m.hint, steps: m.steps || [], tips: m.tips || [] });
   $('rScore').textContent = m.score.toLocaleString();
   $('rRank').textContent = m.rank ? `${m.rank}/${m.of}` : '–';
   $('rStreak').textContent = m.streak;
@@ -227,7 +243,9 @@ $('jform').addEventListener('submit', async e => {
   $('jbtn').disabled = false; $('jbtn').textContent = 'Join';
   connect();
 });
-$('leave').addEventListener('click', () => { S.done = true; try { S.ws.close(); } catch (e) {} S.pid = ''; $('pinIn').value = ''; pinLocked(false); show('join'); });
+$('fbSave').addEventListener('click', () => VMFB.printOnly('fbk'));
+$('fbDl').addEventListener('click', () => VMFB.download(`VisibleMath-feedback-${S.name}-${new Date().toISOString().slice(0, 10)}`, 'My VisibleMath feedback', `<h1>My feedback</h1><p class="small">${esc($('fbSum').textContent)}</p>` + $('fbList').innerHTML, '../'));
+$('leave').addEventListener('click', () => { $('fbk').hidden = true; S.log = []; S.done = true; try { S.ws.close(); } catch (e) {} S.pid = ''; $('pinIn').value = ''; pinLocked(false); show('join'); });
 
 const p = new URLSearchParams(location.search).get('pin');
 function pinLocked(on) { $('pinset').hidden = !on; $('pinField').hidden = on; $('pinShow').textContent = $('pinIn').value; }

@@ -172,7 +172,9 @@ export class Room {
       const top = list.slice(0, 5).map(p => ({ name: p.name, score: p.score }));
       for (const [pid, p] of this.players) {
         const a = this.cur.answers.get(pid);
-        send(p.ws, { t: 'result', answered: !!a, ok: !!a?.ok, pts: a?.pts || 0, streak: p.streak, score: p.score, rank: rank.get(pid), of: list.length,
+        let why = '';
+        if (a && !a.ok) why = k.type === 'mc' ? (k.whyC || [])[a.v] || '' : (k.why || [])[(k.wrong || []).findIndex(w => sameNum(a.v, w))] || '';
+        send(p.ws, { t: 'result', why, tips: k.tips || [], answered: !!a, ok: !!a?.ok, pts: a?.pts || 0, streak: p.streak, score: p.score, rank: rank.get(pid), of: list.length,
           right: k.show, rightFig: k.showFig || '', hint: k.hint || '', steps: k.steps || [], top });
       }
       send(this.host, { t: 'scores', list });
