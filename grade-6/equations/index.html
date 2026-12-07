@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pecan Balance: One-Step Equations</title>
 <meta name="description" content="Grade 6 one-step equations (AZ 6.EE.B.7, 6.EE.B.5, 6.EE.B.6): undo steps, tape diagram and a balance scale, synced. Solve x + p = q, x − p = q, px = q and x ÷ p = q. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207y">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208a">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -202,12 +202,13 @@
         <h4>2. Changing only one side</h4>
         <dl><dt>What students do</dt><dd>Take 4 away from the left side only (x = 11), or divide only one side in 3x = 18.</dd>
         <dt>I would ask</dt><dd>"What happens to the scale if you take 4 weights off the left plate only? What must you do to the right plate to keep it level?"</dd></dl>
+        <button class="btn" type="button" id="mc2">Show − 4 on the left side only</button>
       </div>
     </div>
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207z"></script>
+<script src="../../assets/vm.js?v=20261208a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -479,6 +480,7 @@ const setEq=(t,p,s)=>{$('types').querySelector(`[data-t="${t}"]`).click();P_.val
 supRefresh=VM.supports($('diff'),()=>{const {t,p,q}=state(),inv=INV[t];return{eq:E(t,p,q),op:`${SYM[t]} ${p}`,inv:verb(inv,p),invEs:INVES[inv](p),q}});
 talkRefresh=VM.frames($('talk'),()=>{const {t,p,q}=state(),inv=INV[t];return{eq:E(t,p,q),inv:verb(inv,p),invEs:verbEs(inv,p)}},{eq:'k',inv:'m',invEs:'m'});
 $('chF').addEventListener('click',()=>setEq('sub',5,9));$('mc1').addEventListener('click',()=>setEq('add',4,7));
+$('mc2').addEventListener('click',()=>{setEq('add',4,7);apply('sub',4,false)});   // x + 4 = 11, − 4 on the left only: the scale tips
 }
 VM.quiz($('quiz'),$('score'),ticket,{code:'PB',title:'Pecan balance',std:'Grade 6 · AZ 6.EE.B.7, 6.EE.B.5, 6.EE.B.6'});
 VM.register({id:'6.EE.B.7-equations',grade:6,std:['6.EE.B.7','6.EE.B.5','6.EE.B.6'],title:'Pecan balance: solve one-step equations',gen,ticket});

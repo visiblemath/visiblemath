@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taco Money Stacks: Proportional or Not?</title>
 <meta name="description" content="Grade 7 proportional relationships (AZ 7.RP.A.2): table to y = kx, graph through the origin, and money stacks that turn into the graph. ELL supports, practice, worksheet and exit tickets.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207y">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208a">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -178,6 +178,7 @@
         <h4>1. Flipping the rate</h4>
         <dl><dt>What students do</dt><dd>Find the unit rate as tacos ÷ dollars (4 tacos for $10 → 4 ÷ 10 = 0.4) instead of dollars per taco.</dd>
         <dt>I would ask</dt><dd>"Does 1 taco really cost 40 cents? Find the point (1, k) on the graph: how much does 1 taco cost?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show 1 taco at $2.50 on the graph</button>
       </div>
       <div class="mc">
         <h4>2. Calling any straight line proportional</h4>
@@ -189,7 +190,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207z"></script>
+<script src="../../assets/vm.js?v=20261208a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -317,7 +318,7 @@ const G={
   ()=>{const k=P([1.75,2.25,2.5,3.25]),x=R(4,9);
    return{q:`Tacos cost $${k.toFixed(2)} each at a stand near Armory Park. How much do ${x} tacos cost?`,a:k*x,unit:'dollars',wrong:[k+x,k*(x-1),k*x+k],why:[W_ADDX,'You used one taco too few.','You used one taco too many.'],tips:[KX,`Split it: ${x} × $${Math.floor(k)} + ${x} × $${(k-Math.floor(k)).toFixed(2)}.`,`Estimate: about ${x} × $${Math.round(k)} = $${x*Math.round(k)}.`],hint:'multiply the price of 1 taco by the number of tacos.',steps:[`y = kx`,`y = ${k.toFixed(2)} × ${x} = $${(k*x).toFixed(2)}`]}},
   ()=>{const r=P([0.5,0.75,1.25,1.5]),h=R(2,4);
-   return{q:`During a Tucson monsoon storm, rain falls at a steady rate: ${num(r*h)} inches in ${h} hours. How many inches fall per hour?`,a:r,unit:'inches per hour',wrong:[r*h-h,h/(r*h),r*h],why:['You subtracted the hours. Divide.','You divided hours by inches. Per hour → divide by hours.','That is the total rain, not per hour.'],tips:['"Per hour" means ÷ hours.',`Check: answer × ${h} = ${num(r*h)} inches.`],hint:'divide the inches by the hours.',steps:[`${num(r*h)} ÷ ${h} = ${num(r)} inches per hour.`]}}],
+   return{q:`During a Tucson monsoon storm, rain falls at a steady rate: ${num(r*h)} inches in ${h} hours. How many inches fall per hour?`,a:r,unit:'inches per hour',wrong:[r*h-h,h/(r*h),r*h],why:['You subtracted the hours. Divide.','You divided hours by inches. Per hour → divide by hours.','That is the total rain, not per hour.'],tips:['"Per hour" means ÷ hours.',`Check: answer × ${h} = ${num(r*h)} inches.`],hint:'divide the inches by the hours.',steps:[`Per hour means ÷ hours: inches ÷ hours.`,`${num(r*h)} ÷ ${h} = ${num(r)} inches per hour.`,`Check: ${num(r)} × ${h} = ${num(r*h)} inches ✓`]}}],
  3:[
   ()=>{const k=P([2.25,2.5,2.75,3.25]),q=R(3,7),n=R(9,14),T=k*q;
    return{q:`${q} tacos cost $${T.toFixed(2)}. At the same price per taco, how much do ${n} tacos cost?`,fig:F.icons(q,'taco','$'+T.toFixed(2)),a:k*n,unit:'dollars',
@@ -384,6 +385,7 @@ talkRefresh=VM.frames($('talk'),()=>{const f=fee.checked;return{is:f?'is not':'i
 $('chW').addEventListener('click',()=>{K.value=2.5;Xs.value=7;fee.checked=false;update();go($('tb'))});
 const feeOn=()=>{fee.checked=true;update();go($('stk'))};
 $('chF').addEventListener('click',feeOn);$('mc2').addEventListener('click',feeOn);
+$('mc1').addEventListener('click',()=>{K.value=2.5;Xs.value=1;fee.checked=false;update();go($('fig'))});   // 4 tacos for $10: the point (1, 2.50), not 0.40
 }
 VM.quiz($('quiz'),$('score'),ticket,{code:'TM',title:'Taco money stacks',std:'Grade 7 · AZ 7.RP.A.2'});
 VM.register({id:'7.RP.A.2-unit-rate',grade:7,std:['7.RP.A.2'],title:'Taco money stacks: proportional or not?',gen,ticket});

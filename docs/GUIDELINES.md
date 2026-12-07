@@ -100,7 +100,7 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   top-left; same eyes (two catch-lights), same blush, same nose shine, fur tuft on furry heads. No gradients/filters.
   New animal → build it from the existing parts (`mammal`/`bird`/`reptile` + EARS/HORNS/MARK/SNOUT/BEAK/CREST), add it to
   the list AND to `live/src/avatar-ids.js` in the same place, run `node tests/check-avatars.mjs`.
-- **Game setup** (`/game`, "1. Choose tools"): one search box filters live; every space-separated word must match (AND).
+- **Game setup** (`/game`, "1. Choose tools") and the homepage catalog share one matcher, `VM.search` in `assets/vm.js`. One search box filters live; every space-separated word must match (AND).
   A word matches: `6`/`7`/`8` → that grade; a domain (`ns`, `rp`, `ee`, `g`, `f`, `sp`) → every unit with it, all grades;
   a code piece with a dot or digit (`7.ns`, `ns.c`, `8.g.b`) → any standard containing it from the start of a part;
   otherwise any word of the title, description, `kw` (math + context words: taco, thermometer…) or grade by prefix, or a
@@ -229,3 +229,4 @@ visual, Way 1/2 step lists, `steps`, the hint, "Talk about it" frames, mistake d
 - 2026-12-07 — Negative answers allowed for 8.EE.C.8 (systems): only items with no story context; story items carry `pos: 1`, which `tests/check-tools.mjs` now checks in every tool (§7). New shared figure `VM.fig.lines({lines, xmax, xstep, ymax, ystep, pts, vx})`: two lines on a grid with square cells, line 2 dashed (not colour alone), clipped, unique clip ids. First used by 8.EE.C.8 Tumamoc Hill hikers.
 - 2026-12-08 — Negative answers allowed for 8.EE.C.7 (linear equations in one variable, rational coefficients): ± button on the practice input; story items (geodes, dollars) carry `pos: 1` (§7, `tests/check-tools.mjs`). First used by 8.EE.C.7 Tucson Gem Show.
 - 2026-12-08 — Negative answers allowed for 8.F.A.3 (linear vs nonlinear) in items with no context; area, side, volume, border and cost items carry `pos: 1` (§7, `tests/check-tools.mjs`). First used by 8.F.A.3 Desert courtyard tiles.
+- 2026-12-08 — Full audit against the Agua fresca pilot (all 12 tools): every misconception has a demo button; `steps` ≥ 2 lines; true minus signs and no `1x`; Practice never repeats a template back to back (`VM.practice`); Form Code sits beside Print (4-per-page) on one line, no dashed box, tool codes in the LESSON_GUIDELINES §4 table; vocab speakers aligned; homepage search uses the /game matcher (`VM.search`: "ee" no longer matches "see", `7.ee`, `8.f` work). All checked in `tests/check-tools.mjs` (done: all 12 tools).

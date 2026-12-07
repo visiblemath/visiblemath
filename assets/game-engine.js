@@ -72,40 +72,12 @@
   // Catalog = the homepage `grades` array (href, title, std, kw, desc). Search matches standard codes (6.RP.A.3, 7.NS,
   // 8.G.B), titles, descriptions, keywords, grade ("grade 7", "g7") and common concept words (CONCEPTS).
   // Hidden tools stay selected: filters never change the selection. Last selection lives in localStorage only.
-  const CONCEPTS = {   // teacher words → exact phrases the tools use (used only when the word itself is not in a tool)
-    slope: ['rate of change', 'linear function'], proportional: ['proportional', 'constant of proportionality'], proportion: ['proportional'],
-    integer: ['integers'], integers: ['integers'], ratio: ['ratio'], rate: ['unit rate', 'rate of change'],
-    pythagoras: ['pythagorean'], equation: ['equation'], fraction: ['rational numbers'], fractions: ['rational numbers'],
-    decimal: ['rational numbers'], decimals: ['rational numbers'], percent: ['percent'], linear: ['linear function'],
-    triangle: ['right triangle'], absolute: ['absolute value'], graph: ['graph'], intercept: ['initial value', 'y-intercept']
-  };
-  // AZ domains (the letters in 6.NS.C.5). Typing a domain (ns, rp, ee, g, f, sp) finds every unit with it, in any grade.
-  const DOMAINS = { RP: 'Ratios & proportions', NS: 'Number system', EE: 'Expressions & equations', G: 'Geometry', F: 'Functions', SP: 'Statistics & probability' };
-  const domOf = c => (String(c).split('.')[1] || '').toUpperCase();
-  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/<[^>]+>/g, ' ');
+  // Search + domains are shared with the homepage catalog: VM.search in assets/vm.js (one matcher, no drift).
+  const { DOMAINS, domOf, norm } = VM.search;
+  const matches = (t, q) => VM.search.match(t, q);
   const STORE = 'vm-game-last';
   const F = { q: '', grade: 0, dom: '' };
   const RECENT = 'vm-game-recent';
-  function hay(t) {
-    return norm([t.title, t.desc, t.kw, t.std.join(' '), `grade ${t.grade} g${t.grade} ${t.grade}th`].join(' '));
-  }
-  // every word of the query must match (AND). A word matches:
-  //  6 / 7 / 8 → that grade · a domain (ns, rp, g…) → any standard with that domain, every grade ·
-  //  a code piece with a dot or digit (7.ns, ns.c, 8.g.b, 6.rp.a.3) → any standard containing it, from the start of a part ·
-  //  otherwise any word in the tool's text by prefix (propor → proportional), or through CONCEPTS. "AZ" is ignored.
-  const inStd = (t, w) => t.stdN.some(c => ('.' + c).includes('.' + w));
-  function matches(t, q) {
-    const words = norm(q).split(/[\s,;]+/).map(w => w.replace(/^\.+|\.+$/g, '')).filter(w => w && w !== 'az');
-    if (!words.length) return true;
-    const h = t.hay, list = h.split(/[^a-z0-9.]+/);
-    return words.every(w => {
-      if (/^[678]$/.test(w)) return t.grade === +w;
-      if (DOMAINS[w.toUpperCase()]) return t.std.some(c => domOf(c) === w.toUpperCase());
-      if (/[.\d]/.test(w) && inStd(t, w)) return true;
-      if (list.some(x => x.startsWith(w))) return true;
-      return (CONCEPTS[w] || []).some(phrase => h.includes(phrase));
-    });
-  }
   async function loadCatalog() {
     try {
       const html = await (await fetch(ROOT + 'index.html', { cache: 'no-store' })).text();
@@ -115,7 +87,6 @@
       while ((m = re.exec(html))) S.catalog.push({ href: m[1], grade: +m[2], title: un(m[3]), std: m[4].match(/\d[^']*/g) || [], kw: un(m[5]), desc: un(m[6]) });
     } catch (e) {}
     if (!S.catalog.length) { $('picks').innerHTML = '<p class="err">Could not load the tool list. Refresh the page.</p>'; return; }
-    S.catalog.forEach(t => { t.hay = hay(t); t.stdN = t.std.map(norm); });
     const doms = Object.keys(DOMAINS).filter(d => S.catalog.some(t => t.std.some(c => domOf(c) === d)));
     $('fdom').innerHTML = doms.map(d => `<button type="button" class="lvl" data-v="${d}" aria-pressed="false" title="${DOMAINS[d]}" aria-label="${d}: ${DOMAINS[d]}"><b>${d}</b><span class="dn"> ${DOMAINS[d]}</span></button>`).join('');
     $('picks').innerHTML = [6, 7, 8].map(g => {

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tumamoc Hill Hikers: Systems of Linear Equations</title>
 <meta name="description" content="Grade 8 systems of two linear equations (AZ 8.EE.C.8): solve by setting the equations equal, read the crossing point on a two-line graph, and race two hikers up Tumamoc Hill with a gap meter. One, no or infinitely many solutions. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207y">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208a">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -212,7 +212,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207z"></script>
+<script src="../../assets/vm.js?v=20261208a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -421,7 +421,7 @@ const T=[
     tips:[`Read the axis labels, not the boxes: each box is 100 ft up.`,`Check: the point (${x}, ${y}) must be on BOTH lines.`]}},
  // ----- Medium -----
  // 4 proportional + linear: y = mx and y = nx + b
- ()=>{const x=R(2,9),d=R(1,4),n=R(1,6),m=n+d,b=d*x,y=m*x,askY=Math.random()<.4;
+ ()=>{const x=R(2,9),d=R(2,4),n=R(2,6),m=n+d,b=d*x,y=m*x,askY=Math.random()<.4;
   const base={pos:1,fig:'',unit:'',hint:'both equations equal y, so set mx equal to nx + b.',
    steps:[`Set them equal: ${m}x = ${n}x + ${b}.`,`Subtract ${n}x from both sides: ${d}x = ${b}.`,`Divide by ${d}: x = ${x}.`,`Substitute: y = ${m} × ${x} = ${y}. Check: ${n} × ${x} + ${b} = ${y} ✓`]};
   return askY?Object.assign(base,{q:`Solve the system: y = ${m}x and y = ${n}x + ${b}. What is y?`,a:y,w:[x,n*x,m*x+b],ww:['That is x. Substitute it to find y.',`You forgot the + ${b} in the second equation.`,`You added the ${b} to the first equation. y = ${m}x has no + ${b}.`],
@@ -465,16 +465,16 @@ const T=[
   const steps=[`Substitute y = ${ex(m,b)} into ${kx} + y = ${c}: ${kx} + ${ex(m,b)} = ${c}.`,`Combine like terms: ${ex(s,b)} = ${c}.`,`${b<0?`Add ${num(-b)}`:`Subtract ${b}`} on both sides: ${s}x = ${c-b}.`,`Divide by ${s}: x = ${x}.`,`Substitute: y = ${m===1?'':m+' × '}${x} ${b<0?'− '+num(-b):'+ '+b} = ${y}. Check: ${k===1?'':k+' × '}${x} + ${y} = ${c} ✓`];
   return askY?{q:`Solve the system: ${kx} + y = ${c} and y = ${ex(m,b)}. What is y?`,fig:'',a:y,unit:'',w:[x,m*x-b,c,m*x],ww:['That is x. Substitute it to find y.','You used the wrong sign for the number. Check y = mx + b with your x.',`That is c = ${c}, the total of ${kx} + y, not y.`,`You forgot the ${N(b)}.`],
     hint:`replace y in the first equation with ${ex(m,b)}.`,steps,tips:[`Find x = ${x} first. Then ${kx} + y = ${c} gives y = ${c} − ${k*x} fast.`,`Check: ${m===1?'':m+' × '}${x} ${b<0?'− '+num(-b):'+ '+b} = ${y} ✓`]}
-   :{q:`Solve the system: ${kx} + y = ${c} and y = ${ex(m,b)}. What is x?`,fig:'',a:x,unit:'',w:[(c-b)/m,(c+b)/s,y,(c-b)],ww:[`You forgot the ${kx}. Combine ${kx} + ${m}x = ${s}x first.`,`Sign mistake: you added ${N(b)}. Move it with the opposite operation.`,'That is y, not x.',`You forgot to divide by ${s}.`],
+   :{q:`Solve the system: ${kx} + y = ${c} and y = ${ex(m,b)}. What is x?`,fig:'',a:x,unit:'',w:[(c-b)/m,(c+b)/s,y,(c-b)],ww:[`You forgot the ${kx}. Combine ${kx} + ${m===1?'':m}x = ${s}x first.`,`Sign mistake: you added ${N(b)}. Move it with the opposite operation.`,'That is y, not x.',`You forgot to divide by ${s}.`],
     hint:`replace y in the first equation with ${ex(m,b)}.`,steps,tips:[`Substitution: y is already alone, so put ${ex(m,b)} in place of y.`,`Check: ${k===1?'':k+' × '}${x} + ${y} = ${c} ✓ and ${m===1?'':m+' × '}${x} ${b<0?'− '+num(-b):'+ '+b} = ${y} ✓`]}},
  // 8 decimal / halves rates
  ()=>{let m1,m2,b1,b2,x,y,d;for(let t=0;t<200;t++){m1=P([0.5,1.5,2,2.5,3]);d=P([0.5,1.5,2]);m2=m1+d;x=R(2,12);b2=R(0,8);b1=b2+d*x;y=m1*x+b1;if(Number.isInteger(b1)&&b1<=30&&Number.isInteger(y*2)&&y!==x)break}
   const [A]=P(NAMES),askY=Math.random()<.4;
-  const steps=[`Set them equal: ${num(m1)}x + ${b1} = ${num(m2)}x + ${b2}.`,`Subtract ${num(m1)}x from both sides: ${b1} = ${num(d)}x + ${b2}.`,`Subtract ${b2} from both sides: ${b1-b2} = ${num(d)}x.`,`Divide by ${num(d)}: x = ${b1-b2} ÷ ${num(d)} = ${x}.`];
+  const steps=[`Set them equal: ${num(m1)}x + ${b1} = ${m2===1?'':num(m2)}x + ${b2}.`,`Subtract ${num(m1)}x from both sides: ${b1} = ${num(d)}x + ${b2}.`,`Subtract ${b2} from both sides: ${b1-b2} = ${num(d)}x.`,`Divide by ${num(d)}: x = ${b1-b2} ÷ ${num(d)} = ${x}.`];
   steps.push(`Substitute: y = ${num(m1)} × ${x} + ${b1} = ${num(y)}. Check: ${num(m2)} × ${x} + ${b2} = ${num(y)} ✓`);
-  const q0=`A water cooler at the Tumamoc Hill gate has y = ${num(m1)}x + ${b1} gallons after x hours. A second cooler has y = ${num(m2)}x + ${b2} gallons.`;
+  const q0=`A water cooler at the Tumamoc Hill gate has y = ${num(m1)}x + ${b1} gallons after x hours. A second cooler has y = ${m2===1?'':num(m2)}x + ${b2} gallons.`;
   return askY?{pos:1,q:`${q0} How many gallons are in each cooler when they hold the same amount?`,fig:'',a:y,unit:'gallons',w:[x,m1*x,y+b2],ww:['That is the time x. Substitute it to find y.',`You forgot the + ${b1} in the first equation.`,`You added the second start too. Use only one equation.`],
-    hint:'set the two expressions equal, find x, then substitute.',steps,tips:[`Halves are easier doubled: ${num(d)}x = ${b1-b2} is the same as ${num(2*d)}x = ${2*(b1-b2)}.`,`Check with the second cooler: ${num(m2)} × ${x} + ${b2} = ${num(y)}.`]}
+    hint:'set the two expressions equal, find x, then substitute.',steps,tips:[`Halves are easier doubled: ${num(d)}x = ${b1-b2} is the same as ${2*d===1?'':num(2*d)}x = ${2*(b1-b2)}.`,`Check with the second cooler: ${num(m2)} × ${x} + ${b2} = ${num(y)}.`]}
    :{pos:1,q:`${q0} After how many hours do they hold the same amount?`,fig:'',a:x,unit:'hours',w:[(b1-b2)/(m1+m2),(b1-b2)*d,b1-b2],ww:[W_ADDM.replace(' The gap shrinks by',' Use'),`You multiplied by ${num(d)}. Divide to undo × ${num(d)}.`,`You forgot to divide by ${num(d)}.`],
     hint:'set the two expressions equal. Move the x terms to one side.',steps,tips:[`The coolers differ by ${b1-b2} gallons at the start, and the gap closes by ${num(m2)} − ${num(m1)} = ${num(d)} gallons each hour.`,`Dividing by ${num(d)}: ${b1-b2} ÷ ${num(d)} = ${x}.`]}},
  // 9 multi-step story: write both equations (head start from a time delay)

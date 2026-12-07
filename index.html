@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VisibleMath</title>
 <meta name="description" content="Free interactive math tools for Grades 6–8, aligned to the Arizona Mathematics Standards, with built-in supports for English language learners.">
-<link rel="stylesheet" href="assets/base.css?v=20261207y">
+<link rel="stylesheet" href="assets/base.css?v=20261208a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -268,7 +268,7 @@ body:not([data-g=all]) .trust{display:none}
 <main id="list"></main>
 <p class="wrap band empty" id="empty" hidden>No tool matches that yet. New tools are added every week.</p>
 
-<script src="assets/vm.js?v=20261207z"></script>
+<script src="assets/vm.js?v=20261208a"></script>
 <script>
 {
 VM.chrome('');
@@ -487,9 +487,9 @@ const picIO='IntersectionObserver' in window&&new IntersectionObserver(es=>es.fo
  p.classList.toggle('on',e.isIntersecting&&!still.matches);
  if(e.isIntersecting&&!still.matches){play(p);p._t=setInterval(()=>play(p),(+p.firstElementChild.dataset.t||9)*1000)}else p.firstElementChild.classList.remove('run')}),{threshold:.35});
 function render(){
- const q=document.getElementById('q').value.trim().toLowerCase().replace(/^az\s*/,'');
- const match=t=>!q||[t.title,t.desc,t.kw,...t.std].join(' ').toLowerCase().includes(q);
- const html=grades.filter(G=>gsel==='all'||String(G.g)===gsel).map(G=>{const ts=G.tools.filter(match);return ts.length?`<section class="band grade" id="grade-${G.g}" data-g="${G.g}"><div class="wrap">
+ const q=document.getElementById('q').value;
+ const match=t=>VM.search.match(t,q);   // same matcher as /game: whole words, domains (ee, rp…), code pieces (7.ee, 8.f)
+ const html=grades.filter(G=>gsel==='all'||String(G.g)===gsel).map(G=>{const ts=G.tools.filter(t=>(t.grade=G.g,match(t)));return ts.length?`<section class="band grade" id="grade-${G.g}" data-g="${G.g}"><div class="wrap">
   <h2>Grade ${G.g}<span>${VM.esc(G.topic)}</span></h2>
   <div class="tools">${ts.map(t=>`<a class="card t" href="${t.href}"><div class="pic" aria-hidden="true">${PICS[t.href]||PICS.none}</div><div class="tbody"><div class="meta">${t.std.map(s=>`<span class="tag">AZ ${s}</span>`).join(' ')}</div><h3>${VM.esc(t.title)}</h3><p>${VM.esc(t.desc)}</p>${t.ways?`<p class="ways3">${t.ways}</p>`:''}<span class="go">Explore tool <i>→</i></span></div></a>`).join('')}</div>
  </div></section>`:''}).join('');

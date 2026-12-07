@@ -20,8 +20,9 @@ Inside the `.card.teacher` Teacher notes, after `<ol class="notes">`:
   </div>
 </div>
 ```
-- 2 items, the two most common mistakes for the standard. "I would ask" points students back to the WOW way.
-- Optional demo button: sets the tool to the mistake (pilot: `demo()` pours 2 : 3, then +2 of each).
+- Exactly 2 items, the two most common mistakes for the standard. "I would ask" points students back to the WOW way.
+- **Each item has a demo button** that sets the tool to that mistake (pilot: `demo()` pours 2 : 3 → 4 : 5, and the
+  swapped 3 : 2). `tests/check-tools.mjs` checks 2 items, 2 buttons, and clicks them (no errors).
 
 ## 2. Differentiation → Need a hint? + Challenge (EN | ES)
 Place right after the controls card, before `.ways`. Call `VM.supports(el, vals)`; it returns `refresh()` — call it in
@@ -63,19 +64,39 @@ the tool's `update()`.
 
 ## 4. Printable exit tickets (4 per page) + answer key
 - Pass a 4th argument to `VM.quiz`: `VM.quiz($('quiz'), $('score'), ticket, {code: 'AF', title: 'Agua fresca ratios', std: 'Grade 6 · AZ …'})`.
-- Each new ticket gets a Form Code `<code>-<100–999>` (shown to the teacher beside the buttons) and a
-  **Print (4-per-page)** button (teacher only). Page 1 = 4 copies of the ticket on screen, each with the Form Code;
-  page 2 = Teacher answer key with the same code: quick A/B/C letters, answer, solution (first tip), why each
-  wrong choice is wrong.
-- Pick a 2-letter code per tool (initials of the title) and keep it unique on the homepage. In use: AF ratios, SL sea level, PB pecan balance, TM taco money, ML Mount Lemmon, RP Reid Park, RT rain tank, DT Desert Trail gear packs, PF Pima County Fair inequalities, TH Tumamoc Hill hikers (systems), GS Tucson Gem Show (linear equations), DC Desert courtyard tiles (linear vs nonlinear).
+- Each new ticket gets a **Form Code** `<tool code>-<100–999>` (e.g. `AF-721`). On screen it sits right after the
+  **Print (4-per-page)** button in one unbreakable group (`.printgrp`, teacher only): a small grey "FORM" label + the
+  code in bold, no box, never on its own line (360–430 px included). The same code is printed on all 4 tickets and on
+  the answer key, so a teacher can match a stack of tickets to its key. The number changes with every new ticket.
+- Page 1 = 4 copies of the ticket, each with the Form Code; page 2 = Teacher answer key with the same code: quick
+  A/B/C letters, answer, solution (first tip), why each wrong choice is wrong.
+- **Tool code** = 2 capital letters from the tool's title (the Tucson context people say out loud), unique across the
+  site. The code's tooltip spells it out ("DC = Desert courtyard: linear or nonlinear"). Add every new code to this
+  table; `tests/check-tools.mjs` fails a tool whose code is missing here, used twice, or not 2 capital letters.
+
+| Code | Tool | Code | Tool |
+|---|---|---|---|
+| AF | Agua fresca ratios (6.RP) | DT | Desert Trail gear packs (7.EE.B.4a) |
+| SL | Above and below sea level (6.NS.C) | PF | Pima County Fair inequalities (7.EE.B.4b) |
+| PB | Pecan balance (6.EE.B.7) | RP | The Reid Park shortcut (8.G.B) |
+| TM | Taco money stacks (7.RP.A.2) | RT | Monsoon rain tank (8.F.B) |
+| ML | Mount Lemmon thermometer (7.NS.A.1) | DC | Desert courtyard: linear or nonlinear (8.F.A.3) |
+| GS | Tucson Gem Show (8.EE.C.7) | TH | Tumamoc Hill hikers: systems (8.EE.C.8) |
+
 - `#vmtix` is laid out in inches and shrunk with `zoom` until one ticket fits a quarter of a Letter page; tape
   boxes print with an outline and forced colour. Test: print preview shows exactly 2 pages.
 
-## 5. Checklist when adopting on another tool
+## 5. Checked by `tests/check-tools.mjs` (so tools cannot drift from the pilot)
+2 misconceptions, each with a demo button · hint = 3 steps, each EN + ES · challenge = 2 prompts, each EN + ES + a
+teacher answer · `body.vm-proj` + Talk about it card with a Spanish frame · Form Code beside Print on one line at
+360 and 430 px · tool code unique and in the §4 table · vocab speakers aligned right · every `steps` has ≥ 2 lines ·
+true minus signs (−3, never -3) and no `1x` · Practice never shows the same template twice in a row (`VM.practice`).
+
+## 6. Checklist when adopting on another tool
 1. Misconceptions block (2 items) in Teacher notes.
 2. Hint (3 steps) + Challenge (2 prompts) with Spanish twins and teacher answers.
 3. `<body class="vm-proj">`, `.proj-hide` / `.proj-max` classes, "Talk about it" card.
-4. `{code, title, std}` on `VM.quiz`.
+4. `{code, title, std}` on `VM.quiz`, and the code added to the table in §4.
 5. Teacher notes: one line on Need a hint? / Challenge and on Projector Mode + Print (4-per-page).
 6. Run `node standards/check.mjs`, `node tests/check-tools.mjs`, print preview (2 pages), 1280 / 360 light and dark,
    keyboard only (Tab to every new button; Enter / Space; Esc leaves Projector Mode).
