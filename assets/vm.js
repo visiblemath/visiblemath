@@ -44,7 +44,56 @@ window.VM = (() => {
         const on = document.body.classList.toggle('show-ans');
         e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Hide answers' : 'Show answers';
       });
+      setTimeout(() => mini(), 0);
     }
+  }
+
+  // ---------- quick controls: a fixed bar that slides down when the controls card scrolls off screen ----------
+  // Built automatically on tool pages from the first card in <main> that has a slider: it copies every
+  // range slider and checkbox in that card (and the card's .big result) and keeps both sides in sync.
+  // Fixed position, so it never changes the page height (a sticky card that shrinks makes scrolling jump).
+  function mini(card) {
+    card = card || [...document.querySelectorAll('main .card')].find(c => c.querySelector('input[type=range]'));
+    if (!card || document.getElementById('vmmini')) return;
+    const main = card.closest('main') || document.body, big = card.querySelector('.big');
+    const bar = document.createElement('div');
+    bar.id = 'vmmini'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Quick controls'); bar.inert = true;
+    bar.innerHTML = '<div class="in"></div>';
+    const inn = bar.firstChild;
+    const labelOf = o => o.type === 'checkbox' ? o.closest('label') : (o.id && document.querySelector(`label[for="${o.id}"]`));
+    const pairs = [...card.querySelectorAll('input[type=range],input[type=checkbox]')].map(o => {
+      const w = document.createElement('div'), cb = o.type === 'checkbox';
+      w.className = 'mi' + (cb ? ' mcb' : '');
+      w.innerHTML = cb ? '<label><input type="checkbox"> <span></span></label>' : '<label><span></span><input type="range"></label>';
+      const c = w.querySelector('input');
+      if (!cb) { c.min = o.min; c.max = o.max; c.step = o.step; }
+      c.addEventListener(cb ? 'change' : 'input', () => {
+        if (cb) o.checked = c.checked; else o.value = c.value;
+        o.dispatchEvent(new Event('input', { bubbles: true })); o.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      inn.append(w);
+      return { o, w, c, t: w.querySelector('span'), cb };
+    });
+    let mb = null;
+    if (big) { mb = document.createElement('div'); mb.className = 'big'; mb.setAttribute('aria-hidden', 'true'); inn.append(mb); }
+    let queued = false;
+    function refresh() {
+      queued = false;
+      pairs.forEach(p => {
+        if (p.cb) p.c.checked = p.o.checked; else if (p.c.value !== p.o.value) p.c.value = p.o.value;
+        const l = labelOf(p.o); p.t.textContent = l ? l.textContent.replace(/\s+/g, ' ').trim() : '';
+        p.w.hidden = !!p.o.closest('[hidden]') || p.o.disabled;
+      });
+      if (mb) { mb.innerHTML = big.innerHTML; mb.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); }
+    }
+    const later = () => { if (!queued) { queued = true; requestAnimationFrame(refresh); } };
+    new MutationObserver(later).observe(card, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'disabled'] });
+    card.addEventListener('input', later); card.addEventListener('change', later); card.addEventListener('click', later);
+    document.body.append(bar); refresh();
+    let out = false, inMain = false;
+    const show = () => { const on = out && inMain; bar.classList.toggle('show', on); bar.inert = !on; };
+    new IntersectionObserver(([e]) => { out = !e.isIntersecting && e.boundingClientRect.top < 0; show(); }).observe(card);
+    new IntersectionObserver(([e]) => { inMain = e.isIntersecting; show(); }, { rootMargin: '0px 0px -60% 0px' }).observe(main);
   }
 
   // ---------- speech ----------
@@ -390,5 +439,5 @@ window.VM = (() => {
     try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
     return t;
   }
-  return { esc, rowKeys, chrome, setMode, say, speakable, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money, register, tools };
+  return { esc, rowKeys, chrome, mini, setMode, say, speakable, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money, register, tools };
 })();

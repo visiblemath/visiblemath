@@ -27,7 +27,7 @@ Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), 
 
 ## Page structure (in this order)
 1. `header.band.top`: tags (Grade N · AZ std … · Traditional · Creative · WOW), h1 = the problem in a Tucson context, one-line intro.
-2. Controls card (sliders/inputs) + one big live result.
+2. Controls card (sliders/inputs) + one big live result. `VM.chrome(...,true)` auto-builds the quick-controls bar (`VM.mini`) from the first `main .card` with a slider: it copies its range sliders, checkboxes and `.big`. So keep all sliders in that card and give the result `class="big"`. Never make the controls card sticky (shrinking sticky cards make scrolling jump).
 3. `.ways`: 3 `section.card.way`, all synced to the same state: 1 Traditional, 2 Creative, 3 WOW (`span.wayk`, `span.wayk.wow`). Choose the 3 ways per topic; never reuse a set.
 4. `section.band.ell`: `VM.voicePicker`, `VM.vocab` ([en, es, simple definition]), `VM.frames` sentence frames.
 5. `section.band.extra`: Practice + Printable worksheet.

@@ -165,3 +165,16 @@ body[data-mode=student].show-ans .opts button[data-c]{box-shadow:none;background
 .footgrid p{margin:.3em 0}.foot a{color:inherit}
 tr[tabindex]:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
 @media(max-width:600px){.bartools{width:100%}.modes{margin-left:auto}}
+
+/* quick controls bar (VM.mini) */
+#vmmini{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--grid);box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 18%,transparent);transform:translateY(-110%);transition:transform .2s ease;visibility:hidden}
+#vmmini.show{transform:none;visibility:visible}
+#vmmini .in{max-width:1180px;margin:0 auto;padding:8px max(4vw,14px);display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+#vmmini .mi{flex:1 1 130px;min-width:0}#vmmini .mi[hidden]{display:none}
+#vmmini .mi label{font-size:13px;font-weight:700;display:block}#vmmini .mi span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vmmini .mi input[type=range]{width:100%;margin:2px 0 0}
+#vmmini .mcb{flex:0 1 auto}#vmmini .mcb label{display:flex;gap:6px;align-items:center}#vmmini .mcb span{white-space:normal}
+#vmmini .big{font-size:20px!important;margin:0!important;flex:0 1 auto;line-height:1.2}
+@media(max-width:600px){#vmmini .in{gap:2px 12px}#vmmini .mi{flex-basis:88px}#vmmini .mi label{font-size:12px}#vmmini .big{order:-1;flex-basis:100%;font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){#vmmini{transition:none}}
+@media print{#vmmini{display:none}}
