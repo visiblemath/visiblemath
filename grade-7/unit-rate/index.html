@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taco Money Stacks: Proportional or Not?</title>
 <meta name="description" content="Grade 7 proportional relationships (AZ 7.RP.A.2): table to y = kx, graph through the origin, and money stacks that turn into the graph. ELL supports, practice, worksheet and exit tickets.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208b">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208c">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -190,7 +190,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208a"></script>
+<script src="../../assets/vm.js?v=20261208c"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -338,7 +338,7 @@ const rebuild=VM.worksheet($('ws'),{title:'Proportional Relationships',std:'Grad
 $('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
 $('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
 $('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
-$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+$('wsPrint').addEventListener('click',()=>VM.print());
 
 // small money-stack picture for the exit ticket (prints)
 function stackFig(k,f,n){const W=300,H=170,B=22,cw=W/(n+1),bw=cw*.6,sc=(H-B-10)/(f+k*n),s=[];

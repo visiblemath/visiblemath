@@ -33,6 +33,7 @@ const server = http.createServer((req, res) => {
 }).listen(0);
 const base = `http://localhost:${server.address().port}/`;
 const tools = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/\{href:'(grade-\d\/[^']+)'/g)].map(m => m[1]);
+if (process.env.ONLY) tools.splice(0, tools.length, ...tools.filter(t => t.includes(process.env.ONLY)));
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 
 // ---------- 2a. homepage card pictures: every tool has its own animated thumbnail (GUIDELINES §8) ----------
@@ -247,6 +248,15 @@ for (const t of tools) {
       }
     }
 
+    // sentence-frame choices show their whole text (a <select> cut off long choices on iPhone)
+    document.querySelectorAll('.vmfr select.frsel').forEach(x => {
+      const p = x.closest('.frpick'), t = p && p.querySelector('.frtxt');
+      if (!t) { bad('ELL frame choice', 'dropdown not wrapped in .frpick (text would be cut off)'); return; }
+      [...x.options].forEach((o, i) => { x.selectedIndex = i; x.dispatchEvent(new Event('change'));
+        if (t.textContent !== o.text || (p.offsetParent && p.scrollWidth > p.clientWidth + 1)) bad('ELL frame choice', 'choice not fully shown: ' + o.text); });
+      x.selectedIndex = 0; x.dispatchEvent(new Event('change'));
+    });
+
     // where the right answer lands after VM.quiz shuffles (each position 18–32% for 4 choices)
     const quiz = document.getElementById('quiz'), again = quiz && quiz.previousElementSibling && quiz.previousElementSibling.querySelector('button');
     if (quiz && again) {
@@ -325,8 +335,22 @@ for (const t of tools) {
       if (tx !== 2) errs.push(`print ${format}: exit tickets are ${tx} pages (want 2: tickets + key)`);
       if (!fit) errs.push(`print ${format}: exit-ticket page is wider than A4 (7.47 in inside .4 in margins)`);
     }
+    // Safari iPhone: Print keeps the scroll spot (print CSS shrinks the page, so it used to jump to the top),
+    // calls print() once, right inside the tap (a late or double print() is blocked as "automatic printing")
+    const pr = await pg.evaluate(() => {
+      const b = document.getElementById('wsPrint'); if (!b) return 'no #wsPrint button';
+      b.scrollIntoView(); const y = scrollY; let n = 0;
+      window.print = () => { n++; scrollTo(0, 0); dispatchEvent(new Event('afterprint')); };
+      b.click(); if (n !== 1) return `Print called print() ${n} times inside the tap (want 1, at once)`;
+      window.print = () => { n++; }; b.click(); b.click();
+      if (n !== 2) return 'a double tap on Print calls print() twice (Safari blocks the 2nd)';
+      return Math.abs(scrollY - y) > 2 ? `after Print the page is at ${Math.round(scrollY)}px, not back at ${Math.round(y)}px` : '';
+    });
+    if (pr) errs.push('print: ' + pr);
     await pg.close();
   }
+  if (/window\.print\(|[^.\w]print\(\)/.test(fs.readFileSync(path.join(ROOT, t.endsWith('/') ? t + 'index.html' : t), 'utf8')))
+    errs.push('print: call VM.print() (keeps the scroll spot, no double print), not window.print()');
   // §9 step by step: walkthroughs move one step per click ("Next step"), never on a timer
   // (a timer that is not a walkthrough, e.g. a pour animation, ends its line with `// §9 ok: <reason>`)
   const src = fs.readFileSync(path.join(ROOT, t.endsWith('/') ? t + 'index.html' : t), 'utf8').split('\n').filter(l => !l.includes('// §9 ok:')).join('\n');

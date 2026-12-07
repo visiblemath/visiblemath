@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pythagorean Squares: the Reid Park Shortcut</title>
 <meta name="description" content="Grade 8 Pythagorean Theorem and its converse (AZ 8.G.B.6, 8.G.B.7, 8.G.B.8): equation steps, a park map on a coordinate grid, and a water-pour proof, synced. ELL supports, practice, worksheet and exit ticket.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208b">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208c">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -215,7 +215,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208a"></script>
+<script src="../../assets/vm.js?v=20261208c"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -435,7 +435,7 @@ const rebuild=VM.worksheet($('ws'),{title:'The Pythagorean Theorem',std:'Grade 8
 $('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
 $('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
 $('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
-$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+$('wsPrint').addEventListener('click',()=>VM.print());
 
 // ---------- exit ticket: 9 question types, 3 drawn at random; distractors = common mistakes ----------
 const uniq=o=>new Set(o).size===o.length;
