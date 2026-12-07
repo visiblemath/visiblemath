@@ -18,7 +18,8 @@ Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), 
 - `assets/base.css` — colours, layout, components. `assets/vm.js` — `window.VM` helpers (API documented in comments).
 - `assets/fonts/` — Lexend, self-hosted. No CDNs, trackers, logins or student data anywhere.
 - `index.html` — homepage; tool list is the `grades` array (one entry per tool: href, title, std, kw, desc, ways).
-  New tool → also add its card picture (320×130 SVG, CSS variables only) to `PICS` in `index.html`, keyed by href.
+  New tool → also add its card picture to `PICS` in `index.html`, keyed by href: an ANIMATED, polished, easy-to-understand
+  320×130 SVG (CSS variables only, shared `k-*` animation classes, still with reduced motion). Rules: docs/GUIDELINES.md §8.
 - `about.html`, `privacy.html`.
 - Live game: `game/` (teacher board), `play/` (student phone). Server = Worker `visiblemath-live` (`live/`, deployed by Cloudflare Workers Builds from this repo, root dir `live`), reached via Pages Function `functions/live/[[path]].js` + Service binding `LIVE`.
 - Tool path: `grade-N/<slug>/index.html`; site root from a tool = `'../../'`; page starts with `VM.chrome('../../', true)`.
@@ -77,4 +78,4 @@ VM.register({id: '7.RP.A.2-unit-rate', grade: 7, std: ['7.RP.A.2'], title: 'Unit
 ## Done checklist (each tool)
 - AZ standard tags right (`node standards/check.mjs` passes); the 3 ways stay in sync; works at 360px, in Present mode and in print preview.
 - `node tests/check-tools.mjs` passes (gen/ticket fields incl. why + tips, no NaN, 360px). Needs `npm i playwright`.
-- Homepage entry added; `?v=` bumped if shared files changed; committed and pushed.
+- Homepage entry + animated thumbnail (GUIDELINES §8) added; `?v=` bumped if shared files changed; committed and pushed.

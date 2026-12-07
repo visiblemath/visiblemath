@@ -35,6 +35,35 @@ const base = `http://localhost:${server.address().port}/`;
 const tools = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/\{href:'(grade-\d\/[^']+)'/g)].map(m => m[1]);
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 
+// ---------- 2a. homepage card pictures: every tool has its own animated thumbnail (GUIDELINES §8) ----------
+{
+  const out = [];
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const page = await browser.newPage({ viewport: { width: 360, height: 740 }, reducedMotion });
+    page.on('pageerror', e => out.push(e.message));
+    await page.goto(base + 'index.html');
+    for (const c of await page.$$('a.card.t')) {
+      const href = await c.getAttribute('href'), p = href + (reducedMotion === 'reduce' ? ' (reduced motion)' : '');
+      await c.evaluate(e => e.scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(900);
+      const r = await c.evaluate(e => {
+        const v = e.querySelector('.pic svg');
+        if (!v) return { parts: 0, t: 0, running: 0, own: false };
+        return { own: !/>VisibleMath<\/text>/.test(v.innerHTML), parts: v.querySelectorAll('[class^="k-"],[class*=" k-"]').length,
+          t: +v.dataset.t, running: v.getAnimations({ subtree: true }).length };
+      });
+      if (reducedMotion === 'reduce') { if (r.running) out.push(`${p}: still animates`); continue; }
+      if (!r.own) out.push(`${p}: no own thumbnail in PICS`);
+      if (r.parts < 6) out.push(`${p}: only ${r.parts} animated parts (need ≥ 6)`);
+      if (!(r.t >= 6 && r.t <= 12)) out.push(`${p}: data-t ${r.t} (story loop must be 6–12 s)`);
+      if (!r.running) out.push(`${p}: does not animate on screen`);
+    }
+    await page.close();
+  }
+  console.log((out.length ? '✗ ' : '✓ ') + 'homepage thumbnails: own, animated on screen, still with reduced motion' + (out.length ? '\n   ' + out.join('\n   ') : ''));
+  if (out.length) fail++;
+}
+
 for (const t of tools) {
   const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
   const errs = [];

@@ -75,6 +75,26 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
 - No long decimals (0.30000000004) anywhere; options of one question share the same format.
 - Exit-ticket answers land on A/B/C/D evenly (VM.quiz uses a fair shuffle).
 
+## 8. Homepage thumbnail (animated) — every tool, Grades 6, 7 and 8
+Every tool gets its own card picture in `PICS` in `index.html` (keyed by its href). It must be:
+- **Animated, polished, easy to understand.** A short story of the tool's big idea that a student gets in 3 seconds
+  without reading the card (pitchers fill and blocks pop in → ×2 → same taste; pelican mirrors into a diver; taco
+  stacks grow along y = kx; squares fill with water and pour into c²). End on the finished picture with the key
+  math in big text (2 : 3 = 4 : 6, |3| = |−3| = 3, 9 + 16 = 25).
+- **Smooth.** Built with the shared `k-*` classes (CSS keyframes in `index.html`): `k-pop k-in k-rise k-down k-rd
+  k-gx k-gxr k-drop k-draw k-fly k-flip k-glint k-to` for the story (`--d` delay, `--t` duration), and small
+  ambient loops `k-wave k-bob k-flap k-kick k-bub k-sway k-ping`. Wrap it in `SC(T, …)`: the story replays every
+  `T` = 6–12 s and fades out at the end. Easing, never jumps; one thing moves at a time.
+- **Light.** SVG + CSS only, no libraries, no images, no JS per picture. Animate only `transform` and `opacity`
+  (plus `stroke-dashoffset` for a line that draws). The page plays pictures only while they are on screen.
+- **Still when asked.** The markup with no animation is the finished picture: with `prefers-reduced-motion` (and
+  without JS) students see it complete and still.
+- **Same look rules** as everything else: 320 × 130 viewBox, CSS variables only (`--mark` red = quantity 1 /
+  answer, `--line` blue = quantity 2, `--g6/--g7/--g8`, `--gold`), Tucson context, labels inside the box at 360 px,
+  readable in light and dark mode.
+- Check: one look at desktop and 360 px while it plays. `tests/check-tools.mjs` fails a tool with no own
+  picture, < 6 animated parts, a loop outside 6–12 s, no animation on screen, or motion with reduced motion.
+
 ## Sample audit (required for every new tool and every template change)
 1. `node tests/sample-questions.mjs <tool> 2` → `tests/out/samples-<tool>.md` (every template, all 3 levels + exit ticket).
 2. Read it carefully (Claude in the same chat): right answer? each wrong really comes from its why? steps and
@@ -94,3 +114,4 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
 - 2026-12-07 — Picture answers: `optFigs` + "Graph A" labels.
 - 2026-12-07 — Sample audit + math sanity checks + answer-format fairness (`fair`) + fair shuffle in VM.quiz (done: all 4 tools).
 - 2026-12-07 — After-game feedback: `why` + `tips` required in `gen` and `ticket` (done: ratios, sea-level, unit-rate, pythagorean).
+- 2026-12-07 — Animated homepage thumbnail for every tool, Grades 6–8 (§8) (done: ratios, sea-level, unit-rate, pythagorean).
