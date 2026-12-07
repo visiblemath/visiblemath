@@ -14,6 +14,8 @@
 //   server -> host   {t:'players', list}  {t:'ans', pid, name, raw, v, ok, n, of}  {t:'scores', list}
 //   server -> player {t:'welcome', pid, name}  {t:'name', why}  {t:'q', q}  {t:'got'}  {t:'result', …}  {t:'end', …}  {t:'bye', why}
 
+import { BAD, NAMES } from './names-data.js';
+
 const MAX_PLAYERS = 120;
 const ROOM_HOURS = 4;
 
@@ -45,25 +47,43 @@ export default {
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 // ---------- names: no duplicates, no rude words (names show on the board) ----------
-const BAD_PART = ['fuck','fuk','shit','bitch','cunt','pussy','asshole','ashole','whore','slut','nigg','niga','fagot','faggot','retard','porn','penis','vagina','dildo','boob','horny','motherf',
-  'puta','puto','mierda','pendej','verga','chinga','cabron','maricon','culero','pinche','zorra','vergas','gilipoll','cojon'];
-const BAD_WORD = new Set(['ass','arse','dick','dik','cock','tit','tits','sex','sexy','fag','hoe','cum','nazi','hitler','rape','rapist','piss','crap','damn','hell','kkk','wtf','stfu','fu','pp','poop','butt','nude','naked','killer',
-  'culo','cono','joto','pito','mamon','perra','idiota','estupido','tonto',
-  'dit','deo','lon','cac','buoi','dm','dmm','dcm','vl','vcl','cl','clgt','cc','dkm','dmcs','ngu']);
-function norm(s) {
-  return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase()
-    .replace(/[0@4]/g, m => ({ '0': 'o', '@': 'a', '4': 'a' })[m]).replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/[5$]/g, 's').replace(/7/g, 't');
+// Word list: live/src/names-data.js (built by live/tools/build-names.mjs from public lists + our own).
+const LEET = { '0': 'o', '1': 'i', '!': 'i', '|': 'i', '3': 'e', '4': 'a', '@': 'a', '5': 's', '$': 's', '7': 't', '8': 'b', '9': 'g', '+': 't' };
+const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+const squash = s => s.replace(/(.)\1+/g, '$1');
+const S_WORDS = [], T_WORDS = [], E_WORDS = new Set();
+BAD.forEach(x => x[0] === 'S' ? S_WORDS.push(x.slice(1)) : x[0] === 'T' ? T_WORDS.push(x.slice(1)) : E_WORDS.add(x.slice(1)));
+const plain = w => squash(w) === w;               // only words without double letters are matched after squashing (fuuuck → fuck)
+const ALL_EXACT = new Set([...S_WORDS, ...T_WORDS, ...E_WORDS]);
+export function isRude(name) {
+  const n = norm(name).replace(/[0-9!|@$+]/g, c => LEET[c]);
+  const toks = n.split(/[^a-z]+/).filter(Boolean);
+  const parts = new Set(toks), exact = new Set();
+  for (let i = 0, run = ''; i <= toks.length; i++) {             // "f u c k", "sh it" → one word
+    if (i < toks.length && toks[i].length <= 2) run += toks[i];
+    else { if (run.length > 2) parts.add(run); run = ''; }
+  }
+  for (let i = 0; i < toks.length - 1; i++) {                    // "damn it", "đụ má" (not "Ana L": both parts need 2+ letters)
+    if (toks[i].length > 1 && toks[i + 1].length > 1) exact.add(toks[i] + toks[i + 1]);
+    if (toks[i + 2] && toks[i + 2].length > 1) exact.add(toks[i] + toks[i + 1] + toks[i + 2]);
+  }
+  for (const c of parts) {
+    if (E_WORDS.has(c)) return true;
+    if (NAMES.has(c)) continue;                                   // real first names are fine (Cassandra, Dickson…)
+    const q = squash(c);
+    if (S_WORDS.some(w => c.includes(w) || (plain(w) && q.includes(w)))) return true;
+    if (T_WORDS.some(w => c === w || c.startsWith(w) || (plain(w) && q === w))) return true;
+  }
+  for (const c of exact) if (!NAMES.has(c) && (ALL_EXACT.has(c) || ALL_EXACT.has(squash(c)))) return true;
+  return false;
 }
 export function nameProblem(name, taken) {
   if (!name) return 'empty';
   if (name.length < 2) return 'short';
   if (!/\p{L}/u.test(name)) return 'letters';
-  const n = norm(name), squash = s => s.replace(/(.)\1+/g, '$1');
-  const joined = n.replace(/[^a-z]/g, ''), words = n.split(/[^a-z]+/).filter(Boolean);
-  if (BAD_PART.some(b => joined.includes(b) || squash(joined).includes(squash(b)))) return 'bad';
-  if (words.some(w => BAD_WORD.has(w) || BAD_WORD.has(squash(w))) || BAD_WORD.has(joined)) return 'bad';
-  const key = joined || n;
-  if ([...taken].some(t => (norm(t).replace(/[^a-z]/g, '') || norm(t)) === key)) return 'taken';
+  if (isRude(name)) return 'bad';
+  const key = s => norm(s).replace(/[^a-z0-9]/g, '');
+  if ([...taken].some(t => key(t) === key(name))) return 'taken';
   return '';
 }
 export const cleanName = s => String(s || '').replace(/[<>&"'`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
