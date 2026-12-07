@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mount Lemmon Thermometer: Add and Subtract Rational Numbers</title>
+<meta name="description" content="Grade 7 adding and subtracting rational numbers (AZ 7.NS.A.1): number line jumps, warm and cold zero-pair chips, and a thermometer you drag. ELL supports, practice, worksheet and exit tickets.">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207m">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 7</span><span class="tag">AZ 7.NS.A.1</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Mount Lemmon thermometer: add and subtract rational numbers</h1>
+  <p>On a winter morning it is −4.5 °F at the top of Mount Lemmon. By noon it warms up 7 °F. What is the temperature at noon? Change the start and the change. All three ways move together.</p>
+</div></header>
+
+<style>
+.big{font-size:clamp(26px,4.4vw,40px);font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.big .m{color:var(--mark)}.big .w{color:var(--line)}.big .eqs{color:var(--mute);font-weight:400}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.say{font-size:15px;color:var(--mute);margin:6px 0 0}
+.nlbox{position:relative;min-height:140px}.nlbox>svg{position:absolute;inset:0;width:100%;height:100%}
+.rule{margin:0;padding-left:22px;display:grid;gap:4px;font-size:16px}
+.rule b{font-variant-numeric:tabular-nums}.rule .m{color:var(--mark)}.rule .w{color:var(--line)}
+.chiprow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center}
+.chiprow>span{font-size:14px;font-weight:700;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:5px;min-height:26px}
+.chip{display:inline-flex;height:24px;transition:opacity .3s}
+.chip i{display:block;width:12px;height:24px;background:currentColor;position:relative}
+.chip i:first-child{border-radius:12px 0 0 12px}.chip i:last-child{border-radius:0 12px 12px 0}
+.chip.half i{border-radius:12px 0 0 12px}
+.chip i.z{opacity:.22}
+.chip.warm{color:var(--mark)}.chip.cold{color:var(--line)}
+.chip::after{content:attr(data-s);position:absolute;margin-left:7px;line-height:24px;font-weight:800;font-size:15px;color:var(--paper);pointer-events:none}
+.chip.half::after{margin-left:1px;font-size:12px}
+.chipnote{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:16px}
+.chipnote b{font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);align-items:center}
+.legend .chip{height:16px;vertical-align:middle}.legend .chip i{width:8px;height:16px}.legend .chip::after{content:none}
+.thermo{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center}
+.thermo svg{width:100%;height:auto;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
+.thermo svg:focus-visible{outline:3px solid var(--line);outline-offset:3px;border-radius:12px}
+.tread{display:grid;gap:8px;font-size:15px}
+.tread div{background:var(--soft);border-radius:12px;padding:8px 12px}
+.tread b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.tread .m{color:var(--mark)}.tread .w{color:var(--line)}
+@media(max-width:520px){.thermo{grid-template-columns:1fr}.thermo svg{max-width:200px;margin:0 auto;display:block}.tread{grid-template-columns:1fr 1fr}.tread b{font-size:17px}}
+.merc{transition:y .25s ease,height .25s ease}
+@media(prefers-reduced-motion:reduce){.merc,.chip{transition:none}}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="ctlrow">
+      <div><label class="ctl" for="p">Start temperature: <span id="pv"></span></label><input id="p" type="range" min="-10" max="10" step="0.5" value="-4.5"></div>
+      <div><label class="ctl" for="q">Change (+ warms up, − cools down): <span id="qv"></span></label><input id="q" type="range" min="-12" max="12" step="0.5" value="7"></div>
+      <div><label class="chk"><input type="checkbox" id="sub"> Use subtraction</label></div>
+    </div>
+    <div class="big" id="big" aria-live="polite" style="margin-top:10px"></div>
+    <p class="say" id="say"></p>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Number line and sign rules <span class="wayk">Traditional</span></h2>
+        <div class="nlbox" id="nlbox"><svg id="nl" role="img" aria-label="Number line: start at the black dot, jump by the change, land on the red dot"></svg></div>
+        <ol class="rule" id="rule"></ol>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Warm and cold chips <span class="wayk">Creative</span></h2>
+        <div class="legend"><span><span class="chip warm"><i></i><i></i></span> +1 °F (warm)</span><span><span class="chip cold"><i></i><i></i></span> −1 °F (cold)</span><span><span class="chip warm half"><i></i></span> half chip = 0.5</span></div>
+        <div class="chiprow"><span id="c1l">Start</span><div class="chips" id="c1"></div><span id="c2l">Change</span><div class="chips" id="c2"></div></div>
+        <div class="chipnote" id="chipnote" aria-live="polite"></div>
+      </section>
+    </div>
+    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Drag the thermometer <span class="wayk wow">WOW!</span></h2>
+      <p class="small" style="margin:0">Drag the black start line or the red top of the liquid. Change = end − start. The distance between them is the absolute value of that difference.</p>
+      <div class="thermo">
+        <svg id="th" viewBox="0 0 200 400" role="slider" tabindex="0" aria-label="Thermometer. Arrow keys move the end temperature." aria-valuemin="-22" aria-valuemax="22"></svg>
+        <div class="tread" aria-live="polite">
+          <div>Start<b id="tS"></b></div>
+          <div class="w">Change = end − start<b id="tC"></b></div>
+          <div class="m">End<b id="tE"></b></div>
+          <div>Distance<b id="tD"></b></div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn" type="button" id="tplay">Play the day</button>
+        <button class="btn" type="button" id="tzero">Back to 0 °F</button>
+        <button class="btn" type="button" id="topp">Opposite change</button>
+      </div>
+    </section>
+  </div>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Say it (speaking frames)</h3><ul>
+      <li data-ex="The temperature starts at {p} °F and {dir} {aq} degrees.">The temperature starts at <span class="blank" data-k="p"></span> °F and <span class="blank" data-k="dir"></span> <span class="blank" data-k="aq"></span> degrees.</li>
+      <li lang="es">La temperatura empieza en <span class="blank" data-k="p"></span> °F y <span class="blank" data-k="dirEs"></span> <span class="blank" data-k="aq"></span> grados.</li>
+      <li data-ex="{p} + {qp} = {r}, so it ends at {r} °F."><span class="nw"><span class="blank" data-k="p"></span> + <span class="blank" data-k="qp"></span></span> = <span class="blank" data-k="r"></span>, so it ends at <span class="blank" data-k="r"></span> °F.</li>
+      <li lang="es"><span class="nw"><span class="blank" data-k="p"></span> + <span class="blank" data-k="qp"></span></span> = <span class="blank" data-k="r"></span>, así que termina en <span class="blank" data-k="r"></span> °F.</li>
+      <li data-ex="{q} and its opposite {oq} make 0."><span class="blank" data-k="q"></span> and its opposite <span class="blank" data-k="oq"></span> make 0.</li>
+      <li lang="es"><span class="blank" data-k="q"></span> y su opuesto <span class="blank" data-k="oq"></span> suman 0.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li data-ex="Subtracting {oqp} is the same as adding {qp}.">Subtracting <span class="blank" data-k="oqp"></span> is the same as adding <span class="blank" data-k="qp"></span>.</li>
+      <li lang="es">Restar <span class="blank" data-k="oqp"></span> es lo mismo que sumar <span class="blank" data-k="qp"></span>.</li>
+      <li data-ex="I used the number line because it shows the jump from the start to the end.">I used the <span class="blank" data-sel="way" data-opts="number line|warm and cold chips|thermometer"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Usé <span class="blank" data-sel="way" data-opts="la recta numérica|las fichas calientes y frías|el termómetro"></span> porque ahí veo <span class="blank" data-k="whyEs" data-long></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: integers. Medium: decimals, subtracting a negative, and distance. Spicy: fractions and multi-step changes. Use the ± button for a negative answer. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standard:</b> AZ 7.NS.A.1 — <q>Add and subtract integers and other rational numbers; represent addition and subtraction on a horizontal or vertical number line diagram.</q><br>AZ 7.NS.A.1a — <q>Describe situations in which opposite quantities combine to make 0.</q><br>AZ 7.NS.A.1b — <q>Understand p + q as the number located a distance |q| from p, in the positive or negative direction depending on whether q is positive or negative. Show that a number and its opposite have a sum of 0 (are additive inverses). Interpret sums of rational numbers by describing real-world context.</q><br>AZ 7.NS.A.1c — <q>Understand subtraction of rational numbers as adding the additive inverse, p – q = p + (–q). Show that the distance between two rational numbers on the number line is the absolute value of their difference, and apply this principle in real-world context.</q><br>AZ 7.NS.A.1d — <q>Apply properties of operations as strategies to add and subtract rational numbers.</q></li>
+      <li><b>Launch (5 min):</b> "It is −4.5 °F at the top of Mount Lemmon at 6 AM. It warms up 7 °F by noon. Is it above or below 0 at noon?" Students guess, then check with the sliders.</li>
+      <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: jump on the number line, then use the sign rules. Way 2 (creative) shows <i>why</i> the rules work: warm and cold chips make zero pairs, and only the leftover chips count. Way 3 (WOW) is a vertical number line: drag the start and the end, and read change = end − start and distance = |end − start|.</li>
+      <li><b>Discuss:</b> "Where do you see the zero pairs on the number line?" (the part of the jump that brings you back to 0). Turn on "Use subtraction": "Why is 2.5 − (−7) the same as 2.5 + 7?" Press "Opposite change" and "Back to 0 °F" to show additive inverses.</li>
+      <li><b>Misconceptions:</b> (1) Adding the sizes and keeping the minus sign when the signs are different (−4.5 + 7 = −11.5). (2) "Subtracting always makes it smaller": 41 − (−3.5) is bigger than 41. (3) Subtracting in the wrong order for a change or a distance; distance is never negative. The exit ticket distractors are built from these mistakes.</li>
+      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 9 question types with new numbers. Wrong choices are common mistakes, and each one explains itself after the answer.</li>
+      <li><b>Present mode</b> hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js?v=20261207m"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const P0=$('p'),Q0=$('q'),SUB=$('sub'),num=VM.num;let frRefresh=()=>{};
+const r2=v=>Math.round(v*100)/100;
+const sg=n=>(n=r2(n))<0?'−'+num(-n):num(n);          // −4.5 with a real minus sign
+const pr=n=>r2(n)<0?`(${sg(n)})`:sg(n);               // (−4.5) after an operation sign
+const ps=n=>r2(n)>0?'+'+num(n):sg(n);                 // +7 / −3.5 for a change
+const deg=n=>sg(n)+' °F';
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let shown=null;   // the end value the thermometer draws (animates during "Play the day")
+
+// ---------- Way 1: number line + sign rules ----------
+function nl(){
+ const p=+P0.value,q=+Q0.value,r=r2(p+q),svg=$('nl'),W=$('nlbox').clientWidth,H=$('nlbox').clientHeight;
+ const lo0=Math.floor(Math.min(p,r,0))-1,hi0=Math.ceil(Math.max(p,r,0))+1,span=Math.max(10,hi0-lo0);
+ const step=span>16?2:1,lo=Math.floor((lo0-(span-(hi0-lo0))/2)/step)*step,hi=Math.ceil((lo+span)/step)*step;
+ const L=18,R=18,X=v=>L+(v-lo)/(hi-lo)*(W-L-R),y=H-52,every=Math.max(1,Math.ceil(30/((W-L-R)/((hi-lo)/step))));
+ let s=`<line x1="${L-10}" y1="${y}" x2="${W-R+10}" y2="${y}" stroke="var(--ink)" stroke-width="2"/><path d="M${W-R+12} ${y}l-8 -5v10z M${L-12} ${y}l8 -5v10z" fill="var(--ink)"/>`;
+ for(let v=lo,i=0;v<=hi;v+=step,i++){const x=X(v),z=v===0;
+  s+=`<line x1="${x}" y1="${y-(z?10:7)}" x2="${x}" y2="${y+(z?10:7)}" stroke="var(--ink)" stroke-width="${z?3:1.5}"/>`;
+  if(i%every===0||z)s+=`<text x="${x}" y="${y+28}" text-anchor="middle" font-size="${z?15:13}" font-weight="${z?800:400}" fill="${z?'var(--ink)':'var(--mute)'}">${sg(v)}</text>`}
+ if(q){const x1=X(p),x2=X(r),top=Math.max(14,y-Math.min(80,Math.abs(x2-x1)*.55+26)),d=x2>x1?-1:1;
+  s+=`<defs><marker id="nlah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker></defs>`;
+  s+=`<path d="M${x1} ${y-6} Q${(x1+x2)/2} ${top} ${x2} ${y-9}" fill="none" stroke="var(--line)" stroke-width="3.5" stroke-linecap="round" marker-end="url(#nlah)"/>`;
+  s+=`<text x="${(x1+x2)/2}" y="${(y+top)/2-14}" text-anchor="middle" font-size="16" font-weight="800" fill="var(--line)" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${ps(q)}</text>`}
+ s+=`<circle cx="${X(p)}" cy="${y}" r="7" fill="var(--ink)" stroke="var(--paper)" stroke-width="2"/><circle cx="${X(r)}" cy="${y}" r="8" fill="var(--mark)" stroke="var(--paper)" stroke-width="2"/>`;
+ s+=`<text x="${clamp(X(r),24,W-24)}" y="${y+46}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--mark)">end ${sg(r)}</text>`;
+ if(Math.abs(X(r)-X(p))>56)s+=`<text x="${clamp(X(p),26,W-26)}" y="${y+46}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">start ${sg(p)}</text>`;
+ svg.innerHTML=s;
+}
+function rules(){
+ const p=+P0.value,q=+Q0.value,r=r2(p+q),ap=Math.abs(p),aq=Math.abs(q),L=[];
+ if(SUB.checked)L.push(`Subtracting is adding the opposite: <b>${sg(p)} − <span class="w">${pr(-q)}</span> = ${sg(p)} + <span class="w">${pr(q)}</span></b>`);
+ if(!p||!q)L.push(`Adding 0 changes nothing: the sum is <b class="m">${sg(r)}</b>.`);
+ else if((p<0)===(q<0))L.push(`Same signs: add the absolute values. <b>${num(ap)} + ${num(aq)} = ${num(ap+aq)}</b>`,`Both are ${p<0?'negative':'positive'}, so the sum is ${p<0?'negative':'positive'}: <b class="m">${sg(r)}</b>`);
+ else if(ap===aq)L.push(`Opposites: ${sg(p)} and ${sg(q)} are the same distance from 0 on opposite sides.`,`A number plus its opposite is <b class="m">0</b>.`);
+ else{const big=ap>aq?p:q;L.push(`Different signs: subtract the absolute values. <b>${num(Math.max(ap,aq))} − ${num(Math.min(ap,aq))} = ${num(Math.abs(ap-aq))}</b>`,`${sg(big)} is farther from 0, so the sum is ${big<0?'negative':'positive'}: <b class="m">${sg(r)}</b>`)}
+ L.push(`Check on the line: start at ${sg(p)}, move ${num(aq)} to the ${q<0?'left (colder)':'right (warmer)'}${q?'':' (no move)'}.`);
+ $('rule').innerHTML=L.map(x=>`<li>${x}</li>`).join('');
+}
+
+// ---------- Way 2: warm and cold chips (zero pairs) ----------
+function chipHTML(v,cancel){   // v = signed amount, cancel = how many units (in 0.5 steps) are part of zero pairs
+ const kind=v<0?'cold':'warm',sym=v<0?'−':'+',halves=Math.round(Math.abs(v)*2),zc=Math.round(cancel*2);let h='',k=0;
+ for(let i=0;i<halves;i+=2){const two=i+1<halves;
+  h+=`<span class="chip ${kind}${two?'':' half'}" data-s="${sym}">`+(two?[0,1]:[0]).map(()=>`<i class="${k++<zc?'z':''}"></i>`).join('')+'</span>'}
+ return h;
+}
+function chips(){
+ const p=+P0.value,q=+Q0.value,r=r2(p+q),opp=p&&q&&(p<0)!==(q<0),m=opp?Math.min(Math.abs(p),Math.abs(q)):0;
+ $('c1').innerHTML=chipHTML(p,m)||'<span class="small">no chips (0)</span>';$('c2').innerHTML=chipHTML(q,m)||'<span class="small">no chips (0)</span>';
+ $('c1l').textContent=`Start ${sg(p)}`;$('c2l').textContent=`Change ${ps(q)}`;
+ const left=Math.abs(r),kind=r<0?'cold':'warm';
+ $('chipnote').innerHTML=opp?`<b>${num(m)}</b> zero ${m===1?'pair makes':'pairs make'} 0 (faded). `+(r?`Left over: <b>${num(left)}</b> ${kind} → <b style="color:var(--mark)">${sg(r)} °F</b>`:`Nothing is left over → <b style="color:var(--mark)">0 °F</b>`)
+  :(!p&&!q?'No chips: 0 + 0 = 0.':`No zero pairs: every chip is ${(p||q)<0?'cold':'warm'}. Count them all: <b style="color:var(--mark)">${sg(r)} °F</b>`);
+}
+
+// ---------- Way 3: thermometer you drag (vertical number line) ----------
+const TH=$('th'),TMAX=22,TY=t=>182-t*7.4,TT=y=>(182-y)/7.4;
+function thermo(){
+ const p=+P0.value,q=+Q0.value,r=r2(p+q),e=shown==null?r:shown,yE=TY(e),yP=TY(p);
+ let s=`<rect x="60" y="${TY(TMAX)-10}" width="34" height="${TY(-TMAX)-TY(TMAX)+40}" rx="17" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>`;
+ s+=`<circle cx="77" cy="366" r="25" fill="var(--mark)" stroke="var(--ink)" stroke-width="3"/>`;
+ s+=`<rect class="merc" x="68" y="${yE}" width="18" height="${366-yE}" fill="var(--mark)"/>`;
+ s+=`<circle cx="77" cy="366" r="21.5" fill="var(--mark)"/>`;
+ for(let t=-20;t<=20;t+=2){const y=TY(t),big=t%10===0;
+  s+=`<line x1="${big?40:46}" y1="${y}" x2="58" y2="${y}" stroke="var(--ink)" stroke-width="${t===0?3:1.5}"/>`;
+  if(big)s+=`<text x="36" y="${y+5}" text-anchor="end" font-size="${t?13:15}" font-weight="${t?400:800}" fill="${t?'var(--mute)':'var(--ink)'}">${sg(t)}</text>`}
+ s+=`<text x="4" y="14" font-size="12" font-weight="700" fill="var(--mute)">°F</text>`;
+ s+=`<line x1="52" y1="${yP}" x2="104" y2="${yP}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="108" cy="${yP}" r="7" fill="var(--ink)" stroke="var(--paper)" stroke-width="2"/>`;
+ s+=`<circle cx="77" cy="${yE}" r="9" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/>`;
+ if(Math.abs(e-p)>.2){const d=e>p?-1:1;
+  s+=`<line x1="134" y1="${yP}" x2="134" y2="${yE-d*8}" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><path d="M134 ${yE} l-7 ${-d*12} h14 z" fill="var(--line)"/>`;
+  s+=`<line x1="114" y1="${yP}" x2="140" y2="${yP}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="86" y1="${yE}" x2="140" y2="${yE}" stroke="var(--mark)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  s+=`<text x="146" y="${(yP+yE)/2+6}" font-size="17" font-weight="800" fill="var(--line)">${ps(r2(e-p))}</text>`}
+ TH.innerHTML=s;
+ TH.setAttribute('aria-valuenow',r);TH.setAttribute('aria-valuetext',`start ${deg(p)}, end ${deg(r)}`);
+ $('tS').textContent=deg(p);$('tE').textContent=deg(r);
+ $('tC').textContent=`${sg(r)} − ${pr(p)} = ${ps(q)}`;
+ $('tD').textContent=`|${sg(r)} − ${pr(p)}| = ${num(Math.abs(q))}°`;
+}
+function setPQ(p,q){P0.value=clamp(Math.round(p*2)/2,-10,10);Q0.value=clamp(Math.round(q*2)/2,-12,12);P0.dispatchEvent(new Event('input'));Q0.dispatchEvent(new Event('input'))}
+let grab=null;
+const tAt=ev=>{const pt=TH.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return TT(pt.matrixTransform(TH.getScreenCTM().inverse()).y)};
+function dragTo(t){const p=+P0.value,r=p+ +Q0.value;
+ if(grab==='start'){const np=clamp(Math.round(t*2)/2,-10,10);setPQ(np,r-np)}
+ else setPQ(p,clamp(Math.round(t*2)/2,-TMAX,TMAX)-p)}
+TH.addEventListener('pointerdown',ev=>{shown=null;const t=tAt(ev),p=+P0.value,r=p+ +Q0.value;grab=Math.abs(t-p)<Math.abs(t-r)?'start':'end';TH.setPointerCapture(ev.pointerId);dragTo(t);ev.preventDefault()});
+TH.addEventListener('pointermove',ev=>{if(grab)dragTo(tAt(ev))});
+['pointerup','pointercancel'].forEach(k=>TH.addEventListener(k,()=>{grab=null}));
+TH.addEventListener('keydown',ev=>{const s={ArrowUp:.5,ArrowRight:.5,ArrowDown:-.5,ArrowLeft:-.5}[ev.key];if(s==null)return;ev.preventDefault();shown=null;setPQ(+P0.value,+Q0.value+s)});
+$('tzero').addEventListener('click',()=>{shown=null;setPQ(+P0.value,-P0.value)});
+$('topp').addEventListener('click',()=>{shown=null;setPQ(+P0.value,-Q0.value)});
+let raf=0;
+$('tplay').addEventListener('click',()=>{cancelAnimationFrame(raf);const p=+P0.value,r=p+ +Q0.value;if(reduce){shown=null;thermo();return}
+ const t0=performance.now(),D=1400;
+ const go=now=>{const k=Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-(-2*k+2)**2/2;shown=k<1?p+(r-p)*e:null;thermo();if(k<1)raf=requestAnimationFrame(go)};
+ TH.querySelector('.merc')&&TH.querySelectorAll('.merc').forEach(x=>x.style.transition='none');shown=p;thermo();raf=requestAnimationFrame(go)});
+
+// ---------- one state, all three ways ----------
+function update(){
+ const p=+P0.value,q=+Q0.value,r=r2(p+q);
+ $('pv').textContent=deg(p);$('qv').textContent=(q>0?'+':'')+sg(q)+' °F';
+ $('big').innerHTML=(SUB.checked?`${sg(p)} − <span class="w">${pr(-q)}</span> <span class="eqs">=</span> `:'')+`${sg(p)} + <span class="w">${pr(q)}</span> <span class="eqs">=</span> <span class="m">${sg(r)}</span>`;
+ $('say').textContent=`Start at ${deg(p)}. ${q>0?`Warm up ${num(q)}°`:q<0?`Cool down ${num(-q)}°`:'No change'}. End at ${deg(r)}.`;
+ nl();rules();chips();thermo();frRefresh();
+}
+[P0,Q0].forEach(x=>x.addEventListener('input',()=>{if(!grab)shown=null;update()}));SUB.addEventListener('change',update);
+new ResizeObserver(nl).observe($('nlbox'));update();
+
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['rational number','número racional','A number you can write as a fraction. −4.5, 7, and 3/4 are rational numbers.'],
+ ['negative number','número negativo','A number less than 0, like −4.5. It is below 0 on the thermometer.'],
+ ['opposite','opuesto','Same distance from 0, other side. The opposite of 7 is −7.'],
+ ['additive inverse','inverso aditivo','The opposite of a number. A number plus its additive inverse is 0.'],
+ ['zero pair','par cero','One +1 and one −1 together. They make 0.'],
+ ['absolute value','valor absoluto','The distance from 0. |−4.5| = 4.5.'],
+ ['sum','suma','The answer when you add.'],
+ ['difference','diferencia','The answer when you subtract.'],
+ ['temperature','temperatura','How hot or cold it is. We measure it in degrees Fahrenheit (°F).']]);
+const WHY={'number line':'the jump from the start to the end','warm and cold chips':'how zero pairs cancel out','thermometer':'that change is end minus start'};
+const WHY_ES={'number line':'el salto del inicio al final','warm and cold chips':'cómo los pares cero se cancelan','thermometer':'que el cambio es el final menos el inicio'};
+frRefresh=VM.frames($('frames'),(c={})=>{const p=+P0.value,q=+Q0.value,r=r2(p+q);
+ return{p:sg(p),q:sg(q),r:sg(r),aq:num(Math.abs(q)),qp:pr(q),oq:sg(-q),oqp:pr(-q),dir:q<0?'drops':'rises',dirEs:q<0?'baja':'sube',
+  why:WHY[c.way]||WHY['number line'],whyEs:WHY_ES[c.way]||WHY_ES['number line']}},{r:'m',q:'w',qp:'w',aq:'w',oq:'w',oqp:'w',dir:'k',dirEs:'k',why:'k',whyEs:'k'});
+
+// ---------- question bank (Tucson / Arizona contexts) ----------
+const R=VM.rnd,PK=VM.pick;
+const frac=v=>{const w=Math.floor(Math.abs(v)),f=r2(Math.abs(v)-w),t={0.25:'1/4',0.5:'1/2',0.75:'3/4'}[f];return (v<0?'−':'')+(w?w+(t?' '+t:''):t||'0')};
+const W_KEEP='You added the absolute values and kept the minus sign. The signs are different, so subtract the absolute values.';
+const W_FLIP='You found the right size but the wrong sign. Check which side of 0 you end on.';
+const W_DROP='You dropped the minus sign. The start is below 0.';
+const W_DIR='You moved the wrong way. Warming up means add; cooling down means subtract.';
+const LINE=(p,q)=>`Picture it: start at ${sg(p)} on a number line and move ${num(Math.abs(q))} to the ${q<0?'left':'right'}.`;
+const SIGNTIP=(a,b)=>`Estimate the sign first: ${num(Math.max(Math.abs(a),Math.abs(b)))} is bigger than ${num(Math.min(Math.abs(a),Math.abs(b)))}, so the answer has the sign of ${sg(Math.abs(a)>Math.abs(b)?a:b)}.`;
+function gen0(lv){
+ lv=lv||1;
+ if(lv===1){const t=R(0,3);
+  if(t===0){const p=-R(2,9),b=R(3,15),a=p+b;if(a===0||b===-p)return null;
+   return{q:`At 6 AM it is ${sg(p)} °F at the top of Mount Lemmon. By noon it warms up ${b} °F. What is the temperature at noon?`,fig:'',a,unit:'°F',
+    w:[p-b,-p+b,-a,b],ww:[W_DIR,W_DROP,W_FLIP,`That is only the change. Add it to the start: ${sg(p)} + ${b}.`],hint:`start at ${sg(p)} and move ${b} up (warmer).`,
+    tips:[LINE(p,b),SIGNTIP(p,b),`Check: ${sg(a)} − ${pr(p)} should give back the change, ${b}.`],
+    steps:[`${sg(p)} + ${b}: the signs are different, so subtract: ${b>-p?`${b} − ${-p}`:`${-p} − ${b}`} = ${Math.abs(a)}.`,`${Math.abs(b)>Math.abs(p)?b:sg(p)} is farther from 0, so the answer is ${sg(a)} °F.`]}}
+  if(t===1){const l=R(3,12),g=R(2,14),a=g-l;if(!a)return null;
+   return{q:`The Arizona Wildcats lose ${l} yards on one play. On the next play they gain ${g} yards. What is the total change in yards?`,fig:'',a,unit:'yards',
+    w:[l+g,-(l+g),-a,g],ww:['You added both numbers. A loss is negative, so it takes yards away.','You made both plays losses. The second play is a gain.',W_FLIP,'That is only the second play.'],hint:`a loss is negative: −${l} + ${g}.`,
+    tips:[`Write it with signs: −${l} + ${g}. ${SIGNTIP(-l,g)}`,LINE(-l,g)],
+    steps:[`Loss = −${l}, gain = +${g}.`,`−${l} + ${g} = ${sg(a)} yards.`]}}
+  if(t===2){const x=-R(2,6),y=-R(2,6);if(x===y)return null;const a=x+y;
+   return{q:`At a Tucson golf course, a golfer scores ${sg(x)} (under par) on Saturday and ${sg(y)} on Sunday. What is the total score?`,fig:'',a,unit:'',
+    w:[Math.abs(x)-Math.abs(y),-a,x*y,x-y],ww:['You subtracted the absolute values. Both scores are negative, so add them and keep the minus sign.','Two negative numbers add to a negative number.','You multiplied. Add the two scores.','You subtracted the scores. The total means add.'],hint:'both numbers are negative. Add the absolute values and keep the minus sign.',
+    tips:[`Same signs: ${-x} + ${-y} = ${-a}, keep the minus sign.`,`Picture it: two steps to the left of 0 end farther left.`],
+    steps:[`Same signs: ${-x} + ${-y} = ${-a}.`,`Both are negative, so the total is ${sg(a)}.`]}}
+  const p=-R(2,12);
+  return{q:`At sunrise it is ${sg(p)} °F on Mount Lemmon. How many degrees must it warm up to reach 0 °F?`,fig:'',a:-p,unit:'°F',
+   w:[p,0,-2*p,1-p],ww:['That is the temperature now. The change to reach 0 is its opposite.','0 is where it ends, not how much it changes.','You went past 0 by the same amount.','Almost: you went 1 degree too far.'],hint:'a number plus its opposite is 0.',
+   tips:[`Opposites make 0: ${sg(p)} + ${-p} = 0.`,`Absolute value: ${sg(p)} is ${-p} away from 0.`],
+   steps:[`${sg(p)} + ? = 0.`,`The opposite of ${sg(p)} is ${-p}, so it must warm up ${-p} °F.`]}}
+ if(lv===2){const t=R(0,3);
+  if(t===0){const hi=R(35,62),lo=-(R(1,9)+PK([.5,.25,.75]));const a=r2(hi-lo);
+   return{q:`On a winter morning it is ${hi} °F in Tucson and ${sg(lo)} °F at the top of Mount Lemmon. How many degrees warmer is Tucson?`,fig:'',a,unit:'°F',
+    w:[hi+lo,lo-hi,hi],ww:[`You subtracted ${num(-lo)}. But ${sg(lo)} is below 0: ${hi} − ${pr(lo)} = ${hi} + ${num(-lo)}.`,'You subtracted in the wrong order. Warmer minus colder gives a positive difference.',`That is only the distance from 0 to ${hi}. Add the part below 0.`],hint:`find ${hi} − ${pr(lo)}. Subtracting a negative is adding.`,
+    tips:[`Add the opposite: ${hi} − ${pr(lo)} = ${hi} + ${num(-lo)}.`,`Picture it: ${num(-lo)} degrees up to 0, then ${hi} more.`,`Check: the answer must be MORE than ${hi}, because the summit is below 0.`],
+    steps:[`Difference = ${hi} − ${pr(lo)}.`,`${hi} + ${num(-lo)} = ${num(a)} °F.`]}}
+  if(t===1){const p=-(R(1,6)+.5),d=R(2,8)+PK([.25,.5,.75]),a=r2(p-d);
+   return{q:`It is ${sg(p)} °F on Mount Lemmon at 8 PM. Overnight it drops ${num(d)} °F more. What is the temperature now?`,fig:'',a,unit:'°F',
+    w:[p+d,-a,-(Math.abs(Math.abs(p)-d))],ww:[`You added ${num(d)}. A drop means subtract.`,'Both the start and the change are below 0, so the answer is negative.','You subtracted the absolute values. Both move down, so add the absolute values and keep the minus sign.'],hint:`${sg(p)} − ${num(d)} is the same as ${sg(p)} + (−${num(d)}).`,
+    tips:[`Same signs after adding the opposite: ${num(-p)} + ${num(d)} = ${num(-a)}, keep the minus sign.`,'Estimate: it was already below 0 and got colder, so the answer is MORE negative.'],
+    steps:[`${sg(p)} − ${num(d)} = ${sg(p)} + (−${num(d)}).`,`${num(-p)} + ${num(d)} = ${num(-a)}, so it is ${sg(a)} °F.`]}}
+  if(t===2){const lo=-(R(2,12)+.5),hi=R(5,30),a=r2(hi-lo);
+   return{q:`In Flagstaff the low today is ${sg(lo)} °F and the high is ${hi} °F. What is the distance between the low and the high on a thermometer?`,fig:'',a,unit:'°F',
+    w:[hi+lo,lo-hi,hi],ww:[`You subtracted the absolute values. ${sg(lo)} and ${hi} are on opposite sides of 0, so add the distances.`,'A distance is never negative. Use the absolute value.',`That is only the distance from 0 to ${hi}.`],hint:`distance = |${hi} − ${pr(lo)}|.`,
+    tips:[`Opposite sides of 0: add the distances. ${num(-lo)} + ${hi}.`,`Distance = |high − low| = |${hi} − ${pr(lo)}|. It is never negative.`],
+    steps:[`|${hi} − ${pr(lo)}| = |${hi} + ${num(-lo)}|.`,`= ${num(a)} °F.`]}}
+  const p=-(R(6,20)+.5),u=R(2,5)+.5,a=r2(p+u);
+  return{q:`A diver in Lake Pleasant is at ${sg(p)} ft (below the surface). She swims up ${num(u)} ft. What is her new position?`,fig:'',a,unit:'ft',
+   w:[p-u,-a,-p+u],ww:['You moved down. Swimming up means add.','She is still below the surface, so the answer is negative.',W_DROP],hint:`start at ${sg(p)} and move ${num(u)} up.`,
+   tips:[SIGNTIP(p,u),`The halves cancel: ${num(-p)} − ${num(u)} is a whole number.`],
+   steps:[`${sg(p)} + ${num(u)}: different signs, subtract ${num(-p)} − ${num(u)} = ${num(-a)}.`,`${num(-p)} is farther from 0, so the answer is ${sg(a)} ft.`]}}
+ const t=R(0,2);
+ if(t===0){const p=-(R(2,8)+.5),u=R(8,20),d=R(3,12)+PK([.25,.75]),a=r2(p+u-d),ch=r2(u-d);
+  return{q:`At 6 AM it is ${sg(p)} °F on Mount Lemmon. It warms up ${u} °F by 2 PM, then cools down ${num(d)} °F by 9 PM. What is the temperature at 9 PM?`,fig:'',a,unit:'°F',
+   w:[r2(p+u+d),r2(p-u-d),r2(-p+u-d)],ww:[`You added the ${num(d)} °F drop. Cooling down means subtract.`,'You made the warm-up a drop too. Warming up means add.',W_DROP],hint:`write it as one sum: ${sg(p)} + ${u} + (−${num(d)}).`,
+   tips:[`Group the changes first: ${u} − ${num(d)} = ${num(ch)}. Then ${sg(p)} + ${pr(ch)}.`,`Check: undo it. ${sg(a)} + ${num(d)} − ${u} should give ${sg(p)}.`],
+   steps:[`Changes: +${u} and −${num(d)}. Together: ${u} − ${num(d)} = ${sg(ch)}.`,`${sg(p)} + ${pr(ch)} = ${sg(a)} °F.`]}}
+ if(t===1){const s=-(R(1,8)+PK([.5,.25])),e=Math.random()<.5?R(3,18)+PK([0,.25,.75]):-(R(1,12)+PK([0,.5,.75])),a=r2(e-s);if(Math.abs(a)<1)return null;
+  return{q:`At 5 AM it is ${sg(s)} °F at the Mount Lemmon ski area. At 1 PM it is ${sg(e)} °F. What was the change in temperature? (Use + for warmer, − for colder.)`,fig:'',a,unit:'°F',
+   w:[r2(e+s),r2(s-e),e],ww:['You added the temperatures. Change = end − start.','You subtracted in the wrong order. Change = end − start.','That is the temperature at 1 PM, not the change.'],hint:`change = end − start = ${sg(e)} − ${pr(s)}.`,
+   tips:[`Change = end − start: ${sg(e)} − ${pr(s)} = ${sg(e)} + ${num(-s)}.`,`Sign check: it went from ${sg(s)} to ${sg(e)}, so it got ${a>0?'warmer (+)':'colder (−)'}.`],
+   steps:[`${sg(e)} − ${pr(s)} = ${sg(e)} + ${num(-s)}.`,`= ${sg(a)} °F.`]}}
+ const f1=-(R(1,3)+PK([.25,.5,.75])),f2=R(1,3)+PK([.25,.5,.75]),a=r2(f1+f2);if(!a)return null;
+ return{q:`The water in a ranch stock tank near Sonoita changes by ${frac(f1)} ft one week and by +${frac(f2)} ft the next week. What is the total change in feet?`,fig:'',a,unit:'ft',
+  w:[-a,r2(f2-f1),r2(f1-f2)],ww:[W_FLIP,'You added the absolute values. The signs are different, so subtract them.','You made both changes negative. The second week is +.'],hint:`write the mixed numbers as decimals: ${frac(f1)} = ${sg(f1)}.`,
+  tips:[`Decimals help: ${frac(f1)} = ${sg(f1)} and ${frac(f2)} = ${num(f2)}.`,SIGNTIP(f1,f2)],
+  steps:[`${frac(f1)} = ${sg(f1)} and +${frac(f2)} = ${num(f2)}.`,`${sg(f1)} + ${num(f2)} = ${sg(a)} ft.`]};
+}
+// first 3 tidy, distinct wrongs (with their why) in order; negative answers are normal here
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));
+function gen(lv){for(let t=0;t<200;t++){const it=gen0(lv);if(!it)continue;const a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+  it.w.forEach((v,i)=>{const x=r2(v);if(wrong.length<3&&!seen.has(x)){seen.add(x);wrong.push(x);why.push(it.ww[i])}});
+  delete it.w;delete it.ww;if(wrong.length===3&&fair(a,wrong))return Object.assign(it,{a,wrong,why})}}
+VM.practice($('prac'),gen);
+{const pin=$('pin'),pm=document.createElement('button');pm.type='button';pm.className='btn';pm.textContent='±';pm.setAttribute('aria-label','Make the answer negative or positive');
+ pm.addEventListener('click',()=>{const v=pin.value.trim().replace(/^[−–]/,'-');pin.value=v.startsWith('-')?v.slice(1):'-'+v;pin.focus()});
+ pin.addEventListener('input',()=>{const v=pin.value.replace(/[−–]/g,'-');if(v!==pin.value)pin.value=v});pin.after(pm);}
+const rebuild=VM.worksheet($('ws'),{title:'Adding and Subtracting Rational Numbers',std:'Grade 7 · AZ 7.NS.A.1',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+// ---------- exit ticket: 9 question types, 3 at random, new numbers every time ----------
+// number line picture for questions (svg only, prints): black start dot, jump arrow, red end dot
+function nlf(lo,hi,p,q){
+ const W=320,L=16,R=16,X=v=>L+(v-lo)/(hi-lo)*(W-L-R),y=64,r=p+q;
+ let s=`<svg viewBox="0 0 ${W} 96" class="fdnl" role="img" aria-label="Number line with a jump"><line x1="${L-8}" y1="${y}" x2="${W-R+8}" y2="${y}"/>`;
+ for(let v=lo;v<=hi;v++){const x=X(v);s+=`<line x1="${x}" y1="${y-(v?6:9)}" x2="${x}" y2="${y+(v?6:9)}"/>`;if(v%2===0||!v)s+=`<text x="${x}" y="${y+24}" text-anchor="middle" class="${v?'':'fq'}" style="font-size:${v?12:14}px">${sg(v)}</text>`}
+ s+=`<defs><marker id="nfah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker></defs><path d="M${X(p)} ${y-6} Q${(X(p)+X(r))/2} ${y-58} ${X(r)} ${y-9}" fill="none" stroke="var(--line)" stroke-width="3" marker-end="url(#nfah)"/>`;
+ s+=`<circle cx="${X(p)}" cy="${y}" r="6" fill="var(--ink)"/><circle cx="${X(r)}" cy="${y}" r="6" fill="var(--mark)"/>`;
+ return s+'</svg>';
+}
+function chipsFig(w,c){const n=Math.max(w,c),W=Math.max(180,64+n*24);
+ const row=(k,y,cls,sym)=>Array.from({length:k},(_,i)=>`<circle cx="${70+i*24}" cy="${y}" r="10" fill="var(--${cls})"/><text x="${70+i*24}" y="${y+5}" text-anchor="middle" style="font-size:15px;font-weight:800" fill="var(--paper)">${sym}</text>`).join('');
+ return `<svg viewBox="0 0 ${W} 70" class="fdnl" role="img" aria-label="${w} warm chips and ${c} cold chips"><text x="2" y="24" class="fm">Warm</text><text x="2" y="58" class="fw">Cold</text>${row(w,19,'mark','+')}${row(c,53,'line','−')}</svg>`}
+const uniq=o=>new Set(o).size===o.length;
+const TYPES=[
+ // 1 number line jump -> which expression
+ ()=>{const p=R(-7,4),q=PK([-1,1])*R(3,7),r=p+q;if(r<-9||r>9||!p)return null;
+  return{q:'Which expression matches the jump on the number line?',fig:nlf(-10,10,p,q),
+   opts:[`${sg(p)} + ${pr(q)}`,`${sg(-p)} + ${pr(q)}`,`${sg(p)} + ${pr(-q)}`,`${sg(r)} + ${pr(q)}`],ans:0,
+   hint:'start at the black dot. The arrow is the number you add: right is +, left is −.',
+   why:['','The start is the black dot. Check its sign.',`The arrow goes ${q>0?'right, so the change is positive':'left, so the change is negative'}.`,'This starts at the red dot. Start at the black dot, then add the jump.'],
+   tips:['Start number first, then the jump.','Right = add a positive. Left = add a negative.']}},
+ // 2 subtraction as adding the opposite
+ ()=>{const a=R(-9,9),b=-R(2,9);if(!a)return null;
+  return{q:`Which expression has the same value as ${sg(a)} − ${pr(b)}?`,fig:'',
+   opts:[`${sg(a)} + ${-b}`,`${sg(a)} + ${pr(b)}`,`${sg(-a)} + ${-b}`,`${sg(a)} − ${-b}`],ans:0,hint:'subtracting a number is adding its opposite.',
+   why:['','You changed − to + but kept the sign of the second number. Change both.','Only the second number changes to its opposite. The first stays.','Subtracting a negative is not the same as subtracting a positive.'],
+   tips:[`p − q = p + (−q): ${sg(a)} − ${pr(b)} = ${sg(a)} + ${-b}.`]}},
+ // 3 sign of a sum without computing
+ ()=>{const a=-(R(3,12)+PK([0,.5,.25])),b=R(1,14)+PK([0,.5,.75]),k=Math.abs(a)>Math.abs(b),z=Math.random()<.2,bb=z?-a:b;
+  const s=z?'Zero':k?'Negative':'Positive';const all=['Negative','Positive','Zero'];const opts=[s,...all.filter(x=>x!==s)];
+  return{q:`Without adding, is ${sg(a)} + ${num(bb)} positive, negative, or zero?`,fig:'',opts,ans:0,hint:'which number is farther from 0?',
+   why:['',...opts.slice(1).map(o=>o==='Zero'?'Zero happens only when the two numbers are opposites.':z?'They are opposites, so the sum is 0.':`${sg(k?a:bb)} is farther from 0, so the sum has its sign.`)],
+   tips:[z?'A number plus its opposite is 0.':`Compare absolute values: ${num(Math.abs(a))} vs ${num(bb)}. The bigger one wins the sign.`]}},
+ // 4 distance between temperatures
+ ()=>{const lo=-R(2,15),hi=R(3,20),d=hi-lo;
+  return{q:`The low in Flagstaff is ${sg(lo)} °F. The high is ${hi} °F. How many degrees apart are they?`,fig:'',
+   opts:[`${d} °F`,`${sg(hi+lo)} °F`,`${sg(lo-hi)} °F`,`${-lo} °F`],ans:0,hint:`distance = |high − low| = |${hi} − ${pr(lo)}|.`,
+   why:['','You subtracted the absolute values. They are on opposite sides of 0, so add the distances.','A distance is never negative.',`That is only the distance from ${sg(lo)} to 0.`],
+   tips:[`${hi} − ${pr(lo)} = ${hi} + ${-lo} = ${d}.`,'Opposite sides of 0 → add the distances.']}},
+ // 5 opposite quantities combine to 0
+ ()=>{const n=R(12,60)*5,m=n+PK([-1,1])*PK([5,10,20]);
+  return{q:'A hiker on the Mount Lemmon trail changes elevation two times. Which hike ends at the same elevation where it started?',fig:'',
+   opts:[`Climb ${n} ft, then go down ${n} ft`,`Climb ${n} ft, then climb ${n} ft more`,`Go down ${n} ft, then go down ${n} ft more`,`Climb ${n} ft, then go down ${m} ft`],ans:0,hint:'a number and its opposite make 0.',
+   why:['',`Two climbs add up to ${2*n} ft.`,`Two drops add up to −${2*n} ft.`,`${n} and −${m} are not opposites. The total is ${sg(n-m)} ft.`],
+   tips:[`${n} + (−${n}) = 0: the same distance up and down cancels.`]}},
+ // 6 zero-pair chips
+ ()=>{const w=R(1,8),c=R(1,8);if(w===c)return null;const v=w-c;
+  return{q:'Each warm chip is +1. Each cold chip is −1. What number do the chips show?',fig:chipsFig(w,c),
+   opts:[sg(v),sg(-v),String(w+c),sg(-(w+c))],ans:0,hint:'match warm and cold chips into zero pairs. Count what is left.',
+   why:['',W_FLIP,'You counted all the chips. Each zero pair makes 0.','You counted all the chips and made them negative. Zero pairs cancel.'],
+   tips:[`${Math.min(w,c)} zero pairs make 0. ${Math.abs(v)} ${v>0?'warm':'cold'} ${Math.abs(v)===1?'chip is':'chips are'} left.`]}},
+ // 7 find the mistake
+ ()=>{const a=R(3,9),b=R(2,9);if(a===b)return null;
+  return{q:`Ana says −${a} − ${b} = ${sg(b-a)}. What is the correct answer?`,fig:'',
+   opts:[sg(-(a+b)),sg(b-a),String(a+b),sg(a-b)],ans:0,hint:`−${a} − ${b} = −${a} + (−${b}). Both are negative.`,
+   why:['',`That is Ana's answer. She added ${b} (−${a} + ${b}). Subtracting ${b} moves ${b} more to the left.`,'Both parts are negative, so the answer is negative.',`You found ${a} − ${b}. Both moves go left from 0, so add ${a} + ${b} and keep the minus sign.`],
+   tips:[`Rewrite: −${a} + (−${b}). Same signs: ${a} + ${b} = ${a+b}, keep the minus sign.`]}},
+ // 8 properties as a strategy
+ ()=>{const a=R(2,9)+PK([.5,.25,.75]),b=R(3,15);
+  return{q:`What is the smartest first step for ${sg(-a)} + ${b} + ${num(a)}?`,fig:'',
+   opts:[`Add ${sg(-a)} and ${num(a)} first: they make 0`,`Add ${sg(-a)} and ${b} first`,`Subtract ${num(a)} from ${b} first`,`Change every number to a positive number`],ans:0,hint:'look for opposites. You can add in any order.',
+   why:['','That works, but it makes a decimal you must keep. Opposites first is faster.',`The + ${num(a)} is added, not subtracted.`,'The signs matter. You cannot drop them.'],
+   tips:[`Commutative property: ${sg(-a)} + ${num(a)} = 0, so the answer is just ${b}.`]}},
+ // 9 decimal word problem
+ ()=>{const p=-(R(1,7)+.5),u=R(3,12)+PK([.25,.75]),r=r2(p+u);if(Math.abs(r)<1)return null;
+  return{q:`A Tucson weather balloon reads ${sg(p)} °F. Then the air around it warms ${num(u)} °F. What does it read now?`,fig:'',
+   opts:[`${sg(r)} °F`,`${sg(-r)} °F`,`${sg(r2(p-u))} °F`,`${sg(r2(-p+u))} °F`],ans:0,hint:`${sg(p)} + ${num(u)}: different signs, so subtract the absolute values.`,
+   why:['',W_FLIP,W_DIR,W_DROP],tips:[SIGNTIP(p,u),LINE(p,u)]}}];
+function ticket(){const order=TYPES.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let t=0;t<40&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket);
+VM.register({id:'7.NS.A.1-rational-numbers',grade:7,std:['7.NS.A.1'],title:'Mount Lemmon thermometer: add and subtract rational numbers',gen,ticket});
+}
+</script>
+</body>
+</html>
