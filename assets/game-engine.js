@@ -108,11 +108,14 @@
       $('open').disabled = false; $('open').textContent = 'Open game'; return;
     }
     S.level = S.o.level; S.log = []; S.qi = 0; S.ended = false;
-    $('pin').textContent = S.pin; $('pin2').textContent = S.pin;
-    const join = location.origin + '/play/?pin=' + S.pin;
-    $('joinurl').textContent = location.host + '/play';
+    const pinTxt = S.pin.slice(0, 3) + ' ' + S.pin.slice(3);        // "703 361": easier to read from the back row
+    $('pin').textContent = pinTxt; $('pin').setAttribute('aria-label', 'Game PIN ' + S.pin.split('').join(' '));
+    $('pin2').textContent = pinTxt; $('qrPin').textContent = 'PIN ' + pinTxt;
+    const join = location.origin + '/play/?code=' + S.pin;
+    S.join = join;
+    $('joinurl').textContent = $('joinurlEs').textContent = location.host + '/play';
     $('joinlink').href = join;
-    try { $('qrcode').innerHTML = qrSVG(join); } catch (e) { $('qr').hidden = true; }
+    try { const svg = qrSVG(join); $('qrcode').innerHTML = svg; $('qrBig').innerHTML = svg; } catch (e) { $('qr').hidden = true; }
     $('lobbyTools').textContent = S.banks.map(b => b.title).join(' · ');
     connect();
     show('lobby');
@@ -348,6 +351,28 @@
     $('open').addEventListener('click', openGame);
     $('players').addEventListener('click', e => { const b = e.target.closest('.pl'); if (b) send({ t: 'kick', pid: b.dataset.pid }); });
     $('start').addEventListener('click', ask);
+    // lobby helpers: copy join link, zoom QR, full screen
+    $('copyJoin').addEventListener('click', async e => {
+      const btn = e.currentTarget, link = S.join || '';
+      try { await navigator.clipboard.writeText(link); btn.textContent = 'Copied!'; }
+      catch (x) { prompt('Copy this join link:', link); }
+      setTimeout(() => { btn.textContent = 'Copy join link'; }, 2000);
+    });
+    const zoom = on => { $('qrZoom').hidden = !on; if (on) $('qrZoom').focus(); else $('qrBtn').focus(); };
+    $('qrBtn').addEventListener('click', () => zoom(true));
+    $('qrZoom').tabIndex = -1;
+    $('qrZoom').addEventListener('click', () => zoom(false));
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !$('qrZoom').hidden) zoom(false); });
+    const big = on => {
+      document.body.classList.toggle('bigscreen', on);
+      $('fsBtn').setAttribute('aria-pressed', on); $('fsBtn').textContent = on ? 'Exit full screen' : 'Full screen';
+    };
+    $('fsBtn').addEventListener('click', async () => {
+      const on = !document.body.classList.contains('bigscreen');
+      big(on);
+      try { if (on && !document.fullscreenElement) await document.documentElement.requestFullscreen(); else if (!on && document.fullscreenElement) await document.exitFullscreen(); } catch (x) {}
+    });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) big(false); });
     $('revealNow').addEventListener('click', reveal);
     $('readQ').addEventListener('click', () => S.cur && VM.say(S.cur.text + (S.cur.kind === 'mc' ? '. ' + S.cur.choices.map((c, i) => LETTERS[i] + ': ' + c).join('. ') : '')));
     $('next').addEventListener('click', () => S.qi >= S.o.n ? finish() : ask());

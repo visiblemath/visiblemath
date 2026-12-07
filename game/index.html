@@ -6,7 +6,7 @@
 <title>VisibleMath Live: class math game</title>
 <meta name="description" content="A free live math game for Grades 6–8. Students join on any device with a PIN. Questions come from the VisibleMath tools, wrong answers are real student mistakes, and the teacher sees which mistake the class made.">
 <link rel="stylesheet" href="../assets/base.css?v=20261207f">
-<link rel="stylesheet" href="../assets/game.css?v=20261207h">
+<link rel="stylesheet" href="../assets/game.css?v=20261207i">
 </head>
 <body>
 
@@ -47,14 +47,21 @@
     <div>
       <p style="margin:0 0 4px;font-size:22px;font-weight:800">Scan the code, or</p>
       <p style="margin:0;font-size:22px">go to <a class="joinurl" id="joinlink" target="_blank" rel="noopener"><span id="joinurl"></span></a> and enter</p>
-      <div class="pin" id="pin" aria-label="Game PIN"></div>
+      <div class="pin" id="pin" role="text"></div>
+      <p class="es" lang="es">Escanea el código, o ve a <b id="joinurlEs"></b> y escribe el PIN.</p>
+      <div class="row noprint" style="margin-top:10px">
+        <button type="button" class="btn" id="copyJoin">Copy join link</button>
+        <button type="button" class="btn" id="fsBtn" aria-pressed="false">Full screen</button>
+      </div>
       <p class="small" id="lobbyTools"></p>
     </div>
-    <figure class="qr" id="qr"><div id="qrcode"></div><figcaption>📱 Scan to join</figcaption></figure>
+    <figure class="qr" id="qr"><button type="button" class="qrbtn" id="qrBtn" aria-label="Make the QR code bigger"><div id="qrcode"></div></button><figcaption>📱 Scan to join <span class="small">· click to zoom</span></figcaption></figure>
     <div style="text-align:right"><div class="count" id="pcount">0 players</div><button type="button" class="btn go" id="start" disabled style="margin-top:10px">Start</button></div>
   </div>
   <div class="card"><h3>Players <span class="small">(click a name to remove it)</span></h3><div class="players" id="players"></div>
-  <p class="small">Students: use your first name or a nickname. Nothing is saved after the game.</p></div>
+  <p class="small">Students: use your first name or a nickname. Nothing is saved after the game.</p>
+  <p class="small es" lang="es">Estudiantes: escriban su primer nombre o un apodo. No se guarda nada después del juego.</p></div>
+  <div class="qrzoom" id="qrZoom" hidden role="dialog" aria-modal="true" aria-label="Big QR code"><figure class="qr big"><div id="qrBig"></div><figcaption><span id="qrPin"></span> · click to close</figcaption></figure></div>
 </section>
 
 <!-- 3. question -->
@@ -110,6 +117,6 @@
 <script>VM.chrome('../', false);</script>
 <script src="../assets/qrcode.js?v=20261207e"></script>
 <script src="../assets/feedback.js?v=20261207h"></script>
-<script src="../assets/game-engine.js?v=20261207i"></script>
+<script src="../assets/game-engine.js?v=20261207j"></script>
 </body>
 </html>

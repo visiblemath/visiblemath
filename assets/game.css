@@ -124,3 +124,13 @@ iframe.bank{position:absolute;left:-9999px;top:0;width:800px;height:600px;visibi
 .fb-doc{background:var(--bg)}.fb-wrap{max-width:820px;margin:0 auto;padding:20px 16px 40px}.fb-foot{margin-top:24px;text-align:center}
 @media print{body.po *{visibility:hidden!important}body.po .printme,body.po .printme *{visibility:visible!important}body.po .printme{position:absolute;left:0;top:0;width:100%}body.po .printme .noprint{display:none!important}}
 .fb-fig{padding-left:34px}.fb-fig svg{overflow:visible}
+
+/* lobby extras: Spanish line, QR zoom, full screen (header/footer hidden) */
+.gm .es{font-style:italic;color:var(--mute);margin:6px 0 0;font-size:18px}.gm .small.es{font-size:14px;margin-top:2px}
+.qrbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.qrzoom{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(0,0,0,.72);cursor:zoom-out}
+.qrzoom[hidden]{display:none}
+.qr.big{width:min(88vmin,760px);padding:18px 18px 12px}.qr.big figcaption{font-size:clamp(20px,3vmin,32px)}
+body.bigscreen .bar,body.bigscreen .foot,body.bigscreen #vmmini{display:none!important}
+body.bigscreen .gm{max-width:none}
+body.bigscreen .players{gap:10px}body.bigscreen .pl{font-size:20px}
