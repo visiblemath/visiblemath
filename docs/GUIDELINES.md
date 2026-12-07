@@ -85,6 +85,18 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   one of the tool's 3 known mistakes get a pattern reason when one is clear (sign, decimal point, ×2/÷2, off by 1/10/100,
   very close, swapped digits), always starting "Likely…"; otherwise none, and the card says "Ask: How did you get this?".
   Never invent a reason that the number does not show.
+- **Animal avatars** (`assets/avatars.js`, `window.VMA`): 100 head portraits — 36 U.S. Southwest / Sonoran Desert
+  first (Roadrunner, Gila Monster, Jackrabbit, Coyote, Javelina, Horned Lizard, Desert Bighorn Sheep, Bobcat, Burro,
+  Elf Owl, …), then 64 from the rest of the U.S. The server gives them out on join (`pickAvatar` in
+  `live/src/avatar-ids.js`): unused animals in list order, no repeats until all 100 are taken, then the least-used
+  animal again as variant 2, 3… (other badge colour + small number). A freed animal (student removed) is reused first.
+  The same `av`/`avv` shows on the phone, lobby, leaderboard, podium, report table, CSV and JSON (`avatar`).
+  Style lock: viewBox 0 0 64 64, round badge (gold ring = Southwest, blue = rest of U.S.), 2 px round outline in `--av-k`,
+  flat colours only from the `--av-*` palette (game.css), no gradients/shadows/opacity, markings without outline, same eyes.
+  New animal → build it from the existing parts (`mammal`/`bird`/`reptile` + EARS/HORNS/MARK/SNOUT/BEAK/CREST), add it to
+  the list AND to `live/src/avatar-ids.js` in the same place, run `node tests/check-avatars.mjs`.
+- **Final results podium**: 2nd · 1st · 3rd with the animal (1st larger), medal, name (or "Student 07"), animal name,
+  points and "x/y correct"; names wrap at spaces only; the rise animation is off with reduced motion.
 - `node tests/check-report.mjs` plays a mock game (no server) and checks all of the above (it serves stale CSS to
   unversioned requests on purpose).
 - Student names: server filter in `live/src/index.js` + word list `live/src/names-data.js`
@@ -143,6 +155,7 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
   every tool: no console/404 errors, registered, `gen` 450× and `ticket` 600× (fields, why, tips, section 7 rules),
   ≥ 6 ticket types, answer-position spread, no sideways scroll at 360 px.
   Needs Playwright: `npm i playwright` (or set `CHROME_PATH`).
+- `node tests/check-avatars.mjs` — avatar set + style lock + assignment rules (no browser).
 - `node tests/check-report.mjs` — mock game end-to-end: class report, Re-teach box, steps on every card, money
   with cents, tape boxes, Hide names (screen + file + JSON), downloaded file prints (not blank). `SHOTS=1` saves screenshots.
 - Layout changed? One screenshot at 360 px. Game changed? Play one game end-to-end (see the weekly review task).
@@ -158,3 +171,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Lesson features from the Agua fresca pilot (docs/LESSON_GUIDELINES.md); "Present" is now "Projector" (Esc exits) on every tool (done: all 7 tools).
 - 2026-12-07 — Class report v2 (from the 41-student pilot report): Re-teach first box with top mistakes, headline numbers, "How the class answered" bars, one shared solution (`VMFB.solution`: steps or Key step) on board/report/files, Hide names (demo / principal mode), self-contained printable report file with JSON copy; fixed blank printing of downloaded files and dark-mode printing. Money with cents + noun agreement + tape-diagram rule (§7) (done: unit-rate money, ratios "1 cup", `VM.fig.tape`).
 - 2026-12-07 — Report fixes from the 68-student pilot: versioned CSS in downloads (stale-cache bug), Download for sharing, typed answers normalized in the table + JSON, "Likely…" reasons for unknown typed mistakes.
+- 2026-12-07 — Animal avatars (100, Southwest first, server-assigned, variants after 100) on phone, lobby, leaderboard, new Final results podium, report + CSV + JSON.

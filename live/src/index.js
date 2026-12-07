@@ -15,6 +15,7 @@
 //   server -> player {t:'welcome', pid, name}  {t:'name', why}  {t:'q', q}  {t:'got'}  {t:'result', …}  {t:'end', …}  {t:'bye', why}
 
 import { BAD, NAMES } from './names-data.js';
+import { pickAvatar } from './avatar-ids.js';
 
 const MAX_PLAYERS = 120;
 const ROOM_HOURS = 4;
@@ -169,7 +170,7 @@ export class Room {
       const list = this.ranked();
       const rank = new Map(list.map((p, i) => [p.pid, i + 1]));
       const k = this.cur.key;
-      const top = list.slice(0, 5).map(p => ({ name: p.name, score: p.score }));
+      const top = list.slice(0, 5).map(p => ({ name: p.name, score: p.score, av: p.av, avv: p.avv }));
       for (const [pid, p] of this.players) {
         const a = this.cur.answers.get(pid);
         let why = '';
@@ -180,7 +181,7 @@ export class Room {
       send(this.host, { t: 'scores', list });
     } else if (m.t === 'end') {
       const list = this.ranked();
-      list.forEach((p, i) => send(this.players.get(p.pid)?.ws, { t: 'end', rank: i + 1, of: list.length, score: p.score, top: list.slice(0, 5).map(x => ({ name: x.name, score: x.score })) }));
+      list.forEach((p, i) => send(this.players.get(p.pid)?.ws, { t: 'end', rank: i + 1, of: list.length, score: p.score, top: list.slice(0, 5).map(x => ({ name: x.name, score: x.score, av: x.av, avv: x.avv })) }));
       send(this.host, { t: 'scores', list, final: true });
       this.over = true; this.cur = null;
     } else if (m.t === 'kick' && this.players.has(m.pid)) {
@@ -192,7 +193,7 @@ export class Room {
     }
   }
   ranked() {
-    return [...this.players.entries()].map(([pid, p]) => ({ pid, name: p.name, score: p.score, streak: p.streak, right: p.right, done: p.done }))
+    return [...this.players.entries()].map(([pid, p]) => ({ pid, name: p.name, av: p.av, avv: p.avv, score: p.score, streak: p.streak, right: p.right, done: p.done }))
       .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
   }
   sendPlayers() { send(this.host, { t: 'players', list: this.ranked() }); }
@@ -206,7 +207,7 @@ export class Room {
         if (m.pid && this.players.has(m.pid)) {               // reconnect (phone slept, page reloaded)
           pid = m.pid; const p = this.players.get(pid);
           try { if (p.ws !== ws) p.ws?.close(1000, 'replaced'); } catch (x) {}
-          p.ws = ws; send(ws, { t: 'welcome', pid, name: p.name, score: p.score });
+          p.ws = ws; send(ws, { t: 'welcome', pid, name: p.name, av: p.av, avv: p.avv, score: p.score });
           if (this.cur?.open && !this.cur.answers.has(pid)) send(ws, { t: 'q', q: this.cur.q });
           else if (this.cur?.open) send(ws, { t: 'got' });
           this.sendPlayers(); return;
@@ -217,8 +218,9 @@ export class Room {
         const bad = nameProblem(name, [...this.players.values()].map(p => p.name));
         if (bad) return send(ws, { t: 'name', why: bad });
         pid = crypto.randomUUID().slice(0, 8);
-        this.players.set(pid, { name, ws, score: 0, streak: 0, right: 0, done: 0 });
-        send(ws, { t: 'welcome', pid, name, score: 0 });
+        const { av, avv } = pickAvatar([...this.players.values()]);   // Southwest animals first, no repeats until all 100 are used
+        this.players.set(pid, { name, av, avv, ws, score: 0, streak: 0, right: 0, done: 0 });
+        send(ws, { t: 'welcome', pid, name, av, avv, score: 0 });
         if (this.cur?.open) send(ws, { t: 'q', q: this.cur.q });
         this.sendPlayers();
       } else if (m.t === 'answer' && pid && this.cur?.open && !this.cur.answers.has(pid)) {

@@ -5,6 +5,7 @@ import http from 'http'; import fs from 'fs'; import path from 'path'; import { 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'tests/out'); fs.mkdirSync(OUT, { recursive: true });
 const { chromium } = await import('playwright');
+const { pickAvatar } = await import(path.join(ROOT, 'live/src/avatar-ids.js'));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
   // Simulate a stale browser/CDN cache: CSS asked for WITHOUT ?v= gets an old copy (the export must not use it)
@@ -22,7 +23,7 @@ let fail = 0; const ok = (c, msg) => { console.log((c ? '✓ ' : '✗ ') + msg);
 
 // ---- mock server: 12 players; each answers right ~60% of the time, else the first wrong choice / first common mistake
 const NAMES = ['Qkhanh dốt', 'Labubu', 'Ana', 'Beto', 'Chè thái', 'Diego', 'Elena', 'Fer', 'Gabi', 'Hù', 'Iván', 'Juli'];
-const P = NAMES.map((name, i) => ({ pid: 'p' + i, name, score: 0, streak: 0, right: 0, done: 0 }));
+const P = []; NAMES.forEach((name, i) => P.push({ pid: 'p' + i, name, ...pickAvatar(P), score: 0, streak: 0, right: 0, done: 0 }));   // server rule: Southwest animals first
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 await page.route('**/live/new', r => r.fulfill({ json: { pin: '123456', token: 't' } }));
 await page.routeWebSocket(/\/live\/ws\//, ws => {
@@ -87,9 +88,20 @@ const tapes = await page.$$eval('#end .ftape div', ds => ds.filter(d => { const 
 ok(!tapes, 'tape diagrams: no empty grid slots' + (tapes ? ': ' + tapes : ''));
 if (process.env.SHOTS) await page.screenshot({ path: path.join(OUT, 'report-screen.png'), fullPage: true });
 
+// podium + avatars everywhere
+const pod = await page.$$eval('#podium .pod:not(.empty)', f => f.map(x => ({ av: x.querySelector('svg.av')?.getAttribute('aria-label'), name: x.querySelector('.pod-name')?.innerText, w: x.querySelector('.pod-name').scrollWidth <= x.querySelector('.pod-name').clientWidth + 1 })));
+ok(pod.length === 3 && pod.every(p => p.av && p.name && p.w), 'podium: 3 places, each with a labelled animal, a name that fits');
+const lead = await page.$$eval('#podium .pod1 figcaption', e => e[0]?.innerText.replace(/\n/g, ' · ') || '');
+ok(/pts · \d+\/\d+ correct/.test(lead), 'podium: score + accuracy under each name — ' + lead);
+ok(await page.$$eval('#reptab tbody tr', r => r.every(x => x.querySelector('svg.av'))), 'report table: every student has their animal');
+ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'end screen: no horizontal overflow');
+if (process.env.SHOTS) for (const [w, cs] of [[1280, 'light'], [390, 'light'], [1280, 'dark']]) { await page.emulateMedia({ colorScheme: cs }); await page.setViewportSize({ width: w, height: 900 }); await page.waitForTimeout(1200); await (await page.$('#podium')).screenshot({ path: path.join(OUT, `podium-${w}-${cs}.png`) }); }
+await page.emulateMedia({ colorScheme: 'light' });
+await page.setViewportSize({ width: 1280, height: 900 });
 // Hide names: board + downloaded file
 await page.locator('#end .anonbtn').click();
 const visible = await page.$$eval('#reptab tbody td:first-child, #podium', els => els.map(e => e.innerText).join(' '));
+if (process.env.SHOTS) await (await page.$('#podium')).screenshot({ path: path.join(OUT, 'podium-hidden.png') });
 ok(!NAMES.some(n => visible.includes(n)) && /Student \d\d/.test(visible), 'Hide names: no real names on screen');
 const hidden = await download(); fs.writeFileSync(path.join(OUT, 'report-hidden.html'), hidden);
 { const leak = NAMES.filter(n => new RegExp('[>"]' + n + '[<"]').test(hidden)); ok(!leak.length, 'Hide names: no real names anywhere in the downloaded file (incl. JSON)' + (leak.length ? ': ' + leak.join(', ') : '')); }
@@ -98,6 +110,8 @@ const shown = await download(true);
 ok(NAMES.some(n => shown.includes(n)) && /class="btn anonbtn"/.test(shown), 'names shown: file has names + its own Hide names button');
 const data = JSON.parse(shown.match(/<script type="application\/json" id="vm-report-data">([\s\S]*?)<\/script>/)[1]);
 ok(data.kind === 'class-report' && data.questions.length && data.students.length === NAMES.length, 'downloaded file: machine-readable JSON copy');
+ok(data.students.every(s => s.avatar && s.avatar.id && s.avatar.animal), 'downloaded file: every student has avatar {id, animal, variant} in the JSON');
+ok((shown.match(/<svg class="av"/g) || []).length >= NAMES.length, 'downloaded file: avatars drawn in the report');
 ok(/data:font\/woff2;base64/.test(shown) && /data-theme="light"/.test(shown), 'downloaded file: fonts embedded, light paper theme');
 ok(/class="reteach/.test(shown) && /class="kpis"/.test(shown), 'downloaded file: Re-teach box + headline numbers');
 

@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/game.css?v=20261207t">
+<link rel="stylesheet" href="../assets/game.css?v=20261207u">
 </head>
 <body>
 <main class="ph">
@@ -28,8 +28,9 @@
 </section>
 
 <section id="wait" class="center" hidden>
-  <p class="huge">👋</p>
+  <p class="myav" id="myav"></p>
   <h2>You're in, <span id="me"></span>!</h2>
+  <p class="small" id="myanimal"></p>
   <p>Look at the board. The game starts soon.</p>
 </section>
 
@@ -63,6 +64,7 @@
 </section>
 
 <section id="over" class="center" hidden>
+  <p class="myav" id="oAv"></p>
   <p class="huge" id="oIcon">🏁</p>
   <h2 id="oHead">Game over</h2>
   <p id="oText"></p>
@@ -83,6 +85,7 @@
 
 <script src="../assets/vm.js?v=20261207s"></script>
 <script src="../assets/feedback.js?v=20261207t"></script>
+<script src="../assets/avatars.js?v=20261207u"></script>
 <script src="../assets/glossary.js?v=20261207d"></script>
 <script>
 (() => {
@@ -127,7 +130,8 @@ const send = o => { try { S.ws.send(JSON.stringify(o)); } catch (e) { status('No
 
 function onMsg(m) {
   if (m.t === 'welcome') {
-    S.pid = m.pid; S.name = m.name;
+    S.pid = m.pid; S.name = m.name; S.av = m.av; S.avv = m.avv || 0;
+    if (window.VMA && m.av) { $('myav').innerHTML = VMA.svg(m.av, S.avv, { size: 112 }); $('myanimal').textContent = `Your animal: ${VMA.name(m.av, S.avv)}`; $('oAv').innerHTML = VMA.svg(m.av, S.avv, { size: 88 }); }
     try { sessionStorage.setItem('vm-live-' + S.pin, JSON.stringify({ pid: m.pid, name: m.name })); } catch (e) {}
     $('me').textContent = m.name; $('rScore').textContent = (m.score || 0).toLocaleString();
     if ($('join').hidden === false) show('wait');
@@ -206,7 +210,7 @@ $('qtext').addEventListener('click', e => {
   if (same) { pop.hidden = true; return; }
   VM.vocab(pop, [S.words[+b.dataset.w]]); pop.dataset.w = b.dataset.w; pop.hidden = false;
 });
-const board = (el, top) => { el.innerHTML = (top || []).map((p, i) => `<li${p.name === S.name ? ' class="me"' : ''}>${i + 1}. ${esc(p.name)}<span class="s">${p.score.toLocaleString()}</span></li>`).join(''); };
+const board = (el, top) => { el.innerHTML = (top || []).map((p, i) => `<li${p.name === S.name ? ' class="me"' : ''}><span class="lbn">${i + 1}</span>${window.VMA && p.av ? VMA.svg(p.av, p.avv || 0, { size: 30 }) : ''}<span class="lbname">${esc(p.name)}</span><span class="s">${p.score.toLocaleString()}</span></li>`).join(''); };
 
 function result(m) {
   $('rIcon').textContent = !m.answered ? '⏰' : m.ok ? '✅' : '❌';
