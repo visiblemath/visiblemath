@@ -34,6 +34,9 @@
     <li>If someone chooses a voice and speed for the read-aloud buttons, that choice is saved in the browser's local storage on that device only, so it is remembered next time. It never leaves the device and can be cleared by clearing the browser's site data.</li>
   </ul>
 
+  <h2>Live class game</h2>
+  <p>In the live game (<a href="game/">VisibleMath Live</a>), students type a first name or nickname to join with a PIN. While the game runs, that nickname, the answers and the points are kept in the memory of the game server (a Cloudflare Worker) so the teacher's screen can show results. They are never written to disk or logged, and they are deleted when the teacher starts a new game or 4 hours after the game opens, whichever comes first. The class report exists only in the teacher's browser tab; the teacher may download it as a file on their own device.</p>
+
   <h2>Read-aloud voices</h2>
   <p>The speaker buttons use the voices built into the student's own device or browser. Some browsers offer "online" or "natural" voices; with those, the browser maker processes the words being read (for example, "For every 3 cups of watermelon…") to produce speech. These are the page's math sentences, not personal information. Choosing a voice without "Online" or "Natural" in its name keeps speech on the device.</p>
 

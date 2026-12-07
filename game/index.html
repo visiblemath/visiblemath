@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisibleMath Live: class math game</title>
+<meta name="description" content="A free live math game for Grades 6–8. Students join on any device with a PIN. Questions come from the VisibleMath tools, wrong answers are real student mistakes, and the teacher sees which mistake the class made.">
+<link rel="stylesheet" href="../assets/base.css?v=20261207b">
+<link rel="stylesheet" href="../assets/game.css?v=20261207c">
+</head>
+<body>
+
+<main>
+<!-- 1. setup -->
+<section id="setup" class="gm stack">
+  <div>
+    <div class="meta"><span class="tag">VisibleMath Live</span><span class="tag">Grades 6–8</span><span class="tag">No login</span></div>
+    <h1>Live math game for your class</h1>
+    <p class="lead">Students join on a phone or Chromebook with a PIN. Every wrong choice is a real student mistake, so after each question you see <b>which</b> mistake the class made, with worked steps to re-teach it. Points come from correct answers and streaks, not speed.</p>
+  </div>
+  <div class="card">
+    <h2>1. Choose tools</h2>
+    <p class="small" style="margin:0">Questions are made fresh from each tool. Choose more than one tool to mix topics.</p>
+    <div id="picks"><p class="small">Loading tools…</p></div>
+  </div>
+  <div class="card">
+    <h2>2. Game options</h2>
+    <div class="optgrid" style="margin-top:12px">
+      <div class="opt"><span>Questions</span><div class="lvls" id="oN"><button type="button" class="lvl" data-v="5" aria-pressed="false">5</button><button type="button" class="lvl" data-v="10" aria-pressed="true">10</button><button type="button" class="lvl" data-v="15" aria-pressed="false">15</button><button type="button" class="lvl" data-v="20" aria-pressed="false">20</button></div></div>
+      <div class="opt"><span>Answers</span><div class="lvls" id="oStyle"><button type="button" class="lvl" data-v="mix" aria-pressed="true">Mixed</button><button type="button" class="lvl" data-v="mc" aria-pressed="false">Choices</button><button type="button" class="lvl" data-v="type" aria-pressed="false">Type a number</button></div></div>
+      <div class="opt"><span>Start level</span><div class="lvls" id="oLevel"><button type="button" class="lvl" data-v="1" aria-pressed="true">Mild</button><button type="button" class="lvl" data-v="2" aria-pressed="false">Medium</button><button type="button" class="lvl" data-v="3" aria-pressed="false">Spicy</button></div></div>
+      <div class="opt"><span>Time per question</span><div class="lvls" id="oTimer"><button type="button" class="lvl" data-v="0" aria-pressed="false">No timer</button><button type="button" class="lvl" data-v="30" aria-pressed="false">30 s</button><button type="button" class="lvl" data-v="60" aria-pressed="true">60 s</button><button type="button" class="lvl" data-v="90" aria-pressed="false">90 s</button></div><span class="small" style="font-weight:400">The timer never changes points.</span></div>
+      <div class="opt"><label class="chk"><input type="checkbox" id="oAdapt" checked> Adaptive level (≥ 80% correct → harder, &lt; 40% → easier)</label>
+        <label class="chk"><input type="checkbox" id="oVocab" checked> ELL help on student devices (Spanish words)</label></div>
+    </div>
+  </div>
+  <div class="spread">
+    <span class="small" id="chosenN">Choose at least 1 tool.</span>
+    <button type="button" class="btn go" id="open" disabled>Open game</button>
+  </div>
+  <p class="err" id="setupErr" aria-live="polite"></p>
+</section>
+
+<!-- 2. lobby -->
+<section id="lobby" class="gm stack hidden">
+  <div class="card pinbox">
+    <div>
+      <p style="margin:0;font-size:22px">Go to <a class="joinurl" id="joinlink" target="_blank" rel="noopener"><span id="joinurl"></span></a> and enter</p>
+      <div class="pin" id="pin" aria-label="Game PIN"></div>
+      <p class="small" id="lobbyTools"></p>
+    </div>
+    <div style="text-align:right"><div class="count" id="pcount">0 players</div><button type="button" class="btn go" id="start" disabled style="margin-top:10px">Start</button></div>
+  </div>
+  <div class="card"><h3>Players <span class="small">(click a name to remove it)</span></h3><div class="players" id="players"></div>
+  <p class="small">Students: use your first name or a nickname. Nothing is saved after the game.</p></div>
+</section>
+
+<!-- 3. question -->
+<section id="play" class="gm hidden">
+  <div class="qhead">
+    <div class="row"><b id="qn"></b><span id="qlv" class="lvlbadge"></span><span class="small" id="qtool"></span><span class="small">PIN <b id="pin2"></b></span></div>
+    <div class="row"><span id="answered" class="count"></span><span class="timer" id="timer" aria-live="off"></span></div>
+  </div>
+  <div id="qbody"></div>
+  <div class="row noprint" style="margin-top:18px">
+    <button type="button" class="btn" id="readQ">Read aloud</button>
+    <button type="button" class="btn go" id="revealNow">Show answer</button>
+  </div>
+</section>
+
+<!-- 4. reveal -->
+<section id="reveal" class="gm hidden">
+  <div class="reveal">
+    <div>
+      <p class="count" id="rrate" style="margin:0"></p>
+      <div id="rbody"></div>
+    </div>
+    <div class="stack">
+      <div class="miss" id="rmiss"></div>
+      <p class="note hidden" id="rnote"></p>
+      <div class="card"><h3>Leaderboard</h3><ol class="lb" id="lb"></ol></div>
+      <div class="row"><button type="button" class="btn go" id="next">Next question</button><button type="button" class="btn ghost" id="endNow">End game</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. end + report -->
+<section id="end" class="gm stack hidden">
+  <h1 style="text-align:center">Final results</h1>
+  <div class="podium" id="podium"></div>
+  <div class="card">
+    <div class="spread"><h2>Class report</h2><div class="row noprint"><button type="button" class="btn" id="csv">Download CSV</button><button type="button" class="btn" id="print">Print</button><button type="button" class="btn" id="again">New game</button></div></div>
+    <p class="note" id="reteach"></p>
+    <h3>Questions</h3><div id="repq"></div>
+    <h3 style="margin-top:20px">Students</h3>
+    <div class="rep"><table id="reptab"></table></div>
+    <p class="small">This report lives only in this browser tab. Download or print it before you close the tab.</p>
+  </div>
+</section>
+</main>
+<p class="status" id="status" hidden></p>
+
+<script src="../assets/vm.js?v=20261207b"></script>
+<script>VM.chrome('../', false);</script>
+<script src="../assets/game-engine.js?v=20261207c"></script>
+</body>
+</html>

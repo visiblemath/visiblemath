@@ -1,0 +1,331 @@
+// VisibleMath Live — host engine for /game (the teacher's board).
+// Reads every tool's question bank through VM.register (see CLAUDE.md "game socket"): each chosen tool page
+// is opened in a hidden iframe and its gen()/ticket() are used directly. No tool page needs game code.
+// Better-than-Kahoot ideas: answers are checked on the server (no peeking), wrong choices are real
+// student mistakes so the board shows WHICH mistake the class made + the worked steps, typed answers,
+// adaptive Mild/Medium/Spicy, accuracy + streak points (no speed points), ELL read-aloud + Spanish words,
+// and an end-of-class report (student × question) as CSV / print. Nothing is stored after the game.
+(() => {
+  const ROOT = '../';
+  const $ = id => document.getElementById(id);
+  const esc = VM.esc;
+  const LV = ['', 'Mild', 'Medium', 'Spicy'];
+  const LETTERS = 'ABCD';
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const sameNum = (v, a) => Number.isFinite(v) && (Math.abs(v - a) < 1e-9 || Math.round(v * 100) === Math.round(a * 100));
+  const fmt = (v, unit) => unit === 'dollars' ? (v < 0 ? '−' : '') + VM.money(Math.abs(v)) : VM.num(v).replace(/^-/, '−') + (unit ? ' ' + unit : '');
+
+  const S = {
+    catalog: [], chosen: new Set(),
+    o: { n: 10, style: 'mix', level: 1, adapt: true, timer: 60, vocab: true },
+    banks: [], order: [], pin: '', token: '', ws: null, players: [],
+    level: 1, qi: 0, cur: null, log: [], timer: null, left: 0, ended: false, retry: 0
+  };
+
+  // ---------- screens ----------
+  const SCREENS = ['setup', 'lobby', 'play', 'reveal', 'end'];
+  function show(name) {
+    SCREENS.forEach(s => $(s).classList.toggle('hidden', s !== name));
+    document.body.classList.toggle('ingame', name !== 'setup');
+    scrollTo(0, 0);
+  }
+
+  // ---------- setup: tool list comes from the homepage's `grades` array ----------
+  async function loadCatalog() {
+    try {
+      const html = await (await fetch(ROOT + 'index.html', { cache: 'no-store' })).text();
+      const re = /\{href:'(grade-(\d)\/[^']+?)(?:index\.html)?',title:'((?:[^'\\]|\\.)*)',std:\[([^\]]*)\]/g;
+      let m;
+      while ((m = re.exec(html))) S.catalog.push({ href: m[1], grade: +m[2], title: m[3].replace(/\\(.)/g, '$1'), std: m[4].match(/\d[^']*/g) || [] });
+    } catch (e) {}
+    if (!S.catalog.length) { $('picks').innerHTML = '<p class="err">Could not load the tool list. Refresh the page.</p>'; return; }
+    $('picks').innerHTML = [6, 7, 8].map(g => {
+      const ts = S.catalog.filter(t => t.grade === g);
+      return ts.length ? `<h3 style="margin-top:14px">Grade ${g}</h3><div class="pickgrid">${ts.map(t => `<button type="button" class="pick" aria-pressed="false" data-h="${esc(t.href)}">${t.std.map(s => `<span class="tag">AZ ${esc(s)}</span>`).join(' ')}<b>${esc(t.title)}</b></button>`).join('')}</div>` : '';
+    }).join('');
+    const want = new URLSearchParams(location.search).get('tool');   // /game/?tool=grade-7/unit-rate/
+    if (want) { const b = [...document.querySelectorAll('.pick')].find(b => b.dataset.h.startsWith(want.replace(/index\.html$/, ''))); if (b) togglePick(b); }
+  }
+  function togglePick(b) {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    on ? S.chosen.add(b.dataset.h) : S.chosen.delete(b.dataset.h);
+    $('open').disabled = !S.chosen.size;
+    $('chosenN').textContent = S.chosen.size ? `${S.chosen.size} tool${S.chosen.size > 1 ? 's' : ''} chosen` : 'Choose at least 1 tool.';
+  }
+  function chips(id, key, cast) {
+    const el = $(id);
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      S.o[key] = cast(b.dataset.v);
+    });
+  }
+
+  // ---------- question banks: open each tool in a hidden iframe and borrow its gen()/ticket() ----------
+  function loadBank(t) {
+    return new Promise((res, rej) => {
+      const f = document.createElement('iframe');
+      f.className = 'bank'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.title = 'question bank';
+      const to = setTimeout(() => rej(new Error(t.title)), 20000);
+      f.onload = () => {
+        const poll = () => {
+          let reg; try { reg = f.contentWindow.VM && f.contentWindow.VM.tools[0]; } catch (e) {}
+          if (!reg) return setTimeout(poll, 100);
+          clearTimeout(to);
+          const d = f.contentDocument;
+          const vocab = [...d.querySelectorAll('.vocab .v')].map(v => [
+            (v.querySelector('h3') || {}).textContent || '',
+            ((v.querySelector('.es') || {}).textContent || '').replace(/^\s*Español:\s*/, '').trim(),
+            (v.querySelector('p') || {}).textContent || '']).filter(w => w[0]);
+          res({ ...t, gen: reg.gen, ticket: reg.ticket, vocab });
+        };
+        poll();
+      };
+      f.src = ROOT + t.href + '#student';
+      document.body.appendChild(f);
+    });
+  }
+
+  // ---------- open the room ----------
+  async function openGame() {
+    $('open').disabled = true; $('setupErr').textContent = '';
+    $('open').textContent = 'Loading questions…';
+    try {
+      const picked = S.catalog.filter(t => S.chosen.has(t.href));
+      S.banks = [];
+      for (const t of picked) S.banks.push(await loadBank(t));
+    } catch (e) {
+      $('setupErr').textContent = 'Could not load questions from: ' + e.message; $('open').disabled = false; $('open').textContent = 'Open game'; return;
+    }
+    $('open').textContent = 'Opening game…';
+    try {
+      const r = await fetch('/live/new', { method: 'POST' });
+      if (!r.ok) throw new Error(r.status);
+      Object.assign(S, await r.json());
+    } catch (e) {
+      $('setupErr').textContent = 'The live game server is not reachable right now. Check your internet, or try again in a minute.';
+      $('open').disabled = false; $('open').textContent = 'Open game'; return;
+    }
+    S.level = S.o.level; S.log = []; S.qi = 0; S.ended = false;
+    $('pin').textContent = S.pin; $('pin2').textContent = S.pin;
+    const join = location.origin + '/play/?pin=' + S.pin;
+    $('joinurl').textContent = location.host + '/play';
+    $('joinlink').href = join;
+    $('lobbyTools').textContent = S.banks.map(b => b.title).join(' · ');
+    connect();
+    show('lobby');
+  }
+
+  function connect() {
+    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/live/ws/${S.pin}?role=host&token=${S.token}`);
+    S.ws = ws;
+    ws.onopen = () => { S.retry = 0; status(''); };
+    ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } onMsg(m); };
+    ws.onclose = () => {
+      if (S.ws !== ws || S.ended && S.final) return;
+      status('Reconnecting…');
+      setTimeout(connect, Math.min(1000 * 2 ** S.retry++, 8000));
+    };
+  }
+  const send = o => { try { S.ws.send(JSON.stringify(o)); } catch (e) {} };
+  function status(t) { $('status').textContent = t; $('status').hidden = !t; }
+
+  function onMsg(m) {
+    if (m.t === 'players') { S.players = m.list; renderPlayers(); }
+    else if (m.t === 'ans' && S.cur && !S.cur.closed) {
+      S.cur.answers.set(m.pid, m);
+      $('answered').textContent = `${m.n} / ${m.of} answered`;
+      if (m.n >= m.of) setTimeout(() => { if (S.cur && !S.cur.closed) reveal(); }, 700);
+    }
+    else if (m.t === 'scores') { S.players = m.list; if (m.final) { S.final = m.list; renderEnd(); } else renderBoard(m.list); }
+  }
+
+  function renderPlayers() {
+    const n = S.players.length;
+    $('pcount').textContent = n === 1 ? '1 player' : `${n} players`;
+    $('players').innerHTML = S.players.map(p => `<button type="button" class="pl" data-pid="${esc(p.pid)}" title="Remove ${esc(p.name)}">${esc(p.name)}</button>`).join('') || '<span class="small">Waiting for students to join…</span>';
+    $('start').disabled = !n;
+    if (S.cur && !S.cur.closed) $('answered').textContent = `${S.cur.answers.size} / ${n} answered`;
+  }
+
+  // ---------- questions ----------
+  function nextBank() {
+    if (!S.order.length) S.order = shuffle(S.banks.map((_, i) => i));
+    return S.banks[S.order.pop()];
+  }
+  function goodItem(it) {
+    return it && Number.isFinite(it.a) && Array.isArray(it.wrong) && it.wrong.length === 3 && it.wrong.every(Number.isFinite) &&
+      new Set([it.a, ...it.wrong].map(v => Math.round(v * 100))).size === 4;
+  }
+  function makeQ() {
+    const b = nextBank(), lv = S.level;
+    if (b.ticket && S.o.style !== 'type' && Math.random() < 0.25) {
+      try {
+        const t = VM.pick(b.ticket());
+        const idx = shuffle(t.opts.map((_, i) => i));
+        return { b, lv, kind: 'mc', text: t.q, fig: t.fig || '', unit: '', choices: idx.map(i => t.opts[i]), ans: idx.indexOf(t.ans), show: t.opts[t.ans], hint: t.hint || '', steps: [], wrongVals: [], why: [] };
+      } catch (e) {}
+    }
+    let it;
+    for (let i = 0; i < 20 && !goodItem(it); i++) { try { it = b.gen(lv); } catch (e) { it = null; } }
+    if (!goodItem(it)) return null;
+    const typed = S.o.style === 'type' || (S.o.style === 'mix' && Math.random() < 0.4);
+    const unit = it.unit || '';
+    const q = { b, lv, text: it.q, fig: it.fig || '', unit, show: fmt(it.a, unit), hint: it.hint || '', steps: it.steps || [], a: it.a, wrongVals: it.wrong, why: it.why || [] };
+    if (typed) return { ...q, kind: 'num' };
+    const vals = shuffle([it.a, ...it.wrong]);
+    return { ...q, kind: 'mc', vals, choices: vals.map(v => fmt(v, unit)), ans: vals.indexOf(it.a) };
+  }
+
+  function ask() {
+    let q = null;
+    for (let i = 0; i < 5 && !q; i++) q = makeQ();
+    if (!q) { alert('A tool did not give a good question. Try other tools.'); return; }
+    S.qi++;
+    S.cur = { ...q, n: S.qi, answers: new Map(), closed: false };
+    send({
+      t: 'q',
+      q: { text: q.text, fig: q.fig, choices: q.kind === 'mc' ? q.choices : null, typed: q.kind === 'num', unit: q.unit, level: q.lv, tool: q.b.title, vocab: S.o.vocab ? q.b.vocab : [], total: S.o.n, time: S.o.timer },
+      key: q.kind === 'mc' ? { type: 'mc', ans: q.ans, level: q.lv, show: q.show, hint: q.hint, steps: q.steps } : { type: 'num', a: q.a, level: q.lv, show: q.show, hint: q.hint, steps: q.steps }
+    });
+    renderQ();
+    show('play');
+  }
+
+  function figHTML(f) { return f ? `<div class="qfig big2">${f}</div>` : ''; }
+  function renderQ() {
+    const q = S.cur;
+    $('qn').textContent = `Question ${q.n} of ${S.o.n}`;
+    $('qlv').textContent = LV[q.lv]; $('qlv').className = 'lvlbadge l' + q.lv;
+    $('qtool').textContent = q.b.title;
+    $('qbody').innerHTML = `<p class="qtext">${esc(q.text)}</p>${figHTML(q.fig)}` + (q.kind === 'mc'
+      ? `<div class="ch">${q.choices.map((c, i) => `<div class="c"><span class="k">${LETTERS[i]}</span><span class="lab">${esc(c)}</span></div>`).join('')}</div>`
+      : `<p class="typed">Type your answer on your device${q.unit ? ` (in ${esc(q.unit)})` : ''}. Fractions like 1/2 are OK.</p>`);
+    $('answered').textContent = `0 / ${S.players.length} answered`;
+    clearInterval(S.timer);
+    if (S.o.timer) {
+      S.left = S.o.timer; tick();
+      S.timer = setInterval(() => { S.left--; tick(); if (S.left <= 0) reveal(); }, 1000);
+    } else $('timer').textContent = '';
+  }
+  function tick() { $('timer').textContent = S.left > 0 ? S.left : '0'; $('timer').classList.toggle('low', S.left <= 10); }
+
+  // ---------- reveal: what did the class do, and which mistake? ----------
+  function reveal() {
+    const q = S.cur; if (!q || q.closed) return;
+    q.closed = true; clearInterval(S.timer);
+    send({ t: 'reveal' });
+    const ans = [...q.answers.values()];
+    const right = ans.filter(a => a.ok).length;
+    q.rate = ans.length ? right / ans.length : 0;
+    let groups;
+    if (q.kind === 'mc') {
+      groups = q.choices.map((c, i) => ({ label: c, i, n: ans.filter(a => a.v === i).length, ok: i === q.ans }));
+    } else {
+      const m = new Map();
+      ans.forEach(a => {
+        const k = a.v == null ? 'x:' + a.raw.trim().toLowerCase() : 'n:' + Math.round(a.v * 100);
+        if (!m.has(k)) m.set(k, { label: a.v == null ? `"${a.raw}"` : fmt(a.v, q.unit), v: a.v, n: 0, ok: a.ok });
+        m.get(k).n++;
+      });
+      groups = [...m.values()].sort((x, y) => y.ok - x.ok || y.n - x.n);
+      groups.forEach(g => { g.known = !g.ok && g.v != null && q.wrongVals.some(w => sameNum(g.v, w)); });
+    }
+    const wrongs = groups.filter(g => !g.ok && g.n).sort((x, y) => y.n - x.n);
+    q.top = wrongs[0] || null;
+    q.groups = groups;
+    S.log.push(q);
+
+    // board: choices with bars, or typed-answer groups
+    const tot = Math.max(1, ans.length);
+    let body = `<p class="qtext">${esc(q.text)}</p>${figHTML(q.fig)}`;
+    if (q.kind === 'mc') {
+      body += `<div class="ch">${groups.map(g => `<div class="c${g.ok ? ' right' : ''}${q.top && q.top.i === g.i ? ' top-wrong' : ''}"><span class="bar" style="width:${Math.round(100 * g.n / tot)}%"></span><span class="k">${g.ok ? '✓' : LETTERS[g.i]}</span><span class="lab">${esc(g.label)}</span><span class="n">${g.n}</span></div>`).join('')}</div>`;
+    } else {
+      body += `<p class="note">Correct answer: <b>${esc(q.show)}</b></p><div class="groups">${groups.slice(0, 8).map(g => `<div class="grp${g.ok ? ' ok' : ''}${g.known ? ' known' : ''}"><b>${esc(g.label)}</b><div class="gbar" style="width:${Math.max(4, Math.round(100 * g.n / tot))}%"></div><span>${g.n} ${g.ok ? '✓' : g.known ? 'common mistake' : ''}</span></div>`).join('')}</div>`;
+    }
+    $('rbody').innerHTML = body;
+    $('rrate').textContent = ans.length ? `${right} of ${ans.length} correct (${Math.round(100 * q.rate)}%)` : 'No answers.';
+
+    // mistake + re-teach box
+    let miss = '';
+    if (q.top) {
+      const pct = Math.round(100 * q.top.n / tot);
+      const why = q.kind === 'mc' && q.vals ? (q.why[q.wrongVals.indexOf(q.vals[q.top.i])] || '') : (q.why[q.wrongVals.findIndex(w => sameNum(q.top.v, w))] || '');
+      miss = `<h3>Most common mistake: ${esc(q.top.label)}</h3><p style="margin:0">${q.top.n} student${q.top.n > 1 ? 's' : ''} (${pct}%) ${q.kind === 'mc' ? 'chose' : 'typed'} this.${why ? ' ' + esc(why) : ' Ask: “How did you get this?”'}</p>`;
+    } else if (ans.length) miss = '<h3 style="color:var(--line)">No mistakes! Everyone who answered got it right.</h3>';
+    const steps = q.steps.length ? `<details${q.rate < 0.6 ? ' open' : ''}><summary><b>Re-teach: worked steps</b></summary><ol class="steps">${q.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '';
+    $('rmiss').innerHTML = miss + (q.hint ? `<p class="small" style="margin:.5em 0 0">Hint: ${esc(q.hint)}</p>` : '') + steps;
+    $('rmiss').classList.toggle('hidden', !miss && !steps);
+
+    // adaptive level
+    let note = '';
+    if (S.o.adapt && ans.length >= 1) {
+      if (q.rate >= 0.8 && S.level < 3) { S.level++; note = `Great work! Next question: ${LV[S.level]} level.`; }
+      else if (q.rate < 0.4 && S.level > 1) { S.level--; note = `Next question goes back to ${LV[S.level]} level.`; }
+    }
+    $('rnote').textContent = note; $('rnote').classList.toggle('hidden', !note);
+    $('next').textContent = S.qi >= S.o.n ? 'See final results' : 'Next question';
+    $('lb').innerHTML = '<li>Scoring…</li>';
+    show('reveal');
+  }
+
+  function renderBoard(list) {
+    $('lb').innerHTML = list.slice(0, 5).map((p, i) => `<li>${i + 1}. ${esc(p.name)}${p.streak >= 3 ? ` <span title="streak">🔥${p.streak}</span>` : ''}<span class="s">${p.score.toLocaleString()}</span></li>`).join('') || '<li>No players.</li>';
+  }
+
+  // ---------- end + class report ----------
+  function finish() {
+    S.ended = true; send({ t: 'end' });
+    $('podium').innerHTML = '<div class="p2"></div><div class="p1">Scoring…</div><div class="p3"></div>';
+    show('end');
+  }
+  function cell(p, q) {
+    const a = q.answers.get(p.pid);
+    if (!a) return { t: '–', c: '' };
+    return a.ok ? { t: '✓', c: 'y' } : { t: q.kind === 'mc' ? q.choices[a.v] || '?' : a.raw || '?', c: 'x' };
+  }
+  function renderEnd() {
+    const L = S.final, t = L.slice(0, 3);
+    $('podium').innerHTML = `<div class="p2">${t[1] ? '2<br>' + esc(t[1].name) : ''}</div><div class="p1">1<br>${t[0] ? esc(t[0].name) : '—'}</div><div class="p3">${t[2] ? '3<br>' + esc(t[2].name) : ''}</div>`;
+    const qs = S.log;
+    $('repq').innerHTML = qs.map(q => `<div class="rq${q.rate < 0.6 ? ' low' : ''}"><b>Q${q.n}</b><span>${esc(q.text)} <span class="small">(${LV[q.lv]} · ${esc(q.b.title)})</span></span><b>${Math.round(100 * q.rate)}%</b><span class="small">${q.top ? 'Top mistake: ' + esc(q.top.label) : ''}</span></div>`).join('');
+    const weak = qs.filter(q => q.rate < 0.6);
+    $('reteach').textContent = weak.length ? `Re-teach first: ${weak.map(q => 'Q' + q.n).join(', ')} (under 60% correct).` : 'Every question was 60% correct or better.';
+    $('reptab').innerHTML = `<thead><tr><th>Student</th>${qs.map(q => `<th>Q${q.n}</th>`).join('')}<th>Correct</th><th>Score</th></tr></thead><tbody>${L.map(p => `<tr><td>${esc(p.name)}</td>${qs.map(q => { const c = cell(p, q); return `<td class="${c.c}">${esc(c.t)}</td>`; }).join('')}<td>${p.right}/${qs.length}</td><td>${p.score.toLocaleString()}</td></tr>`).join('')}</tbody>`;
+  }
+  function csv() {
+    const qs = S.log, L = S.final || S.players;
+    const e = v => `"${String(v).replace(/"/g, '""')}"`;
+    const rows = [['Student', 'Score', 'Correct', ...qs.map(q => 'Q' + q.n)]];
+    L.forEach(p => rows.push([p.name, p.score, `${p.right}/${qs.length}`, ...qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? 'wrong: ' + c.t : 'no answer'; })]));
+    rows.push([], ['Question', 'Level', 'Tool', '% correct', 'Correct answer', 'Most common mistake', 'Text']);
+    qs.forEach(q => rows.push(['Q' + q.n, LV[q.lv], q.b.title, Math.round(100 * q.rate) + '%', q.show, q.top ? `${q.top.label} (${q.top.n})` : '', q.text]));
+    const blob = new Blob(['﻿' + rows.map(r => r.map(e).join(',')).join('\r\n')], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `VisibleMath-game-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // ---------- wire up ----------
+  function init() {
+    loadCatalog();
+    $('picks').addEventListener('click', e => { const b = e.target.closest('.pick'); if (b) togglePick(b); });
+    chips('oN', 'n', Number); chips('oStyle', 'style', String); chips('oLevel', 'level', Number); chips('oTimer', 'timer', Number);
+    $('oAdapt').addEventListener('change', e => { S.o.adapt = e.target.checked; });
+    $('oVocab').addEventListener('change', e => { S.o.vocab = e.target.checked; });
+    $('open').addEventListener('click', openGame);
+    $('players').addEventListener('click', e => { const b = e.target.closest('.pl'); if (b) send({ t: 'kick', pid: b.dataset.pid }); });
+    $('start').addEventListener('click', ask);
+    $('revealNow').addEventListener('click', reveal);
+    $('readQ').addEventListener('click', () => S.cur && VM.say(S.cur.text + (S.cur.kind === 'mc' ? '. ' + S.cur.choices.map((c, i) => LETTERS[i] + ': ' + c).join('. ') : '')));
+    $('next').addEventListener('click', () => S.qi >= S.o.n ? finish() : ask());
+    $('endNow').addEventListener('click', () => { if (S.log.length && confirm('End the game now and show results?')) finish(); });
+    $('csv').addEventListener('click', csv);
+    $('print').addEventListener('click', () => print());
+    $('again').addEventListener('click', () => { send({ t: 'close' }); S.ended = true; S.final = []; location.reload(); });
+    addEventListener('beforeunload', e => { if (S.pin && !S.ended) { e.preventDefault(); e.returnValue = ''; } });
+  }
+  init();
+})();

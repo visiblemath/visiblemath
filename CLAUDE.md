@@ -17,6 +17,7 @@ Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), 
 - `assets/fonts/` — Lexend, self-hosted. No CDNs, trackers, logins or student data anywhere.
 - `index.html` — homepage; tool list is the `grades` array (one entry per tool: href, title, std, kw, desc, ways).
 - `about.html`, `privacy.html`.
+- Live game: `game/` (teacher board), `play/` (student phone). Server = Worker `visiblemath-live` (`live/`, deployed by Cloudflare Workers Builds from this repo, root dir `live`), reached via Pages Function `functions/live/[[path]].js` + Service binding `LIVE`.
 - Tool path: `grade-N/<slug>/index.html`; site root from a tool = `'../../'`; page starts with `VM.chrome('../../', true)`.
 
 ## Arizona standards (source of truth)
@@ -65,7 +66,7 @@ VM.register({id: '7.RP.A.2-unit-rate', grade: 7, std: ['7.RP.A.2'], title: 'Unit
 - Never ship a `gen` without `wrong`. Inside `gen`, retry until `a` and the 3 wrongs are all different and tidy (≤ 2 decimals).
 - `ticket()` must be random on every build: ≥ 6 question types, pick 3 at random, new numbers each time (VM.quiz shuffles choices). Never a fixed question set — students would memorize it.
 - Text answers (Yes/No, which equation…) go in `ticket()`, not `gen()`.
-- No game code in tool pages.
+- No game code in tool pages. The game (`game/`, `play/`, `assets/game-engine.js`, `assets/game.css`, server in `live/` + `functions/live/`) finds tools from the homepage `grades` array and opens each in a hidden iframe to use its `gen`/`ticket`. Optional in `gen`: `why: ['reason for wrong[0]', …]` — shown on the board as the mistake's explanation.
 - Older tools (sea-level) may not have `wrong` + `VM.register` yet: add them the next time that tool is edited.
 
 ## Done checklist (each tool)
