@@ -143,8 +143,14 @@
       <p lang="en" class="talkq">Why do we undo the steps in reverse order?</p>
       <p lang="es" class="talkq">¿Por qué deshacemos los pasos en orden inverso?</p>
       <ul>
-        <li data-ex="I undo {last} first because it was the last step on the way up. Then x = {xs}.">I undo <span class="blank" data-k="last"></span> first because it was the last step on the way up. Then x = <span class="blank" data-k="xs"></span>.</li>
-        <li lang="es">Deshago <span class="blank" data-k="lastEs"></span> primero porque fue el último paso de subida. Entonces x = <span class="blank" data-k="xs"></span>.</li>
+        <li data-ex="Going up, x had two steps: first {other}, then {last}. So {last} was the LAST step.">Going up, x had two steps: first <span class="blank" data-k="other"></span>, then <span class="blank" data-k="last"></span>. So <span class="blank" data-k="last"></span> was the LAST step.</li>
+        <li lang="es">Al subir, x tuvo dos pasos: primero <span class="blank" data-k="other"></span>, luego <span class="blank" data-k="last"></span>. Así que <span class="blank" data-k="last"></span> fue el ÚLTIMO paso.</li>
+        <li data-ex="Step 1: I undo {last} first. The opposite is {inv1}: {r} {inv1} = {v1}.">Step 1: I undo <span class="blank" data-k="last"></span> first. The opposite is <span class="blank" data-k="inv1"></span>: <span class="blank" data-k="r"></span> <span class="blank" data-k="inv1"></span> = <span class="blank" data-k="v1"></span>.</li>
+        <li lang="es">Paso 1: primero deshago <span class="blank" data-k="last"></span>. Lo opuesto es <span class="blank" data-k="inv1"></span>: <span class="blank" data-k="r"></span> <span class="blank" data-k="inv1"></span> = <span class="blank" data-k="v1"></span>.</li>
+        <li data-ex="Step 2: Then I undo {other}. The opposite is {inv2}: {v1} {inv2} = {xs}. So x = {xs}.">Step 2: Then I undo <span class="blank" data-k="other"></span>. The opposite is <span class="blank" data-k="inv2"></span>: <span class="blank" data-k="v1"></span> <span class="blank" data-k="inv2"></span> = <span class="blank" data-k="xs"></span>. So x = <span class="blank" data-k="xs"></span>.</li>
+        <li lang="es">Paso 2: luego deshago <span class="blank" data-k="other"></span>. Lo opuesto es <span class="blank" data-k="inv2"></span>: <span class="blank" data-k="v1"></span> <span class="blank" data-k="inv2"></span> = <span class="blank" data-k="xs"></span>. Entonces x = <span class="blank" data-k="xs"></span>.</li>
+        <li data-ex="Check: {chk}.">Check: <span class="blank" data-k="chk" data-long></span>.</li>
+        <li lang="es">Compruebo: <span class="blank" data-k="chkEs" data-long></span>.</li>
       </ul>
     </div></div>
   </section>
@@ -438,9 +444,9 @@ update();
 // shared values for hint, frames and the talk card
 const vals=()=>{const s=st(),pl=plan(s),xs=s.hide?'?':N(s.x);
  const chk=s.hide?'it makes both sides equal':(F==='a'?`${s.p} × ${N(s.x)}${sg(s.q)} = ${num(s.r)}`:`${s.p} × (${N(s.x)}${sg(s.q)}) = ${num(s.r)}`);
- return{eq:s.eq,r:num(s.r),xs,chk,last:pl.last,lastEs:pl.lastEs,s1:pl.s1,s1Es:pl.s1Es,s2:pl.s2,s2Es:pl.s2Es,after1:pl.after1}};
+ return{eq:s.eq,r:num(s.r),xs,chk,chkEs:s.hide?'los dos lados son iguales':chk,other:inv(pl.op2),inv1:pl.op1,inv2:pl.op2,v1:s.hide?'?':num(pl.v1),last:pl.last,lastEs:pl.lastEs,s1:pl.s1,s1Es:pl.s1Es,s2:pl.s2,s2Es:pl.s2Es,after1:pl.after1}};
 supRefresh=VM.supports($('diff'),vals);
-talkRefresh=VM.frames($('talk'),vals,{xs:'m',last:'k',lastEs:'k'});
+talkRefresh=VM.frames($('talk'),vals,{xs:'m',last:'k',lastEs:'k',other:'k',inv1:'w',inv2:'w'});
 function show(f,p,q,x,id){setForm(f);P_.value=p;Q_.value=q;X_.value=x;HIDE.checked=false;tmode='idle';tk=0;update();
  $(id).scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
 $('ch1').addEventListener('click',()=>{path='A';show('b',4,3,8.5,'asvg')});
