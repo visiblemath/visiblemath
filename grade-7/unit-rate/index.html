@@ -223,40 +223,43 @@ const tidy=v=>Number.isFinite(v)&&Math.abs(v*100-Math.round(v*100))<1e-6&&v>0;
 const d$=v=>'$'+v.toFixed(2);
 // accept an item only if a and the 3 wrongs are tidy and all different
 function ok(it){if(!it)return null;it.a=r2(it.a);if(!tidy(it.a))return null;
- const w=it.wrong.filter(tidy).map(r2);if(w.length!==3||new Set([it.a,...w]).size!==4)return null;it.wrong=w;return it}
+ const w=it.wrong.filter(tidy).map(r2);if(w.length!==3||new Set([it.a,...w]).size!==4)return null;it.wrong=w;it.why=it.why||[];return it}
+// smart ways + why each wrong answer happens (used by the class game's feedback)
+const K1='k = y ÷ x. Pick the easiest row or point and divide.',KX='y = kx: put the number of tacos in for x and multiply by k.',CHECK0='Proportional check: the graph goes through (0, 0) and y ÷ x is the same everywhere.';
+const W_Y='That is a y-value, not k. Divide y by x.',W_FLIP='You divided x by y. k = y ÷ x.',W_ADDX='You added. In y = kx, k and x are multiplied.',W_TOT='That is the total, not the price of 1.';
 const G={
  1:[
   ()=>{const k=R(2,6),xs=[2,4,6];
    return{q:'The table shows a proportional relationship. What is the constant of proportionality, k?',fig:F.table(['x','y'],xs.map(x=>[x,k*x])),a:k,unit:'',
-    wrong:[2*k,2*k-2,2/(2*k)],hint:'divide y by x in any row.',steps:[`Pick a row: ${2*k} ÷ 2 = ${k}.`,`Check another row: ${4*k} ÷ 4 = ${k}. So k = ${k}.`]}},
+    wrong:[2*k,2*k-2,2/(2*k)],why:[W_Y,'You subtracted x from y. Divide instead.',W_FLIP],tips:[K1+` Row 1: ${2*k} ÷ 2.`,'Check: every row gives the same k.'],hint:'divide y by x in any row.',steps:[`Pick a row: ${2*k} ÷ 2 = ${k}.`,`Check another row: ${4*k} ÷ 4 = ${k}. So k = ${k}.`]}},
   ()=>{const k=R(2,5),x=R(3,9);
-   return{q:`The cost of x tacos is y = ${k}x dollars. How much do ${x} tacos cost?`,a:k*x,unit:'dollars',wrong:[k+x,k*(x+1),k],hint:'replace x with the number of tacos and multiply.',steps:[`y = ${k} × ${x}`,`y = $${k*x}`]}},
+   return{q:`The cost of x tacos is y = ${k}x dollars. How much do ${x} tacos cost?`,a:k*x,unit:'dollars',wrong:[k+x,k*(x+1),k],why:[W_ADDX,'You used one taco too many.','That is the price of 1 taco.'],tips:[KX,`Mental math: ${k} × ${x} — think ${k} added ${x} times.`],hint:'replace x with the number of tacos and multiply.',steps:[`y = ${k} × ${x}`,`y = $${k*x}`]}},
   ()=>{const k=R(2,5),q=R(2,8),T=k*q;
-   return{q:`${q} tacos cost $${T}. What is the price of 1 taco?`,fig:F.icons(q,'taco','$'+T),a:k,unit:'dollars',wrong:[T-q,q/T,T],hint:'divide the total cost by the number of tacos.',steps:[`Unit rate = total ÷ tacos.`,`$${T} ÷ ${q} = $${k} per taco.`]}}],
+   return{q:`${q} tacos cost $${T}. What is the price of 1 taco?`,fig:F.icons(q,'taco','$'+T),a:k,unit:'dollars',wrong:[T-q,q/T,T],why:['You subtracted. Share the total equally: divide.','You divided tacos by dollars. Divide dollars by tacos.',W_TOT],tips:['Price of 1 = total ÷ number of tacos.',`Check: answer × ${q} = $${T}.`],hint:'divide the total cost by the number of tacos.',steps:[`Unit rate = total ÷ tacos.`,`$${T} ÷ ${q} = $${k} per taco.`]}}],
  2:[
   ()=>{const k=P([1.5,2.5,3.5,1.25,2.75]),xs=[2,4,6];
    return{q:'The table shows a proportional relationship. What is k?',fig:F.table(['x','y'],xs.map(x=>[x,num(k*x)])),a:k,unit:'',
-    wrong:[2*k,2*k-2,2/(2*k)],hint:'divide y by x in any row.',steps:[`${num(2*k)} ÷ 2 = ${num(k)}`,`${num(4*k)} ÷ 4 = ${num(k)}. So k = ${num(k)}.`]}},
+    wrong:[2*k,2*k-2,2/(2*k)],why:[W_Y,'You subtracted x from y. Divide instead.',W_FLIP],tips:[K1,'Decimals? Divide the row with x = 2: just take half of y.'],hint:'divide y by x in any row.',steps:[`${num(2*k)} ÷ 2 = ${num(k)}`,`${num(4*k)} ÷ 4 = ${num(k)}. So k = ${num(k)}.`]}},
   ()=>{const k=P([2,2.5,3,4]),x0=R(2,4);
    return{q:'The graph shows a proportional relationship. What is k?',fig:F.graph({k,xmax:6,ymax:Math.ceil(k*6/5)*5,pts:[[x0,k*x0,`(${x0}, ${num(k*x0)})`]],ylab:'$'}),a:k,unit:'',
-    wrong:[k*x0,k*x0-x0,x0/(k*x0)],hint:'use the marked point: divide y by x.',steps:[`The point is (${x0}, ${num(k*x0)}).`,`k = ${num(k*x0)} ÷ ${x0} = ${num(k)}`]}},
+    wrong:[k*x0,k*x0-x0,x0/(k*x0)],why:[W_Y,'You subtracted x from y. Divide instead.',W_FLIP],tips:[K1,'Shortcut: on a proportional graph, k is the y-value at x = 1.'],hint:'use the marked point: divide y by x.',steps:[`The point is (${x0}, ${num(k*x0)}).`,`k = ${num(k*x0)} ÷ ${x0} = ${num(k)}`]}},
   ()=>{const k=P([1.75,2.25,2.5,3.25]),x=R(4,9);
-   return{q:`Tacos cost $${k.toFixed(2)} each at a stand near Armory Park. How much do ${x} tacos cost?`,a:k*x,unit:'dollars',wrong:[k+x,k*(x-1),k*x+k],hint:'multiply the price of 1 taco by the number of tacos.',steps:[`y = kx`,`y = ${k.toFixed(2)} × ${x} = $${(k*x).toFixed(2)}`]}},
+   return{q:`Tacos cost $${k.toFixed(2)} each at a stand near Armory Park. How much do ${x} tacos cost?`,a:k*x,unit:'dollars',wrong:[k+x,k*(x-1),k*x+k],why:[W_ADDX,'You used one taco too few.','You used one taco too many.'],tips:[KX,`Split it: ${x} × $${Math.floor(k)} + ${x} × $${(k-Math.floor(k)).toFixed(2)}.`,`Estimate: about ${x} × $${Math.round(k)} = $${x*Math.round(k)}.`],hint:'multiply the price of 1 taco by the number of tacos.',steps:[`y = kx`,`y = ${k.toFixed(2)} × ${x} = $${(k*x).toFixed(2)}`]}},
   ()=>{const r=P([0.5,0.75,1.25,1.5]),h=R(2,4);
-   return{q:`During a Tucson monsoon storm, rain falls at a steady rate: ${num(r*h)} inches in ${h} hours. How many inches fall per hour?`,a:r,unit:'inches per hour',wrong:[r*h-h,h/(r*h),r*h],hint:'divide the inches by the hours.',steps:[`${num(r*h)} ÷ ${h} = ${num(r)} inches per hour.`]}}],
+   return{q:`During a Tucson monsoon storm, rain falls at a steady rate: ${num(r*h)} inches in ${h} hours. How many inches fall per hour?`,a:r,unit:'inches per hour',wrong:[r*h-h,h/(r*h),r*h],why:['You subtracted the hours. Divide.','You divided hours by inches. Per hour → divide by hours.','That is the total rain, not per hour.'],tips:['"Per hour" means ÷ hours.',`Check: answer × ${h} = ${num(r*h)} inches.`],hint:'divide the inches by the hours.',steps:[`${num(r*h)} ÷ ${h} = ${num(r)} inches per hour.`]}}],
  3:[
   ()=>{const k=P([2.25,2.5,2.75,3.25]),q=R(3,7),n=R(9,14),T=k*q;
    return{q:`${q} tacos cost $${T.toFixed(2)}. At the same price per taco, how much do ${n} tacos cost?`,fig:F.icons(q,'taco','$'+T.toFixed(2)),a:k*n,unit:'dollars',
-    wrong:[T+(n-q),T*n,T+k],hint:'find k (the price of 1 taco), then use y = kx.',steps:[`k = $${T.toFixed(2)} ÷ ${q} = $${k.toFixed(2)}`,`y = ${k.toFixed(2)} × ${n} = $${(k*n).toFixed(2)}`]}},
+    wrong:[T+(n-q),T*n,T+k],why:['You added $1 for each extra taco. Each taco costs k.',`You multiplied the ${q}-taco total by ${n}. Find 1 taco first.`,'You added only one more taco.'],tips:['Two steps: k = total ÷ tacos, then y = kx.',`Estimate: ${n} tacos is about ${num(r2(n/q))} times ${q} tacos, so the cost is about ${num(r2(n/q))} × $${T.toFixed(2)}.`],hint:'find k (the price of 1 taco), then use y = kx.',steps:[`k = $${T.toFixed(2)} ÷ ${q} = $${k.toFixed(2)}`,`y = ${k.toFixed(2)} × ${n} = $${(k*n).toFixed(2)}`]}},
   ()=>{const k=P([1.5,2.5,3.5]),x0=R(2,4),n=R(7,12),y0=k*x0;
    return{q:`The graph shows the cost of tacos. It is a straight line through (0, 0). How much do ${n} tacos cost?`,fig:F.graph({k,xmax:6,ymax:Math.ceil(k*6/5)*5,pts:[[x0,y0,`(${x0}, ${num(y0)})`]],ylab:'$'}),a:k*n,unit:'dollars',
-    wrong:[y0+(n-x0),y0*n,k+n],hint:'find k from the marked point (y ÷ x), then multiply by the number of tacos.',steps:[`k = ${num(y0)} ÷ ${x0} = ${num(k)}`,`y = ${num(k)} × ${n} = $${num(k*n)}`]}},
+    wrong:[y0+(n-x0),y0*n,k+n],why:['You added $1 per extra taco. Each taco costs k.',`You multiplied the point's y-value by ${n}. Find k first.`,W_ADDX],tips:[K1+` Then y = k × ${n}.`,'The line goes through (0, 0), so it is proportional: y = kx works.'],hint:'find k from the marked point (y ÷ x), then multiply by the number of tacos.',steps:[`k = ${num(y0)} ÷ ${x0} = ${num(k)}`,`y = ${num(k)} × ${n} = $${num(k*n)}`]}},
   ()=>{const k=P([1.5,2,2.25,2.5,2.75]),x=R(4,9);
    return{q:`A delivery app charges $${k.toFixed(2)} per taco plus one $3 delivery fee. What is the total for ${x} tacos?`,a:k*x+3,unit:'dollars',
-    wrong:[k*x,(k+3)*x,k+x+3],hint:'multiply the taco price by the number of tacos, then add the fee one time.',steps:[`Tacos: ${k.toFixed(2)} × ${x} = $${(k*x).toFixed(2)}`,`Add the fee once: ${(k*x).toFixed(2)} + 3 = $${(k*x+3).toFixed(2)}`,'This is y = kx + 3, so it is not proportional.']}},
+    wrong:[k*x,(k+3)*x,k+x+3],why:['You forgot the $3 fee.','You added the fee to every taco. The fee is paid one time.','You added x instead of multiplying.'],tips:['y = kx + fee: multiply first, add the fee ONE time.',CHECK0+' A fee breaks it: 0 tacos still cost $3.'],hint:'multiply the taco price by the number of tacos, then add the fee one time.',steps:[`Tacos: ${k.toFixed(2)} × ${x} = $${(k*x).toFixed(2)}`,`Add the fee once: ${(k*x).toFixed(2)} + 3 = $${(k*x+3).toFixed(2)}`,'This is y = kx + 3, so it is not proportional.']}},
   ()=>{const ka=P([2.25,2.5,2.75]),kb=ka+P([0.25,0.5]),q=R(4,6);
    return{q:`Stand A charges y = ${num(ka)}x for x tacos. Stand B sells ${q} tacos for $${(kb*q).toFixed(2)}. How much more does Stand B charge per taco?`,a:kb-ka,unit:'dollars',
-    wrong:[kb*q-ka,kb,kb*q-ka*q],hint:'Stand A\'s k is in its equation. Find Stand B\'s k by dividing.',steps:[`Stand A: k = ${num(ka)}`,`Stand B: k = $${(kb*q).toFixed(2)} ÷ ${q} = ${num(kb)}`,`${num(kb)} − ${num(ka)} = ${num(r2(kb-ka))}`]}}]};
+    wrong:[kb*q-ka,kb,kb*q-ka*q],why:['You used Stand B\'s total, not its price for 1 taco.','That is Stand B\'s price. Subtract Stand A\'s price.',`That is the difference for ${q} tacos. Divide by ${q}.`],tips:['Compare k with k: both must be "price for 1 taco".','In y = kx, k is the number in front of x.'],hint:'use Stand A\'s k from its equation. Find Stand B\'s k by dividing.',steps:[`Stand A: k = ${num(ka)}`,`Stand B: k = $${(kb*q).toFixed(2)} ÷ ${q} = ${num(kb)}`,`${num(kb)} − ${num(ka)} = ${num(r2(kb-ka))}`]}}]};
 function gen(lv){lv=+lv||1;for(let t=0;t<60;t++){const it=ok(P(G[lv])());if(it)return it}return gen(lv)}
 VM.practice($('prac'),gen);
 const rebuild=VM.worksheet($('ws'),{title:'Proportional Relationships',std:'Grade 7 · AZ 7.RP.A.2',gen});
@@ -278,27 +281,27 @@ const gr=(k,b,pts)=>F.graph({k,b,xmax:6,ymax:Math.ceil((k*6+(b||0))/5)*5,pts,yla
 const TYPES=[
  ()=>{const k=P([1.5,2,2.5,3,3.5]),q=R(3,6);
   return{q:`${q} tacos cost ${d$(k*q)}. Which equation shows the cost y of x tacos?`,fig:F.icons(q,'taco',d$(k*q)),
-   opts:[`y = ${num(k)}x`,`y = ${num(k*q)}x`,`y = x + ${num(k)}`,`y = ${num(k)}x + ${q}`],ans:0,hint:'find the cost of 1 taco first. That number goes in front of x.'}},
+   opts:[`y = ${num(k)}x`,`y = ${num(k*q)}x`,`y = x + ${num(k)}`,`y = ${num(k)}x + ${q}`],ans:0,hint:'find the cost of 1 taco first. That number goes in front of x.',why:['',`That uses the price of ${q} tacos. k is the price of 1.`,'In y = kx, k multiplies x. It is not added.','Nothing is added in a proportional relationship.'],tips:['k = price of 1 taco = total ÷ tacos.','Proportional equation: y = kx, nothing added.']}},
  ()=>{const k=P([2,2.5,3,4]),x0=R(2,4);
   return{q:'What is the constant of proportionality for this graph?',fig:gr(k,0,[[x0,k*x0,`(${x0}, ${num(k*x0)})`]]),
-   opts:[num(k),num(k*x0),num(r2(1/k)),num(x0)],ans:0,hint:'divide y by x at the marked point.'}},
+   opts:[num(k),num(k*x0),num(r2(1/k)),num(x0)],ans:0,hint:'divide y by x at the marked point.',why:['',W_Y,W_FLIP,'That is the x-value of the point.'],tips:[K1,'Shortcut: k is the y-value at x = 1.']}},
  ()=>{const k=P([2,2.5,3]),b=P([2,3,4]);
   return{q:'Is this graph a proportional relationship?',fig:gr(k,b,[[0,b,`(0, ${b})`]]),
-   opts:['No, it does not go through (0, 0)','Yes, it is a straight line','Yes, because it goes up',`No, because k is ${num(k)}`],ans:0,hint:'a proportional graph is a straight line through the origin.'}},
+   opts:['No, it does not go through (0, 0)','Yes, it is a straight line','Yes, because it goes up',`No, because k is ${num(k)}`],ans:0,hint:'a proportional graph is a straight line through the origin.',why:['','Straight is not enough. It must also go through (0, 0).','Going up is not enough. It must go through (0, 0).','Any k can be proportional. Look at where the line starts.'],tips:[CHECK0]}},
  ()=>{const k=P([1.5,2,2.5,3]),prop=Math.random()<.5,add=P([1,2,3]),xs=[1,2,4],ys=xs.map(x=>prop?k*x:k*x+add);
   return{q:'Is the relationship in this table proportional?',fig:F.table(['x','y'],xs.map((x,i)=>[x,num(ys[i])])),
-   opts:prop?[`Yes, k = ${num(k)}`,'No, y ÷ x changes',`Yes, k = ${num(k+add)}`]:['No, y ÷ x changes',`Yes, k = ${num(k+add)}`,`Yes, k = ${num(k)}`],ans:0,hint:'divide y by x in every row. Are the answers all the same?'}},
+   opts:prop?[`Yes, k = ${num(k)}`,'No, y ÷ x changes',`Yes, k = ${num(k+add)}`]:['No, y ÷ x changes',`Yes, k = ${num(k+add)}`,`Yes, k = ${num(k)}`],ans:0,hint:'divide y by x in every row. Are the answers all the same?',why:prop?['','Divide again: y ÷ x is the same in every row.',`k is y ÷ x: ${num(k)}, not ${num(k+add)}.`]:['','y ÷ x is different in each row, so there is no single k.','One row is not enough. Check every row.'],tips:['Divide y by x in EVERY row. Same answer each time → proportional.']}},
  ()=>{const k=P([2,3,4,5]),b=P([1,2,3,5]);if(k===b)return null;
-  return{q:'Which equation shows a proportional relationship?',opts:[`y = ${k}x`,`y = ${k}x + ${b}`,`y = x + ${k}`,`y = ${b} + ${k}x`],ans:0,hint:'proportional means y = kx, with nothing added.'}},
+  return{q:'Which equation shows a proportional relationship?',opts:[`y = ${k}x`,`y = ${k}x + ${b}`,`y = x + ${k}`,`y = ${b} + ${k}x`],ans:0,hint:'proportional means y = kx, with nothing added.',why:['',`The + ${b} is a starting amount. Proportional has nothing added.`,'This adds a number to x. Proportional multiplies.',`The ${b} + is a starting amount. Proportional has nothing added.`],tips:['Proportional = y = kx only. Any + or − number breaks it.']}},
  ()=>{const k=P([1.5,2,2.5,3,3.5]);
   return{q:`The graph shows the cost of tacos. What does the point (1, ${k.toFixed(2)}) mean?`,fig:gr(k,0,[[1,k,`(1, ${k.toFixed(2)})`]]),
-   opts:[`1 taco costs ${d$(k)}`,`${num(k)} tacos cost $1`,`The line starts at ${d$(k)}`,`Every taco costs $1 more`],ans:0,hint:'x is the number of tacos and y is the cost.'}},
+   opts:[`1 taco costs ${d$(k)}`,`${num(k)} tacos cost $1`,`The line starts at ${d$(k)}`,`Every taco costs $1 more`],ans:0,hint:'x is the number of tacos and y is the cost.',why:['','You switched x and y. x = tacos, y = dollars.','The line starts at (0, 0).',`Each taco adds ${d$(k)}, not $1.`],tips:['Read a point as (x, y) = (tacos, dollars).','The point (1, k) always shows the unit rate.']}},
  ()=>{const k=P([1.5,2,2.5,3]),x0=R(2,5);
   return{q:'The graph shows the cost of tacos. What does the point (0, 0) mean?',fig:gr(k,0,[[0,0,'(0, 0)'],[x0,k*x0,`(${x0}, ${num(k*x0)})`]]),
-   opts:['0 tacos cost $0','The tacos are free','k is 0',`${x0} tacos cost $0`],ans:0,hint:'read x first (tacos), then y (dollars).'}},
+   opts:['0 tacos cost $0','The tacos are free','k is 0',`${x0} tacos cost $0`],ans:0,hint:'read x first (tacos), then y (dollars).',why:['','Only 0 tacos are free. Other points cost money.','k is the price of 1 taco, not 0.',`At x = ${x0} the cost is not 0.`],tips:['(0, 0) = buy nothing, pay nothing. Every proportional graph has it.']}},
  ()=>{const k=P([1,1.5,2,2.5]),f=Math.random()<.5?3:0,n=R(4,5);
   return{q:`Each stack shows the money for 0, 1, 2, … tacos. Each gold block is ${d$(k)}.${f?' The red block is a fee.':''} Is the cost proportional to the number of tacos?`,fig:stackFig(k,f,n),
-   opts:f?['No, 0 tacos still cost $3','Yes, every block is the same size','Yes, the stacks get taller',`No, because ${d$(k)} is too small`]:['Yes, 0 tacos cost $0 and each taco adds the same amount','No, the stacks are not the same height','No, there is no fee',`No, because k is ${d$(k)}`],ans:0,hint:'look at the stack for 0 tacos. Is it empty?'}}];
+   opts:f?['No, 0 tacos still cost $3','Yes, every block is the same size','Yes, the stacks get taller',`No, because ${d$(k)} is too small`]:['Yes, 0 tacos cost $0 and each taco adds the same amount','No, the stacks are not the same height','No, there is no fee',`No, because k is ${d$(k)}`],ans:0,hint:'look at the stack for 0 tacos. Is it empty?',why:f?['','Same-size blocks are not enough: 0 tacos must cost $0.','Taller stacks are not enough: 0 tacos must cost $0.','The block size does not matter.']:['','Different heights are fine: each taco adds the same block.','No fee is exactly what makes it proportional.','Any block size can be proportional.'],tips:['Look at the stack for 0 tacos: empty → proportional; a fee block → not proportional.']}}];
 // random every time: random types, new numbers, shuffled choices
 function ticket(){const order=TYPES.map((_,i)=>i).sort(()=>Math.random()-.5),out=[];
  for(const i of order){let q=null;for(let t=0;t<20&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}

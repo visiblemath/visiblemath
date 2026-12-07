@@ -1,0 +1,81 @@
+# VisibleMath — guidelines for every tool (and the live game)
+
+Kevin's standing rules. Read this file before building or editing any tool.
+`CLAUDE.md` = short working rules + page structure + look. This file = everything a tool must contain so the
+tool page, the worksheet, the exit ticket, the live game and the after-game feedback all work.
+
+## How to use this file
+- **New tool:** follow every section below, then run the checks in "Testing". Nothing ships with a ✗.
+- **Kevin adds or changes a rule** ("from now on every tool should…"):
+  1. Write the rule here (right section) and add one line to the **Change log** at the bottom (date + rule).
+  2. Retrofit **every** existing tool and the game pages that the rule touches, in the same session if it is
+     small, otherwise one tool per chat (list the remaining tools in the change-log line until they are done).
+  3. If the rule can be checked by code, add the check to `tests/check-tools.mjs`.
+  4. Run all checks, commit `Guideline: <rule>`, push.
+- If a rule here and `CLAUDE.md` disagree, ask Kevin, then fix both.
+
+## 1. Question bank (`gen`) — required fields
+Every `gen(lv)` item (lv 1 Mild, 2 Medium, 3 Spicy):
+| field | rule |
+|---|---|
+| `q` | plain text, simple English (short sentences, no idioms), Tucson / Arizona context, US units |
+| `fig` | `VM.fig.*` or '' — SVG/table only (see 4) |
+| `a` | the correct answer, a number, ≤ 2 decimals |
+| `unit` | '' if none; `'dollars'` for money (the game shows $) |
+| `wrong` | exactly 3 distinct numbers ≠ `a`, each a **real student mistake** (never random) |
+| `why` | exactly 3 short sentences aligned with `wrong`: what the student did wrong, said to the student ("You added the sides. Square them first.") |
+| `hint` | starts lowercase (shown after "Hint: "), one nudge, no answer |
+| `steps` | worked solution, 1–4 short lines with the numbers of this question |
+| `tips` | 1–3 **smart ways** (see 3) with the numbers of this question |
+
+Pattern used in every tool: build candidates `w` + `ww` (why) in `gen0`, then `gen` keeps the first 3 tidy,
+distinct wrongs **and their why** in the same order (see `grade-8/pythagorean`).
+
+## 2. Exit ticket (`ticket()`) — required fields
+- ≥ 6 question types, 3 picked at random, new numbers every build (never a fixed set).
+- Each item: `q`, `fig`, `opts` (correct one at `ans: 0`), `hint`, **`why`** (same length as `opts`, `''` for the
+  correct option, a reason for every wrong one), **`tips`** (1–2 smart ways).
+- Text answers (Yes/No, which equation…) belong here, not in `gen`.
+- Picture answers ("Which graph…?"): add `optFigs` (one figure per option) and name options `'Graph A'`,
+  `'Graph B'`… — VM.quiz and the game re-letter them after shuffling.
+
+## 3. Smart ways (`tips`) — what good ones look like
+Write what a strong teacher says at the board, using this question's numbers. Mix these kinds:
+- **Shortcut / mental math**: scale down (divide by 10, spot 3-4-5), use friendly numbers, unit rate first.
+- **Estimate first**: "7² = 49 and 8² = 64, so √53 is between 7 and 8."
+- **Eliminate choices**: a range check that crosses out wrong options ("longer than the longest leg, shorter than the two legs added").
+- **Check your answer**: plug back in, reverse the operation, sign/size sense.
+- **Picture it**: number line, mirror, table, tape.
+Keep each tip to 1–2 short sentences. No new math the standard does not cover.
+
+## 4. Figures
+- Only `VM.fig.*` or hand-made SVG/table using CSS variables (no new hex). Allowed tags on student phones:
+  svg g defs symbol use clipPath mask pattern linearGradient radialGradient stop line rect circle ellipse path
+  polygon polyline text tspan marker title desc table thead tbody tr th td caption div span b i em strong small sup sub br p ul ol li.
+  No scripts, images, links or event attributes (the game strips them).
+- Labels must stay inside the figure at 360 px (the game adds left padding, but keep labels short).
+
+## 5. Live game + feedback (no game code in tool pages)
+- The game reads tools from the homepage `grades` array and uses `gen`/`ticket` through `VM.register`.
+- After each question students see: correct answer, **why** their wrong answer happened, steps, smart ways.
+- After the game: students get "My feedback" (Save as PDF / Download .html); the teacher gets the class report +
+  class feedback (CSV, print, Download .html). All of it comes from the fields in 1–2: missing `why`/`tips` = weak feedback.
+- Student names: server filter in `live/src/index.js` + word list `live/src/names-data.js`
+  (rebuild with `node live/tools/build-names.mjs <lists-dir>`; sources listed in that script). Add words Kevin reports to the lists in the script.
+
+## 6. ELL
+- `VM.vocab` words: [English, Spanish, simple definition]. Words used in questions should appear here
+  (they become tappable on student phones), common word-problem words are in `assets/glossary.js`.
+- Sentence frames with live numbers; read-aloud works with `VM.speakable` (write math as × ÷ − ² √).
+
+## Testing (before every commit)
+- `node standards/check.mjs` — AZ standard codes.
+- `node tests/check-tools.mjs` — every tool: no console errors, registered, `gen` 150× (3 wrongs + 3 why +
+  tips, no NaN/undefined), `ticket` 200× (why length = opts, tips), no sideways scroll at 360 px.
+  Needs Playwright: `npm i playwright` (or set `CHROME_PATH`).
+- Layout changed? One screenshot at 360 px. Game changed? Play one game end-to-end (see the weekly review task).
+
+## Change log
+- 2026-12-07 — Game socket: `gen` needs `wrong`; tools register with `VM.register`.
+- 2026-12-07 — Picture answers: `optFigs` + "Graph A" labels.
+- 2026-12-07 — After-game feedback: `why` + `tips` required in `gen` and `ticket` (done: ratios, sea-level, unit-rate, pythagorean).

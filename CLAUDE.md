@@ -3,6 +3,8 @@
 Static site (plain HTML/CSS/JS, no build step). Push to `main` of visiblemath/visiblemath → Cloudflare Pages publishes visiblemath.org in about 1 minute.
 Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), Arizona Mathematics Standards, English with ELL support (Spanish).
 
+**Read `docs/GUIDELINES.md` before any tool work.** It is the full standard (question bank, why + smart ways, figures, game, feedback, ELL, tests) and has the change process: when Kevin adds a rule → write it there + change log, retrofit every page it touches, add a check to `tests/check-tools.mjs`, commit `Guideline: …`.
+
 ## Working rules (save tokens)
 - Spec step: show Kevin the spec, and give him 2–3 WOW options as clickable choices (AskUserQuestion), one marked (Recommended). Build only after he picks.
 - One tool per chat. Read only: this file, the template, the tool being worked on, and `assets/vm.js` when an API detail is needed. Do not read other tools.
@@ -53,10 +55,12 @@ Every tool builds ALL its questions from one generator + one ticket builder, the
 //   a: 12.5,                              // correct answer, a NUMBER
 //   unit: 'cups',                         // '' if none
 //   wrong: [10, 15, 2.5],                 // EXACTLY 3 distinct numbers ≠ a, each a COMMON MISTAKE
+//   why: ['You added…', '…', '…'],       // EXACTLY 3: why each wrong answer happens (same order as wrong)
 //   hint: 'divide y by x in any row.',    // shown after "Hint: ", so starts lowercase
-//   steps: ['step 1', 'step 2']           // worked solution
+//   steps: ['step 1', 'step 2'],          // worked solution
+//   tips: ['Smart way: shortcut / estimate / eliminate / check…']   // 1–3, with this question's numbers
 // }
-// ticket(): → 3 × {q, fig, opts: ['correct', 'mistake', ...], ans: 0, hint}   (VM.quiz shuffles)
+// ticket(): → 3 × {q, fig, opts: ['correct', 'mistake', ...], ans: 0, hint, why: ['', 'reason', …], tips: [...]}   (VM.quiz shuffles)
 
 VM.practice($('prac'), gen);
 const rebuild = VM.worksheet($('ws'), {title, std, gen});
@@ -67,10 +71,9 @@ VM.register({id: '7.RP.A.2-unit-rate', grade: 7, std: ['7.RP.A.2'], title: 'Unit
 - `ticket()` must be random on every build: ≥ 6 question types, pick 3 at random, new numbers each time (VM.quiz shuffles choices). Never a fixed question set — students would memorize it.
 - Text answers (Yes/No, which equation…) go in `ticket()`, not `gen()`.
 - Picture answers ("Which graph…?"): in a `ticket()` item add `optFigs: [VM.fig…, …]` (one per option); name options `'Graph A'`, `'Graph B'`… — VM.quiz and the game re-letter them after shuffling. Figures may use only svg/table tags (the game strips scripts, links and unknown tags on student phones).
-- No game code in tool pages. The game (`game/`, `play/`, `assets/game-engine.js`, `assets/game.css`, server in `live/` + `functions/live/`) finds tools from the homepage `grades` array and opens each in a hidden iframe to use its `gen`/`ticket`. Optional in `gen` AND `ticket` items (fill them in every new tool; see grade-8/pythagorean): `why` = one short reason per wrong answer (gen: aligned with `wrong`; ticket: aligned with `opts`, '' for the right one) and `tips: ['Smart way: shortcut / estimate / check…']`. They power the after-game feedback (students + teacher can save it).
-- Older tools (sea-level) may not have `wrong` + `VM.register` yet: add them the next time that tool is edited.
+- No game code in tool pages. The game (`game/`, `play/`, `assets/game-engine.js`, `assets/game.css`, server in `live/` + `functions/live/`) finds tools from the homepage `grades` array and opens each in a hidden iframe to use its `gen`/`ticket`. `why` + `tips` (required, see docs/GUIDELINES.md §1–3) power the after-game feedback that students and the teacher save.
 
 ## Done checklist (each tool)
 - AZ standard tags right (`node standards/check.mjs` passes); the 3 ways stay in sync; works at 360px, in Present mode and in print preview.
-- Run `gen(1..3)` 20× each in node or the console: no NaN, `wrong.length === 3`, `a` not in `wrong`.
+- `node tests/check-tools.mjs` passes (gen/ticket fields incl. why + tips, no NaN, 360px). Needs `npm i playwright`.
 - Homepage entry added; `?v=` bumped if shared files changed; committed and pushed.
