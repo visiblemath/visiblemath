@@ -79,20 +79,29 @@
     decimal: ['rational numbers'], decimals: ['rational numbers'], percent: ['percent'], linear: ['linear function'],
     triangle: ['right triangle'], absolute: ['absolute value'], graph: ['graph'], intercept: ['initial value', 'y-intercept']
   };
+  // AZ domains (the letters in 6.NS.C.5). Typing a domain (ns, rp, ee, g, f, sp) finds every unit with it, in any grade.
+  const DOMAINS = { RP: 'Ratios & proportions', NS: 'Number system', EE: 'Expressions & equations', G: 'Geometry', F: 'Functions', SP: 'Statistics & probability' };
+  const domOf = c => (String(c).split('.')[1] || '').toUpperCase();
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/<[^>]+>/g, ' ');
   const STORE = 'vm-game-last';
-  const F = { q: '', grade: 0 };
+  const F = { q: '', grade: 0, dom: '' };
+  const RECENT = 'vm-game-recent';
   function hay(t) {
     return norm([t.title, t.desc, t.kw, t.std.join(' '), `grade ${t.grade} g${t.grade} ${t.grade}th`].join(' '));
   }
-  // every word of the query must match (AND); a word matches a standard code by prefix (7.ns → 7.NS.A.1),
-  // or any word in the tool's text by prefix (propor → proportional), or through CONCEPTS
+  // every word of the query must match (AND). A word matches:
+  //  6 / 7 / 8 → that grade · a domain (ns, rp, g…) → any standard with that domain, every grade ·
+  //  a code piece with a dot or digit (7.ns, ns.c, 8.g.b, 6.rp.a.3) → any standard containing it, from the start of a part ·
+  //  otherwise any word in the tool's text by prefix (propor → proportional), or through CONCEPTS. "AZ" is ignored.
+  const inStd = (t, w) => t.stdN.some(c => ('.' + c).includes('.' + w));
   function matches(t, q) {
-    const words = norm(q).split(/[\s,;]+/).filter(Boolean);
+    const words = norm(q).split(/[\s,;]+/).map(w => w.replace(/^\.+|\.+$/g, '')).filter(w => w && w !== 'az');
     if (!words.length) return true;
     const h = t.hay, list = h.split(/[^a-z0-9.]+/);
     return words.every(w => {
-      if (/^\d/.test(w) && w.includes('.')) return t.std.some(c => norm(c).startsWith(w.replace(/\.$/, '')));
+      if (/^[678]$/.test(w)) return t.grade === +w;
+      if (DOMAINS[w.toUpperCase()]) return t.std.some(c => domOf(c) === w.toUpperCase());
+      if (/[.\d]/.test(w) && inStd(t, w)) return true;
       if (list.some(x => x.startsWith(w))) return true;
       return (CONCEPTS[w] || []).some(phrase => h.includes(phrase));
     });
@@ -106,39 +115,59 @@
       while ((m = re.exec(html))) S.catalog.push({ href: m[1], grade: +m[2], title: un(m[3]), std: m[4].match(/\d[^']*/g) || [], kw: un(m[5]), desc: un(m[6]) });
     } catch (e) {}
     if (!S.catalog.length) { $('picks').innerHTML = '<p class="err">Could not load the tool list. Refresh the page.</p>'; return; }
-    S.catalog.forEach(t => { t.hay = hay(t); });
+    S.catalog.forEach(t => { t.hay = hay(t); t.stdN = t.std.map(norm); });
+    const doms = Object.keys(DOMAINS).filter(d => S.catalog.some(t => t.std.some(c => domOf(c) === d)));
+    $('fdom').innerHTML = doms.map(d => `<button type="button" class="lvl" data-v="${d}" aria-pressed="false" title="${DOMAINS[d]}" aria-label="${d}: ${DOMAINS[d]}"><b>${d}</b><span class="dn"> ${DOMAINS[d]}</span></button>`).join('');
     $('picks').innerHTML = [6, 7, 8].map(g => {
       const ts = S.catalog.filter(t => t.grade === g);
       return ts.length ? `<section class="pgrp" data-g="${g}"><h3 style="margin-top:14px">Grade ${g}</h3><div class="pickgrid">${ts.map(t => `<button type="button" class="pick" aria-pressed="false" data-h="${esc(t.href)}" data-g="${g}">${t.std.map(s => `<span class="tag">AZ ${esc(s)}</span>`).join(' ')}<b>${esc(t.title)}</b>${t.desc ? `<span class="pdesc">${esc(t.desc)}</span>` : ''}</button>`).join('')}</div></section>` : '';
     }).join('');
     const want = new URLSearchParams(location.search).get('tool');   // /game/?tool=grade-7/unit-rate/
     if (want) { const b = [...document.querySelectorAll('.pick')].find(b => b.dataset.h.startsWith(want.replace(/index\.html$/, ''))); if (b) togglePick(b); }
-    showLast(); filter(); summary();
+    showLast(); showRecent(); filter(); summary();
   }
   function filter() {
     let n = 0;
     document.querySelectorAll('#picks .pick').forEach(b => {
       const t = S.catalog.find(x => x.href === b.dataset.h);
-      const show = (!F.grade || t.grade === F.grade) && matches(t, F.q);
+      const show = (!F.grade || t.grade === F.grade) && (!F.dom || t.std.some(c => domOf(c) === F.dom)) && matches(t, F.q);
       b.hidden = !show; if (show) n++;
     });
     document.querySelectorAll('#picks .pgrp').forEach(g => { g.hidden = !g.querySelector('.pick:not([hidden])'); });
-    const filtered = F.q || F.grade;
+    const filtered = !!(F.q.trim() || F.grade || F.dom);
     $('fempty').hidden = n > 0;
     $('fclear').hidden = !F.q;
     $('fcount').textContent = filtered ? `${n} of ${S.catalog.length} tools shown` : `${S.catalog.length} tools`;
+    $('fbulk').hidden = !filtered || !n;
+    bulkState();
+  }
+  // one-tap helpers for the tools now shown; tools hidden by the filters keep their selection
+  const shownPicks = () => [...document.querySelectorAll('#picks .pick:not([hidden])')];
+  function bulkState() {
+    const v = shownPicks(), on = v.filter(b => b.getAttribute('aria-pressed') === 'true').length;
+    $('fselall').textContent = `Select shown (${v.length})`; $('fselall').disabled = !v.length || on === v.length;
+    $('fclrall').textContent = 'Clear shown'; $('fclrall').disabled = !on;
+  }
+  function bulk(on) {
+    const v = shownPicks(); v.forEach(b => setPick(b, on)); summary(); bulkState();
+    $('fcount').textContent = `${on ? 'Selected' : 'Cleared'} ${v.length} shown tool${v.length > 1 ? 's' : ''}. ${S.chosen.size} chosen in all.`;
+  }
+  function setDom(d) {
+    F.dom = F.dom === d ? '' : d;   // tap again to turn it off
+    $('fdom').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === F.dom));
+    filter();
   }
   function setGrade(g) {
     F.grade = g;
     $('fgrade').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.v === g));
     filter();
   }
-  function resetFilters() { $('fq').value = ''; F.q = ''; setGrade(0); $('fq').focus(); }
+  function resetFilters() { $('fq').value = ''; F.q = ''; F.dom = ''; $('fdom').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); setGrade(0); $('fq').focus(); }
   function setPick(b, on) {
     b.setAttribute('aria-pressed', on);
     on ? S.chosen.add(b.dataset.h) : S.chosen.delete(b.dataset.h);
   }
-  function togglePick(b) { setPick(b, b.getAttribute('aria-pressed') !== 'true'); summary(); }
+  function togglePick(b) { setPick(b, b.getAttribute('aria-pressed') !== 'true'); summary(); bulkState(); }
   // live summary: tools, questions per tool, estimated time (answering + the review after each question)
   function estMinutes() {
     const answer = S.o.timer ? S.o.timer * 0.6 : 40, review = 25;      // seconds; most classes answer well before the buzzer
@@ -166,10 +195,53 @@
     b.title = 'Last game on this device: ' + names.join(' · ');
     b.dataset.tools = JSON.stringify(tools);
   }
+  // recent games (this browser only): class-level % correct per tool, no names. Tools under 60% are offered for re-teach.
+  function readRecent() { try { const v = JSON.parse(localStorage.getItem(RECENT) || 'null'); return v && Array.isArray(v.games) ? v : { games: [] }; } catch (e) { return { games: [] }; } }
+  function saveRecent() {
+    if (S.recentSaved || !S.log || !S.log.length) return;
+    S.recentSaved = true;
+    const tools = S.banks.map(b => {
+      const qs = S.log.filter(q => q.b === b), given = qs.reduce((n, q) => n + q.answers.size, 0);
+      return { h: b.href, right: qs.reduce((n, q) => n + [...q.answers.values()].filter(a => a.ok).length, 0), given };
+    }).filter(t => t.given);
+    if (!tools.length) return;
+    const r = readRecent(), cut = Date.now() - 30 * 864e5;
+    r.games = [{ at: Date.now(), tools }, ...r.games.filter(g => g.at > cut)].slice(0, 8);
+    try { localStorage.setItem(RECENT, JSON.stringify(r)); } catch (e) {}
+  }
+  function weakTools() {
+    const r = readRecent(), cut = Date.now() - 14 * 864e5, m = new Map();
+    r.games.filter(g => g.at > cut).forEach(g => g.tools.forEach(x => {
+      const t = S.catalog.find(c => c.href === x.h); if (!t) return;
+      const a = m.get(t) || { right: 0, given: 0 }; a.right += x.right; a.given += x.given; m.set(t, a);
+    }));
+    return [...m].map(([t, a]) => ({ t, rate: a.right / a.given, given: a.given })).filter(w => w.given >= 4 && w.rate < 0.6).sort((a, b) => a.rate - b.rate);
+  }
+  function showRecent() {
+    const r = readRecent(), w = weakTools(), box = $('frecent');
+    const newest = r.games.reduce((m, g) => Math.max(m, g.at), 0);
+    box.hidden = !w.length || (r.dismissed || 0) >= newest;
+    if (box.hidden) return;
+    const clusters = t => [...new Set(t.std.map(c => c.split('.').slice(0, 2).join('.')))].join(', ');
+    $('frecentList').innerHTML = w.slice(0, 4).map(x => `<li><b>${esc(clusters(x.t))}</b> · ${esc(x.t.title.split(':')[0])} · <span class="lwarn">${Math.round(100 * x.rate)}% correct</span></li>`).join('');
+    $('frecentGo').textContent = `Add ${Math.min(w.length, 4)} to this game`;
+    $('frecentGo').dataset.tools = JSON.stringify(w.slice(0, 4).map(x => x.t.href));
+  }
+  function useRecent() {
+    const tools = JSON.parse($('frecentGo').dataset.tools || '[]');
+    document.querySelectorAll('#picks .pick').forEach(b => { if (tools.includes(b.dataset.h)) setPick(b, true); });
+    summary(); bulkState();
+    $('fcount').textContent = `Added ${tools.length} tool${tools.length > 1 ? 's' : ''} to re-teach. Tip: start level Mild.`;
+  }
+  function hideRecent() {
+    const r = readRecent(); r.dismissed = Date.now();
+    try { localStorage.setItem(RECENT, JSON.stringify(r)); } catch (e) {}
+    $('frecent').hidden = true;
+  }
   function useLast() {
     const tools = JSON.parse($('flast').dataset.tools || '[]');
     document.querySelectorAll('#picks .pick').forEach(b => setPick(b, tools.includes(b.dataset.h)));
-    summary();
+    summary(); bulkState();
     $('fcount').textContent = `Last selection loaded: ${tools.length} tool${tools.length > 1 ? 's' : ''}.`;
   }
   function chips(id, key, cast) {
@@ -228,7 +300,7 @@
       $('setupErr').textContent = 'The live game server is not reachable right now. Check your internet, or try again in a minute.';
       $('open').disabled = false; $('open').textContent = 'Open game'; return;
     }
-    S.level = S.o.level; S.log = []; S.qi = 0; S.ended = false;
+    S.level = S.o.level; S.recentSaved = false; S.log = []; S.qi = 0; S.ended = false;
     const pinTxt = S.pin.slice(0, 3) + ' ' + S.pin.slice(3);        // "703 361": easier to read from the back row
     $('pin').textContent = pinTxt; $('pin').setAttribute('aria-label', 'Game PIN ' + S.pin.split('').join(' '));
     $('pin2').textContent = pinTxt; $('qrPin').textContent = 'PIN ' + pinTxt;
@@ -468,6 +540,7 @@
   }
   function renderEnd() {
     const L = S.final, t = L.slice(0, 3), qs = S.log;
+    saveRecent();
     $('podium').innerHTML = podium(t, qs.length);
     // headline numbers
     const given = qs.reduce((n, q) => n + q.answers.size, 0), right = qs.reduce((n, q) => n + [...q.answers.values()].filter(a => a.ok).length, 0);
@@ -537,6 +610,12 @@
     $('fclear').addEventListener('click', () => { $('fq').value = ''; F.q = ''; filter(); $('fq').focus(); });
     $('fgrade').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setGrade(+b.dataset.v); });
     $('freset').addEventListener('click', resetFilters);
+    $('freset2').addEventListener('click', resetFilters);
+    $('fdom').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setDom(b.dataset.v); });
+    $('fselall').addEventListener('click', () => bulk(true));
+    $('fclrall').addEventListener('click', () => bulk(false));
+    $('frecentGo').addEventListener('click', useRecent);
+    $('frecentX').addEventListener('click', hideRecent);
     $('flast').addEventListener('click', useLast);
     document.addEventListener('keydown', e => { if (e.key === '/' && !$('setup').classList.contains('hidden') && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); $('fq').focus(); } });
     chips('oN', 'n', Number); chips('oStyle', 'style', String); chips('oLevel', 'level', Number); chips('oTimer', 'timer', Number); chips('oSpeed', 'speed', v => v === '1');

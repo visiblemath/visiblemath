@@ -1,5 +1,5 @@
-// Game setup checks (/game): search by standard + keyword, grade filter, clear/reset, selection kept while filtering,
-// selection summary, last selection (localStorage only), phone layout.   npm i playwright · node tests/check-setup.mjs
+// Game setup checks (/game): search by standard (substring: ns → 6.NS + 7.NS) + keyword + many words, grade + topic chips,
+// clear/reset, Select/Clear shown, re-teach prompt from recent games, selection kept while filtering, selection summary, last selection (localStorage only), phone layout.   npm i playwright · node tests/check-setup.mjs
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { chromium } = await import('playwright');
@@ -36,6 +36,18 @@ r = await search('pythag'); ok(r.join() === 'pythagorean', 'prefix pythag → ' 
 r = await search('equation grade 6'); ok(r.join() === 'equations', 'two words AND + grade: "equation grade 6" → ' + r);
 r = await search('Agua'); ok(r.join() === 'ratios', 'title word Agua → ' + r);
 
+// substring standard codes: a domain finds every grade, with or without "AZ"
+const NS = ['rational-numbers', 'sea-level'];
+for (const q of ['ns', 'NS', 'AZ NS', 'ns.c', '.ns']) { r = await search(q); ok(r.sort().join() === (q === 'ns.c' ? 'sea-level' : NS.join()), `"${q}" → ` + r); }
+r = await search('rp'); ok(r.sort().join() === 'ratios,unit-rate', 'rp → 6.RP + 7.RP: ' + r);
+r = await search('6 ns'); ok(r.join() === 'sea-level', 'two tokens "6 ns" → ' + r);
+r = await search('7 ns'); ok(r.join() === 'rational-numbers', 'two tokens "7 ns" → ' + r);
+r = await search('ratio table'); ok(r.join() === 'ratios', 'two words "ratio table" → ' + r);
+r = await search('sea level'); ok(r.join() === 'sea-level', 'context "sea level" → ' + r);
+for (const [q, want] of [['taco', 'ratios'], ['thermometer', 'rational-numbers'], ['rational', 'rational-numbers'], ['pythagorean', 'pythagorean']]) { r = await search(q); ok(r.includes(want), `context word ${q} → ` + r); }
+r = await search('rate'); ok(r.includes('unit-rate') && r.includes('ratios'), 'rate → ' + r);
+r = await search('ns slope'); ok(r.length === 0 && await page.isVisible('#fempty'), 'all tokens must match: "ns slope" → none');
+
 // clear button + Esc
 ok(await page.isVisible('#fclear'), 'clear button appears while typing');
 await page.click('#fclear');
@@ -51,6 +63,32 @@ await page.fill('#fq', 'pythagorean');
 ok(await page.isVisible('#fempty') && (await shown()).length === 0, 'Grade 7 + pythagorean → empty state with Reset filters');
 await page.click('#freset');
 ok((await shown()).length === total && (await page.inputValue('#fq')) === '' && await page.getAttribute('#fgrade [data-v="0"]', 'aria-pressed') === 'true', 'Reset filters → all tools, grade All');
+
+// topic chips (one tap, no typing) combine with grade + search; tap again turns off
+ok(await page.$$eval('#fdom button', b => b.map(x => x.dataset.v).join()) === 'RP,NS,EE,G,F', 'topic chips from the catalog: RP NS EE G F');
+await page.click('#fdom [data-v="NS"]'); r = await shown(); ok(r.sort().join() === NS.join(), 'chip NS → ' + r);
+await page.click('#fgrade [data-v="7"]'); r = await shown(); ok(r.join() === 'rational-numbers', 'chip NS + Grade 7 → ' + r);
+await page.click('#fgrade [data-v="0"]'); await page.click('#fdom [data-v="NS"]');
+ok((await shown()).length === total && await page.getAttribute('#fdom [data-v="NS"]', 'aria-pressed') === 'false', 'tap NS again → off');
+
+// Select shown / Clear shown keep tools chosen from other searches
+await search('slope'); await page.click('.pick[data-h^="grade-8/linear-functions"]');
+await search('ns');
+ok(await page.isVisible('#fselall') && /Select shown \(2\)/.test(await page.innerText('#fselall')), 'Select shown (2) appears while filtered');
+await page.click('#fselall');
+let ch = await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]).sort().join());
+ok(ch === 'linear-functions,rational-numbers,sea-level' && /3 tools chosen/.test(await page.innerText('#chosenN')), 'Select shown adds both NS units, keeps slope: ' + ch);
+ok(await page.isDisabled('#fselall'), 'Select shown disabled when all shown are chosen');
+await page.click('#fclrall');
+ch = await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]).join());
+ok(ch === 'linear-functions', 'Clear shown removes only the shown ones: ' + ch);
+await page.click('#fclear'); await page.click('#fdom [data-v="RP"]'); await page.click('#fselall'); await page.click('#freset2');
+ch = await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]).sort().join());
+ok((await shown()).length === total && ch === 'linear-functions,ratios,unit-rate' && !(await page.isVisible('#fbulk')), 'Reset filters (bar) → full list, selection kept, helpers hide: ' + ch);
+await page.click('#fdom [data-v="RP"]'); await page.fill('#fq', 'xyz'); await page.click('#freset');
+ch = await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]).sort().join());
+ok(ch === 'linear-functions,ratios,unit-rate' && await page.getAttribute('#fdom [data-v="RP"]', 'aria-pressed') === 'false', 'Reset filters (empty state) clears chip + search, keeps selection: ' + ch);
+for (const b of await page.$$('.pick[aria-pressed="true"]')) await b.click();
 
 // selection kept while filtering + live summary
 await search('ratio'); await page.click('.pick[data-h^="grade-6/ratios"]');
@@ -80,6 +118,19 @@ await page.click('#flast');
 const back = await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]).sort().join());
 ok(back === 'pythagorean,unit-rate' && /2 tools chosen/.test(await page.innerText('#chosenN')), 'one tap restores it: ' + back);
 
+// re-teach prompt: recent low-accuracy tools (class totals only, this browser), one tap to add, × hides until a new game
+await page.evaluate(() => localStorage.setItem('vm-game-recent', JSON.stringify({ games: [
+  { at: Date.now() - 864e5, tools: [{ h: 'grade-6/sea-level/', right: 4, given: 10 }, { h: 'grade-6/ratios/', right: 9, given: 10 }, { h: 'grade-7/unit-rate/', right: 1, given: 2 }] },
+  { at: Date.now() - 30 * 864e5, tools: [{ h: 'grade-8/pythagorean/', right: 0, given: 20 }] }] })));
+await page.reload(); await page.waitForSelector('#picks .pick');
+const rt = await page.innerText('#frecent').catch(() => '');
+ok(await page.isVisible('#frecent') && /6\.NS/.test(rt) && /40% correct/.test(rt) && !/Agua|Pythag|Unit Rate/i.test(rt), 're-teach prompt: only sea level (40%); ratios 90%, unit-rate < 4 answers, pythagorean too old: ' + rt.replace(/\n/g, ' | '));
+await page.click('#frecentGo');
+ok((await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]))).includes('sea-level'), 'one tap adds the weak tool');
+await page.click('#frecentX'); await page.reload(); await page.waitForSelector('#picks .pick');
+ok(!(await page.isVisible('#frecent')), '× hides the prompt until a newer game');
+ok(!/name|pin|student/i.test(await page.evaluate(() => localStorage.getItem('vm-game-recent'))), 'recent data has no names or PIN');
+
 // accessibility basics
 ok(await page.$eval('#fq', i => !!document.querySelector(`label[for="${i.id}"]`)) && await page.getAttribute('#fclear', 'aria-label') === 'Clear search' && await page.getAttribute('#fcount', 'aria-live') === 'polite', 'search has a label, clear has aria-label, result count is announced');
 await page.keyboard.press('/'); ok(await page.evaluate(() => document.activeElement.id === 'fq'), '"/" jumps to the search box');
@@ -89,6 +140,10 @@ const phone = await ctx.newPage(); await phone.setViewportSize({ width: 360, hei
 await phone.goto(base + 'game/'); await phone.waitForSelector('#picks .pick');
 await phone.click('.pick');
 ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '360 px: no horizontal overflow');
+await phone.click('#fdom [data-v="NS"]');
+const clip = await phone.$$eval('#fdom button, #fgrade button, #fbulk button, #fclear, #fq', els => els.filter(e => e.offsetParent).filter(e => { const r = e.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth || e.scrollWidth > e.clientWidth + 1; }).map(e => e.id || e.textContent));
+ok(!clip.length && await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '360 px with chip + helpers: nothing clipped' + (clip.length ? ': ' + clip : ''));
+await phone.click('#freset2');
 await phone.evaluate(() => document.querySelector('#picks .pick').scrollIntoView());
 const lb = await phone.$eval('#launch', e => { const r = e.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top < innerHeight; });
 ok(lb, '360 px: Open game bar stays in view while choosing tools');

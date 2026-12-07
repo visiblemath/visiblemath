@@ -100,10 +100,16 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   top-left; same eyes (two catch-lights), same blush, same nose shine, fur tuft on furry heads. No gradients/filters.
   New animal → build it from the existing parts (`mammal`/`bird`/`reptile` + EARS/HORNS/MARK/SNOUT/BEAK/CREST), add it to
   the list AND to `live/src/avatar-ids.js` in the same place, run `node tests/check-avatars.mjs`.
-- **Game setup** (`/game`, "1. Choose tools"): one search box filters live by standard code (prefix: `7.NS`, `8.g.b`),
-  title, description, `kw` keywords, grade ("grade 7") and teacher words in `CONCEPTS` (slope, integer, proportional…;
-  phrases only, used when the word itself is not in a tool); all words must match. × / Esc clears, "/" focuses the box;
-  grade filter All/6/7/8; empty state with Reset filters. Filters never change the selection. Sticky launch bar: tools
+- **Game setup** (`/game`, "1. Choose tools"): one search box filters live; every space-separated word must match (AND).
+  A word matches: `6`/`7`/`8` → that grade; a domain (`ns`, `rp`, `ee`, `g`, `f`, `sp`) → every unit with it, all grades;
+  a code piece with a dot or digit (`7.ns`, `ns.c`, `8.g.b`) → any standard containing it from the start of a part;
+  otherwise any word of the title, description, `kw` (math + context words: taco, thermometer…) or grade by prefix, or a
+  teacher word in `CONCEPTS` (phrases only, used when the word itself is not in a tool). "AZ" is ignored. × / Esc clears,
+  "/" focuses the box; grade chips All/6/7/8 + topic chips (domains present in the catalog; tap again = off).
+  While filtered: Select shown (n) / Clear shown / Reset filters — they touch only the tools shown. Empty state with Reset
+  filters. "Re-teach from recent games": at game end, class totals per tool (link, right, given; no names) are kept in
+  this browser (`vm-game-recent`, 8 games, 30 days); tools under 60 % (≥ 4 answers, last 14 days) are offered with one
+  tap; × hides it until a newer game. Filters never change the selection. Sticky launch bar: tools
   chosen, questions (≈ per tool), estimated minutes (answering ≈ 60 % of the timer or 40 s, + 25 s review per question),
   warnings (more tools than questions; over 20 min). "Use last selection": tool links only, saved in this browser's
   localStorage (`vm-game-last`) when a game opens. New tool → give it good `kw` words; add a CONCEPTS line only for a
@@ -192,3 +198,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Animal avatars (100, Southwest first, server-assigned, variants after 100) on phone, lobby, leaderboard, new Final results podium, report + CSV + JSON.
 - 2026-12-07 — Avatars v2 (shaded Bezier style, clip inside SVG), random animal order per game, speed points (Accuracy-only option).
 - 2026-12-07 — Game setup: search (standard / keyword / concept), grade filter, selection summary + time estimate, last selection, sticky launch bar.
+- 2026-12-07 — Game setup v2: substring standard search (`ns` → 6.NS + 7.NS), grade digits, topic chips, Select/Clear shown, re-teach prompt from recent games.

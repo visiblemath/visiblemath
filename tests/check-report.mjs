@@ -78,6 +78,9 @@ for (let i = 0; i < 12; i++) {
 }
 await page.waitForSelector('#reptab tbody tr', { timeout: 15000 });
 ok(await page.locator('.kpi').count() === 4, 'class report: 4 headline numbers');
+const rec = await page.evaluate(() => JSON.parse(localStorage.getItem('vm-game-recent') || 'null'));
+ok(rec && rec.games.length === 1 && rec.games[0].tools.every(t => /^grade-\d\//.test(t.h) && t.given >= t.right && t.given > 0) && !/Ana|Beto|Labubu|123456/.test(JSON.stringify(rec)),
+  'game end saves class % correct per tool for the re-teach prompt (no names, no PIN): ' + JSON.stringify(rec && rec.games[0].tools));
 ok((await page.textContent('#reteach')).length > 10, 'class report: Re-teach box filled — ' + (await page.textContent('#reteach h3')));
 ok(await page.locator('#fbcards .fb-dist .fd').count() > 0, 'class report: "How the class answered" bars');
 ok(await page.locator('#fbcards .fb-card').count() === await page.locator('#repq .rq').count(), 'class report: one feedback card per question');
