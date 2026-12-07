@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pythagorean Squares: the Reid Park Shortcut</title>
 <meta name="description" content="Grade 8 Pythagorean Theorem and its converse (AZ 8.G.B.6, 8.G.B.7, 8.G.B.8): equation steps, a park map on a coordinate grid, and a water-pour proof, synced. ELL supports, practice, worksheet and exit ticket.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207n">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207o">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 </head>
-<body>
+<body class="vm-proj">
 
 <header class="band top"><div class="wrap">
   <div class="meta"><span class="tag">Grade 8</span><span class="tag">AZ 8.G.B.6</span><span class="tag">AZ 8.G.B.7</span><span class="tag">AZ 8.G.B.8</span><span class="tag">Traditional · Creative · WOW</span></div>
@@ -57,9 +57,43 @@
     <div class="sub" id="sub"></div>
   </div>
 
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Find the right angle. The two sides that make it are the legs a and b. The side across from it (the shortcut) is the hypotenuse c, the longest side.</span><span lang="es">Busca el ángulo recto. Los dos lados que lo forman son los catetos a y b. El lado de enfrente (el atajo) es la hipotenusa c, el lado más largo.</span></li>
+        <li><span lang="en">Square the sides you know: <b data-k="sq"></b>.</span><span lang="es">Eleva al cuadrado los lados que conoces: <b data-k="sqEs"></b>.</span></li>
+        <li><span lang="en"><b data-k="s3"></b></span><span lang="es"><b data-k="s3es"></b></span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">A <b>50 yd</b> shortcut crosses a field at Reid Park. One edge of the field is <b>30 yd</b>. How long is the other edge? Explain how you know.</p>
+        <p lang="es">Un atajo de <b>50 yd</b> cruza un campo en Reid Park. Un borde del campo mide <b>30 yd</b>. ¿Cuánto mide el otro borde? Explica cómo lo sabes.</p>
+        <button class="btn nostudent" type="button" id="chW"><span lang="en">Check it with "Find an edge"</span><span lang="es">Compruébalo con "Find an edge"</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>40 yd. 50² − 30² = 2500 − 900 = 1600, and √1600 = 40. Check: 30² + 40² = 900 + 1600 = 2500 = 50².</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">A student says: "The sides are 20 yd, 30 yd and 40 yd, so 20² + 30² = 40² and the corner is 90°." Check the math. Is the corner 90°? If not, is it bigger or smaller?</p>
+        <p lang="es">Un estudiante dice: "Los lados miden 20 yd, 30 yd y 40 yd, así que 20² + 30² = 40² y la esquina mide 90°". Comprueba las cuentas. ¿La esquina mide 90°? Si no, ¿es más grande o más pequeña?</p>
+        <button class="btn" type="button" id="chF"><span lang="en">Bend the corner and pour</span><span lang="es">Dobla la esquina y vierte</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>20² + 30² = 400 + 900 = 1300, but 40² = 1600. They are not equal, so it is not a right triangle (converse). The two small tanks do not fill the big one (1300 &lt; 1600), so the corner is wider than 90°.</p></details>
+      </div>
+    </section>
+  </div>
+
   <div class="ways">
     <div class="stack2">
-      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Equation steps <span class="wayk">Traditional</span></h2>
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Equation steps <span class="wayk">Traditional</span></h2>
         <ol class="eqsteps" id="eqsteps"></ol>
         <div class="chkline" id="chk"></div>
       </section>
@@ -72,8 +106,8 @@
         </div>
       </section>
     </div>
-    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Water-pour proof <span class="wayk wow">WOW!</span></h2>
-      <p class="small" style="margin:0">Each square is a tank of water, 1 inch deep. Its area is a², b² or c² square yards. Pour the two small tanks into the big one. Then bend the corner and pour again.</p>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Water-pour proof <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">Each square is a tank of water, 1 inch deep. Its area is a², b² or c² square yards. Pour the two small tanks into the big one. Then bend the corner and pour again.</p>
       <div class="pour">
         <svg id="psvg" role="img" aria-label="A triangle with a water tank square on each side"></svg>
         <div class="tanks">
@@ -92,6 +126,18 @@
       </div>
     </section>
   </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">Why is the shortcut shorter than walking the edges?</p>
+      <p lang="es" class="talkq">¿Por qué el atajo es más corto que caminar por los bordes?</p>
+      <ul>
+        <li data-ex="{a} squared plus {b} squared equals {c} squared, so the shortcut is {c} yards and it saves {save} yards."><span class="blank" data-k="a"></span>² + <span class="blank" data-k="b"></span>² = <span class="blank" data-k="c"></span>², so the shortcut is <span class="blank" data-k="c"></span> yd and it saves <span class="blank" data-k="save"></span> yd.</li>
+        <li lang="es"><span class="blank" data-k="a"></span>² + <span class="blank" data-k="b"></span>² = <span class="blank" data-k="c"></span>², así que el atajo mide <span class="blank" data-k="c"></span> yd y ahorra <span class="blank" data-k="save"></span> yd.</li>
+      </ul>
+    </div></div>
+  </section>
 </div></main>
 
 <section class="band ell" aria-labelledby="ellh"><div class="wrap">
@@ -119,7 +165,7 @@
   </div>
 </div></section>
 
-<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
   <div class="card">
     <h2 id="prh">Practice</h2>
     <p class="small" style="margin-top:0">Choose a level. Mild: find the hypotenuse with whole numbers. Medium: missing legs and distance on a grid. Spicy: rounding and 3-D boxes. Two wrong tries show the steps.</p>
@@ -147,20 +193,35 @@
       <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method. Way 2 (creative) puts the field on a coordinate grid: the edges are the legs, AB is the hypotenuse. Way 3 (WOW) is the proof: press Pour. The two small tanks fill the big tank exactly.</li>
       <li><b>The converse:</b> bend the corner to 70° and pour: the water spills over. At 110° the big tank is left short. Only 90° fills it exactly. So if a² + b² = c², the corner must be 90°.</li>
       <li><b>Missing leg:</b> switch to "Find an edge". Students see why we subtract: c² − a² = b². Ask: "Why must c be longer than a?"</li>
-      <li><b>Misconceptions:</b> adding a + b, forgetting the square root, adding instead of subtracting for a leg, and counting diagonal squares on a grid. The exit ticket wrong choices use these mistakes.</li>
+      <li><b>Need a hint? / Challenge:</b> the hint goes from naming the legs and the hypotenuse to squaring to adding (or subtracting for a leg) with a size check, one step at a time with the numbers on the sliders. The challenge asks students to work backward to a missing edge (50 yd shortcut, 30 yd edge) or fix a wrong use of the converse (20, 30, 40). Answers are hidden in student links.</li>
       <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 9 question types with new numbers, including the converse and a 3-D box.</li>
-      <li><b>Projector Mode</b> (Esc to exit) hides everything but the tool. Share <b>#student</b> links to hide these notes and answer keys.</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the equation steps, the water-pour proof and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links to hide these notes and answer keys.</li>
     </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Adding the legs: a + b = c</h4>
+        <dl><dt>What students do</dt><dd>Say the shortcut across a 30 yd by 40 yd field is 30 + 40 = 70 yd.</dd>
+        <dt>I would ask</dt><dd>"If the shortcut is 70 yd, is it a shortcut? Compare it with walking the edges. Pour the two small tanks: what fills the big tank?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show 30 by 40 and pour</button>
+      </div>
+      <div class="mc">
+        <h4>2. Adding instead of subtracting for a leg</h4>
+        <dl><dt>What students do</dt><dd>Find a missing leg with a² + c² (30² + 50²), so the edge comes out about 58 yd, longer than the 50 yd shortcut.</dd>
+        <dt>I would ask</dt><dd>"Can an edge be longer than the shortcut? Which square is the biggest tank? What is left when you take a² out of c²?"</dd></dl>
+        <button class="btn" type="button" id="mc2">Show the missing edge</button>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207n"></script>
+<script src="../../assets/vm.js?v=20261207o"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 VM.chrome('../../',true);
 const A=$('a'),B=$('b'),C=$('c'),ANG=$('ang'),F=VM.fig;
-let find='c',frRefresh=()=>{};
+let find='c',frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
 const r1=n=>Math.round(n*10)/10,r2=n=>Math.round(n*100)/100;
 const fy=n=>Number.isInteger(r2(n))?String(r2(n)):String(r1(n));            // 31.6
 const sq=n=>Number.isInteger(n)?n*n:r1(n*n);
@@ -207,7 +268,7 @@ function update(){
  $('mapnote').textContent=`A field at Reid Park. 1 square = 10 yd. From A to B: ${a/10} squares right (${a} yd) and ${fy(b/10)} squares up (${fy(b)} yd).`;
  $('edges').textContent=fy(a+b)+' yd';$('short').textContent=fy(c)+' yd';
  // way 3
- refill();frRefresh();
+ refill();frRefresh();supRefresh();talkRefresh();
 }
 
 // ---------- WOW: water-pour proof ----------
@@ -416,7 +477,20 @@ function ticket(){const order=TYPES.map((_,i)=>i),out=[];
  for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
  for(const i of order){let q=null;for(let t=0;t<30&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
  return out}
-VM.quiz($('quiz'),$('score'),ticket);
+{
+const go=el=>el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+const setP=(f,a,x)=>{setFind(f);A.value=a;if(f==='c')B.value=x;else{fixC();C.value=x}update()};
+supRefresh=VM.supports($('diff'),()=>{const s=state(),{a,c}=s;
+ return find==='c'?{sq:`${a}² = ${a*a} and ${s.b}² = ${s.b*s.b}`,sqEs:`${a}² = ${a*a} y ${s.b}² = ${s.b*s.b}`,s3:`Add the two small squares, then take the square root: c² = ${a*a} + ${s.b*s.b}. Check: c must be longer than ${Math.max(a,s.b)} and shorter than ${a+s.b}.`,s3es:`Suma los dos cuadrados pequeños y saca la raíz cuadrada: c² = ${a*a} + ${s.b*s.b}. Comprueba: c debe ser más largo que ${Math.max(a,s.b)} y más corto que ${a+s.b}.`}
+  :{sq:`${a}² = ${a*a} and ${c}² = ${c*c}`,sqEs:`${a}² = ${a*a} y ${c}² = ${c*c}`,s3:`Subtract, because c² is the biggest square: b² = ${c*c} − ${a*a}. Then take the square root. Check: b must be shorter than ${c}.`,s3es:`Resta, porque c² es el cuadrado más grande: b² = ${c*c} − ${a*a}. Luego saca la raíz cuadrada. Comprueba: b debe ser más corto que ${c}.`}});
+talkRefresh=VM.frames($('talk'),()=>{const s=state();return{a:s.a,b:fy(s.b),c:fy(s.c),save:fy(s.a+s.b-s.c)}},{a:'w',b:'w',c:'m',save:'m'});
+const pourNow=()=>{go($('psvg'));setTimeout(()=>$('pourBtn').click(),300)};
+$('chW').addEventListener('click',()=>{setP('b',30,50);go($('eqsteps'))});
+$('chF').addEventListener('click',()=>{setP('c',30,40);ANG.value=110;ANG.dispatchEvent(new Event('input',{bubbles:true}));pourNow()});
+$('mc1').addEventListener('click',()=>{setP('c',30,40);ANG.value=90;ANG.dispatchEvent(new Event('input',{bubbles:true}));pourNow()});
+$('mc2').addEventListener('click',()=>{setP('b',30,50);go($('eqsteps'))});
+}
+VM.quiz($('quiz'),$('score'),ticket,{code:'RP',title:'The Reid Park shortcut',std:'Grade 8 · AZ 8.G.B.6, 8.G.B.7, 8.G.B.8'});
 VM.register({id:'8.G.B.7-pythagorean',grade:8,std:['8.G.B.6','8.G.B.7','8.G.B.8'],title:'Pythagorean Squares',gen,ticket});
 
 update();

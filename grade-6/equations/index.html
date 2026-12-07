@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pecan Balance: One-Step Equations</title>
 <meta name="description" content="Grade 6 one-step equations (AZ 6.EE.B.7, 6.EE.B.5, 6.EE.B.6): undo steps, tape diagram and a balance scale, synced. Solve x + p = q, x − p = q, px = q and x ÷ p = q. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207n">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207o">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 </head>
-<body>
+<body class="vm-proj">
 
 <header class="band top"><div class="wrap">
   <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.EE.B.7</span><span class="tag">AZ 6.EE.B.5</span><span class="tag">AZ 6.EE.B.6</span><span class="tag">Traditional · Creative · WOW</span></div>
@@ -68,9 +68,42 @@
     <p class="story" id="story"></p>
   </div>
 
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Find what is done to x. The equation is <b data-k="eq"></b>: x has <b data-k="op"></b> next to it.</span><span lang="es">Busca qué le pasa a x. La ecuación es <b data-k="eq"></b>: x tiene <b data-k="op"></b> al lado.</span></li>
+        <li><span lang="en">Undo it with the inverse operation: <b data-k="inv"></b> on <b>both sides</b> of the = sign, so the scale stays level.</span><span lang="es">Deshazlo con la operación inversa: <b data-k="invEs"></b> en <b>los dos lados</b> del signo =, para que la balanza siga nivelada.</span></li>
+        <li><span lang="en">Check by substitution: put your answer in for x. The left side must equal <b data-k="q"></b>.</span><span lang="es">Comprueba por sustitución: pon tu respuesta en lugar de x. El lado izquierdo debe ser igual a <b data-k="q"></b>.</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">Pecans cost <b>$4 per pound</b> at a Green Valley orchard. Maria paid <b>$18</b> for her bag. Write an equation and find how many pounds she bought. Explain how you know.</p>
+        <p lang="es">Las nueces cuestan <b>$4 por libra</b> en una huerta de Green Valley. María pagó <b>$18</b> por su bolsa. Escribe una ecuación y encuentra cuántas libras compró. Explica cómo lo sabes.</p>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>4x = 18. Undo × 4: divide both sides by 4, so x = 18 ÷ 4 = 4.5 pounds. Check: 4 × 4.5 = 18.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">A student solved <b>x − 5 = 9</b> like this: x − 5 − 5 = 9 − 5, so x = 4. Put 4 back in to check. What went wrong, and what is the right answer?</p>
+        <p lang="es">Un estudiante resolvió <b>x − 5 = 9</b> así: x − 5 − 5 = 9 − 5, entonces x = 4. Pon 4 en lugar de x para comprobar. ¿Qué salió mal y cuál es la respuesta correcta?</p>
+        <button class="btn" type="button" id="chF"><span lang="en">Show x − 5 = 9 on the scale</span><span lang="es">Muestra x − 5 = 9 en la balanza</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>4 − 5 is not 9. The student did the same operation (subtract) instead of the inverse. Add 5 to both sides: x = 9 + 5 = 14. Check: 14 − 5 = 9.</p></details>
+      </div>
+    </section>
+  </div>
+
   <div class="ways">
     <div class="stack2">
-      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Undo steps <span class="wayk">Traditional</span></h2>
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Undo steps <span class="wayk">Traditional</span></h2>
         <div class="eqs" id="eqs" aria-live="polite"></div>
         <ol class="steps small" id="steps"></ol>
         <p class="chk" id="chk"></p>
@@ -80,8 +113,8 @@
         <p class="small" id="tapenote" style="margin:8px 0 0"></p>
       </section>
     </div>
-    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Balance scale <span class="wayk wow">WOW!</span></h2>
-      <p class="small" style="margin:0">An equation is a balanced scale. Do the same thing to both sides and it stays balanced. Do it to one side only and watch it tip.</p>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Balance scale <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">An equation is a balanced scale. Do the same thing to both sides and it stays balanced. Do it to one side only and watch it tip.</p>
       <div class="scalebox"><svg id="sc" viewBox="0 64 360 182" role="img" aria-label="Balance scale"></svg></div>
       <div class="legend"><span><i style="background:var(--mark)"></i>bag of pecans = x lb</span><span><i style="background:var(--line)"></i>weight = 1 lb</span><span><i style="background:var(--gold);border-radius:99px"></i>balloon lifts 1 lb</span></div>
       <p class="read" id="read" aria-live="polite"></p>
@@ -89,6 +122,18 @@
       <div class="btns" id="moves"></div>
     </section>
   </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">How do you keep the scale balanced while you solve?</p>
+      <p lang="es" class="talkq">¿Cómo mantienes la balanza equilibrada mientras resuelves?</p>
+      <ul>
+        <li data-ex="To solve {eq}, I {inv} on both sides, so the scale stays balanced.">To solve <span class="blank" data-k="eq"></span>, I <span class="blank" data-k="inv"></span> on both sides, so the scale stays balanced.</li>
+        <li lang="es">Para resolver <span class="blank" data-k="eq"></span>, <span class="blank" data-k="invEs"></span> en los dos lados, así la balanza sigue equilibrada.</li>
+      </ul>
+    </div></div>
+  </section>
 </div></main>
 
 <section class="band ell" aria-labelledby="ellh"><div class="wrap">
@@ -114,7 +159,7 @@
   </div>
 </div></section>
 
-<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
   <div class="card">
     <h2 id="prh">Practice</h2>
     <p class="small" style="margin-top:0">Choose a level. Mild: solve an equation with whole numbers. Medium: Tucson word problems. Spicy: decimals and money. Two wrong tries show the steps.</p>
@@ -141,19 +186,33 @@
       <li><b>Launch (5 min):</b> Turn on "Hide x". Show x + 4 = 11 on the scale. "The bag and 4 weights balance 11 weights. How heavy is the bag?" Students guess, then explain how they know.</li>
       <li><b>Explore (10 min):</b> Way 1 (traditional) is the written method: undo the operation on both sides, then check by substitution. Way 2 (creative) shows the equation as a whole and its parts. Way 3 (WOW) lets students <i>see</i> why both sides change: press a move marked "only the left side" and the scale tips.</li>
       <li><b>Discuss:</b> "Where do you see the 4 in each way?" In the steps it is − 4, in the tape it is the blue part, on the scale it is the weights you take off. Switch to px = q: "Why do we divide now, not subtract?"</li>
-      <li><b>Misconceptions:</b> doing the same operation instead of the inverse (x + 4 = 11 → x = 15), changing only one side, and subtracting p in px = q. Balloons in x − p = q show that x is <i>more</i> than q. Each wrong answer in practice and in the exit ticket is one of these mistakes, with a reason.</li>
+      <li><b>Need a hint? / Challenge:</b> the hint goes from "what is done to x" to the inverse on both sides to substitution, one step at a time, and never shows x. The challenge asks students to work backward from a price ($18 at $4 per pound) or fix a wrong solution of x − 5 = 9. Answers are hidden in student links.</li>
       <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 7 question types with new numbers: substitution, matching a story or a tape to an equation, the first step, the balance picture, and decimal word problems.</li>
-      <li><b>Projector Mode</b> (Esc to exit) hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the undo steps, the balance scale and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
     </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Doing the same operation instead of the inverse</h4>
+        <dl><dt>What students do</dt><dd>Solve x + 4 = 11 by adding 4 and get x = 15.</dd>
+        <dt>I would ask</dt><dd>"Put 15 back in for x: is 15 + 4 equal to 11? On the scale, which move takes the 4 weights off?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show x + 4 = 11 on the scale</button>
+      </div>
+      <div class="mc">
+        <h4>2. Changing only one side</h4>
+        <dl><dt>What students do</dt><dd>Take 4 away from the left side only (x = 11), or divide only one side in 3x = 18.</dd>
+        <dt>I would ask</dt><dd>"What happens to the scale if you take 4 weights off the left plate only? What must you do to the right plate to keep it level?"</dd></dl>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207n"></script>
+<script src="../../assets/vm.js?v=20261207o"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 VM.chrome('../../',true);
-const P_=$('p'),S_=$('s'),HIDE=$('hide'),num=VM.num,money=VM.money;let frRefresh=()=>{};
+const P_=$('p'),S_=$('s'),HIDE=$('hide'),num=VM.num,money=VM.money;let frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
 let type='add';
 // slider ranges per equation type. s = the second slider: the mystery x (add, mul) or the right side q (sub, div),
 // so every equation has whole-number weights that fit on the scale.
@@ -272,7 +331,7 @@ function update(keepScale){
   t==='mul'?`${q} is cut into ${p} equal parts. Each part is x = ${q} ÷ ${p}${hid?'.':` = ${x}.`}`:
   `x is cut into ${p} equal parts of ${q}. So x = ${p} × ${q}${hid?'.':` = ${x}.`}`;
  moves();if(!keepScale)resetScale();else drawScale();
- frRefresh();
+ frRefresh();supRefresh();talkRefresh();
 }
 $('types').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;
  document.querySelectorAll('#types button').forEach(x=>x.setAttribute('aria-pressed',x===b));syncRange();update()});
@@ -413,7 +472,15 @@ function ticket(){const order=TYPES.map((_,i)=>i),out=[];
  for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
  for(const i of order){let q=null;for(let t=0;t<30&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
  return out}
-VM.quiz($('quiz'),$('score'),ticket);
+{
+const go=el=>el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+const INVES={add:p=>`suma ${p}`,sub:p=>`resta ${p}`,mul:p=>`multiplica por ${p}`,div:p=>`divide entre ${p}`};
+const setEq=(t,p,s)=>{$('types').querySelector(`[data-t="${t}"]`).click();P_.value=p;S_.value=s;update();go($('sc'))};
+supRefresh=VM.supports($('diff'),()=>{const {t,p,q}=state(),inv=INV[t];return{eq:E(t,p,q),op:`${SYM[t]} ${p}`,inv:verb(inv,p),invEs:INVES[inv](p),q}});
+talkRefresh=VM.frames($('talk'),()=>{const {t,p,q}=state(),inv=INV[t];return{eq:E(t,p,q),inv:verb(inv,p),invEs:verbEs(inv,p)}},{eq:'k',inv:'m',invEs:'m'});
+$('chF').addEventListener('click',()=>setEq('sub',5,9));$('mc1').addEventListener('click',()=>setEq('add',4,7));
+}
+VM.quiz($('quiz'),$('score'),ticket,{code:'PB',title:'Pecan balance',std:'Grade 6 · AZ 6.EE.B.7, 6.EE.B.5, 6.EE.B.6'});
 VM.register({id:'6.EE.B.7-equations',grade:6,std:['6.EE.B.7','6.EE.B.5','6.EE.B.6'],title:'Pecan balance: solve one-step equations',gen,ticket});
 }
 </script>

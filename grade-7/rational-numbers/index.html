@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mount Lemmon Thermometer: Add and Subtract Rational Numbers</title>
 <meta name="description" content="Grade 7 adding and subtracting rational numbers (AZ 7.NS.A.1): number line jumps, warm and cold zero-pair chips, and a thermometer you drag. ELL supports, practice, worksheet and exit tickets.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207n">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207o">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 </head>
-<body>
+<body class="vm-proj">
 
 <header class="band top"><div class="wrap">
   <div class="meta"><span class="tag">Grade 7</span><span class="tag">AZ 7.NS.A.1</span><span class="tag">Traditional · Creative · WOW</span></div>
@@ -64,9 +64,43 @@
     <p class="say" id="say"></p>
   </div>
 
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Start on the thermometer at <b data-k="p"></b> °F.</span><span lang="es">Empieza en el termómetro en <b data-k="p"></b> °F.</span></li>
+        <li><span lang="en">A positive change moves up (warmer). A negative change moves down (colder). The change is <b data-k="q"></b>, so move <b data-k="aq"></b>° <b data-k="dir"></b>.</span><span lang="es">Un cambio positivo sube (más calor). Un cambio negativo baja (más frío). El cambio es <b data-k="q"></b>, así que muévete <b data-k="aq"></b>° hacia <b data-k="dirEs"></b>.</span></li>
+        <li><span lang="en">Use zero pairs: each warm chip cancels one cold chip, and only the leftover chips count. Estimate the sign first: the answer is <b data-k="sign"></b>. Then check on the number line.</span><span lang="es">Usa pares cero: cada ficha caliente cancela una ficha fría, y solo cuentan las fichas que sobran. Primero estima el signo: la respuesta es <b data-k="signEs"></b>. Luego comprueba en la recta numérica.</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">At noon it is <b>3.5 °F</b> on top of Mount Lemmon. During the morning, the temperature <b>rose 8 °F</b>. What was the temperature in the morning? Explain how you know.</p>
+        <p lang="es">Al mediodía hace <b>3.5 °F</b> en la cima del Monte Lemmon. Durante la mañana, la temperatura <b>subió 8 °F</b>. ¿Qué temperatura hacía en la mañana? Explica cómo lo sabes.</p>
+        <button class="btn nostudent" type="button" id="chW"><span lang="en">Check it on the thermometer</span><span lang="es">Compruébalo en el termómetro</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>−4.5 °F. Start + 8 = 3.5, so start = 3.5 − 8 = −4.5. Check: −4.5 + 8 = 3.5.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">A student wrote: <b>−6 − (−2.5) = −8.5</b>. Check it with warm and cold chips or the thermometer. What went wrong, and what is the right answer?</p>
+        <p lang="es">Un estudiante escribió: <b>−6 − (−2.5) = −8.5</b>. Compruébalo con fichas calientes y frías o con el termómetro. ¿Qué salió mal y cuál es la respuesta correcta?</p>
+        <button class="btn" type="button" id="chF"><span lang="en">Show −6 − (−2.5)</span><span lang="es">Muestra −6 − (−2.5)</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>Subtracting −2.5 is the same as adding 2.5: −6 − (−2.5) = −6 + 2.5 = −3.5. The student added −2.5 instead of taking it away. Taking away cold makes it warmer.</p></details>
+      </div>
+    </section>
+  </div>
+
   <div class="ways">
     <div class="stack2">
-      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Number line and sign rules <span class="wayk">Traditional</span></h2>
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Number line and sign rules <span class="wayk">Traditional</span></h2>
         <div class="nlbox" id="nlbox"><svg id="nl" role="img" aria-label="Number line: start at the black dot, jump by the change, land on the red dot"></svg></div>
         <ol class="rule" id="rule"></ol>
       </section>
@@ -76,8 +110,8 @@
         <div class="chipnote" id="chipnote" aria-live="polite"></div>
       </section>
     </div>
-    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Drag the thermometer <span class="wayk wow">WOW!</span></h2>
-      <p class="small" style="margin:0">Drag the black start line or the red top of the liquid. Change = end − start. The distance between them is the absolute value of that difference.</p>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Drag the thermometer <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">Drag the black start line or the red top of the liquid. Change = end − start. The distance between them is the absolute value of that difference.</p>
       <div class="thermo">
         <svg id="th" viewBox="0 0 200 400" role="slider" tabindex="0" aria-label="Thermometer. Arrow keys move the end temperature." aria-valuemin="-22" aria-valuemax="22"></svg>
         <div class="tread" aria-live="polite">
@@ -94,6 +128,18 @@
       </div>
     </section>
   </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">Does the temperature end above or below 0? How do you know?</p>
+      <p lang="es" class="talkq">¿La temperatura termina sobre o bajo 0? ¿Cómo lo sabes?</p>
+      <ul>
+        <li data-ex="I start at {p} degrees and the change is {q}, so I end at {r} degrees. That is {side}.">I start at <span class="blank" data-k="p"></span> °F and the change is <span class="blank" data-k="q"></span>, so I end at <span class="blank" data-k="r"></span> °F. That is <span class="blank" data-k="side"></span>.</li>
+        <li lang="es">Empiezo en <span class="blank" data-k="p"></span> °F y el cambio es <span class="blank" data-k="q"></span>, así que termino en <span class="blank" data-k="r"></span> °F. Eso está <span class="blank" data-k="sideEs"></span>.</li>
+      </ul>
+    </div></div>
+  </section>
 </div></main>
 
 <section class="band ell" aria-labelledby="ellh"><div class="wrap">
@@ -119,7 +165,7 @@
   </div>
 </div></section>
 
-<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
   <div class="card">
     <h2 id="prh">Practice</h2>
     <p class="small" style="margin-top:0">Choose a level. Mild: integers. Medium: decimals, subtracting a negative, and distance. Spicy: fractions and multi-step changes. Use the ± button for a negative answer. Two wrong tries show the steps.</p>
@@ -146,19 +192,34 @@
       <li><b>Launch (5 min):</b> "It is −4.5 °F at the top of Mount Lemmon at 6 AM. It warms up 7 °F by noon. Is it above or below 0 at noon?" Students guess, then check with the sliders.</li>
       <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: jump on the number line, then use the sign rules. Way 2 (creative) shows <i>why</i> the rules work: warm and cold chips make zero pairs, and only the leftover chips count. Way 3 (WOW) is a vertical number line: drag the start and the end, and read change = end − start and distance = |end − start|.</li>
       <li><b>Discuss:</b> "Where do you see the zero pairs on the number line?" (the part of the jump that brings you back to 0). Turn on "Use subtraction": "Why is 2.5 − (−7) the same as 2.5 + 7?" Press "Opposite change" and "Back to 0 °F" to show additive inverses.</li>
-      <li><b>Misconceptions:</b> (1) Adding the sizes and keeping the minus sign when the signs are different (−4.5 + 7 = −11.5). (2) "Subtracting always makes it smaller": 41 − (−3.5) is bigger than 41. (3) Subtracting in the wrong order for a change or a distance; distance is never negative. The exit ticket distractors are built from these mistakes.</li>
+      <li><b>Need a hint? / Challenge:</b> the hint goes from the start to the direction of the change to zero pairs and the sign, one step at a time, and never shows the answer. The challenge asks students to work backward to a morning temperature or fix −6 − (−2.5) = −8.5. Answers are hidden in student links.</li>
       <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 9 question types with new numbers. Wrong choices are common mistakes, and each one explains itself after the answer.</li>
-      <li><b>Projector Mode</b> (Esc to exit) hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the number line, the thermometer and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
     </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Adding the sizes and keeping the minus sign</h4>
+        <dl><dt>What students do</dt><dd>Solve −4.5 + 7 as −11.5: they add 4.5 + 7 and keep the minus sign.</dd>
+        <dt>I would ask</dt><dd>"It is −4.5 °F and it warms up 7°. Does the thermometer go up or down? Do you end above or below 0?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show −4.5 + 7 on the thermometer</button>
+      </div>
+      <div class="mc">
+        <h4>2. "Subtracting always makes it smaller"</h4>
+        <dl><dt>What students do</dt><dd>Say 2.5 − (−7) is less than 2.5, or work it out as 2.5 − 7.</dd>
+        <dt>I would ask</dt><dd>"If you take away cold chips, does it get warmer or colder? Turn on Use subtraction: what addition is it the same as?"</dd></dl>
+        <button class="btn" type="button" id="mc2">Show 2.5 − (−7)</button>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207n"></script>
+<script src="../../assets/vm.js?v=20261207o"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 VM.chrome('../../',true);
-const P0=$('p'),Q0=$('q'),SUB=$('sub'),num=VM.num;let frRefresh=()=>{};
+const P0=$('p'),Q0=$('q'),SUB=$('sub'),num=VM.num;let frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
 const r2=v=>Math.round(v*100)/100;
 const sg=n=>(n=r2(n))<0?'−'+num(-n):num(n);          // −4.5 with a real minus sign
 const pr=n=>r2(n)<0?`(${sg(n)})`:sg(n);               // (−4.5) after an operation sign
@@ -262,7 +323,7 @@ function update(){
  $('pv').textContent=deg(p);$('qv').textContent=(q>0?'+':'')+sg(q)+' °F';
  $('big').innerHTML=(SUB.checked?`${sg(p)} − <span class="w">${pr(-q)}</span> <span class="eqs">=</span> `:'')+`${sg(p)} + <span class="w">${pr(q)}</span> <span class="eqs">=</span> <span class="m">${sg(r)}</span>`;
  $('say').textContent=`Start at ${deg(p)}. ${q>0?`Warm up ${num(q)}°`:q<0?`Cool down ${num(-q)}°`:'No change'}. End at ${deg(r)}.`;
- nl();rules();chips();thermo();frRefresh();
+ nl();rules();chips();thermo();frRefresh();supRefresh();talkRefresh();
 }
 [P0,Q0].forEach(x=>x.addEventListener('input',()=>{if(!grab)shown=null;update()}));SUB.addEventListener('change',update);
 new ResizeObserver(nl).observe($('nlbox'));update();
@@ -442,7 +503,15 @@ function ticket(){const order=TYPES.map((_,i)=>i),out=[];
  for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
  for(const i of order){let q=null;for(let t=0;t<40&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
  return out}
-VM.quiz($('quiz'),$('score'),ticket);
+{
+const go=el=>el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+const setT=(p,q,sub)=>{P0.value=p;Q0.value=q;SUB.checked=sub;shown=null;update();go($('th'))};
+supRefresh=VM.supports($('diff'),()=>{const p=+P0.value,q=+Q0.value,r=r2(p+q);return{p:sg(p),q:ps(q),aq:num(Math.abs(q)),dir:q<0?'down':'up',dirEs:q<0?'abajo':'arriba',sign:r>0?'positive':r<0?'negative':'zero',signEs:r>0?'positiva':r<0?'negativa':'cero'}});
+talkRefresh=VM.frames($('talk'),()=>{const p=+P0.value,q=+Q0.value,r=r2(p+q);return{p:sg(p),q:ps(q),r:sg(r),side:r>0?'above 0':r<0?'below 0':'exactly 0',sideEs:r>0?'sobre 0':r<0?'bajo 0':'justo en 0'}},{p:'k',q:'w',r:'m',side:'k',sideEs:'k'});
+$('chW').addEventListener('click',()=>setT(-4.5,8,false));$('chF').addEventListener('click',()=>setT(-6,2.5,true));
+$('mc1').addEventListener('click',()=>setT(-4.5,7,false));$('mc2').addEventListener('click',()=>setT(2.5,7,true));
+}
+VM.quiz($('quiz'),$('score'),ticket,{code:'ML',title:'Mount Lemmon thermometer',std:'Grade 7 · AZ 7.NS.A.1'});
 VM.register({id:'7.NS.A.1-rational-numbers',grade:7,std:['7.NS.A.1'],title:'Mount Lemmon thermometer: add and subtract rational numbers',gen,ticket});
 }
 </script>

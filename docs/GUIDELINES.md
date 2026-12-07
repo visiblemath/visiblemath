@@ -124,4 +124,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Animated homepage thumbnail for every tool, Grades 6–8 (§8) (done: ratios, sea-level, unit-rate, pythagorean).
 - 2026-12-07 — Spanish sentence frames with an EN | ES toggle on every tool (§6) (done: ratios, sea-level, unit-rate, pythagorean).
 - 2026-12-07 — Negative answers allowed for 8.F.B tools (falling rate of change), with a ± button on the practice input (§7).
-- 2026-12-07 — Lesson features from the Agua fresca pilot (docs/LESSON_GUIDELINES.md); "Present" is now "Projector" (Esc exits) on every tool (done: ratios; to do: sea-level, equations, unit-rate, rational-numbers, pythagorean, linear-functions).
+- 2026-12-07 — Lesson features from the Agua fresca pilot (docs/LESSON_GUIDELINES.md); "Present" is now "Projector" (Esc exits) on every tool (done: all 7 tools).

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Above and Below Sea Level</title>
 <meta name="description" content="Grade 6 positive and negative numbers, opposites, ordering and absolute value (AZ 6.NS.C.5, 6.NS.C.6, 6.NS.C.7): number line, words-to-numbers and a Rocky Point mirror sea, synced. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207n">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207o">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 </head>
-<body>
+<body class="vm-proj">
 
 <header class="band top"><div class="wrap">
   <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.NS.C.5</span><span class="tag">AZ 6.NS.C.6</span><span class="tag">AZ 6.NS.C.7</span><span class="tag">Traditional · Creative · WOW</span></div>
@@ -70,26 +70,72 @@
     </div>
   </div>
 
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Find A and B on the sea: A is at <b data-k="a"></b> ft and B is at <b data-k="b"></b> ft. Sea level is 0.</span><span lang="es">Busca A y B en el mar: A está en <b data-k="a"></b> pies y B está en <b data-k="b"></b> pies. El nivel del mar es 0.</span></li>
+        <li><span lang="en">Higher up is greater. On the number line, the number farther right is greater: <b data-k="cmp"></b>.</span><span lang="es">Más arriba es mayor. En la recta numérica, el número más a la derecha es mayor: <b data-k="cmp"></b>.</span></li>
+        <li><span lang="en">Distance from sea level is absolute value: |A| = <b data-k="aa"></b> ft and |B| = <b data-k="bb"></b> ft. For the distance between A and B, ask: same side of 0, or opposite sides?</span><span lang="es">La distancia al nivel del mar es el valor absoluto: |A| = <b data-k="aa"></b> pies y |B| = <b data-k="bb"></b> pies. Para la distancia entre A y B, pregunta: ¿del mismo lado del 0 o de lados opuestos?</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">A pelican and a diver are <b>30 ft apart</b>. The pelican is <b>8 ft above</b> sea level. Where is the diver? Explain how you know.</p>
+        <p lang="es">Un pelícano y un buzo están a <b>30 pies</b> uno del otro. El pelícano está <b>8 pies sobre</b> el nivel del mar. ¿Dónde está el buzo? Explica cómo lo sabes.</p>
+        <button class="btn nostudent" type="button" id="chS"><span lang="en">Show 8 and −22</span><span lang="es">Muestra 8 y −22</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>22 ft below sea level (−22 ft). 8 ft of the 30 ft are above the water, so 30 − 8 = 22 ft are below it. Check: they are on opposite sides, so 8 + 22 = 30.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">A student says: "−15 is greater than −4, because 15 is greater than 4." Is the student right? Use the sea to explain, and fix the sentence.</p>
+        <p lang="es">Un estudiante dice: "−15 es mayor que −4, porque 15 es mayor que 4". ¿Tiene razón? Usa el mar para explicar y corrige la oración.</p>
+        <button class="btn" type="button" id="chF"><span lang="en">Show −15 and −4</span><span lang="es">Muestra −15 y −4</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>No. −15 is 15 ft below sea level, lower than −4, so −15 &lt; −4. What is true: |−15| &gt; |−4|, so the −15 diver is farther from sea level.</p></details>
+      </div>
+    </section>
+  </div>
+
   <div class="ways">
     <div class="stack2">
-      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Number line and symbols <span class="wayk">Traditional</span></h2>
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Number line and symbols <span class="wayk">Traditional</span></h2>
         <div class="nl" id="nl"><svg id="nsvg" role="img" aria-label="Horizontal number line from -50 to 50 with points A and B"></svg></div>
         <ul class="mathl" id="mathl"></ul>
       </section>
       <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Words ↔ numbers <span class="wayk">Creative</span></h2>
-        <p class="small" style="margin:0">Every math sentence is also an English sentence. Cover one side and say the other side.</p>
+        <p class="small proj-hide" style="margin:0">Every math sentence is also an English sentence. Cover one side and say the other side.</p>
         <div class="btns"><button class="btn" type="button" id="covW" aria-pressed="false">Cover words</button><button class="btn" type="button" id="covN" aria-pressed="false">Cover numbers</button><button class="btn" type="button" id="readAll">🔊 Read all</button></div>
         <table class="tr"><tbody id="words"></tbody></table>
-        <p class="small" style="margin:0">Tap a covered box to check your answer.</p>
+        <p class="small proj-hide" style="margin:0">Tap a covered box to check your answer.</p>
       </section>
     </div>
-    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Rocky Point mirror sea <span class="wayk wow">WOW!</span></h2>
-      <p class="small" style="margin:0">Drag A and B up and down. Sea level is a mirror: a number and its opposite are reflections. The ropes show absolute value, the distance to sea level.</p>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Rocky Point mirror sea <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">Drag A and B up and down. Sea level is a mirror: a number and its opposite are reflections. The ropes show absolute value, the distance to sea level.</p>
       <div class="btns"><button class="btn on" type="button" id="mir" aria-pressed="true">🪞 Mirror on</button><button class="btn" type="button" id="mirB">Put B on A's reflection</button></div>
       <div class="scene"><svg id="sea" viewBox="0 0 360 600" role="img" aria-label="Ocean scene at Rocky Point. Sea level is 0 feet. Drag A and B."></svg></div>
       <div class="wnote" id="wnote" aria-live="polite"></div>
     </section>
   </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">Which number is greater? Which one is farther from sea level?</p>
+      <p lang="es" class="talkq">¿Qué número es mayor? ¿Cuál está más lejos del nivel del mar?</p>
+      <ul>
+        <li data-ex="{a} is {cw} {b}. {far} is farther from sea level."><span class="blank" data-k="a"></span> is <span class="blank" data-k="cw"></span> <span class="blank" data-k="b"></span>. <span class="blank" data-k="far"></span> is farther from sea level.</li>
+        <li lang="es"><span class="blank" data-k="a"></span> es <span class="blank" data-k="cwEs"></span> <span class="blank" data-k="b"></span>. <span class="blank" data-k="farEs"></span> está más lejos del nivel del mar.</li>
+      </ul>
+    </div></div>
+  </section>
 </div></main>
 
 <section class="band ell" aria-labelledby="ellh"><div class="wrap">
@@ -117,7 +163,7 @@
   </div>
 </div></section>
 
-<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
   <div class="card">
     <h2 id="prh">Practice</h2>
     <p class="small" style="margin-top:0">Choose a level. Mild: integers and opposites. Medium: distance and order. Spicy: decimals, fractions and real Arizona places. Use the ± button for negative answers. Two wrong tries show the steps.</p>
@@ -144,19 +190,34 @@
       <li><b>Launch (5 min):</b> "A pelican is 12 ft above the water. A diver is 18 ft below. Who is farther from the water? How far apart are they?" Students guess first. Then show the mirror sea.</li>
       <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: symbols and a number line. Way 2 (creative) makes students say each symbol in English, so cover one column and let partners translate. Way 3 (WOW) shows the big idea: sea level is a mirror, so a number and its opposite are reflections, and the rope (absolute value) is the same length on both sides.</li>
       <li><b>Partner challenge:</b> "Find A and B where A is <i>less than</i> B, but A is <i>farther</i> from sea level." Then: "Make them 30 ft apart in two different ways."</li>
-      <li><b>Misconceptions:</b> (1) −20 &gt; −5 "because 20 &gt; 5". The vertical sea shows that the diver at −20 is lower. (2) Subtracting to find a distance across 0 (18 − 12 = 6 instead of 18 + 12 = 30). The ropes show the two parts. (3) "Absolute value means take away the sign" without the meaning of distance.</li>
+      <li><b>Need a hint? / Challenge:</b> the hint walks from finding A and B to order and absolute value, one step at a time with the numbers on the sliders. The challenge asks students to work backward from a distance (30 ft apart) or fix "−15 &gt; −4". Answers are hidden in student links.</li>
       <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 10 question types with new numbers. Wrong choices are the common mistakes.</li>
-      <li><b>Projector Mode</b> (Esc to exit) hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the number line, the mirror sea and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
     </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Ordering negatives by their size</h4>
+        <dl><dt>What students do</dt><dd>Say −20 &gt; −5 "because 20 &gt; 5".</dd>
+        <dt>I would ask</dt><dd>"Who is lower in the water, the diver at −20 ft or the diver at −5 ft? Which one is closer to the boat at 0?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show −20 and −5 on the sea</button>
+      </div>
+      <div class="mc">
+        <h4>2. Subtracting to find a distance across 0</h4>
+        <dl><dt>What students do</dt><dd>Find the distance from a pelican 12 ft above to a diver 18 ft below as 18 − 12 = 6 ft.</dd>
+        <dt>I would ask</dt><dd>"How far is the pelican from the water? How far is the diver from the water? Follow both ropes: do you need both parts?"</dd></dl>
+        <button class="btn" type="button" id="mc2">Show 12 and −18 on the sea</button>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207n"></script>
+<script src="../../assets/vm.js?v=20261207o"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 VM.chrome('../../',true);
-const A=$('a'),B=$('b'),R=VM.rnd,P=VM.pick,num=VM.num;let frRefresh=()=>{};
+const A=$('a'),B=$('b'),R=VM.rnd,P=VM.pick,num=VM.num;let frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
 const neg=n=>n<0?'−'+num(-n):num(n);
 const ab=n=>`|${neg(n)}|`;
 const where=v=>v>0?`${v} ft above sea level`:v<0?`${-v} ft below sea level`:'at sea level';
@@ -297,7 +358,7 @@ function update(){
   <li><small>Absolute value</small><b><span class="m">${ab(a)} = ${Math.abs(a)}</span>, <span class="w">${ab(b)} = ${Math.abs(b)}</span></b><span class="small">${Math.abs(a)} ${acmp} ${Math.abs(b)}</span></li>
   <li><small>Opposite of A</small><b>−(<span class="m">${neg(a)}</span>) = ${neg(-a)}</b></li>
   <li><small>Distance A to B</small><b>${D.eq} ft</b></li>`;
- nline();words();sea();frRefresh();
+ nline();words();sea();frRefresh();supRefresh();talkRefresh();
 }
 [A,B].forEach(x=>x.addEventListener('input',update));
 $('opp').addEventListener('click',()=>{B.value=-A.value;update()});
@@ -437,7 +498,16 @@ function ticket(){const order=TYPES.map((_,i)=>i),out=[];
  for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
  for(const i of order){let q=null;for(let t=0;t<30&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
  return out}
-VM.quiz($('quiz'),$('score'),ticket);
+{
+const go=el=>el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+const set=(a,b)=>{A.value=a;B.value=b;update();go($('sea'))};
+supRefresh=VM.supports($('diff'),()=>{const a=+A.value,b=+B.value;return{a:neg(a),b:neg(b),cmp:`${neg(a)} ${a<b?'<':a>b?'>':'='} ${neg(b)}`,aa:Math.abs(a),bb:Math.abs(b)}});
+talkRefresh=VM.frames($('talk'),()=>{const a=+A.value,b=+B.value,fa=Math.abs(a),fb=Math.abs(b);
+ return{a:neg(a),b:neg(b),cw:a<b?'less than':a>b?'greater than':'equal to',cwEs:a<b?'menor que':a>b?'mayor que':'igual a',far:fa>fb?'A':fb>fa?'B':'Neither one',farEs:fa>fb?'A':fb>fa?'B':'Ninguno'}},{a:'m',b:'w',cw:'k',cwEs:'k',far:'k',farEs:'k'});
+$('chS').addEventListener('click',()=>set(8,-22));$('chF').addEventListener('click',()=>set(-15,-4));
+$('mc1').addEventListener('click',()=>set(-20,-5));$('mc2').addEventListener('click',()=>set(12,-18));
+}
+VM.quiz($('quiz'),$('score'),ticket,{code:'SL',title:'Above and below sea level',std:'Grade 6 · AZ 6.NS.C.5, 6.NS.C.6, 6.NS.C.7'});
 VM.register({id:'6.NS.C.7-sea-level',grade:6,std:['6.NS.C.5','6.NS.C.6','6.NS.C.7'],title:'Above and Below Sea Level',gen,ticket});
 }
 </script>

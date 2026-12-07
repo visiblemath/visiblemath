@@ -48,6 +48,8 @@ the tool's `update()`.
 - Hint: 3 steps, from "look at one unit" to "check it in way 2". Live numbers via `<b data-k>` + `vals()`.
 - Challenge: 2 prompts that need **working backward** or **explaining / fixing a mistake**, never just bigger
   numbers. Teacher answers in `<details class="nostudent">` (hidden in `#student` links).
+  A "check it in the tool" button on a work-backward prompt sets the answer, so give it class `nostudent`;
+  a fix-the-mistake button sets up the mistake for students to explore.
 
 ## 3. Projector Mode
 - The top-bar mode button **Projector** is the old Present mode (`#present`, `#projector` also works). It toggles:
@@ -65,7 +67,7 @@ the tool's `update()`.
   **Print (4-per-page)** button (teacher only). Page 1 = 4 copies of the ticket on screen, each with the Form Code;
   page 2 = Teacher answer key with the same code: quick A/B/C letters, answer, solution (first tip), why each
   wrong choice is wrong.
-- Pick a 2-letter code per tool (initials of the title) and keep it unique on the homepage.
+- Pick a 2-letter code per tool (initials of the title) and keep it unique on the homepage. In use: AF ratios, SL sea level, PB pecan balance, TM taco money, ML Mount Lemmon, RP Reid Park, RT rain tank.
 - `#vmtix` is laid out in inches and shrunk with `zoom` until one ticket fits a quarter of a Letter page; tape
   boxes print with an outline and forced colour. Test: print preview shows exactly 2 pages.
 

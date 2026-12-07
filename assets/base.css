@@ -252,3 +252,4 @@ body.vm-proj[data-mode=present] .talkq{font-size:26px}
 @media print{.ftape i{-webkit-print-color-adjust:exact;print-color-adjust:exact;border:1.5px solid #111}}
 .tix .ftape i{border:1.5px solid #111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .tix .ftag{background:none;color:#111;border:1.5px solid #111}
+.tix *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
