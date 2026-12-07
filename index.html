@@ -5,27 +5,84 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VisibleMath</title>
 <meta name="description" content="Free interactive math tools for Grades 6–8, aligned to the Arizona Mathematics Standards, with built-in supports for English language learners.">
-<link rel="stylesheet" href="assets/base.css?v=20261207f">
+<link rel="stylesheet" href="assets/base.css?v=20261207g">
 </head>
-<body>
+<body data-g="all">
 
 <style>
+/* Hero: one per view. body[data-g] = all | 6 | 7 | 8 picks the text, the picture and the accent colour (--acc). */
+body{--acc:var(--line)}body[data-g="6"]{--acc:var(--g6)}body[data-g="7"]{--acc:var(--g7)}body[data-g="8"]{--acc:var(--g8)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .hero h1{font-size:clamp(34px,5vw,52px)}
 .hero p{font-size:18px;color:var(--mute);max-width:46ch}
+.hero h1 em{font-style:normal;color:var(--acc)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .art{aspect-ratio:4/3;border-radius:18px}
+.hv,.art>svg{display:none}
+body[data-g=all] .hv-all,body[data-g="6"] .hv-6,body[data-g="7"] .hv-7,body[data-g="8"] .hv-8{display:block}
+body[data-g=all] .art .hv-all,body[data-g="6"] .art .hv-6,body[data-g="7"] .art .hv-7,body[data-g="8"] .art .hv-8{display:block}
+.kick{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.hv:not(.hv-all) .tag{color:var(--acc)}
+.count{font-size:15px!important;margin:12px 0 0!important}
+.art{border-color:color-mix(in srgb,var(--acc) 40%,var(--grid))}
+.art text{font-family:Lexend,sans-serif}
+/* Grade 6: sea level */
+.s6-wave{animation:s6wave 5s linear infinite}
+@keyframes s6wave{to{transform:translateX(-80px)}}
+.s6-up,.s6-dn{animation:s6up 6s ease-in-out infinite}.s6-dn{animation-name:s6dn}
+@keyframes s6up{0%,12%{transform:translateY(0)}45%,62%{transform:translateY(66px)}95%,100%{transform:translateY(0)}}
+@keyframes s6dn{0%,12%{transform:translateY(0)}45%,62%{transform:translateY(-66px)}95%,100%{transform:translateY(0)}}
+.s6-rope{transform-box:fill-box;animation:s6rope 6s ease-in-out infinite}
+.s6-rope.up{transform-origin:50% 100%}.s6-rope.dn{transform-origin:50% 0}
+@keyframes s6rope{0%,12%{transform:scaleY(1)}45%,62%{transform:scaleY(.25)}95%,100%{transform:scaleY(1)}}
+/* Grade 7: y = kx */
+.s7-dot{animation:s7dot 7s linear infinite}
+@keyframes s7dot{0%,10%{transform:translate(0,0);opacity:1}85%,92%{transform:translate(320px,-200px);opacity:1}100%{transform:translate(320px,-200px);opacity:0}}
+.s7-st{opacity:.18;animation:7s linear infinite}
+.s7-st:nth-of-type(1){animation-name:s7a}.s7-st:nth-of-type(2){animation-name:s7b}.s7-st:nth-of-type(3){animation-name:s7c}.s7-st:nth-of-type(4){animation-name:s7d}.s7-st:nth-of-type(5){animation-name:s7e}
+@keyframes s7a{0%,25%{opacity:.18}28%,94%{opacity:1}100%{opacity:.18}}
+@keyframes s7b{0%,40%{opacity:.18}43%,94%{opacity:1}100%{opacity:.18}}
+@keyframes s7c{0%,55%{opacity:.18}58%,94%{opacity:1}100%{opacity:.18}}
+@keyframes s7d{0%,70%{opacity:.18}73%,94%{opacity:1}100%{opacity:.18}}
+@keyframes s7e{0%,85%{opacity:.18}88%,94%{opacity:1}100%{opacity:.18}}
+/* Grade 8: a² + b² = c² water pour */
+.s8-small,.s8-big{transform-box:fill-box;transform-origin:50% 100%;animation:s8small 8s ease-in-out infinite}.s8-big{animation-name:s8big}
+@keyframes s8small{0%,15%{transform:scaleY(1)}60%,82%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes s8big{0%,15%{transform:scaleY(0)}60%,82%{transform:scaleY(1)}100%{transform:scaleY(0)}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 </style>
 <section class="band"><div class="wrap hero">
   <div>
-    <h1>Math you can see, move and talk about.</h1>
-    <p>Free interactive tools for Grades 6–8. Each one is aligned to the Arizona Mathematics Standards and comes with language supports for English learners, teacher notes and a quick exit ticket.</p>
-    <div class="pills"><span class="tag">No login</span><span class="tag">No student data</span><span class="tag">Works on Chromebooks</span><span class="tag">English + Spanish cognates</span></div>
+    <div class="hv hv-all">
+      <h1>Math you can see, move, and talk about.</h1>
+      <p>Free interactive tools for Grades 6–8. Each one is aligned to the Arizona Mathematics Standards and comes with language supports for English learners, teacher notes, and a quick exit ticket.</p>
+      <div class="pills"><span class="tag">No login</span><span class="tag">No student data</span><span class="tag">Works on Chromebooks</span><span class="tag">English + Spanish cognates</span></div>
+    </div>
+    <div class="hv hv-6">
+      <span class="kick">Grade 6 · Arizona standards</span>
+      <h1>Ratios, rates, and numbers <em>below zero</em>.</h1>
+      <p>Compare with ratio tables and double number lines. Go above and below sea level to see opposites and absolute value. Write and solve simple expressions and equations.</p>
+      <div class="pills"><span class="tag">Ratios &amp; Proportional Relationships</span><span class="tag">The Number System</span><span class="tag">Expressions &amp; Equations</span><span class="tag">Statistics</span></div>
+      <p class="count" data-count="6"></p>
+    </div>
+    <div class="hv hv-7">
+      <span class="kick">Grade 7 · Arizona standards</span>
+      <h1>Every step up is the same: <em>y = kx</em>.</h1>
+      <p>Find the constant of proportionality in tables, graphs, and equations. Work with positive and negative rational numbers, and solve real problems with equations.</p>
+      <div class="pills"><span class="tag">Ratios &amp; Proportional Relationships</span><span class="tag">The Number System</span><span class="tag">Expressions &amp; Equations</span><span class="tag">Geometry</span><span class="tag">Statistics &amp; Probability</span></div>
+      <p class="count" data-count="7"></p>
+    </div>
+    <div class="hv hv-8">
+      <span class="kick">Grade 8 · Arizona standards</span>
+      <h1>Functions, lines, and <em>right triangles</em>.</h1>
+      <p>See why a² + b² = c² with squares you can fill. Graph linear functions, compare rates of change, and solve linear equations and systems.</p>
+      <div class="pills"><span class="tag">The Number System</span><span class="tag">Expressions &amp; Equations</span><span class="tag">Functions</span><span class="tag">Geometry</span><span class="tag">Statistics &amp; Probability</span></div>
+      <p class="count" data-count="8"></p>
+    </div>
     <div class="btns" style="margin-top:18px"><a class="btn" href="game/" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--mark);border-color:var(--mark);color:#fff">Play a live class game</a><a class="btn" href="play/" style="text-decoration:none;display:inline-flex;align-items:center">Student: join a game</a></div>
   </div>
   <div class="card graph art fig" style="min-height:0" aria-hidden="true">
-    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+    <svg class="hv-all" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
       <line x1="40" y1="260" x2="380" y2="260" stroke="var(--ink)" stroke-width="2"/><line x1="40" y1="260" x2="40" y2="20" stroke="var(--ink)" stroke-width="2"/>
       <line x1="40" y1="260" x2="360" y2="60" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
       <g fill="var(--line)" stroke="var(--paper)" stroke-width="2"><circle cx="104" cy="220" r="6"/><circle cx="168" cy="180" r="6"/><circle cx="232" cy="140" r="6"/><circle cx="296" cy="100" r="6"/></g>
@@ -33,8 +90,48 @@
       <polygon points="350,250 290,205 335,145 395,190" fill="var(--mark)" fill-opacity=".14" stroke="var(--mark)" stroke-width="2"/>
       <polygon points="290,250 350,250 290,205" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
       <polyline points="300,250 300,240 290,240" fill="none" stroke="var(--ink)" stroke-width="2"/>
-      <text x="342" y="205" text-anchor="middle" font-size="20" font-weight="800" fill="var(--mark)" font-family="Lexend,sans-serif">c²</text>
-      <text x="62" y="48" font-size="26" font-weight="800" fill="var(--ink)" font-family="Lexend,sans-serif">y = <tspan fill="var(--mark)">k</tspan>x</text>
+      <text x="342" y="205" text-anchor="middle" font-size="20" font-weight="800" fill="var(--mark)">c²</text>
+      <text x="62" y="48" font-size="26" font-weight="800" fill="var(--ink)">y = <tspan fill="var(--mark)">k</tspan>x</text>
+    </svg>
+    <svg class="hv-6" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+      <rect x="0" y="152" width="400" height="148" fill="var(--g6)" fill-opacity=".13"/>
+      <g class="s6-wave"><path d="M-80 150 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="var(--g6)" stroke-width="3"/></g>
+      <line x1="130" y1="30" x2="130" y2="272" stroke="var(--ink)" stroke-width="2"/>
+      <g stroke="var(--ink)" stroke-width="2"><line x1="122" y1="62" x2="138" y2="62"/><line x1="124" y1="84" x2="136" y2="84"/><line x1="124" y1="106" x2="136" y2="106"/><line x1="124" y1="128" x2="136" y2="128"/><line x1="118" y1="150" x2="142" y2="150" stroke-width="3"/><line x1="124" y1="172" x2="136" y2="172"/><line x1="124" y1="194" x2="136" y2="194"/><line x1="124" y1="216" x2="136" y2="216"/><line x1="122" y1="238" x2="138" y2="238"/></g>
+      <g font-size="14" fill="var(--mute)" text-anchor="end"><text x="114" y="67">4</text><text x="114" y="89">3</text><text x="114" y="111">2</text><text x="114" y="133">1</text><text x="114" y="155" fill="var(--ink)" font-weight="800" stroke="var(--paper)" stroke-width="4" paint-order="stroke">0</text><text x="114" y="177">−1</text><text x="114" y="199">−2</text><text x="114" y="221">−3</text><text x="114" y="243">−4</text></g>
+      <line class="s6-rope up" x1="130" y1="62" x2="130" y2="150" stroke="var(--mark)" stroke-width="6" stroke-linecap="round"/>
+      <line class="s6-rope dn" x1="130" y1="150" x2="130" y2="238" stroke="var(--mark)" stroke-width="6" stroke-linecap="round"/>
+      <g class="s6-up"><circle cx="130" cy="62" r="10" fill="var(--g6)" stroke="var(--paper)" stroke-width="3"/><text x="150" y="68" font-size="20" font-weight="800" fill="var(--ink)">a</text></g>
+      <g class="s6-dn"><circle cx="130" cy="238" r="10" fill="var(--g6)" stroke="var(--paper)" stroke-width="3"/><text x="150" y="244" font-size="20" font-weight="800" fill="var(--ink)">−a</text></g>
+      <text x="372" y="140" text-anchor="end" font-size="15" font-weight="600" fill="var(--g6)">sea level = 0</text>
+      <text x="372" y="52" text-anchor="end" font-size="24" font-weight="800" fill="var(--ink)">|a| = |<tspan fill="var(--g6)">−a</tspan>|</text>
+      <text x="372" y="268" text-anchor="end" font-size="15" fill="var(--mute)">same distance from 0</text>
+    </svg>
+    <svg class="hv-7" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+      <line x1="40" y1="260" x2="380" y2="260" stroke="var(--ink)" stroke-width="2"/><line x1="40" y1="260" x2="40" y2="20" stroke="var(--ink)" stroke-width="2"/>
+      <text x="32" y="276" text-anchor="end" font-size="14" fill="var(--mute)">0</text>
+      <g fill="none" stroke="var(--g7)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline class="s7-st" points="40,260 104,260 104,220"/><polyline class="s7-st" points="104,220 168,220 168,180"/><polyline class="s7-st" points="168,180 232,180 232,140"/><polyline class="s7-st" points="232,140 296,140 296,100"/><polyline class="s7-st" points="296,100 360,100 360,60"/>
+      </g>
+      <line x1="40" y1="260" x2="360" y2="60" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+      <g fill="var(--line)" stroke="var(--paper)" stroke-width="2"><circle cx="104" cy="220" r="6"/><circle cx="168" cy="180" r="6"/><circle cx="232" cy="140" r="6"/><circle cx="296" cy="100" r="6"/><circle cx="360" cy="60" r="6"/></g>
+      <text x="72" y="282" text-anchor="middle" font-size="15" font-weight="800" fill="var(--g7)">+1</text>
+      <text x="112" y="246" font-size="15" font-weight="800" fill="var(--g7)">+k</text>
+      <g class="s7-dot"><circle cx="40" cy="260" r="10" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/></g>
+      <text x="62" y="48" font-size="28" font-weight="800" fill="var(--ink)">y = <tspan fill="var(--g7)">k</tspan>x</text>
+      <text x="62" y="72" font-size="15" fill="var(--mute)">starts at 0, same step every time</text>
+    </svg>
+    <svg class="hv-8" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+      <defs><clipPath id="s8c"><polygon points="160,140 240,200 300,120 220,60"/></clipPath></defs>
+      <rect class="s8-small" x="100" y="140" width="60" height="60" fill="var(--g8)" fill-opacity=".35"/>
+      <rect class="s8-small" x="160" y="200" width="80" height="80" fill="var(--g8)" fill-opacity=".35"/>
+      <g clip-path="url(#s8c)"><rect class="s8-big" x="160" y="60" width="140" height="140" fill="var(--g8)" fill-opacity=".35"/></g>
+      <g fill="none" stroke="var(--g8)" stroke-width="2.5" stroke-linejoin="round"><rect x="100" y="140" width="60" height="60"/><rect x="160" y="200" width="80" height="80"/><polygon points="160,140 240,200 300,120 220,60" stroke="var(--mark)"/></g>
+      <polygon points="160,140 160,200 240,200" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      <polyline points="160,190 170,190 170,200" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <g font-size="20" font-weight="800" text-anchor="middle"><text x="130" y="177" fill="var(--g8)">a²</text><text x="200" y="247" fill="var(--g8)">b²</text><text x="230" y="137" fill="var(--mark)">c²</text></g>
+      <text x="24" y="44" font-size="26" font-weight="800" fill="var(--ink)"><tspan fill="var(--g8)">a² + b²</tspan> = <tspan fill="var(--mark)">c²</tspan></text>
+      <text x="24" y="68" font-size="15" fill="var(--mute)">only when the angle is 90°</text>
     </svg>
   </div>
 </div></section>
@@ -49,13 +146,19 @@
 .t .meta{margin:0}
 .filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:0;padding-bottom:0}
 .filter .chips{display:flex;gap:6px;flex-wrap:wrap}
-.filter input{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);flex:1;min-width:220px;max-width:420px}
+.wrap.filter{flex:1 1 100%}
+.filter input{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);flex:1;min-width:min(100%,300px);max-width:460px}
+.filter .lvl[data-g="6"]{--c:var(--g6)}.filter .lvl[data-g="7"]{--c:var(--g7)}.filter .lvl[data-g="8"]{--c:var(--g8)}
+.filter .lvl[data-g]:not([data-g=all])[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--paper)}
+.grade[data-g="6"]{--acc:var(--g6)}.grade[data-g="7"]{--acc:var(--g7)}.grade[data-g="8"]{--acc:var(--g8)}
+.grade h2{border-left:6px solid var(--acc);padding-left:12px}.t:hover{border-color:var(--acc)}
+.bar nav a[aria-current=page]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--acc)}
 .empty{color:var(--mute);padding:20px 0}
 .t .ways3{margin:10px 0 0;font-size:13px;color:var(--mute)}.t .ways3 b{color:var(--mark)}
 </style>
 <section class="band filter" aria-label="Find a tool"><div class="wrap filter">
   <div class="chips" role="group" aria-label="Grade"><button type="button" class="lvl" data-g="all" aria-pressed="true">All grades</button><button type="button" class="lvl" data-g="6" aria-pressed="false">Grade 6</button><button type="button" class="lvl" data-g="7" aria-pressed="false">Grade 7</button><button type="button" class="lvl" data-g="8" aria-pressed="false">Grade 8</button></div>
-  <label class="sr" for="q">Search by topic or standard</label><input id="q" type="search" placeholder="Search a topic or standard, e.g. 7.RP or ratios" autocomplete="off">
+  <label class="sr" for="q">Search by topic or standard</label><input id="q" type="search" placeholder="Search topic or standard…" autocomplete="off">
 </div></section>
 <main id="list"></main>
 <p class="wrap band empty" id="empty" hidden>No tool matches that yet. New tools are added every week.</p>
@@ -73,11 +176,14 @@ const grades=[
  {g:8,topic:'Functions, linear equations, geometry',tools:[
   {href:'grade-8/pythagorean/index.html',title:'The Reid Park shortcut: Pythagorean squares',std:['8.G.B.6','8.G.B.7','8.G.B.8'],kw:'pythagorean theorem converse hypotenuse leg right triangle distance coordinate grid square root shortcut water pour proof 3d box',desc:'Grow a square on each side of a right triangle and pour the water: the two small squares fill the big one only at 90°. Find shortcuts and distances on a grid.',ways:'Equation steps · Park map · <b>Water-pour proof</b>'}]}];
 let gsel='all';
-const setChips=()=>document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===gsel));
+const setChips=()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===gsel));
+ document.body.dataset.g=gsel;
+ document.querySelectorAll('.bar nav a').forEach(a=>{if(a.hash===`#grade-${gsel}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=gsel==='all'?'VisibleMath':`Grade ${gsel} · VisibleMath`};
 function render(){
  const q=document.getElementById('q').value.trim().toLowerCase().replace(/^az\s*/,'');
  const match=t=>!q||[t.title,t.desc,t.kw,...t.std].join(' ').toLowerCase().includes(q);
- const html=grades.filter(G=>gsel==='all'||String(G.g)===gsel).map(G=>{const ts=G.tools.filter(match);return ts.length?`<section class="band grade" id="grade-${G.g}"><div class="wrap">
+ const html=grades.filter(G=>gsel==='all'||String(G.g)===gsel).map(G=>{const ts=G.tools.filter(match);return ts.length?`<section class="band grade" id="grade-${G.g}" data-g="${G.g}"><div class="wrap">
   <h2>Grade ${G.g}<span>${VM.esc(G.topic)}</span></h2>
   <div class="tools">${ts.map(t=>`<a class="card t" href="${t.href}"><div class="meta">${t.std.map(s=>`<span class="tag">AZ ${s}</span>`).join(' ')}</div><h3>${VM.esc(t.title)}</h3><p>${VM.esc(t.desc)}</p>${t.ways?`<p class="ways3">${t.ways}</p>`:''}</a>`).join('')}</div>
  </div></section>`:''}).join('');
@@ -85,9 +191,10 @@ function render(){
  document.getElementById('empty').hidden=!!html;
 }
 document.getElementById('q').addEventListener('input',render);
-document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gsel=b.dataset.g;setChips();render()});
-const fromHash=()=>{const m=location.hash.match(/^#grade-(\d)$/);if(m){gsel=m[1];setChips();render()}};
+document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gsel=b.dataset.g;setChips();render();history.replaceState(null,'',gsel==='all'?location.pathname:`#grade-${gsel}`)});
+const fromHash=()=>{const m=location.hash.match(/^#grade-([678])$/);gsel=m?m[1]:'all';setChips();render();if(m)scrollTo(0,0)};
 addEventListener('hashchange',fromHash);
+document.querySelectorAll('.count').forEach(p=>{const n=grades.find(G=>String(G.g)===p.dataset.count)?.tools.length||0;p.textContent=`${n} of 8 tools ready · new tools every week`});
 render();fromHash();
 
 }

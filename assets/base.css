@@ -4,7 +4,7 @@
 /* VisibleMath shared styles
    IDEA: graph paper on a student's desk. Paper white, grid blue, graphite ink, red marker accent.
    TYPE: Lexend (designed for reading ease). */
-:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#12181c);--paper:light-dark(#ffffff,#1a2227);--grid:light-dark(#d6e8ef,#243540);--ink:light-dark(#1c2226,#e8eef1);--mute:light-dark(#566269,#9fb0b8);--line:light-dark(#1f6f8b,#5cc0e0);--mark:light-dark(#d9432a,#ff7a5c);--soft:light-dark(#eef5f8,#1f2b31)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfd,#12181c);--paper:light-dark(#ffffff,#1a2227);--grid:light-dark(#d6e8ef,#243540);--ink:light-dark(#1c2226,#e8eef1);--mute:light-dark(#566269,#9fb0b8);--line:light-dark(#1f6f8b,#5cc0e0);--mark:light-dark(#d9432a,#ff7a5c);--soft:light-dark(#eef5f8,#1f2b31);--g6:light-dark(#0f7c80,#4fd1c5);--g7:light-dark(#b85c14,#ffa94d);--g8:light-dark(#4338ca,#a5b4fc)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
