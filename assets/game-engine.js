@@ -174,7 +174,8 @@
   }
   function goodItem(it) {
     return it && Number.isFinite(it.a) && Array.isArray(it.wrong) && it.wrong.length === 3 && it.wrong.every(Number.isFinite) &&
-      new Set([it.a, ...it.wrong].map(v => Math.round(v * 100))).size === 4;
+      new Set([it.a, ...it.wrong].map(v => Math.round(v * 100))).size === 4 &&
+      it.wrong.some(w => Number.isInteger(w) === Number.isInteger(it.a));   // never the only whole number / only decimal
   }
   function makeQ() {
     const b = nextBank(), lv = S.level;

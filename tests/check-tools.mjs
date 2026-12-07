@@ -1,11 +1,29 @@
-// Checks every tool listed on the homepage against docs/GUIDELINES.md.
+// Checks every tool listed on the homepage against docs/GUIDELINES.md, plus the live game's typed-answer grader.
 // Usage (from the repo root):  npm i playwright   then   node tests/check-tools.mjs
 // Optional: CHROME_PATH=/path/to/chrome node tests/check-tools.mjs
-import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath, pathToFileURL } from 'url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+let fail = 0;
+
+// ---------- 1. typed-answer grader (live/src/index.js) ----------
+{
+  const { parseNum, sameNum } = await import(pathToFileURL(path.join(ROOT, 'live/src/index.js')));
+  const cases = [ // [typed, answer, should be correct]
+    ['12.5', 12.5, true], ['  12.5  ', 12.5, true], ['12.50', 12.5, true], ['12.5 cups', 12.5, true], ['12.5cups', 12.5, true], ['$12.50', 12.5, true],
+    ['12,5', 12.5, true], ['25/2', 12.5, true], ['12 1/2', 12.5, true], ['12  1/2', 12.5, true], ['12 1/2 cups', 12.5, true],
+    ['0.5', 0.5, true], ['.5', 0.5, true], ['1/2', 0.5, true], ['1 / 2', 0.5, true], ['2/4', 0.5, true], ['50%', 50, true],
+    ['-3', -3, true], ['−3', -3, true], ['- 3', -3, true], ['-3 ft', -3, true], ['−1/4', -0.25, true],
+    ['1,200', 1200, true], ['1200 ft', 1200, true], ['1/3', 0.33, true], ['2/3', 0.67, true], ['12.504', 12.5, true],
+    ['12.49', 12.5, false], ['3', -3, false], ['1/0', 0, false], ['abc', 0, false], ['', 0, false], ['12 5', 12.5, false], ['1/2/3', 0.5, false]
+  ];
+  const bad = cases.filter(([t, a, ok]) => sameNum(parseNum(t), a) !== ok);
+  console.log((bad.length ? '✗ ' : '✓ ') + `typed-answer grader: ${cases.length - bad.length}/${cases.length} cases` + (bad.length ? '\n   ' + bad.map(([t, a, ok]) => `"${t}" vs ${a} should be ${ok ? 'correct' : 'wrong'} (parsed ${parseNum(t)})`).join('\n   ') : ''));
+  if (bad.length) fail++;
+}
+
+// ---------- 2. every tool page ----------
 let chromium;
 try { ({ chromium } = await import('playwright')); } catch (e) { console.error('Install Playwright first: npm i playwright'); process.exit(2); }
-
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
   let f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].split('#')[0]));
@@ -14,11 +32,9 @@ const server = http.createServer((req, res) => {
   fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
 }).listen(0);
 const base = `http://localhost:${server.address().port}/`;
-
-const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const tools = [...home.matchAll(/\{href:'(grade-\d\/[^']+)'/g)].map(m => m[1]);
+const tools = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/\{href:'(grade-\d\/[^']+)'/g)].map(m => m[1]);
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
-let fail = 0;
+
 for (const t of tools) {
   const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
   const errs = [];
@@ -28,36 +44,80 @@ for (const t of tools) {
   await page.goto(base + t + '#student');
   try { await page.waitForFunction(() => window.VM && VM.tools.length, null, { timeout: 8000 }); } catch (e) { errs.push('VM.register missing'); }
   const r = errs.length ? {} : await page.evaluate(() => {
-    const g = VM.tools[0], out = [], bad = (s, x) => { if (out.length < 6) out.push(s + ': ' + String(x).slice(0, 60)); };
-    const nan = a => /NaN|undefined|Infinity|\[object/.test(a.join(' '));
+    const g = VM.tools[0], out = [], counts = {}, info = [];
+    const bad = (s, x) => { counts[s] = (counts[s] || 0) + 1; if (counts[s] <= 2) out.push(s + ': ' + String(x).slice(0, 90)); };
+    const nums = s => (String(s).replace(/(\d),(\d{3})/g, '$1$2').match(/\d+(\.\d+)?/g) || []).map(Number);
+    const near = (x, y) => Math.abs(x - y) < 0.006;
+    const junk = a => /NaN|undefined|Infinity|\[object|\d\.\d{4,}/.test(a.join(' '));
+    const signedOK = g.std.some(s => s.startsWith('6.NS.C') || s.startsWith('7.NS'));   // tools where negative answers are normal
+    const pyth = g.std.includes('8.G.B.7');
+    // numbers a smart way may use: everything in the question + simple derived numbers + small constants
+    function allowed(it) {
+      const b0 = [...new Set([...nums(it.q), ...nums(it.fig ? it.fig.replace(/<[^>]+>/g, ' ') : ''), ...nums((it.steps || []).join(' ')), ...nums(it.hint || ''), Math.abs(it.a), ...(it.wrong || []).map(Math.abs)])], b = [...new Set([...b0, ...b0.map(Math.round)])], S = new Set(b);
+      for (const x of b) { const f = Math.floor(Math.sqrt(x)); [x * x, Math.sqrt(x), x + 1, x - 1, x * 10, x / 10, f, f + 1, f * f, (f + 1) ** 2, Math.round(x), Math.floor(x), +(x - Math.floor(x)).toFixed(2)].forEach(v => S.add(v)); }
+      for (const x of b) for (const y of b) { S.add(x + y); S.add(Math.abs(x - y)); S.add(x * y); if (y) S.add(x / y); }
+      for (let i = 0; i <= 25; i++) S.add(i);
+      [100, 0.25, 0.5, 0.75].forEach(x => S.add(x));
+      return [...S];
+    }
+    const tipBad = (it, tips) => { const A = allowed(it); return tips.flatMap(tp => nums(tp).filter(n => !A.some(x => near(x, n)))); };
+    // format leak: the right option must not be the only one shaped differently (units, $, number of decimals)
+    const shape = s => { s = String(s).replace(/\d+(\.\d+)?/g, m => m.includes('.') ? 'D' : 'N').replace(/−/g, '-'); return signedOK ? s.replace(/-/g, '') : s; };   // whole vs decimal, units, $ (sign is content in signed-number tools)
+    const leak = (opts, ans) => { if (opts.length < 3 || !opts.every(o => /\d/.test(o))) return false; const sh = opts.map(shape), others = sh.filter((_, i) => i !== ans); return others.every(x => x === others[0]) && sh[ans] !== others[0]; };
+    const fmt = (v, unit) => unit === 'dollars' ? VM.money(Math.abs(v)) : VM.num(v) + (unit ? ' ' + unit : '');
+
     for (let lv = 1; lv <= 3; lv++) for (let i = 0; i < 150; i++) {
       const it = g.gen(lv);
       if (!it || !Number.isFinite(it.a)) { bad('gen a', it && it.q); continue; }
-      if (!Array.isArray(it.wrong) || it.wrong.length !== 3 || new Set([it.a, ...it.wrong]).size !== 4) bad('gen wrong', it.q);
+      if (!Array.isArray(it.wrong) || it.wrong.length !== 3 || new Set([it.a, ...it.wrong]).size !== 4) bad('gen wrong (3, all different)', it.q);
       if (!Array.isArray(it.why) || it.why.length !== 3 || !it.why.every(Boolean)) bad('gen why', it.q);
       if (!Array.isArray(it.tips) || !it.tips.length) bad('gen tips', it.q);
       if (!it.steps || !it.steps.length) bad('gen steps', it.q);
       if (!it.hint || it.hint[0] !== it.hint[0].toLowerCase()) bad('gen hint lowercase', it.hint);
-      if (nan([it.q, ...(it.steps || []), ...(it.why || []), ...(it.tips || [])])) bad('gen NaN/undefined', it.q);
+      if (junk([it.q, ...(it.steps || []), ...(it.why || []), ...(it.tips || []), it.hint || ''])) bad('gen NaN/undefined/long decimals', it.q);
+      if ((it.steps || []).length && !nums(it.steps.join(' ')).some(n => near(n, Math.abs(it.a)))) bad('steps never reach the answer ' + it.a, it.q);
+      if (it.tips) { const x = tipBad(it, it.tips); if (x.length) bad('tip uses numbers not from this question (' + x.join(', ') + ')', it.q); }
+      if (!signedOK && (it.a <= 0 || (it.wrong || []).some(w => w <= 0))) bad('answer or wrong ≤ 0', it.q);
+      if (leak([it.a, ...it.wrong].map(v => fmt(v, it.unit)), 0)) bad('answer format differs from the wrong ones', it.q);
+      if (pyth) {   // hypotenuse: max(a,b) < c < a+b ; leg: leg < hypotenuse
+        const s0 = (it.steps || []).join(' | ');
+        const leg = s0.match(/b² = (\d+)(²)? − (\d+)/);
+        const hyp = !leg && (s0.match(/^(\d+(?:\.\d+)?)² \+ (\d+(?:\.\d+)?)²/) || s0.match(/Legs: (\d+) right and (\d+) up/));
+        if (hyp) { const x = +hyp[1], y = +hyp[2]; if (!(Math.max(x, y) < it.a && it.a < x + y)) bad('hypotenuse not between max(a,b) and a+b', it.q); }
+        if (leg) { const c = leg[2] ? +leg[1] : Math.sqrt(+leg[1]); if (!(it.a > 0 && it.a < c)) bad('leg not shorter than hypotenuse', it.q); }
+      }
     }
-    const seen = new Set();
+    const kinds = new Set();
     for (let i = 0; i < 200; i++) for (const q of g.ticket()) {
-      seen.add(q.q.replace(/[\d.,$−-]+/g, '#'));
+      kinds.add(q.q.replace(/[\d.,$−-]+/g, '#'));
       if (q.ans < 0 || q.ans >= q.opts.length || new Set(q.opts).size !== q.opts.length) bad('ticket opts', q.q);
       if (!Array.isArray(q.why) || q.why.length !== q.opts.length || q.why.some((w, j) => j !== q.ans && !w)) bad('ticket why', q.q);
       if (!Array.isArray(q.tips) || !q.tips.length) bad('ticket tips', q.q);
       if (q.optFigs && q.optFigs.length !== q.opts.length) bad('ticket optFigs', q.q);
-      if (nan([q.q, ...q.opts, ...(q.why || []), ...(q.tips || [])])) bad('ticket NaN/undefined', q.q);
+      if (junk([q.q, ...q.opts, ...(q.why || []), ...(q.tips || []), q.hint || ''])) bad('ticket NaN/undefined/long decimals', q.q);
+      if (leak(q.opts, q.ans)) bad('right option format differs from the others', q.opts.join(' / '));
     }
-    if (seen.size < 6) bad('ticket types', seen.size + ' kinds seen (need ≥ 6)');
+    if (kinds.size < 6) bad('ticket types', kinds.size + ' kinds seen (need ≥ 6)');
     if (document.documentElement.scrollWidth > innerWidth + 1) bad('360px', 'page scrolls sideways');
-    return { out };
+
+    // where the right answer lands after VM.quiz shuffles (each position 18–32% for 4 choices)
+    const quiz = document.getElementById('quiz'), again = quiz && quiz.previousElementSibling && quiz.previousElementSibling.querySelector('button');
+    if (quiz && again) {
+      const pos = {};
+      for (let i = 0; i < 1500; i++) { again.click(); quiz.querySelectorAll('.opts').forEach(o => { const bs = [...o.querySelectorAll('button')], n = bs.length, k = bs.findIndex(b => b.hasAttribute('data-c')); (pos[n] = pos[n] || Array(n).fill(0))[k]++; }); }
+      for (const [n, arr] of Object.entries(pos)) {
+        const tot = arr.reduce((x, y) => x + y, 0), sd = 3 * Math.sqrt((1 / n) * (1 - 1 / n) / tot), lo = n == 4 ? 0.18 : 1 / n - Math.max(0.08, sd), hi = n == 4 ? 0.32 : 1 / n + Math.max(0.08, sd);
+        info.push(`${n} choices: ${arr.map(c => Math.round(100 * c / tot) + '%').join(' ')}`);
+        if (tot > 300 && arr.some(c => c / tot < lo || c / tot > hi)) bad(`answer position (${n} choices)`, arr.map(c => Math.round(100 * c / tot) + '%').join(' '));
+      }
+    } else bad('exit ticket', 'no #quiz with a "New exit ticket" button');
+    return { out, info };
   });
   const problems = [...errs, ...(r.out || [])];
-  console.log((problems.length ? '✗ ' : '✓ ') + t + (problems.length ? '\n   ' + problems.join('\n   ') : ''));
+  console.log((problems.length ? '✗ ' : '✓ ') + t + (r.info && r.info.length ? '   [right answer position — ' + r.info.join(' · ') + ']' : '') + (problems.length ? '\n   ' + problems.join('\n   ') : ''));
   if (problems.length) fail++;
   await page.close();
 }
 await browser.close(); server.close();
-console.log(fail ? `${fail} tool(s) need fixing.` : `All ${tools.length} tools pass.`);
+console.log(fail ? `${fail} check group(s) need fixing.` : `All checks pass (grader + ${tools.length} tools).`);
 process.exit(fail ? 1 : 0);

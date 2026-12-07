@@ -137,7 +137,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207f"></script>
+<script src="../../assets/vm.js?v=20261207i"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -259,7 +259,7 @@ function gen0(lv){
  const t=R(0,2);
  if(t===0){const a=P([1.5,2.5]),b=2,w=R(5,9);
   return{q:`A big-batch recipe uses ${a} cups of watermelon juice for every ${b} cups of water. The cooler holds ${w} cups of water. How much watermelon juice is needed?`,a:a*w/b,w:[b*w/a,w+a-b,a*w,w],ww:['You flipped the ratio. Use melon ÷ water.',W_ADD,`You forgot to divide by ${b}.`,'That is the water, not the melon.'],unit:'cups',hint:`find the melon for 1 cup of water: ${a} ÷ ${b}.`,
-   tips:[UNIT+` Melon for 1 cup of water: ${a} ÷ ${b} = ${num(a/b)}.`,`Check: there is less melon than water (${a} < ${b}), so the answer must be less than ${w}.`],
+   tips:[UNIT+` Melon for 1 cup of water: ${a} ÷ ${b} = ${num(a/b)}.`,(a<b?`Check: there is less melon than water (${a} < ${b}), so the answer must be less than ${w}.`:`Check: there is more melon than water (${a} > ${b}), so the answer must be more than ${w}.`)],
    steps:[`Melon per cup of water: ${a} ÷ ${b} = ${num(a/b)}.`,`${w} × ${num(a/b)} = ${num(a*w/b)} cups.`]}}
  if(t===1){const p1=P([2,2.5]),p2=p1+P([0.25,0.5,0.75]),q1=R(3,6),q2=R(3,6);
   return{q:`Stand A sells ${q1} tacos for $${(p1*q1).toFixed(2)}. Stand B sells ${q2} tacos for $${(p2*q2).toFixed(2)}. How much more does Stand B charge for 1 taco?`,fig:'<div style="display:grid;gap:6px"><b style="font-size:14px">Stand A</b>'+VM.fig.icons(q1,'taco','$'+(p1*q1).toFixed(2))+'<b style="font-size:14px">Stand B</b>'+VM.fig.icons(q2,'taco','$'+(p2*q2).toFixed(2))+'</div>',a:p2-p1,w:[p2*q2-p1*q1,p2,p1,p2+p1],ww:['You compared the totals. Compare the price of 1 taco.','That is the price of 1 taco at Stand B. Subtract Stand A.','That is the price of 1 taco at Stand A.','You added. "How much more" means subtract.'],unit:'dollars',hint:'find the price of 1 taco at each stand, then subtract.',
@@ -271,9 +271,10 @@ function gen0(lv){
   steps:[`${num(g*d/2)} ÷ ${d} = ${num(g/2)} inches per hour.`,`${num(g/2)} × 10 = ${num(g*5)} inches.`]};
 }
 // wrong answers: the first 3 tidy, positive, distinct common mistakes (≤ 2 decimals)
-function gen(lv){for(let t=0;t<40;t++){const it=gen0(lv),r2=v=>Math.round(v*100)/100,a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));   // the right answer must not be the only whole number / only decimal
+function gen(lv){for(let t=0;t<80;t++){const it=gen0(lv),r2=v=>Math.round(v*100)/100,a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
   it.w.forEach((v,i)=>{const x=r2(v);if(wrong.length<3&&x>0&&!seen.has(x)){seen.add(x);wrong.push(x);why.push((it.ww||[])[i]||'')}});
-  delete it.w;delete it.ww;if(wrong.length===3)return Object.assign(it,{a,wrong,why})}}
+  delete it.w;delete it.ww;if(wrong.length===3&&fair(a,wrong))return Object.assign(it,{a,wrong,why})}}
 VM.practice($('prac'),gen);
 const rebuild=VM.worksheet($('ws'),{title:'Ratios and Unit Rates',std:'Grade 6 · AZ 6.RP.A.3',gen});
 $('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});

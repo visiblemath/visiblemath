@@ -140,7 +140,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207f"></script>
+<script src="../../assets/vm.js?v=20261207i"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -334,7 +334,7 @@ function gen0(lv){
   if(t===1){const v=P([-1,1])*R(3,40);return{q:`What is the opposite of ${neg(v)}?`,a:-v,w:[v,0,Math.abs(v)+1,-(Math.abs(v)+1),2*v],ww:['That is the same number. The opposite is on the other side of 0.','0 is its own opposite, but this number is not 0.','You moved one step too far.','You moved one step too far.','You doubled it. Just change the sign.'],unit:'',hint:'the opposite is the same distance from 0, on the other side.',
   tips:['Opposite = change the sign. Same number, other side of 0.',MIRROR],steps:[`${neg(v)} is ${Math.abs(v)} steps ${v<0?'below':'above'} 0.`,`Go ${Math.abs(v)} steps on the other side: ${neg(-v)}.`]}}
   if(t===2){const d=R(4,30),c=P([['A pelican flies {d} ft above the water.',1,'ft'],['A diver swims {d} ft below sea level.',-1,'ft'],['At night it is {d}°F below zero in Flagstaff.',-1,'°F'],['Maya owes her brother {d} dollars.',-1,'dollars'],['Sam saves {d} dollars.',1,'dollars']]);
-   return{q:c[0].replace('{d}',d)+' Write this as a positive or negative number.',a:c[1]*d,w:[-c[1]*d,0,c[1]*(d+10),c[1]*d*10],ww:['The sign is wrong. Look at the words: above or below? save or owe?','0 means no change. The words give an amount.','The number is in the sentence. Do not add 10.','You added a 0. Copy the number from the sentence.'],unit:c[2],hint:'above, saving and warmer are positive. Below, owing and colder are negative.',
+   return{q:c[0].replace('{d}',d)+' Write this as a positive or negative number.',a:c[1]*d,w:[-c[1]*d,0,c[1]*(d+10),c[1]*d*10],ww:['The sign is wrong. Look at the words: above or below? save or owe?','0 means no change. The words give an amount.','That number is not in the sentence. Copy the number, then choose the sign.','That number is not in the sentence. Copy the number, then choose the sign.'],unit:c[2],hint:'above, saving and warmer are positive. Below, owing and colder are negative.',
   tips:['Signal words: above, up, save, warmer → +. Below, down, owe, colder → −.'],steps:[`The words say ${c[1]>0?'above or saving':'below, owing or below zero'}.`,`So the number is ${neg(c[1]*d)}.`]}}
   let p=R(3,40),q=R(2,39);if(p===q)return gen0(1);if(q>p)[p,q]=[q,p];
   return{q:`Which number is greater: −${p} or −${q}? Type the greater number.`,fig:nlf(-45,0,5,[]),a:-q,w:[-p,p,q],ww:[`−${p} looks bigger because ${p} > ${q}. But with negatives, the one farther from 0 is LESS.`,'Both numbers are negative. Keep the minus sign.','Both numbers are negative. Keep the minus sign.'],unit:'',hint:'the greater number is higher (or farther right) on the number line.',
@@ -363,9 +363,10 @@ function gen0(lv){
   tips:['Owe = the absolute value of a negative balance: −$12 means you owe $12.','How many more → bigger − smaller.'],steps:[`Leo owes |−${x.toFixed(2)}| = $${x.toFixed(2)}.`,`Ana owes $${y.toFixed(2)}.`,`$${x.toFixed(2)} − $${y.toFixed(2)} = $${(x-y).toFixed(2)}.`]};
 }
 // wrong answers: the first 3 tidy, distinct common mistakes (≤ 2 decimals), never equal to the answer
-function gen(lv){for(let t=0;t<40;t++){const it=gen0(lv),r2=v=>Math.round(v*100)/100,a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));   // the right answer must not be the only whole number / only decimal
+function gen(lv){for(let t=0;t<80;t++){const it=gen0(lv),r2=v=>Math.round(v*100)/100,a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
   it.w.forEach((v,i)=>{const x=r2(v);if(wrong.length<3&&Number.isFinite(x)&&!seen.has(x)){seen.add(x);wrong.push(x);why.push((it.ww||[])[i]||'')}});
-  delete it.w;delete it.ww;if(wrong.length===3&&Number.isFinite(a))return Object.assign(it,{a,wrong,why})}}
+  delete it.w;delete it.ww;if(wrong.length===3&&Number.isFinite(a)&&fair(a,wrong))return Object.assign(it,{a,wrong,why})}}
 VM.practice($('prac'),gen);
 // ± key: phone number pads have no minus sign
 {const f=$('prac').querySelector('.pform'),inp=f.querySelector('input'),pm=document.createElement('button');

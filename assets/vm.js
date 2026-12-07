@@ -277,7 +277,8 @@ window.VM = (() => {
     const right = new Set(); let cur = [];
     const norm = q => Array.isArray(q) ? { q: q[0], opts: q[1], ans: q[2], hint: q[3] } : q;
     function shuffle(q) {
-      const idx = q.opts.map((_, i) => i).sort(() => Math.random() - .5);
+      const idx = q.opts.map((_, i) => i);
+      for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }   // fair shuffle: each position equally likely
       const lab = q.optFigs && q.opts.every(o => /^\S+(\s\S+)?\s[A-D]$/.test(o));   // "Graph A"… keeps its letter in order
       return { ...q, opts: idx.map((i, j) => lab ? q.opts[i].replace(/[A-D]$/, 'ABCD'[j]) : q.opts[i]), optFigs: q.optFigs ? idx.map(i => q.optFigs[i]) : null, ans: idx.indexOf(q.ans) };
     }

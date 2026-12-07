@@ -22,7 +22,7 @@ Every `gen(lv)` item (lv 1 Mild, 2 Medium, 3 Spicy):
 | `fig` | `VM.fig.*` or '' — SVG/table only (see 4) |
 | `a` | the correct answer, a number, ≤ 2 decimals |
 | `unit` | '' if none; `'dollars'` for money (the game shows $) |
-| `wrong` | exactly 3 distinct numbers ≠ `a`, each a **real student mistake** (never random) |
+| `wrong` | exactly 3 distinct numbers ≠ `a`, each a **real student mistake** (never random). Same look as the answer: the answer must never be the only whole number / only decimal (retry with `fair(a, wrong)`), same unit |
 | `why` | exactly 3 short sentences aligned with `wrong`: what the student did wrong, said to the student ("You added the sides. Square them first.") |
 | `hint` | starts lowercase (shown after "Hint: "), one nudge, no answer |
 | `steps` | worked solution, 1–4 short lines with the numbers of this question |
@@ -68,14 +68,29 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   (they become tappable on student phones), common word-problem words are in `assets/glossary.js`.
 - Sentence frames with live numbers; read-aloud works with `VM.speakable` (write math as × ÷ − ² √).
 
+## 7. Sanity rules (checked by code)
+- Lengths, prices, rates, areas > 0 (only signed-number tools such as sea level may have negatives).
+- Pythagorean: hypotenuse answers satisfy max(a, b) < c < a + b; a leg is shorter than the hypotenuse.
+- The last steps must reach the answer; every number in a smart way must come from this question (or simple facts: squares, ±1, ×10, small numbers).
+- No long decimals (0.30000000004) anywhere; options of one question share the same format.
+- Exit-ticket answers land on A/B/C/D evenly (VM.quiz uses a fair shuffle).
+
+## Sample audit (required for every new tool and every template change)
+1. `node tests/sample-questions.mjs <tool> 2` → `tests/out/samples-<tool>.md` (every template, all 3 levels + exit ticket).
+2. Read it carefully (Claude in the same chat): right answer? each wrong really comes from its why? steps and
+   smart ways correct with these numbers (e.g. "less melon than water" must be true)? simple English?
+3. Fix the template, run the checks again, and mention "sample audit done" in the commit message.
+
 ## Testing (before every commit)
 - `node standards/check.mjs` — AZ standard codes.
-- `node tests/check-tools.mjs` — every tool: no console errors, registered, `gen` 150× (3 wrongs + 3 why +
-  tips, no NaN/undefined), `ticket` 200× (why length = opts, tips), no sideways scroll at 360 px.
+- `node tests/check-tools.mjs` — the game's typed-answer grader (spaces, units, fractions, decimal comma, signs) and
+  every tool: no console/404 errors, registered, `gen` 450× and `ticket` 600× (fields, why, tips, section 7 rules),
+  ≥ 6 ticket types, answer-position spread, no sideways scroll at 360 px.
   Needs Playwright: `npm i playwright` (or set `CHROME_PATH`).
 - Layout changed? One screenshot at 360 px. Game changed? Play one game end-to-end (see the weekly review task).
 
 ## Change log
 - 2026-12-07 — Game socket: `gen` needs `wrong`; tools register with `VM.register`.
 - 2026-12-07 — Picture answers: `optFigs` + "Graph A" labels.
+- 2026-12-07 — Sample audit + math sanity checks + answer-format fairness (`fair`) + fair shuffle in VM.quiz (done: all 4 tools).
 - 2026-12-07 — After-game feedback: `why` + `tips` required in `gen` and `ticket` (done: ratios, sea-level, unit-rate, pythagorean).

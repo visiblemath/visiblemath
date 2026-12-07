@@ -145,7 +145,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207f"></script>
+<script src="../../assets/vm.js?v=20261207i"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -355,9 +355,10 @@ function gen0(lv){
   steps:[`Floor diagonal² = ${l}² + ${w}² = ${l*l+w*w}`,`Pole² = ${l*l+w*w} + ${h}² = ${d*d}`,`Pole = √${d*d} = ${d} ft`]};
 }
 // wrong answers: the first 3 tidy, positive, distinct common mistakes (≤ 2 decimals)
-function gen(lv){for(let t=0;t<40;t++){const it=gen0(lv),a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));   // the right answer must not be the only whole number / only decimal
+function gen(lv){for(let t=0;t<80;t++){const it=gen0(lv),a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
   it.w.forEach((v,i)=>{const x=r2(v);if(wrong.length<3&&x>0&&!seen.has(x)){seen.add(x);wrong.push(x);why.push((it.ww||[])[i]||'')}});
-  delete it.w;delete it.ww;if(wrong.length===3)return Object.assign(it,{a,wrong,why})}}
+  delete it.w;delete it.ww;if(wrong.length===3&&fair(a,wrong))return Object.assign(it,{a,wrong,why})}}
 VM.practice($('prac'),gen);
 const rebuild=VM.worksheet($('ws'),{title:'The Pythagorean Theorem',std:'Grade 8 · AZ 8.G.B.6, 8.G.B.7, 8.G.B.8',gen});
 $('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
@@ -377,7 +378,7 @@ const TYPES=[
  // 3 converse with side lengths
  ()=>{const right=Math.random()<.5,[x,y,z]=P(TR),k=R(1,3),s=right?[x*k,y*k,z*k]:P([[x*k,y*k,z*k+1],[x*k+1,y*k,z*k],[x*k,y*k+1,z*k]]);
   const e=`${s[0]*s[0]} + ${s[1]*s[1]}`,yes=`Yes, ${e} = ${s[2]*s[2]}`,no=`No, ${e} ≠ ${s[2]*s[2]}`;
-  return{q:`Can sides ${s[0]}, ${s[1]} and ${s[2]} make a right triangle?`,opts:right?[yes,no,'No, the sides are too long']:[no,yes,'Yes, every triangle has a hypotenuse'],ans:0,hint:'check: does a² + b² equal c²? Use the longest side as c.',why:right?['','Add again: the two squares DO equal c².','Long sides can still make a right triangle. Only a² + b² = c² decides.']:['','Add again: the two squares do NOT equal c².','Only right triangles have a hypotenuse. Check a² + b² = c².'],tips:['Converse: if a² + b² = c² (c = longest side), the triangle is right.','Shortcut: divide all sides by the same number first. Do you see 3-4-5, 5-12-13 or 8-15-17?']}},
+  return{q:`Can sides ${s[0]}, ${s[1]} and ${s[2]} make a right triangle?`,opts:right?[yes,no,'No, the sides are too long']:[no,yes,'Yes, every triangle has a hypotenuse'],ans:0,hint:'check: does a² + b² equal c²? Use the longest side as c.',why:right?['','Add again: the two squares DO equal c².','Long sides can still make a right triangle. Only a² + b² = c² decides.']:['','Add again: the two squares do NOT equal c².','Only right triangles have a hypotenuse. Check a² + b² = c².'],tips:['Converse: if a² + b² = c² (c = longest side), the triangle is right.','Shortcut: divide all sides by the same number first. Do you see 3-4-5, 5-12-13, 8-15-17 or 7-24-25?']}},
  // 4 distance on a grid
  ()=>{const [x,y,z]=P(TR.filter(r=>r[0]<=6&&r[1]<=8)),sw=Math.random()<.5,dx=sw?y:x,dy=sw?x:y,p=[R(0,8-dx),R(0,8-dy)],q=[p[0]+dx,p[1]+dy];
   return{q:'What is the distance from A to B?',fig:F.grid(p,q,9),opts:[`${z} units`,`${dx+dy} units`,`${z*z} units`,`${Math.max(dx,dy)} units`],ans:0,hint:'the dashed lines are the legs. Count them, then use a² + b² = c².',why:['','You walked along the grid lines. The straight line is shorter.',W_ROOT,'You used only one leg.'],tips:['Count the legs on the grid, then look for a triple.',`Check: longer than ${Math.max(dx,dy)}, shorter than ${dx+dy}.`]}},
