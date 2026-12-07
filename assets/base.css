@@ -221,6 +221,7 @@ tr[tabindex]:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
 .mc dl{margin:0;display:grid;gap:6px}.mc dt{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}.mc dd{margin:0}
 .mc .btn{margin-top:8px}
 /* exit ticket Form Code (screen) */
+.prnote{margin:6px 0 0;color:var(--mute)}@media print{.prnote{display:none}}
 .printgrp{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap;white-space:nowrap}
 .formcode{display:inline-flex;align-items:baseline;gap:5px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
 .formcode small{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}

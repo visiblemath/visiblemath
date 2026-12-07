@@ -381,7 +381,7 @@ window.VM = (() => {
     const L = 'ABCD', title = opt.title || document.title, std = opt.std || '';
     const one = `<div class="tix"><div class="tix-in"><div class="tix-head"><b>Exit ticket · ${esc(title)}</b><span class="tix-code">Form ${esc(form)}</span></div>
       <div class="tix-name">Name: ______________________ Date: ________</div>
-      <ol class="tix-qs">${items.map(q => `<li><p>${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<ol class="tix-opts${q.optFigs ? ' figs' : ''}">${q.opts.map((o, j) => `<li><b>${L[j]}.</b> ${q.optFigs ? `<span class="qfig">${q.optFigs[j] || ''}</span>` : ''}${esc(o)}</li>`).join('')}</ol></li>`).join('')}</ol>
+      <ol class="tix-qs">${items.map(q => `<li><p>${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<ol class="tix-opts${q.optFigs ? ' figs' : ''}">${q.opts.map((o, j) => `<li><b>${L[j]}.</b> ${q.optFigs ? `<span class="qfig">${q.optFigs[j] || ''}</span>` : esc(o)}</li>`).join('')}</ol></li>`).join('')}</ol>
       <div class="tix-foot">visiblemath.org</div></div></div>`;
     box.innerHTML = `<div class="tix-page">${one.repeat(4)}</div>
       <div class="tix-key"><div class="tix-head"><b>Teacher answer key · ${esc(title)}</b><span class="tix-code">Form ${esc(form)}</span></div>
@@ -404,10 +404,21 @@ window.VM = (() => {
   // Call it straight from the click handler, never after a timeout or await: Safari counts a late print() as
   // "automatic printing" and blocks it. A second tap while the dialog opens is ignored (a double print is blocked too).
   // Print CSS hides most of the page, so the browser scrolls to the top; afterwards we go back to the same spot.
-  let printing = false;
+  // iPhone/iPad Safari allows ONE print() per tab without asking; every later print shows its own
+  // "blocked from automatically printing" alert (Allow prints). No page code can avoid it, so we say so beside the button.
+  let printing = false, printed = 0, tapped = null;
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  addEventListener('click', e => { tapped = e.target.closest && e.target.closest('button'); }, true);
+  function iosNote(btn) {
+    if (!IOS || !btn || document.getElementById('vmprnote')) return;
+    const n = document.createElement('p'); n.id = 'vmprnote'; n.className = 'small prnote'; n.setAttribute('role', 'status');
+    n.textContent = 'iPhone/iPad: to print again, Safari asks first. Tap Allow. (A new tab prints without asking.)';
+    (btn.closest('.btns, .printgrp') || btn).insertAdjacentElement('afterend', n);
+  }
   function printNow(after) {
     if (printing) return;
     printing = true;
+    const btn = tapped;
     const x = scrollX, y = scrollY, mq = matchMedia('print');
     let fin = false;
     const back = () => { if (!mq.matches) scrollTo(x, y); };
@@ -421,6 +432,7 @@ window.VM = (() => {
     addEventListener('afterprint', end);
     if (mq.addEventListener) mq.addEventListener('change', onMq);
     try { window.print(); } catch (e) {}
+    if (++printed === 1) iosNote(btn);
     // browsers that return from print() without an afterprint event: still unlock and restore
     setTimeout(() => { if (!mq.matches && !fin) { printing = false; back(); } }, 1500);
   }
