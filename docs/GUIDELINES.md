@@ -136,7 +136,7 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   Spanish (US), same meaning as the English. `tests/check-tools.mjs` checks it.
 
 ## 7. Sanity rules (checked by code)
-- Lengths, prices, rates, areas > 0 (only signed-number tools such as sea level, rational numbers, two-step equations and inequalities (7.EE.B.4: p, q, r are rational numbers, so x can be negative), and linear functions with a falling rate of change may have negatives; those tools add a ± button next to the practice answer box, because phone decimal keypads have no minus key). Inside a signed tool, a money, distance or count question still keeps its answer and wrong answers > 0 (in 7.EE.B.4: `pos: 1` on the item).
+- Lengths, prices, rates, areas > 0 (only signed-number tools such as sea level, rational numbers, two-step equations and inequalities (7.EE.B.4: p, q, r are rational numbers, so x can be negative), linear functions with a falling rate of change, and systems of linear equations (8.EE.C.8: the crossing point can be anywhere) may have negatives; those tools add a ± button next to the practice answer box, because phone decimal keypads have no minus key). Inside a signed tool, a money, distance or count question still keeps its answer and wrong answers > 0 (`pos: 1` on the item; `tests/check-tools.mjs` checks it).
 - Pythagorean: hypotenuse answers satisfy max(a, b) < c < a + b; a leg is shorter than the hypotenuse.
 - The last steps must reach the answer; every number in a smart way must come from this question (or simple facts: squares, ±1, ×10, small numbers).
 - No long decimals (0.30000000004) anywhere; options of one question share the same format.
@@ -153,7 +153,7 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
   stacks grow along y = kx; squares fill with water and pour into c²). End on the finished picture with the key
   math in big text (2 : 3 = 4 : 6, |3| = |−3| = 3, 9 + 16 = 25).
 - **Smooth.** Built with the shared `k-*` classes (CSS keyframes in `index.html`): `k-pop k-in k-rise k-down k-rd
-  k-gx k-gxr k-drop k-draw k-fly k-flip k-glint k-to` for the story (`--d` delay, `--t` duration), and small
+  k-gx k-gxr k-drop k-draw k-fly k-flip k-glint k-to k-go` (`k-go` slides in from `--fx`/`--fy` to its place) for the story (`--d` delay, `--t` duration), and small
   ambient loops `k-wave k-bob k-flap k-kick k-bub k-sway k-ping k-rain k-bolt` (`k-bub` rises, `k-rain` falls by `--fall`; `k-bolt` = one soft lightning flash every 5 s, never faster than 3 flashes a second). Motion must match the story: rain falls down, bubbles rise. Wrap it in `SC(T, …)`: the story replays every
   `T` = 6–12 s and fades out at the end. Easing, never jumps; one thing moves at a time.
 - **Light.** SVG + CSS only, no libraries, no images, no JS per picture. Animate only `transform` and `opacity`
@@ -226,3 +226,4 @@ visual, Way 1/2 step lists, `steps`, the hint, "Talk about it" frames, mistake d
 - 2026-12-07 — Game setup v2: substring standard search (`ns` → 6.NS + 7.NS), grade digits, topic chips, Select/Clear shown, re-teach prompt from recent games.
 - 2026-12-07 — Step by step, never skip a step (§9): Next-step walkthroughs (no timers), one frame per step + Check, labels show the step and its undo, mistake demos end with a failing Check (done: two-step-equations; to audit, one per chat: equations, ratios, sea-level, rational-numbers, unit-rate, linear-functions, pythagorean).
 - 2026-12-07 — New shared figure `VM.fig.ray({b, op, min, max, bl, test, ok})`: number line with an open (< >) or closed (≤ ≥) dot, a shaded solution ray, and an optional ✓ / ✗ test point (svg only, safe for the game and print). First used by 7.EE.B.4b Pima County Fair inequalities.
+- 2026-12-07 — Negative answers allowed for 8.EE.C.8 (systems): only items with no story context; story items carry `pos: 1`, which `tests/check-tools.mjs` now checks in every tool (§7). New shared figure `VM.fig.lines({lines, xmax, xstep, ymax, ystep, pts, vx})`: two lines on a grid with square cells, line 2 dashed (not colour alone), clipped, unique clip ids. First used by 8.EE.C.8 Tumamoc Hill hikers.
