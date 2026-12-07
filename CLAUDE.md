@@ -66,7 +66,7 @@ VM.register({id: '7.RP.A.2-unit-rate', grade: 7, std: ['7.RP.A.2'], title: 'Unit
 - `ticket()` must be random on every build: ≥ 6 question types, pick 3 at random, new numbers each time (VM.quiz shuffles choices). Never a fixed question set — students would memorize it.
 - Text answers (Yes/No, which equation…) go in `ticket()`, not `gen()`.
 - No game code in tool pages.
-- Older tools (ratios, sea-level, pythagorean) do not have `wrong` + `VM.register` yet: add them the next time that tool is edited.
+- Older tools (sea-level) may not have `wrong` + `VM.register` yet: add them the next time that tool is edited.
 
 ## Done checklist (each tool)
 - AZ standard tags right (`node standards/check.mjs` passes); the 3 ways stay in sync; works at 360px, in Present mode and in print preview.
