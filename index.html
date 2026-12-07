@@ -171,6 +171,7 @@ body:not([data-g=all]) .trust{display:none}
 .filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:0;padding-bottom:0}
 .filter .chips{display:flex;gap:6px;flex-wrap:wrap}
 .wrap.filter{flex:1 1 100%}
+.band.filter{padding-bottom:16px}
 .filter input{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);flex:1;min-width:min(100%,300px);max-width:460px}
 .filter .lvl[data-g="6"]{--c:var(--g6)}.filter .lvl[data-g="7"]{--c:var(--g7)}.filter .lvl[data-g="8"]{--c:var(--g8)}
 .filter .lvl[data-g]:not([data-g=all])[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--paper)}
@@ -207,7 +208,7 @@ body:not([data-g=all]) .trust{display:none}
 VM.chrome('');
 const grades=[
  {g:6,topic:'Number system, ratios, expressions',tools:[
-  {href:'grade-6/ratios/index.html',title:'Agua fresca ratios: same ratio, same taste',std:['6.RP.A.3','6.RP.A.2'],kw:'ratio ratios unit rate equivalent recipe double number line table',desc:'Ratio table, double number line, and a taste test: pour batches into a jug and see that the same ratio makes the same taste.',ways:'Ratio table · Double number line · <b>Taste test</b>'},
+  {href:'grade-6/ratios/index.html',title:'Agua fresca ratios: same ratio, same taste',std:['6.RP.A.2','6.RP.A.3'],kw:'ratio ratios unit rate equivalent recipe double number line table',desc:'Ratio table, double number line, and a taste test: pour batches into a jug and see that the same ratio makes the same taste.',ways:'Ratio table · Double number line · <b>Taste test</b>'},
   {href:'grade-6/sea-level/index.html',title:'Above and below sea level at Rocky Point',std:['6.NS.C.5','6.NS.C.6','6.NS.C.7'],kw:'integers negative positive opposite absolute value compare order number line sea level elevation temperature distance mirror',desc:'Drag a pelican and a diver above and below the sea. Sea level is a mirror: opposites are reflections, and the rope shows absolute value.',ways:'Number line · Words ↔ numbers · <b>Mirror sea</b>'}]},
  {g:7,topic:'Proportional relationships, rational numbers, equations',tools:[
   {href:'grade-7/unit-rate/index.html',title:'Taco money stacks: proportional or not?',std:['7.RP.A.2'],kw:'proportional constant of proportionality unit rate y=kx graph table equation origin fee money stacks',desc:'Every taco adds the same block of money, so the stacks climb in a straight line from 0. Add a $3 fee and watch proportional break.',ways:'Table to y = kx · Graph · <b>Money stacks</b>'}]},
