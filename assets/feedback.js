@@ -47,7 +47,12 @@ window.VMFB = (() => {
   //   data → <script type="application/json" id="vm-report-data"> (machine-readable copy of the report)
   async function download(fileName, title, bodyHTML, root, opts = {}) {
     let css = '';
-    for (const f of ['assets/base.css', 'assets/game.css']) { try { css += await (await fetch(root + f)).text(); } catch (e) {} }
+    // Use the page's own <link> URLs: they carry ?v=…, so the file gets the CSS this page runs on.
+    // (An unversioned fetch can return an old cached copy — that shipped reports without the v2 styles.)
+    const links = [...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.href).filter(h => /assets\/(base|game)\.css/.test(h));
+    for (const f of links.length ? links : ['assets/base.css', 'assets/game.css'].map(f => root + f)) {
+      try { css += await (await fetch(f, { cache: 'no-cache' })).text(); } catch (e) {}
+    }
     // embed Lexend so the file looks the same offline (≈60 KB); drop the font if it cannot be fetched
     const faces = [];
     for (const m of css.matchAll(/@font-face\{[^}]*url\((fonts\/[^)]+)\)[^}]*\}/g)) {

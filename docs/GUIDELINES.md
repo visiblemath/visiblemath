@@ -76,7 +76,17 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   `<span class="nm-r">real</span><span class="nm-a">Student 07</span>` (aliases numbered in join order, not by score).
   When on, the CSV and the downloaded file contain no real names at all (JSON included); when off, the file has its own
   Hide names button for a demo.
-- `node tests/check-report.mjs` plays a mock game (no server) and checks all of the above.
+- The downloaded file inlines the CSS from the page's own `<link>` URLs (with `?v=`), never an unversioned fetch —
+  that once returned a stale cached copy and shipped a report with no v2 styles.
+- Two downloads: **Download report** (names as on screen, plus a Hide names button inside) and **Download for sharing**
+  (names always replaced, JSON included, `namesHidden: true`) — the one for a principal, a colleague or Claude.
+- Typed answers in the student table use the answer key's format ("13,25" → $13.25, "4" → 4 ft; huge values compact,
+  e.g. −1T), the raw typing stays in a tooltip and in the JSON (`{answer, typed}`). Typed wrong answers that are not
+  one of the tool's 3 known mistakes get a pattern reason when one is clear (sign, decimal point, ×2/÷2, off by 1/10/100,
+  very close, swapped digits), always starting "Likely…"; otherwise none, and the card says "Ask: How did you get this?".
+  Never invent a reason that the number does not show.
+- `node tests/check-report.mjs` plays a mock game (no server) and checks all of the above (it serves stale CSS to
+  unversioned requests on purpose).
 - Student names: server filter in `live/src/index.js` + word list `live/src/names-data.js`
   (rebuild with `node live/tools/build-names.mjs <lists-dir>`; sources listed in that script). Add words Kevin reports to the lists in the script.
 
@@ -147,3 +157,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Negative answers allowed for 8.F.B tools (falling rate of change), with a ± button on the practice input (§7).
 - 2026-12-07 — Lesson features from the Agua fresca pilot (docs/LESSON_GUIDELINES.md); "Present" is now "Projector" (Esc exits) on every tool (done: all 7 tools).
 - 2026-12-07 — Class report v2 (from the 41-student pilot report): Re-teach first box with top mistakes, headline numbers, "How the class answered" bars, one shared solution (`VMFB.solution`: steps or Key step) on board/report/files, Hide names (demo / principal mode), self-contained printable report file with JSON copy; fixed blank printing of downloaded files and dark-mode printing. Money with cents + noun agreement + tape-diagram rule (§7) (done: unit-rate money, ratios "1 cup", `VM.fig.tape`).
+- 2026-12-07 — Report fixes from the 68-student pilot: versioned CSS in downloads (stale-cache bug), Download for sharing, typed answers normalized in the table + JSON, "Likely…" reasons for unknown typed mistakes.
