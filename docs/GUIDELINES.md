@@ -100,6 +100,14 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   top-left; same eyes (two catch-lights), same blush, same nose shine, fur tuft on furry heads. No gradients/filters.
   New animal → build it from the existing parts (`mammal`/`bird`/`reptile` + EARS/HORNS/MARK/SNOUT/BEAK/CREST), add it to
   the list AND to `live/src/avatar-ids.js` in the same place, run `node tests/check-avatars.mjs`.
+- **Game setup** (`/game`, "1. Choose tools"): one search box filters live by standard code (prefix: `7.NS`, `8.g.b`),
+  title, description, `kw` keywords, grade ("grade 7") and teacher words in `CONCEPTS` (slope, integer, proportional…;
+  phrases only, used when the word itself is not in a tool); all words must match. × / Esc clears, "/" focuses the box;
+  grade filter All/6/7/8; empty state with Reset filters. Filters never change the selection. Sticky launch bar: tools
+  chosen, questions (≈ per tool), estimated minutes (answering ≈ 60 % of the timer or 40 s, + 25 s review per question),
+  warnings (more tools than questions; over 20 min). "Use last selection": tool links only, saved in this browser's
+  localStorage (`vm-game-last`) when a game opens. New tool → give it good `kw` words; add a CONCEPTS line only for a
+  common teacher word the tools do not use. `node tests/check-setup.mjs` checks all of this.
 - **Scoring** (server, `points()` + `timeLeft()` in `live/src/index.js`): correct = 500–1,000 points, more the faster
   the server receives it (1,000 instant → 500 at the buzzer; 0.5 s network grace; no timer → fades over 30 s), × level
   (Medium 1.25, Spicy 1.5), + streak (+100 per answer in a row, max +500), + 200 for a typed answer; wrong/none = 0.
@@ -165,6 +173,7 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
   ≥ 6 ticket types, answer-position spread, no sideways scroll at 360 px.
   Needs Playwright: `npm i playwright` (or set `CHROME_PATH`).
 - `node tests/check-avatars.mjs` — avatar set + style lock + assignment rules (no browser).
+- `node tests/check-setup.mjs` — game setup: search, filters, summary, last selection, 360 px.
 - `node tests/check-report.mjs` — mock game end-to-end: class report, Re-teach box, steps on every card, money
   with cents, tape boxes, Hide names (screen + file + JSON), downloaded file prints (not blank). `SHOTS=1` saves screenshots.
 - Layout changed? One screenshot at 360 px. Game changed? Play one game end-to-end (see the weekly review task).
@@ -182,3 +191,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Report fixes from the 68-student pilot: versioned CSS in downloads (stale-cache bug), Download for sharing, typed answers normalized in the table + JSON, "Likely…" reasons for unknown typed mistakes.
 - 2026-12-07 — Animal avatars (100, Southwest first, server-assigned, variants after 100) on phone, lobby, leaderboard, new Final results podium, report + CSV + JSON.
 - 2026-12-07 — Avatars v2 (shaded Bezier style, clip inside SVG), random animal order per game, speed points (Accuracy-only option).
+- 2026-12-07 — Game setup: search (standard / keyword / concept), grade filter, selection summary + time estimate, last selection, sticky launch bar.

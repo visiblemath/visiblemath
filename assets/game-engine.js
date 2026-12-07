@@ -68,27 +68,109 @@
   }
 
   // ---------- setup: tool list comes from the homepage's `grades` array ----------
+  // ---------- 1. choose tools: search, grade filter, selection summary, last selection ----------
+  // Catalog = the homepage `grades` array (href, title, std, kw, desc). Search matches standard codes (6.RP.A.3, 7.NS,
+  // 8.G.B), titles, descriptions, keywords, grade ("grade 7", "g7") and common concept words (CONCEPTS).
+  // Hidden tools stay selected: filters never change the selection. Last selection lives in localStorage only.
+  const CONCEPTS = {   // teacher words → exact phrases the tools use (used only when the word itself is not in a tool)
+    slope: ['rate of change', 'linear function'], proportional: ['proportional', 'constant of proportionality'], proportion: ['proportional'],
+    integer: ['integers'], integers: ['integers'], ratio: ['ratio'], rate: ['unit rate', 'rate of change'],
+    pythagoras: ['pythagorean'], equation: ['equation'], fraction: ['rational numbers'], fractions: ['rational numbers'],
+    decimal: ['rational numbers'], decimals: ['rational numbers'], percent: ['percent'], linear: ['linear function'],
+    triangle: ['right triangle'], absolute: ['absolute value'], graph: ['graph'], intercept: ['initial value', 'y-intercept']
+  };
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/<[^>]+>/g, ' ');
+  const STORE = 'vm-game-last';
+  const F = { q: '', grade: 0 };
+  function hay(t) {
+    return norm([t.title, t.desc, t.kw, t.std.join(' '), `grade ${t.grade} g${t.grade} ${t.grade}th`].join(' '));
+  }
+  // every word of the query must match (AND); a word matches a standard code by prefix (7.ns → 7.NS.A.1),
+  // or any word in the tool's text by prefix (propor → proportional), or through CONCEPTS
+  function matches(t, q) {
+    const words = norm(q).split(/[\s,;]+/).filter(Boolean);
+    if (!words.length) return true;
+    const h = t.hay, list = h.split(/[^a-z0-9.]+/);
+    return words.every(w => {
+      if (/^\d/.test(w) && w.includes('.')) return t.std.some(c => norm(c).startsWith(w.replace(/\.$/, '')));
+      if (list.some(x => x.startsWith(w))) return true;
+      return (CONCEPTS[w] || []).some(phrase => h.includes(phrase));
+    });
+  }
   async function loadCatalog() {
     try {
       const html = await (await fetch(ROOT + 'index.html', { cache: 'no-store' })).text();
-      const re = /\{href:'(grade-(\d)\/[^']+?)(?:index\.html)?',title:'((?:[^'\\]|\\.)*)',std:\[([^\]]*)\]/g;
+      const re = /\{href:'(grade-(\d)\/[^']+?)(?:index\.html)?',title:'((?:[^'\\]|\\.)*)',std:\[([^\]]*)\](?:,kw:'((?:[^'\\]|\\.)*)')?(?:,desc:'((?:[^'\\]|\\.)*)')?/g;
+      const un = s => (s || '').replace(/\\(.)/g, '$1');
       let m;
-      while ((m = re.exec(html))) S.catalog.push({ href: m[1], grade: +m[2], title: m[3].replace(/\\(.)/g, '$1'), std: m[4].match(/\d[^']*/g) || [] });
+      while ((m = re.exec(html))) S.catalog.push({ href: m[1], grade: +m[2], title: un(m[3]), std: m[4].match(/\d[^']*/g) || [], kw: un(m[5]), desc: un(m[6]) });
     } catch (e) {}
     if (!S.catalog.length) { $('picks').innerHTML = '<p class="err">Could not load the tool list. Refresh the page.</p>'; return; }
+    S.catalog.forEach(t => { t.hay = hay(t); });
     $('picks').innerHTML = [6, 7, 8].map(g => {
       const ts = S.catalog.filter(t => t.grade === g);
-      return ts.length ? `<h3 style="margin-top:14px">Grade ${g}</h3><div class="pickgrid">${ts.map(t => `<button type="button" class="pick" aria-pressed="false" data-h="${esc(t.href)}">${t.std.map(s => `<span class="tag">AZ ${esc(s)}</span>`).join(' ')}<b>${esc(t.title)}</b></button>`).join('')}</div>` : '';
+      return ts.length ? `<section class="pgrp" data-g="${g}"><h3 style="margin-top:14px">Grade ${g}</h3><div class="pickgrid">${ts.map(t => `<button type="button" class="pick" aria-pressed="false" data-h="${esc(t.href)}" data-g="${g}">${t.std.map(s => `<span class="tag">AZ ${esc(s)}</span>`).join(' ')}<b>${esc(t.title)}</b>${t.desc ? `<span class="pdesc">${esc(t.desc)}</span>` : ''}</button>`).join('')}</div></section>` : '';
     }).join('');
     const want = new URLSearchParams(location.search).get('tool');   // /game/?tool=grade-7/unit-rate/
     if (want) { const b = [...document.querySelectorAll('.pick')].find(b => b.dataset.h.startsWith(want.replace(/index\.html$/, ''))); if (b) togglePick(b); }
+    showLast(); filter(); summary();
   }
-  function togglePick(b) {
-    const on = b.getAttribute('aria-pressed') !== 'true';
+  function filter() {
+    let n = 0;
+    document.querySelectorAll('#picks .pick').forEach(b => {
+      const t = S.catalog.find(x => x.href === b.dataset.h);
+      const show = (!F.grade || t.grade === F.grade) && matches(t, F.q);
+      b.hidden = !show; if (show) n++;
+    });
+    document.querySelectorAll('#picks .pgrp').forEach(g => { g.hidden = !g.querySelector('.pick:not([hidden])'); });
+    const filtered = F.q || F.grade;
+    $('fempty').hidden = n > 0;
+    $('fclear').hidden = !F.q;
+    $('fcount').textContent = filtered ? `${n} of ${S.catalog.length} tools shown` : `${S.catalog.length} tools`;
+  }
+  function setGrade(g) {
+    F.grade = g;
+    $('fgrade').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.v === g));
+    filter();
+  }
+  function resetFilters() { $('fq').value = ''; F.q = ''; setGrade(0); $('fq').focus(); }
+  function setPick(b, on) {
     b.setAttribute('aria-pressed', on);
     on ? S.chosen.add(b.dataset.h) : S.chosen.delete(b.dataset.h);
-    $('open').disabled = !S.chosen.size;
-    $('chosenN').textContent = S.chosen.size ? `${S.chosen.size} tool${S.chosen.size > 1 ? 's' : ''} chosen` : 'Choose at least 1 tool.';
+  }
+  function togglePick(b) { setPick(b, b.getAttribute('aria-pressed') !== 'true'); summary(); }
+  // live summary: tools, questions per tool, estimated time (answering + the review after each question)
+  function estMinutes() {
+    const answer = S.o.timer ? S.o.timer * 0.6 : 40, review = 25;      // seconds; most classes answer well before the buzzer
+    return Math.max(1, Math.round(S.o.n * (answer + review) / 60));
+  }
+  function summary() {
+    const k = S.chosen.size, n = S.o.n;
+    $('open').disabled = !k;
+    $('chosenN').textContent = k ? `${k} tool${k > 1 ? 's' : ''} chosen` : 'Choose at least 1 tool.';
+    $('chosenEst').textContent = k ? `${n} questions${k > 1 ? ` (≈ ${Math.max(1, Math.round(n / k))} per tool)` : ''} · about ${estMinutes()} min` : '';
+    const warn = !k ? '' : k > n ? `More tools than questions: ${k - n} tool${k - n > 1 ? 's' : ''} will get no question. Add questions or choose fewer tools.`
+      : estMinutes() > 20 ? 'Long for a quick class activity. Try 5–10 questions or a shorter timer.' : '';
+    $('chosenWarn').textContent = warn;
+  }
+  // last selection (this browser only): saved when a game opens, offered back as one tap
+  function readLast() { try { const v = JSON.parse(localStorage.getItem(STORE) || 'null'); return v && Array.isArray(v.tools) ? v : null; } catch (e) { return null; } }
+  function saveLast() { try { localStorage.setItem(STORE, JSON.stringify({ tools: [...S.chosen], at: Date.now() })); } catch (e) {} }
+  function showLast() {
+    const last = readLast(), b = $('flast');
+    const tools = last ? last.tools.filter(h => S.catalog.some(t => t.href === h)) : [];
+    b.hidden = !tools.length;
+    if (!tools.length) return;
+    const names = tools.map(h => S.catalog.find(t => t.href === h).title.split(':')[0]);
+    b.textContent = `↺ Use last selection (${tools.length}): ${names.slice(0, 2).join(', ')}${names.length > 2 ? '…' : ''}`;
+    b.title = 'Last game on this device: ' + names.join(' · ');
+    b.dataset.tools = JSON.stringify(tools);
+  }
+  function useLast() {
+    const tools = JSON.parse($('flast').dataset.tools || '[]');
+    document.querySelectorAll('#picks .pick').forEach(b => setPick(b, tools.includes(b.dataset.h)));
+    summary();
+    $('fcount').textContent = `Last selection loaded: ${tools.length} tool${tools.length > 1 ? 's' : ''}.`;
   }
   function chips(id, key, cast) {
     const el = $(id);
@@ -96,6 +178,7 @@
       const b = e.target.closest('button'); if (!b) return;
       el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
       S.o[key] = cast(b.dataset.v);
+      summary();
     });
   }
 
@@ -126,6 +209,7 @@
 
   // ---------- open the room ----------
   async function openGame() {
+    saveLast();
     $('open').disabled = true; $('setupErr').textContent = '';
     $('open').textContent = 'Loading questions…';
     try {
@@ -448,6 +532,13 @@
   function init() {
     loadCatalog();
     $('picks').addEventListener('click', e => { const b = e.target.closest('.pick'); if (b) togglePick(b); });
+    $('fq').addEventListener('input', e => { F.q = e.target.value; filter(); });
+    $('fq').addEventListener('keydown', e => { if (e.key === 'Escape' && e.target.value) { e.preventDefault(); e.target.value = ''; F.q = ''; filter(); } });
+    $('fclear').addEventListener('click', () => { $('fq').value = ''; F.q = ''; filter(); $('fq').focus(); });
+    $('fgrade').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setGrade(+b.dataset.v); });
+    $('freset').addEventListener('click', resetFilters);
+    $('flast').addEventListener('click', useLast);
+    document.addEventListener('keydown', e => { if (e.key === '/' && !$('setup').classList.contains('hidden') && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); $('fq').focus(); } });
     chips('oN', 'n', Number); chips('oStyle', 'style', String); chips('oLevel', 'level', Number); chips('oTimer', 'timer', Number); chips('oSpeed', 'speed', v => v === '1');
     $('oAdapt').addEventListener('change', e => { S.o.adapt = e.target.checked; });
     $('oVocab').addEventListener('change', e => { S.o.vocab = e.target.checked; });
