@@ -74,7 +74,7 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   Spanish (US), same meaning as the English. `tests/check-tools.mjs` checks it.
 
 ## 7. Sanity rules (checked by code)
-- Lengths, prices, rates, areas > 0 (only signed-number tools such as sea level may have negatives).
+- Lengths, prices, rates, areas > 0 (only signed-number tools such as sea level, rational numbers, and linear functions with a falling rate of change may have negatives; those tools add a ± button next to the practice answer box, because phone decimal keypads have no minus key).
 - Pythagorean: hypotenuse answers satisfy max(a, b) < c < a + b; a leg is shorter than the hypotenuse.
 - The last steps must reach the answer; every number in a smart way must come from this question (or simple facts: squares, ±1, ×10, small numbers).
 - No long decimals (0.30000000004) anywhere; options of one question share the same format.
@@ -121,3 +121,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — After-game feedback: `why` + `tips` required in `gen` and `ticket` (done: ratios, sea-level, unit-rate, pythagorean).
 - 2026-12-07 — Animated homepage thumbnail for every tool, Grades 6–8 (§8) (done: ratios, sea-level, unit-rate, pythagorean).
 - 2026-12-07 — Spanish sentence frames with an EN | ES toggle on every tool (§6) (done: ratios, sea-level, unit-rate, pythagorean).
+- 2026-12-07 — Negative answers allowed for 8.F.B tools (falling rate of change), with a ± button on the practice input (§7).

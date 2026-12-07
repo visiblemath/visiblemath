@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monsoon Rain Tank: Rate of Change and Initial Value</title>
+<meta name="description" content="Grade 8 linear functions (AZ 8.F.B.4, 8.EE.B.6): find the rate of change and initial value of a Tucson rain tank in a table, a tank picture and a graph with slope triangles you can drag. ELL supports, practice and worksheet.">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207m">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 8</span><span class="tag">AZ 8.F.B.4</span><span class="tag">AZ 8.EE.B.6</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Monsoon rain tank: how fast does it fill, and where does it start?</h1>
+  <p>A Tucson family catches monsoon rain in a tank. Set the water at the start and the change each minute. The table, the tank and the graph all change together.</p>
+</div></header>
+
+<style>
+.big{font-size:clamp(28px,4.6vw,42px);font-weight:800;font-variant-numeric:tabular-nums}
+.big .m,.lf .m{color:var(--mark)}.big .w,.lf .w{color:var(--line)}
+.sumline{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.after{background:var(--soft);border-radius:10px;padding:6px 12px;font-size:16px}
+.after b{font-variant-numeric:tabular-nums}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.lt td,.lt th{text-align:center}
+.lt td.w{color:var(--line);font-weight:700}.lt td.ch{color:var(--mark);font-size:14px;font-weight:700}
+.lt tr.hi td{background:var(--soft)}
+.lt tr{cursor:pointer}
+.lt th{white-space:normal;vertical-align:bottom}
+.calc{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:16px}
+.calc li{overflow-wrap:anywhere}
+.tankbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+.tankbox svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.tanknote{display:grid;gap:8px;font-size:15px}
+.tanknote span{display:block;background:var(--soft);border-radius:10px;padding:6px 10px}
+.tanknote .m{color:var(--mark)}.tanknote .w{color:var(--line)}
+@media(max-width:420px){.tankbox{grid-template-columns:1fr}}
+.lf svg{width:100%;height:auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.lf .h{cursor:grab}.lf .h:focus{outline:none}.lf .h:focus-visible circle.ring{stroke:var(--ink);stroke-width:3}
+.ratio{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:17px;margin-top:8px}
+.ratio b{font-variant-numeric:tabular-nums}.ratio .bad{color:var(--mark)}
+.lf .btns{margin-top:10px}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="ctlrow">
+      <div><label class="ctl" for="b">Water at the start: <span id="bv"></span></label><input id="b" type="range" min="0" max="40" step="5" value="10"></div>
+      <div><label class="ctl" for="m">Change each minute: <span id="mv"></span></label><input id="m" type="range" min="-4" max="4" step="0.5" value="3"></div>
+      <div><label class="ctl" for="t">Time: <span id="tv"></span></label><input id="t" type="range" min="0" max="10" step="1" value="4"></div>
+    </div>
+    <div class="sumline" style="margin-top:10px">
+      <div class="big" id="big" aria-live="polite"></div>
+      <div class="after" id="after"></div>
+    </div>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Table to equation <span class="wayk">Traditional</span></h2>
+        <table class="lt"><thead><tr><th>Minutes (x)</th><th>Gallons (y)</th><th>Change</th></tr></thead><tbody id="tb"></tbody></table>
+        <p class="small" style="margin:4px 0 0">Tap a row to jump to that time.</p>
+        <ol class="calc" id="calc"></ol>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Tank story <span class="wayk">Creative</span></h2>
+        <div class="tankbox">
+          <svg id="tank" viewBox="0 0 220 250" role="img" aria-label="Rain tank: water at the start plus one layer for each minute"></svg>
+          <div class="tanknote" id="tanknote" aria-live="polite"></div>
+        </div>
+        <div class="btns" style="margin-top:10px"><button class="btn" type="button" id="play">Play the storm</button></div>
+      </section>
+    </div>
+    <section class="card way lf" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Slope triangles <span class="wayk wow">WOW!</span></h2>
+      <p class="small" style="margin:0">Drag the red points P and Q along the line (or use the arrow keys). The triangle grows and shrinks, but rise ÷ run never changes.</p>
+      <svg id="gr" viewBox="0 0 340 300" role="group" aria-label="Graph of the gallons in the tank over time, with a slope triangle"></svg>
+      <div class="ratio" id="ratio" aria-live="polite"></div>
+      <div class="btns">
+        <button class="btn" type="button" id="steps" aria-pressed="false">Show 1-minute steps</button>
+        <button class="btn" type="button" id="newpts">New points</button>
+        <button class="btn" type="button" id="flip" aria-pressed="false">Mistake: run ÷ rise</button>
+      </div>
+    </section>
+  </div>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Say it (speaking frames)</h3><ul>
+      <li data-ex="The tank starts with {b} gallons. This is the initial value.">The tank starts with <span class="blank" data-k="b"></span> gallons. This is the initial value.</li>
+      <li lang="es">El tanque empieza con <span class="blank" data-k="b"></span> galones. Este es el valor inicial.</li>
+      <li data-ex="The water {dir} {am} gallons each minute. The rate of change is {m}.">The water <span class="blank" data-k="dir"></span> <span class="blank" data-k="am"></span> gallons each minute. The rate of change is <span class="blank" data-k="m"></span>.</li>
+      <li lang="es">El agua <span class="blank" data-k="dirEs"></span> <span class="blank" data-k="am"></span> galones cada minuto. La tasa de cambio es <span class="blank" data-k="m"></span>.</li>
+      <li data-ex="After {tm}, the tank has {y} gallons.">After <span class="blank" data-k="tm"></span>, the tank has <span class="blank" data-k="y"></span> gallons.</li>
+      <li lang="es">Después de <span class="blank" data-k="tmEs"></span>, el tanque tiene <span class="blank" data-k="y"></span> galones.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li data-ex="The equation is {eq} because the tank starts at {b} gallons and changes by {m} gallons each minute.">The equation is <span class="blank nw" data-k="eq"></span> because the tank starts at <span class="blank" data-k="b"></span> gallons and changes by <span class="blank" data-k="m"></span> gallons each minute.</li>
+      <li lang="es">La ecuación es <span class="blank nw" data-k="eq"></span> porque el tanque empieza con <span class="blank" data-k="b"></span> galones y cambia <span class="blank" data-k="m"></span> galones cada minuto.</li>
+      <li data-ex="I used the table because it shows the change for each minute.">I used the <span class="blank" data-sel="way" data-opts="table|tank story|slope triangles"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Usé <span class="blank" data-sel="way" data-opts="la tabla|la historia del tanque|los triángulos de pendiente"></span> porque ahí veo <span class="blank" data-k="whyEs" data-long></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: use the start and the rate, read a table. Medium: rate and initial value from two points or a graph. Spicy: negative rates, when a tank is empty, and temperature on Mount Lemmon. Use the ± button for a negative answer. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standards</b> (both are Arizona Essential Standards): AZ 8.F.B.4 — <q>Given a description of a situation, generate a function to model a linear relationship between two quantities. Determine the rate of change and initial value of the function from a description of a relationship or from two (x, y) values, including reading these from a table or a graph. Track how the values of the two quantities change together. Interpret the rate of change and initial value of a linear function in terms of the situation it models, its graph, or its table of values.</q><br>AZ 8.EE.B.6 — <q>Use similar triangles to explain why the slope m is the same between any two distinct points on a non-vertical line in the coordinate plane. Derive the equation y = mx for a line through the origin and the equation y = mx + b for a line intercepting the vertical axis at (0, b).</q></li>
+      <li><b>Launch (5 min):</b> "A rain tank has 10 gallons. A storm adds 3 gallons every minute. How much water after 4 minutes?" Students guess, then check with the sliders.</li>
+      <li><b>Explore (10 min):</b> Way 1 (traditional) reads the rate as change in y ÷ change in x and the initial value at x = 0. Way 2 (creative) shows the start as one blue block and each minute as one red layer of the same size. Way 3 (WOW) lets students drag a slope triangle: any two points give the same rise ÷ run, because the triangles are similar.</li>
+      <li><b>Discuss:</b> "Where do you see the 3 and the 10 in each way?" In the table, 10 is the row for 0 minutes and 3 is each change for 1 minute. In the tank, 10 is the blue block and 3 is each layer. On the graph, 10 is where the line meets the y-axis and 3 is rise ÷ run. Set the change to a negative number: "What does −2 mean for the tank?"</li>
+      <li><b>Misconceptions:</b> dividing y by x at one point (that only works when the line goes through the origin); forgetting the initial value; using the change over several minutes as the rate; run ÷ rise instead of rise ÷ run (press "Mistake: run ÷ rise"); losing the minus sign when the tank drains.</li>
+      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 9 question types with new numbers and pictures. Wrong choices are the common mistakes above.</li>
+      <li><b>Present mode</b> hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+    </ol>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js?v=20261207m"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const BI=$('b'),MI=$('m'),TI=$('t'),num=VM.num,money=VM.money;let frRefresh=()=>{};
+const CAP=80;                                      // the tank holds 80 gallons
+const sg=v=>(v<0?'−':'')+num(Math.abs(v));          // print a true minus sign
+const r2=v=>Math.round(v*100)/100;
+// y = mx + b as text or coloured HTML (m red, b blue)
+function eqs(m,b,h){const M=s=>h?`<span class="m">${s}</span>`:s,B=s=>h?`<span class="w">${s}</span>`:s;
+ if(m===0)return `y = ${B(num(b))}`;
+ const mx=m===1?M('x'):m===-1?M('−x'):M(sg(m))+'x';
+ return b===0?`y = ${mx}`:`y = ${mx} + ${B(num(b))}`;}
+const mins=v=>`${v} ${v===1?'minute':'minutes'}`;
+const gal=v=>`${num(v)} ${v===1?'gallon':'gallons'}`;
+const yAt=(m,b,x)=>r2(b+m*x);
+// x values (whole minutes) where the water is between 0 and the top of the tank
+function domain(m,b){let hi=10;if(m>0)hi=Math.min(10,(CAP-b)/m);if(m<0)hi=Math.min(10,b/-m);return Math.floor(hi+1e-9)}
+
+// ---------- Way 1: table ----------
+function table(m,b,t){
+ $('tb').innerHTML=[0,2,4,6,8,10].map((x,i)=>{const y=yAt(m,b,x),ok=y>=0;
+  return `<tr class="${x===t?'hi':''}" data-x="${x}"><td>${x}</td><td class="w">${ok?num(y):'empty'}</td><td class="ch">${i&&ok?(m<0?'−':'+')+num(Math.abs(2*m))+' gal':i?'':'start'}</td></tr>`}).join('');
+ const y2=yAt(m,b,2);
+ $('calc').innerHTML=`<li>Rate of change = change in y ÷ change in x = <span class="nw">(${num(y2)} − ${num(b)}) ÷ (2 − 0)</span> = <b class="nw" style="color:var(--mark)">${sg(m)} gallons per minute</b></li>
+  <li>Initial value = y when x = 0 = <b style="color:var(--line)">${gal(b)}</b></li>
+  <li>So the function is <b class="nw">${eqs(m,b,false)}</b></li>`;
+}
+
+// ---------- Way 2: tank story ----------
+const PX=2.5,TX=40,TW=110,TB=230;                  // 2.5 px per gallon, 80 gallons = 200 px
+let playing=0;
+function tank(m,b,t){
+ const yv=b+m*t,y=Math.max(0,Math.min(CAP,yv));let s='';
+ s+=`<defs><clipPath id="tclip"><rect x="${TX}" y="${TB-CAP*PX}" width="${TW}" height="${CAP*PX}" rx="6"/></clipPath></defs>`;
+ s+=`<g clip-path="url(#tclip)">`;
+ if(m>=0){
+  s+=`<rect x="${TX}" y="${TB-b*PX}" width="${TW}" height="${b*PX}" fill="var(--line)" fill-opacity=".38"/>`;
+  for(let i=0;i<t;i++){const y0=TB-(b+m*i)*PX,h=m*PX;if(h<=0)break;
+   s+=`<rect x="${TX}" y="${y0-h}" width="${TW}" height="${h}" fill="var(--mark)" fill-opacity="${i%2?.3:.42}"/>`;
+   if(h>13)s+=`<text x="${TX+TW/2}" y="${y0-h/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">+${num(m)}</text>`}
+ }else{
+  s+=`<rect x="${TX}" y="${TB-y*PX}" width="${TW}" height="${y*PX}" fill="var(--line)" fill-opacity=".38"/>`;
+  for(let i=0;i<t;i++){const top=b+m*i,bot=Math.max(0,b+m*(i+1));if(top<=0)break;
+   s+=`<rect x="${TX+1.5}" y="${TB-top*PX}" width="${TW-3}" height="${(top-bot)*PX}" fill="none" stroke="var(--mark)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+   if((top-bot)*PX>13)s+=`<text x="${TX+TW/2}" y="${TB-(top+bot)/2*PX+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mark)">−${num(-m)}</text>`}
+ }
+ s+=`</g>`;
+ for(let g=0;g<=CAP;g+=20)s+=`<line x1="${TX+TW}" y1="${TB-g*PX}" x2="${TX+TW+7}" y2="${TB-g*PX}" stroke="var(--mute)" stroke-width="1.5"/><text x="${TX+TW+10}" y="${TB-g*PX+4}" font-size="11" fill="var(--mute)">${g}</text>`;
+ s+=`<rect x="${TX}" y="${TB-CAP*PX}" width="${TW}" height="${CAP*PX}" rx="6" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+ s+=`<line x1="${TX}" y1="${TB-b*PX}" x2="${TX-10}" y2="${TB-b*PX}" stroke="var(--line)" stroke-width="2"/><text x="${TX-12}" y="${TB-b*PX+4}" text-anchor="end" font-size="12" font-weight="800" fill="var(--line)">${num(b)}</text>`;
+ if(m>0)s+=`<g fill="var(--line)">${[0,1,2,3].map(i=>`<path d="M${TX+18+i*25} ${8+(i%2)*6}q-4 7 0 9q4-2 0-9z"/>`).join('')}</g>`;
+ if(m<0)s+=`<path d="M${TX} ${TB-8}h-16v10" fill="none" stroke="var(--ink)" stroke-width="5"/>`+(y>0&&t>0?`<path d="M${TX-16} ${TB+4}v12" stroke="var(--line)" stroke-width="3" stroke-dasharray="3 3"/>`:'');
+ $('tank').innerHTML=s;
+ const full=yv>CAP,empty=yv<0;
+ $('tanknote').innerHTML=`<span><b class="w">${gal(b)}</b> at the start (initial value)</span>`+
+  (m===0?`<span><b class="m">0 gallons</b> change each minute: the water stays the same</span>`:
+  `<span><b class="m">${m>0?'+':'−'}${gal(Math.abs(m))}</b> each minute × ${t} = <b class="m">${sg(r2(m*t))}</b></span>`)+
+  `<span><b>${num(b)} ${m<0?'−':'+'} ${num(Math.abs(r2(m*t)))} = ${empty?'0 (empty)':full?CAP+' (full)':num(r2(yv))}</b>${empty?` <span class="small">The tank is empty after ${num(r2(b/-m))} minutes.</span>`:full?` <span class="small">The tank overflows after ${num(r2((CAP-b)/m))} minutes.</span>`:''}</span>`;
+}
+$('play').addEventListener('click',()=>{clearInterval(playing);const m=+MI.value,b=+BI.value,end=domain(m,b);let x=0;TI.value=0;update();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){TI.value=Math.max(end,0);update();return}
+ playing=setInterval(()=>{x++;if(x>Math.max(end,0)){clearInterval(playing);return}TI.value=x;update()},650)});
+
+// ---------- Way 3: graph with draggable slope triangle ----------
+const G={W:340,H:300,L:40,R:14,T:14,B:32};
+const GX=x=>G.L+x/10*(G.W-G.L-G.R),GY=y=>G.H-G.B-y/CAP*(G.H-G.B-G.T);
+let P=1,Q=4,showSteps=false,flip=false;
+function fixPts(m,b){const hi=domain(m,b);P=Math.max(0,Math.min(hi,P));Q=Math.max(0,Math.min(hi,Q));
+ if(P===Q){if(Q<hi)Q++;else if(P>0)P--}return hi}
+function graph(m,b,t){
+ const hi=fixPts(m,b),svg=$('gr');let s='';
+ for(let x=0;x<=10;x++)s+=`<line x1="${GX(x)}" y1="${GY(0)}" x2="${GX(x)}" y2="${GY(CAP)}" stroke="var(--grid)"/><text x="${GX(x)}" y="${GY(0)+17}" text-anchor="middle" font-size="12" fill="var(--mute)">${x}</text>`;
+ for(let y=0;y<=CAP;y+=10)s+=`<line x1="${GX(0)}" y1="${GY(y)}" x2="${GX(10)}" y2="${GY(y)}" stroke="var(--grid)"/><text x="${GX(0)-6}" y="${GY(y)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${y}</text>`;
+ s+=`<line x1="${GX(0)}" y1="${GY(0)}" x2="${GX(10)}" y2="${GY(0)}" stroke="var(--ink)" stroke-width="2"/><line x1="${GX(0)}" y1="${GY(0)}" x2="${GX(0)}" y2="${GY(CAP)}" stroke="var(--ink)" stroke-width="2"/>`;
+ s+=`<text x="${GX(10)}" y="${G.H-2}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">minutes (x)</text><text x="${GX(0)+6}" y="${G.T+2}" font-size="12" font-weight="700" fill="var(--ink)" dominant-baseline="hanging">gallons (y)</text>`;
+ // the line, from x = 0 to where the tank is empty or full
+ let xe=10;if(m>0)xe=Math.min(10,(CAP-b)/m);if(m<0)xe=Math.min(10,b/-m);
+ if(xe>0)s+=`<line x1="${GX(0)}" y1="${GY(b)}" x2="${GX(xe)}" y2="${GY(b+m*xe)}" stroke="var(--line)" stroke-width="3.5" stroke-linecap="round"/>`;
+ if(showSteps)for(let x=0;x<Math.floor(xe+1e-9);x++){const y0=b+m*x,y1=b+m*(x+1);
+  s+=`<polyline points="${GX(x)},${GY(y0)} ${GX(x+1)},${GY(y0)} ${GX(x+1)},${GY(y1)}" fill="var(--gold)" fill-opacity=".25" stroke="var(--gold)" stroke-width="2"/>`}
+ s+=`<circle cx="${GX(0)}" cy="${GY(b)}" r="6" fill="var(--line)" stroke="var(--paper)" stroke-width="2"/>`;
+ const ok=hi>=1;
+ if(ok){
+  const a=Math.min(P,Q),c=Math.max(P,Q),ya=yAt(m,b,a),yc=yAt(m,b,c),rise=r2(yc-ya),run=c-a;
+  s+=`<path d="M${GX(a)} ${GY(ya)}H${GX(c)}V${GY(yc)}Z" fill="var(--mark)" fill-opacity=".12" stroke="var(--mark)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  s+=`<text x="${(GX(a)+GX(c))/2}" y="${GY(ya)+(m>=0?18:-8)}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mark)" paint-order="stroke" stroke="var(--paper)" stroke-width="4">run ${run}</text>`;
+  if(rise!==0)s+=`<text x="${GX(c)+8}" y="${(GY(ya)+GY(yc))/2+4}" font-size="13" font-weight="800" fill="var(--mark)" paint-order="stroke" stroke="var(--paper)" stroke-width="4">rise ${sg(rise)}</text>`;
+  [['P',P],['Q',Q]].forEach(([n,x])=>{const y=yAt(m,b,x);
+   s+=`<g class="h" data-p="${n}" tabindex="0" role="slider" aria-label="Point ${n}, minutes" aria-valuemin="0" aria-valuemax="${hi}" aria-valuenow="${x}" aria-valuetext="${n} at (${x}, ${num(y)})"><circle cx="${GX(x)}" cy="${GY(y)}" r="20" fill="transparent"/><circle class="ring" cx="${GX(x)}" cy="${GY(y)}" r="9" fill="var(--mark)" stroke="var(--paper)" stroke-width="2.5"/><text x="${GX(x)-12}" y="${GY(y)+(m<0?24:-12)}" text-anchor="end" font-size="13" font-weight="800" fill="var(--mark)" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${n}</text></g>`});
+  const r=$('ratio'),st=`<br><span class="small"><b style="color:var(--line)">●</b> start (0, ${num(b)}) = the initial value</span>`;
+  if(rise===0)r.innerHTML=`rise ÷ run = <b>0 ÷ ${run} = 0</b>. A flat line: the water does not change.`+st;
+  else if(flip)r.innerHTML=`<span class="bad">run ÷ rise = ${run} ÷ ${sg(rise)} = <b>${sg(r2(run/rise))}</b>. That is minutes per gallon, not gallons per minute.</span> Rise ÷ run = <b>${sg(m)}</b>.`+st;
+  else r.innerHTML=`rise ÷ run = <b>${sg(rise)} ÷ ${run} = ${sg(m)}</b>. P(${a}, ${num(ya)}) and Q(${c}, ${num(yc)}): a different triangle, the same slope.`+st;
+ }else $('ratio').textContent='The tank is empty right away. Add water at the start to see the line.';
+ svg.innerHTML=s;
+}
+// dragging: move a point to the nearest whole minute on the line
+let drag=null;
+const svgX=e=>{const svg=$('gr'),pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse()).x};
+$('gr').addEventListener('pointerdown',e=>{const h=e.target.closest('.h');if(!h)return;drag=h.dataset.p;e.preventDefault();$('gr').setPointerCapture(e.pointerId)});
+$('gr').addEventListener('pointermove',e=>{if(!drag)return;const m=+MI.value,b=+BI.value,hi=domain(m,b);
+ let x=Math.round((svgX(e)-G.L)/(G.W-G.L-G.R)*10);x=Math.max(0,Math.min(hi,x));
+ const other=drag==='P'?Q:P;if(x===other)return;if(drag==='P')P=x;else Q=x;graph(m,b,+TI.value);
+ const g=$('gr').querySelector(`.h[data-p="${drag}"]`);if(g)g.focus({preventScroll:true})});
+['pointerup','pointercancel'].forEach(ev=>$('gr').addEventListener(ev,()=>{drag=null}));
+$('gr').addEventListener('keydown',e=>{const h=e.target.closest('.h');if(!h)return;const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(!d)return;e.preventDefault();
+ const m=+MI.value,b=+BI.value,hi=domain(m,b),n=h.dataset.p;let x=(n==='P'?P:Q)+d;const other=n==='P'?Q:P;if(x===other)x+=d;if(x<0||x>hi)return;
+ if(n==='P')P=x;else Q=x;graph(m,b,+TI.value);$('gr').querySelector(`.h[data-p="${n}"]`).focus()});
+$('steps').addEventListener('click',e=>{showSteps=!showSteps;e.currentTarget.setAttribute('aria-pressed',showSteps);update()});
+$('flip').addEventListener('click',e=>{flip=!flip;e.currentTarget.setAttribute('aria-pressed',flip);update()});
+$('newpts').addEventListener('click',()=>{const hi=domain(+MI.value,+BI.value);if(hi<1)return;let a,c;do{a=VM.rnd(0,hi);c=VM.rnd(0,hi)}while(a===c||(a===Math.min(P,Q)&&c===Math.max(P,Q)&&hi>1));P=a;Q=c;update()});
+
+function update(){
+ const b=+BI.value,m=+MI.value,t=+TI.value,y=b+m*t;
+ $('bv').textContent=gal(b);$('mv').textContent=(m>0?'+':m<0?'−':'')+num(Math.abs(m))+' gal';$('tv').textContent=`${t} min`;
+ $('big').innerHTML=eqs(m,b,true);
+ $('after').innerHTML=`After <b>${t}</b> min: <b>${y<0?'0 gallons (empty)':y>CAP?CAP+' gallons (full)':gal(r2(y))}</b>`;
+ table(m,b,t);tank(m,b,t);graph(m,b,t);frRefresh();
+}
+[BI,MI,TI].forEach(x=>x.addEventListener('input',()=>{if(x!==TI)clearInterval(playing);update()}));
+$('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){TI.value=r.dataset.x;update()}});
+VM.rowKeys($('tb'));
+update();
+
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['rate of change','tasa de cambio','How much y changes when x goes up by 1. 3 gallons each minute.'],
+ ['initial value','valor inicial','The value of y when x is 0. The water at the start.'],
+ ['slope','pendiente','Rise ÷ run on a graph. It is the rate of change.'],
+ ['linear function','función lineal','A rule y = mx + b. Its graph is a straight line.'],
+ ['rise','cambio vertical','How far a line goes up or down between two points.'],
+ ['run','cambio horizontal','How far a line goes to the right between two points.'],
+ ['similar triangles','triángulos semejantes','Triangles with the same shape. One is a bigger or smaller copy.'],
+ ['increase / decrease','aumentar / disminuir','Go up / go down.']]);
+const WHY={'table':'the change for each minute','tank story':'the start and one layer for each minute','slope triangles':'that rise ÷ run is the same for any two points'};
+const WHY_ES={'table':'el cambio de cada minuto','tank story':'el inicio y una capa por cada minuto','slope triangles':'que la elevación ÷ el avance es igual con cualquier par de puntos'};
+frRefresh=VM.frames($('frames'),(c={})=>{const b=+BI.value,m=+MI.value,t=+TI.value,y=Math.max(0,Math.min(CAP,b+m*t));
+ return{b,m:sg(m),am:num(Math.abs(m)),tm:mins(t),tmEs:`${t} ${t===1?'minuto':'minutos'}`,y:num(r2(y)),eq:eqs(m,b,false),
+  dir:m>0?'goes up':m<0?'goes down':'changes by',dirEs:m>0?'sube':m<0?'baja':'cambia',
+  why:WHY[c.way]||WHY.table,whyEs:WHY_ES[c.way]||WHY_ES.table}},{b:'w',m:'m',am:'m',y:'k',tm:'k',tmEs:'k',eq:'k',dir:'k',dirEs:'k',why:'k',whyEs:'k'});
+
+// ---------- question bank (Tucson contexts, US units) ----------
+const R=VM.rnd,PK=VM.pick;
+// small line graph that also works for falling lines; tri = [x1, x2] draws a slope triangle
+function lgraph(o){
+ const W=320,H=200,L=40,B=26,T=10,Rr=12,xm=o.xmax||6,ym=o.ymax,st=o.ystep,lab=o.ylab||'';
+ const X=x=>L+x/xm*(W-L-Rr),Y=y=>H-B-y/ym*(H-B-T);
+ let s=`<svg viewBox="0 0 ${W} ${H}" class="fgraph" role="img" aria-label="Line graph">`;
+ for(let x=0;x<=xm;x++)s+=`<line class="g" x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${H-B}"/><text x="${X(x)}" y="${H-8}" text-anchor="middle">${x}</text>`;
+ for(let y=0;y<=ym;y+=st)s+=`<line class="g" x1="${L}" y1="${Y(y)}" x2="${W-Rr}" y2="${Y(y)}"/><text x="${L-5}" y="${Y(y)+4}" text-anchor="end">${lab+y}</text>`;
+ s+=`<line class="ax" x1="${L}" y1="${Y(0)}" x2="${W-Rr}" y2="${Y(0)}"/><line class="ax" x1="${L}" y1="${Y(0)}" x2="${L}" y2="${T}"/>`;
+ let xe=xm;if(o.m>0)xe=Math.min(xm,(ym-o.b)/o.m);if(o.m<0)xe=Math.min(xm,o.b/-o.m);
+ if(o.b<=ym)s+=`<line class="ln" x1="${X(0)}" y1="${Y(o.b)}" x2="${X(xe)}" y2="${Y(o.b+o.m*xe)}"/>`;
+ if(o.tri){const [a,c]=o.tri,ya=o.b+o.m*a,yc=o.b+o.m*c;s+=`<path d="M${X(a)} ${Y(ya)}H${X(c)}V${Y(yc)}" fill="none" stroke="var(--mark)" stroke-width="2" stroke-dasharray="5 4"/>`}
+ (o.pts||[]).forEach(p=>{s+=`<circle class="pt" cx="${X(p[0])}" cy="${Y(p[1])}" r="6"/>`+(p[2]?`<text class="pl" x="${X(p[0])+(p[0]>xm-2?-9:9)}" y="${Y(p[1])-8}"${p[0]>xm-2?' text-anchor="end"':''}>${VM.esc(p[2])}</text>`:'')});
+ return s+'</svg>';
+}
+const TBL=(rows,h)=>VM.fig.table(h||['Minutes (x)','Gallons (y)'],rows.map(r=>r.map(v=>typeof v==='number'?num(v):v)));
+const W_START='You forgot the water that was in the tank at the start.',W_ONEPT='You divided y by x at one point. That only works when the line starts at 0.',W_FLIPR='You divided time by water. Rate = change in y ÷ change in x.';
+function gen0(lv){
+ lv=lv||1;
+ if(lv===1){const t=R(0,3);
+  if(t===0){const b=PK([5,10,15,20,25,30]),m=R(2,6),x=R(3,9),a=b+m*x;
+   return{q:`A rain tank in a Tucson yard has ${b} gallons of water. During a monsoon storm, rain adds ${m} gallons every minute. How many gallons are in the tank after ${x} minutes?`,fig:'',a,unit:'gallons',
+    w:[m*x,b+m,(b+m)*x,b*x+m],ww:[W_START,`You added only 1 minute of rain. There are ${x} minutes.`,'You multiplied the start by the minutes too. Only the rain adds up each minute.','You swapped the start and the rate of change.'],
+    hint:`start with ${b} gallons, then add ${m} gallons for each of the ${x} minutes.`,
+    steps:[`Rate of change: ${m} gallons per minute. Initial value: ${b} gallons.`,`y = ${m}x + ${b}`,`y = ${m} × ${x} + ${b} = ${m*x} + ${b} = ${a} gallons.`],
+    tips:[`Rain first: ${m} × ${x} = ${m*x}. Then add the start: ${m*x} + ${b}.`,`Check: the answer must be more than the start (${b}) and more than the rain alone (${m*x}).`]}}
+  if(t===1){const f=PK([5,8,10,12,15]),r=PK([3,4,6,7,9]),h=R(2,5),a=f+r*h;
+   return{q:`A bike rental near The Loop costs ${money(f)} to start plus ${money(r)} for each hour. How much does a ${h}-hour ride cost?`,fig:'',a,unit:'dollars',
+    w:[r*h,(f+r)*h,f*h+r,f+r],ww:[`You left out the ${money(f)} start fee.`,'You paid the start fee every hour. It is paid only once.','You swapped the start fee and the cost per hour.','That is the cost for only 1 hour.'],
+    hint:`pay the start fee once, then ${money(r)} for each hour.`,
+    steps:[`Initial value: ${money(f)}. Rate of change: ${money(r)} per hour.`,`C = ${r}h + ${f}`,`C = ${r} × ${h} + ${f} = ${money(a)}`],
+    tips:[`Hours first: ${r} × ${h} = ${r*h}. Then add the fee once: ${r*h} + ${f}.`,`Check: 1 hour costs ${money(f+r)}, so ${h} hours must cost more.`]}}
+  if(t===2){const b=PK([4,6,8,10,12,15,20]),m=R(2,7);
+   return{q:'The table shows the water in a rain tank during a storm. What is the rate of change, in gallons per minute?',fig:TBL([[0,b],[1,b+m],[2,b+2*m],[3,b+3*m]]),a:m,unit:'gallons per minute',
+    w:[b,b+m,3*m,b+3*m],ww:['That is the initial value (the water at 0 minutes), not the rate.','That is the water after 1 minute. Subtract the start to find the change.','That is the change over 3 minutes. Divide by 3 for 1 minute.','That is the water after 3 minutes, not the change.'],
+    hint:'find how much the gallons change when the minutes go up by 1.',
+    steps:[`From 0 to 1 minute: ${b+m} − ${b} = ${m}.`,`Rate of change = ${m} gallons per minute.`],
+    tips:[`Look down the Gallons column: it grows by ${m} in every row.`,`Check over 3 minutes: ${3*m} ÷ 3 = ${m}.`]}}
+  const b=PK([5,8,10,12,15,20]),m=R(2,6);
+  return{q:'The table shows the water in a rain tank during a storm. How many gallons were in the tank at the start (0 minutes)?',fig:TBL([[0,'?'],[1,b+m],[2,b+2*m],[3,b+3*m]]),a:b,unit:'gallons',
+   w:[b+m,m,b+2*m],ww:['That is the water after 1 minute. Go back one more minute.','That is the rate of change. The question asks for the start.','You added the rate. Going back in time, subtract it.'],
+   hint:'find the change for 1 minute, then go back from 1 minute to 0 minutes.',
+   steps:[`Rate: ${b+2*m} − ${b+m} = ${m} gallons per minute.`,`Go back 1 minute: ${b+m} − ${m} = ${b} gallons.`],
+   tips:[`Work backward: each row up is 1 minute earlier, so subtract ${m}.`,`Check: ${b} + ${m} = ${b+m}, the value at 1 minute.`]}}
+ if(lv===2){const t=R(0,2);
+  if(t===0){const m=PK([1.5,2,2.5,3,4,5]),b=PK([5,10,15,20]),x1=R(2,3),dx=R(2,4),x2=x1+dx,y1=b+m*x1,y2=b+m*x2,dy=r2(y2-y1);
+   return{q:`A rain tank has ${num(y1)} gallons after ${mins(x1)} and ${num(y2)} gallons after ${x2} minutes. The rain falls at a steady rate. What is the rate of change, in gallons per minute?`,fig:TBL([[x1,y1],[x2,y2]]),a:m,unit:'gallons per minute',
+    w:[dy,y2/x2,dx/dy,y1/x1],ww:[`That is the change in water. Divide by the change in time (${dx} minutes).`,W_ONEPT,W_FLIPR,W_ONEPT],
+    hint:'divide the change in gallons by the change in minutes.',
+    steps:[`Change in y: ${num(y2)} − ${num(y1)} = ${num(dy)}.`,`Change in x: ${x2} − ${x1} = ${dx}.`,`Rate = ${num(dy)} ÷ ${dx} = ${num(m)} gallons per minute.`],
+    tips:[`Slope triangle: rise ${num(dy)}, run ${dx}. Rise ÷ run = ${num(m)}.`,`Check: ${num(y1)} + ${num(m)} × ${dx} = ${num(y2)}.`]}}
+  if(t===1){const m=R(2,6),b=PK([4,6,8,10,12,15]),x1=R(2,4),dx=R(1,3),x2=x1+dx,y1=b+m*x1,y2=b+m*x2;
+   return{q:`A rain tank has ${y1} gallons after ${x1} minutes and ${y2} gallons after ${x2} minutes. The rain falls at a steady rate. How many gallons were in the tank at the start (0 minutes)?`,fig:TBL([[0,'?'],[x1,y1],[x2,y2]]),a:b,unit:'gallons',
+    w:[y1,y1-m,y1+m*x1,y2-y1],ww:[`That is the water after ${x1} minutes, not at 0 minutes.`,`You went back only 1 minute. Go back all ${x1} minutes.`,'You added. Going back in time, subtract the rain.','That is the change between the two times, not the start.'],
+    hint:'find the rate first, then go back to 0 minutes.',
+    steps:[`Rate: (${y2} − ${y1}) ÷ (${x2} − ${x1}) = ${m} gallons per minute.`,`Go back ${x1} minutes: ${y1} − ${m} × ${x1} = ${y1} − ${m*x1} = ${b} gallons.`],
+    tips:[`Use y = mx + b with (${x1}, ${y1}): ${y1} = ${m} × ${x1} + b, so b = ${y1} − ${m*x1}.`,`Check with the other point: ${m} × ${x2} + ${b} = ${y2}.`]}}
+  const f=PK([4,6,8,10]),r=PK([2,3,4,5]),x1=R(1,2),x2=R(4,5),y1=f+r*x1,y2=f+r*x2,dx=x2-x1,dy=y2-y1,ym=Math.ceil((f+6*r)/10)*10;
+  return{q:'The graph shows the cost of renting a bike near The Loop. What is the cost for each hour (the rate of change)?',fig:lgraph({m:r,b:f,xmax:6,ymax:ym,ystep:10,ylab:'$',pts:[[x1,y1,`(${x1}, $${y1})`],[x2,y2,`(${x2}, $${y2})`]]}),a:r,unit:'dollars',
+   w:[y2/x2,f,dy,f+r],ww:['You divided cost by hours at one point. The line does not start at $0.','That is the start fee, where the line meets the y-axis.',`That is the change over ${dx} hours. Divide by ${dx}.`,'That is the total cost of 1 hour, start fee included.'],
+   hint:'use the two marked points: change in cost ÷ change in hours.',
+   steps:[`Points: (${x1}, ${y1}) and (${x2}, ${y2}).`,`Rate = (${y2} − ${y1}) ÷ (${x2} − ${x1}) = ${dy} ÷ ${dx} = ${money(r)} per hour.`],
+   tips:[`Rise ÷ run on the graph: ${dy} ÷ ${dx}.`,`The line starts at ${money(f)}, not at $0, so do not divide one cost by its hours.`]}}
+ const t=R(0,2);
+ if(t===0){const b=PK([40,48,50,60,64,72]),r=PK([1.5,2,2.5,3,4]),x1=R(1,3),dx=R(2,5),x2=x1+dx,y1=b-r*x1,y2=b-r*x2,dy=r2(y1-y2);if(y2<=0)return gen0(3);
+  return{q:`Ana waters her garden with water from her rain tank. After ${mins(x1)} the tank has ${num(y1)} gallons. After ${x2} minutes it has ${num(y2)} gallons. What is the rate of change, in gallons per minute?`,fig:TBL([[x1,y1],[x2,y2]]),a:-r,unit:'gallons per minute',
+   w:[r,-dy,-dx/dy,dy],ww:['The water goes down, so the rate of change is negative.',`That is the change over ${dx} minutes. Divide by ${dx}.`,W_FLIPR,`You lost the minus sign and did not divide by ${dx}. The change is −${num(dy)} over ${dx} minutes.`],
+   hint:'divide the change in gallons by the change in minutes. Watch the sign.',
+   steps:[`Change in y: ${num(y2)} − ${num(y1)} = −${num(dy)}.`,`Change in x: ${x2} − ${x1} = ${dx}.`,`Rate = −${num(dy)} ÷ ${dx} = −${num(r)} gallons per minute.`],
+   tips:['Sign first: the water goes down, so the rate is negative.',`Check: ${num(y1)} − ${num(r)} × ${dx} = ${num(y2)}.`]}}
+ if(t===1){const r=PK([2,3,4,5,6]),b=r*R(5,12);
+  return{q:`A rain tank has ${b} gallons. A hose drains ${r} gallons each minute, so y = −${r}x + ${b}. After how many minutes is the tank empty (y = 0)?`,fig:'',a:b/r,unit:'minutes',
+   w:[b*r,b-r,b+r,r/b],ww:[`You multiplied. Find how many groups of ${r} gallons are in ${b} gallons.`,'You took away only 1 minute of water.','You added. Draining makes the water go down.','You divided the rate by the start. Divide the start by the rate.'],
+   hint:`how many minutes of ${r} gallons make ${b} gallons?`,
+   steps:[`0 = −${r}x + ${b}`,`${r}x = ${b}`,`x = ${b} ÷ ${r} = ${num(b/r)} minutes.`],
+   tips:[`Think: ${b} gallons ÷ ${r} gallons each minute.`,`Check: ${r} × ${num(b/r)} = ${b}, so all the water is gone.`]}}
+ const k=PK([3,3.5,4,5]),e1=R(2,4),d=R(3,5),e2=e1+d,T1=R(85,100),a=r2(T1-k*d);
+ return{q:`On the drive up Mount Lemmon, the temperature drops about ${num(k)}°F for every 1,000 feet you climb. At ${e1},000 feet it is ${T1}°F. What is the temperature at ${e2},000 feet?`,fig:'',a,unit:'°F',
+  w:[T1-k*e2,T1+k*d,T1-k],ww:[`You used all ${e2},000 feet. Use only the climb: ${d},000 feet.`,'The temperature drops, so subtract.','You took off only one drop. Count each 1,000 feet of the climb.'],
+  hint:'find how many groups of 1,000 feet you climb, then take off that many drops.',
+  steps:[`Climb: ${e2},000 − ${e1},000 = ${d},000 feet, so ${d} groups of 1,000 feet.`,`Drop: ${num(k)} × ${d} = ${num(r2(k*d))}°F.`,`${T1} − ${num(r2(k*d))} = ${num(a)}°F.`],
+  tips:[`Rate of change: −${num(k)}°F for each 1,000 feet. Multiply by the ${d} groups of the climb.`,`Check: higher up is colder, so the answer must be less than ${T1}°F.`]};
+}
+// first 3 tidy (≤ 2 decimals), distinct, non-zero wrongs with their why; negative rates are normal here
+const tidy=v=>Number.isFinite(v)&&Math.abs(v*100-Math.round(v*100))<1e-6;
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));
+function gen(lv){for(let t=0;t<200;t++){const it=gen0(lv),a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+  it.w.forEach((v,i)=>{const x=r2(v);if(wrong.length<3&&tidy(v)&&x!==0&&!seen.has(x)){seen.add(x);wrong.push(x);why.push(it.ww[i])}});
+  delete it.w;delete it.ww;if(wrong.length===3&&fair(a,wrong))return Object.assign(it,{a,wrong,why})}}
+VM.practice($('prac'),gen);
+{const pin=$('pin'),pm=document.createElement('button');pm.type='button';pm.className='btn';pm.textContent='±';pm.setAttribute('aria-label','Make the answer negative or positive');
+ pm.addEventListener('click',()=>{const v=pin.value.trim().replace(/^[−–]/,'-');pin.value=v.startsWith('-')?v.slice(1):'-'+v;pin.focus()});
+ pin.addEventListener('input',()=>{const v=pin.value.replace(/[−–]/g,'-');if(v!==pin.value)pin.value=v});pin.after(pm);}
+const rebuild=VM.worksheet($('ws'),{title:'Rate of Change and Initial Value',std:'Grade 8 · AZ 8.F.B.4, 8.EE.B.6',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+// ---------- exit ticket: 9 question types, 3 drawn at random, new numbers every time ----------
+const uniq=o=>new Set(o).size===o.length;
+const TYPES=[
+ // 1 situation -> equation
+ ()=>{const b=PK([5,10,15,20,25]),m=R(2,6);
+  return{q:`A rain tank starts with ${b} gallons. Rain adds ${m} gallons each minute. Which equation gives the gallons y after x minutes?`,fig:'',
+   opts:[`y = ${m}x + ${b}`,`y = ${b}x + ${m}`,`y = ${m+b}x`,`y = ${m}x`],ans:0,hint:'the rate of change multiplies x. The start is added once.',
+   why:['','You swapped the rate and the start. The number that multiplies x is the change each minute.','You added the start and the rate. The start is added only once, not every minute.','You left out the water at the start.'],
+   tips:[`Check with x = 0: the tank must have ${b} gallons at the start.`,`Check with x = 1: ${b} + ${m} = ${b+m} gallons.`]}},
+ // 2 rate from a table with steps of 2
+ ()=>{const b=PK([4,6,8,10,12]),m=R(2,6);
+  return{q:'The table shows the water in a rain tank. What is the rate of change, in gallons per minute?',fig:TBL([[0,b],[2,b+2*m],[4,b+4*m],[6,b+6*m]]),
+   opts:[`${m} gallons per minute`,`${2*m} gallons per minute`,`${b} gallons per minute`,`${6*m} gallons per minute`],ans:0,hint:'the minutes go up by 2 in each row. Divide the change by 2.',
+   why:['','That is the change for 2 minutes. Divide by 2.','That is the initial value, the water at 0 minutes.','That is the change over all 6 minutes.'],
+   tips:[`Change in y ÷ change in x = ${2*m} ÷ 2.`,'Always check the step in the x column. Here it is 2, not 1.']}},
+ // 3 initial value from a graph
+ ()=>{const b=PK([10,15,20,25,30]),m=PK([5,10]),x1=R(2,3),y1=b+m*x1;
+  return{q:'The graph shows the water in a rain tank. How many gallons were in the tank at the start?',fig:lgraph({m,b,xmax:6,ymax:100,ystep:20,pts:[[x1,y1,`(${x1}, ${y1})`]]}),
+   opts:[`${b} gallons`,`${y1} gallons`,`${m} gallons`,`${b+m} gallons`],ans:0,hint:'the start is where the line meets the y-axis (x = 0).',
+   why:['',`That is the water after ${x1} minutes.`,'That is the rate of change, the water added each minute.','That is the water after 1 minute.'],
+   tips:['Initial value = the y-value where the line crosses the y-axis.',`Check: ${b} + ${m} × ${x1} = ${y1}, the marked point.`]}},
+ // 4 interpret the rate of change
+ ()=>{const f=PK([5,8,10,12]),r=PK([3,4,6,7]),h=R(2,4);
+  return{q:`A bike rental near The Loop costs C = ${r}h + ${f} dollars for h hours. What does the ${r} mean?`,fig:'',
+   opts:[`Each hour costs ${money(r)} more.`,`The rental costs ${money(r)} to start.`,`You ride for ${r} hours.`,`The total cost is ${money(r)}.`],ans:0,hint:'the number that multiplies h is the rate of change.',
+   why:['',`The start fee is the number added once: ${money(f)}.`,'h is the number of hours. The number in front of h is a cost for each hour.','The total depends on the hours. It is not one fixed number.'],
+   tips:[`Test it: ${h} hours cost ${r} × ${h} + ${f} = ${money(r*h+f)}. One more hour adds ${money(r)}.`]}},
+ // 5 interpret the initial value
+ ()=>{const f=PK([5,8,10,12]),r=PK([3,4,6,7]);
+  return{q:`A bike rental near The Loop costs C = ${r}h + ${f} dollars for h hours. What does the ${f} mean?`,fig:'',
+   opts:[`You pay ${money(f)} at the start, before any hours.`,`Each hour costs ${money(f)}.`,`You ride for ${f} hours.`,`The cost goes up ${money(f)} every hour.`],ans:0,hint:'put h = 0. What is left?',
+   why:['',`Each hour costs ${money(r)}, the number that multiplies h.`,'h is the hours. The number added at the end is a cost.',`The cost goes up ${money(r)} each hour, not ${money(f)}.`],
+   tips:[`With h = 0: C = ${r} × 0 + ${f} = ${f}. That is the initial value.`]}},
+ // 6 increasing or decreasing
+ ()=>{const r=R(2,5),b=r*R(8,15);
+  return{q:`Ana waters her garden from a rain tank. The water in the tank is y = −${r}x + ${b} gallons after x minutes. What happens to the water?`,fig:'',
+   opts:[`It goes down ${r} gallons each minute.`,`It goes up ${r} gallons each minute.`,`It goes down ${b} gallons each minute.`,`It starts with ${r} gallons.`],ans:0,hint:'look at the sign of the number in front of x.',
+   why:['','The rate is negative, so the water goes down.',`${b} is the water at the start, not the change.`,`${r} is the change each minute. The tank starts with ${b} gallons.`],
+   tips:[`A negative rate (−${r}) means decreasing: the line goes down from left to right.`]}},
+ // 7 slope from two points with a slope triangle
+ ()=>{const m=R(2,4),b=R(1,4),x1=R(0,2),dx=R(2,3),x2=x1+dx,y1=b+m*x1,y2=b+m*x2;
+  return{q:`A line goes through (${x1}, ${y1}) and (${x2}, ${y2}). What is the slope?`,fig:lgraph({m,b,xmax:6,ymax:Math.ceil((b+6*m)/5)*5,ystep:5,tri:[x1,x2],pts:[[x1,y1,`(${x1}, ${y1})`],[x2,y2,`(${x2}, ${y2})`]]}),
+   opts:[String(m),`${dx}/${m*dx}`,String(m*dx),String(y2-x2)],ans:0,hint:'rise ÷ run: the change in y over the change in x.',
+   why:['','You did run ÷ rise. Slope is rise ÷ run.',`That is the rise only. Divide by the run, ${dx}.`,'You subtracted x from y at one point. Use the change between the two points.'],
+   tips:[`Rise ${y2} − ${y1} = ${m*dx}, run ${x2} − ${x1} = ${dx}. ${m*dx} ÷ ${dx} = ${m}.`,'Any two points on the line give the same slope: the slope triangles are similar.']}},
+ // 8 which graph matches the equation (picture answers)
+ ()=>{const m=PK([2,3]),b=PK([4,6,8]);if(m===b)return null;const g=(mm,bb)=>lgraph({m:mm,b:bb,xmax:6,ymax:30,ystep:10});
+  return{q:`Which graph shows y = ${m}x + ${b}?`,fig:'',opts:['Graph A','Graph B','Graph C','Graph D'],optFigs:[g(m,b),g(b,m),g(m,0),g(-m,b)],ans:0,hint:`start at ${b} on the y-axis, then go up ${m} for each 1 to the right.`,
+   why:['',`This line starts at ${m} and rises ${b} each step. The start and the slope are swapped.`,`This line starts at 0. The equation starts at ${b}.`,'This line goes down. The slope is positive, so the line goes up.'],
+   tips:[`Find (0, ${b}) first: that cuts out two graphs.`,`Then check (1, ${m+b}).`]}},
+ // 9 Mount Lemmon: negative rate of change
+ ()=>{const k=PK([3,4,5]),T1=R(86,98),d=R(2,4),e1=R(2,4);
+  return{q:`On Mount Lemmon, it is ${T1}°F at ${e1},000 feet and ${T1-k*d}°F at ${e1+d},000 feet. What is the rate of change?`,fig:'',
+   opts:[`−${k}°F per 1,000 feet`,`${k}°F per 1,000 feet`,`−${k*d}°F per 1,000 feet`,`${k*d}°F per 1,000 feet`],ans:0,hint:'divide the change in temperature by the number of 1,000-foot groups. Watch the sign.',
+   why:['','It gets colder as you climb, so the rate is negative.',`That is the change over ${d},000 feet. Divide by ${d}.`,`You lost the minus sign and did not divide by ${d}. The change is −${k*d}°F over ${d},000 feet.`],
+   tips:[`Change: ${T1-k*d} − ${T1} = −${k*d}. Groups: ${d}. −${k*d} ÷ ${d} = −${k}.`,'Colder going up → negative rate.']}}];
+function ticket(){const order=TYPES.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let t=0;t<30&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket);
+VM.register({id:'8.F.B.4-rate-of-change',grade:8,std:['8.F.B.4','8.EE.B.6'],title:'Monsoon rain tank: rate of change and initial value',gen,ticket});
+}
+</script>
+</body>
+</html>
