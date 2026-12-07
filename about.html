@@ -14,7 +14,9 @@
 <style>
 .about{max-width:760px}
 .about p{font-size:17px}
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:22px 0}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+@media (max-width:600px){.principles{grid-template-columns:1fr}}
+.about .contact{font-size:15px;color:var(--mute);overflow-wrap:anywhere}
 .principles h3{margin:0 0 4px}.principles p{margin:0;font-size:15px;color:var(--mute)}
 </style>
 <main class="band"><div class="wrap about">
@@ -29,7 +31,8 @@
   </div>
 
   <h2>Who made it</h2>
-  <p>I'm Trung Nghia (Nathan) Nguyen, a math and English teacher with about 20 years of classroom experience in Vietnam. I hold a 150-hour TESOL certificate and am a Google Certified Educator (Levels 1 and 2). I build these tools because a clear picture helps every student, and it helps English learners most: they can see the math before they have all the words for it.</p>
+  <p>I’m Trung Nghia (Nathan) Nguyen, a dedicated math and English educator with nearly two decades of classroom experience. Holding a B.A. in Mathematics, a TESOL certificate, and Google Certified Educator (Levels 1 &amp; 2) credentials, I built VisibleMath from the ground up because I believe no student should be held back from grade-level math by a language barrier or an abstract textbook. A clear visual helps every learner—and it helps English learners most: they can see the math before they have all the words for it.</p>
+  <p class="contact">Questions, feedback, or Arizona teaching inquiries: <a href="mailto:trungnghia.nguyen.math@gmail.com">trungnghia.nguyen.math@gmail.com</a> · linkedin: <a href="https://www.linkedin.com/in/trungnghianguyen-math/" target="_blank" rel="noopener">https://www.linkedin.com/in/trungnghianguyen-math/</a></p>
 </div></main>
 
 <script src="assets/vm.js?v=20261207m"></script>
