@@ -162,6 +162,11 @@ for (const t of tools) {
     } else bad('exit ticket', 'no #quiz with a "New exit ticket" button');
     return { out, info };
   });
+  // §9 step by step: walkthroughs move one step per click ("Next step"), never on a timer
+  // (a timer that is not a walkthrough, e.g. a pour animation, ends its line with `// §9 ok: <reason>`)
+  const src = fs.readFileSync(path.join(ROOT, t.endsWith('/') ? t + 'index.html' : t), 'utf8').split('\n').filter(l => !l.includes('// §9 ok:')).join('\n');
+  const timers = (src.match(/setTimeout\(/g) || []).length;
+  if (/setInterval\(/.test(src) || timers > 1) errs.push(`§9 step by step: ${timers} setTimeout${/setInterval\(/.test(src) ? ' + setInterval' : ''} — walkthroughs must use a Next step button, not timers (or mark a non-walkthrough timer with // §9 ok: reason)`);
   const problems = [...errs, ...(r.out || [])];
   console.log((problems.length ? '✗ ' : '✓ ') + t + (r.info && r.info.length ? '   [right answer position — ' + r.info.join(' · ') + ']' : '') + (problems.length ? '\n   ' + problems.join('\n   ') : ''));
   if (problems.length) fail++;

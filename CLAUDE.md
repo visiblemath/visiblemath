@@ -3,7 +3,7 @@
 Static site (plain HTML/CSS/JS, no build step). Push to `main` of visiblemath/visiblemath → Cloudflare Pages publishes visiblemath.org in about 1 minute.
 Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), Arizona Mathematics Standards, English with ELL support (Spanish).
 
-**Read `docs/GUIDELINES.md` before any tool work**, and `docs/LESSON_GUIDELINES.md` for the classroom features (misconceptions, hint + challenge, Projector Mode, 4-per-page exit tickets). It is the full standard (question bank, why + smart ways, figures, game, feedback, ELL, tests) and has the change process: when Kevin adds a rule → write it there + change log, retrofit every page it touches, add a check to `tests/check-tools.mjs`, commit `Guideline: …`.
+**Read `docs/GUIDELINES.md` before any tool work** (§9: every explanation step by step, Next-step walkthroughs, no timers), and `docs/LESSON_GUIDELINES.md` for the classroom features (misconceptions, hint + challenge, Projector Mode, 4-per-page exit tickets). It is the full standard (question bank, why + smart ways, figures, game, feedback, ELL, tests) and has the change process: when Kevin adds a rule → write it there + change log, retrofit every page it touches, add a check to `tests/check-tools.mjs`, commit `Guideline: …`.
 
 ## Working rules (save tokens)
 - Spec step: show Kevin the spec, and give him 2–3 WOW options as clickable choices (AskUserQuestion), one marked (Recommended). Build only after he picks.

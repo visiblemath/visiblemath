@@ -280,7 +280,7 @@ function tank(m,b,t){
 }
 $('play').addEventListener('click',()=>{clearInterval(playing);const m=+MI.value,b=+BI.value,end=domain(m,b);let x=0;TI.value=0;update();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){TI.value=Math.max(end,0);update();return}
- playing=setInterval(()=>{x++;if(x>Math.max(end,0)){clearInterval(playing);return}TI.value=x;update()},650)});
+ playing=setInterval(()=>{x++;if(x>Math.max(end,0)){clearInterval(playing);return}TI.value=x;update()},650)});   // §9 ok: Play = time moves; the time slider is the manual step control
 
 // ---------- Way 3: graph with draggable slope triangle ----------
 const G={W:340,H:300,L:40,R:14,T:14,B:32};

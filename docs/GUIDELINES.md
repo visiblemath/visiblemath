@@ -166,10 +166,34 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - Check: one look at desktop and 360 px while it plays. `tests/check-tools.mjs` fails a tool with no own
   picture, < 6 animated parts, a loop outside 6–12 s, no animation on screen, or motion with reduced motion.
 
+## 9. Step by step — never skip a step (every explanation, every way)
+Learned from 7.EE.B.4a "Rewind the trail" (Kevin: "tắt nhiều bước quá… phải từng step chứ"). Applies to the WOW
+visual, Way 1/2 step lists, `steps`, the hint, "Talk about it" frames, mistake demos and Teacher-note buttons.
+- **One step = one line with its own numbers**: say what you do, then the arithmetic: "The opposite of − 3 is + 3:
+  29.5 + 3 = 32.5." Never jump from the first step to the answer ("undo + 5 … then x = 6.5" is wrong: the middle
+  number 19.5 and the second step are missing).
+- **Sentence frames for a method with N steps = N frames + 1 Check frame** (each with its ES twin). One frame names the
+  order first when order matters ("first × 3, then + 5, so + 5 was the LAST step").
+- **Animated / visual walkthroughs are student-paced**: a `Next step ▸` button, one step per click, no timers or
+  auto-play (the teacher talks between clicks). Highlight the part that just changed, and write the step as a line
+  under the picture (a growing list), so the picture and the words show the same step.
+- **Show what was done AND how to undo it**: a label never silently changes into its inverse (a "× 5" sign keeps
+  "× 5" and adds "undo: ÷ 5"). Name the inverse in words too ("the opposite of × 5 is ÷ 5").
+- **Mistake demos go step by step too** and end with a Check that shows the wrong number fails (5 × 8.9 − 3 = 41.5,
+  not 29.5 ✗) and one sentence on the right order.
+- **End every solution with a Check** that plugs the answer back in.
+- **Pictures must make physical sense**: a hiker walks on the ground, water pours down, labels do not cover each other at 360 px.
+- `tests/check-tools.mjs` fails a tool page with `setInterval` or more than one `setTimeout` (timers = auto-play).
+  A timer that is not an explanation (a pour animation, a Play button next to a slider students can drag) ends its
+  line with `// §9 ok: <reason>`.
+  The rest is checked in the Sample audit (step 2) and the 360 px screenshot.
+
 ## Sample audit (required for every new tool and every template change)
 1. `node tests/sample-questions.mjs <tool> 2` → `tests/out/samples-<tool>.md` (every template, all 3 levels + exit ticket).
 2. Read it carefully (Claude in the same chat): right answer? each wrong really comes from its why? steps and
    smart ways correct with these numbers (e.g. "less melon than water" must be true)? simple English?
+   Then click through the page itself: WOW walkthrough (every button, every Next step), hint, "Talk about it", mistake
+   buttons. Does every explanation show each step with its own numbers, plus a Check (§9)?
 3. Fix the template, run the checks again, and mention "sample audit done" in the commit message.
 
 ## Testing (before every commit)
@@ -200,3 +224,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Avatars v2 (shaded Bezier style, clip inside SVG), random animal order per game, speed points (Accuracy-only option).
 - 2026-12-07 — Game setup: search (standard / keyword / concept), grade filter, selection summary + time estimate, last selection, sticky launch bar.
 - 2026-12-07 — Game setup v2: substring standard search (`ns` → 6.NS + 7.NS), grade digits, topic chips, Select/Clear shown, re-teach prompt from recent games.
+- 2026-12-07 — Step by step, never skip a step (§9): Next-step walkthroughs (no timers), one frame per step + Check, labels show the step and its undo, mistake demos end with a failing Check (done: two-step-equations; to audit, one per chat: equations, ratios, sea-level, rational-numbers, unit-rate, linear-functions, pythagorean).
