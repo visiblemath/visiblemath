@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tumamoc Hill Hikers: Systems of Linear Equations</title>
+<meta name="description" content="Grade 8 systems of two linear equations (AZ 8.EE.C.8): solve by setting the equations equal, read the crossing point on a two-line graph, and race two hikers up Tumamoc Hill with a gap meter. One, no or infinitely many solutions. ELL supports, practice and worksheet.">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207y">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body class="vm-proj">
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 8</span><span class="tag">AZ 8.EE.C.8</span><span class="tag">Essential</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Tumamoc Hill hikers: when do they meet?</h1>
+  <p>Two hikers climb the road up Tumamoc Hill in Tucson. Each one has a start height and a climbing rate. Find the time when they are at the same height. All three ways change together.</p>
+</div></header>
+
+<style>
+.big{font-size:clamp(24px,4.2vw,38px);font-weight:800;font-variant-numeric:tabular-nums}
+.big .m{color:var(--mark)}.big .w{color:var(--line)}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.eqs{display:grid;gap:4px;font-size:clamp(18px,2.6vw,22px);font-weight:800;font-variant-numeric:tabular-nums}
+.eqs .m{color:var(--mark)}.eqs .w{color:var(--line)}
+.ctl .m,.who.m{color:var(--mark);font-weight:800}.ctl .w,.who.w{color:var(--line);font-weight:800}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.walk{margin:0;padding-left:22px;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.walk li{padding:6px 10px;border-radius:10px;background:var(--soft)}
+.walk li.now{outline:3px solid var(--gold)}
+.walk .m{color:var(--mark);font-weight:800}.walk .w{color:var(--line);font-weight:800}
+.verdict{font-weight:800;font-size:18px}
+.gwrap svg{width:100%;max-width:420px;display:block;margin:0 auto;height:auto}
+.ct td:first-child,.ct th:first-child{text-align:left}
+.ct td.m{color:var(--mark)}.ct td.w{color:var(--line)}
+.ct tr{cursor:pointer}.ct tr.hi td{background:var(--soft)}.ct tr.meet td{font-weight:800;outline:2px solid var(--gold);outline-offset:-2px}
+.ct th{white-space:normal;vertical-align:bottom}
+@media (max-width:420px){.ct th,.ct td{padding:6px 4px}}
+.hill svg{width:100%;max-width:460px;display:block;margin:0 auto;height:auto}
+.hiker{transition:transform .2s ease}
+.bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s ease}
+@media(prefers-reduced-motion:reduce){.hiker,.bar{transition:none}}
+.status{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:600}
+.status b.ok{color:var(--g6,var(--line))}.status b.bad{color:var(--mark)}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="ctlrow">
+      <div><label class="ctl" for="ma"><span class="m">Ana (A)</span> climbs: <span id="mav"></span></label><input id="ma" type="range" min="10" max="40" step="5" value="30"></div>
+      <div><label class="ctl" for="ba"><span class="m">Ana (A)</span> starts: <span id="bav"></span></label><input id="ba" type="range" min="0" max="200" step="20" value="0"></div>
+      <div><label class="ctl" for="mb"><span class="w">Beto (B)</span> climbs: <span id="mbv"></span></label><input id="mb" type="range" min="10" max="40" step="5" value="20"></div>
+      <div><label class="ctl" for="bb"><span class="w">Beto (B)</span> starts: <span id="bbv"></span></label><input id="bb" type="range" min="0" max="200" step="20" value="100"></div>
+    </div>
+    <div class="eqs" id="eqs" style="margin-top:10px"></div>
+    <div class="big" id="big" aria-live="polite" style="margin-top:6px"></div>
+    <div class="presets" role="group" aria-label="Example systems">
+      <button class="btn" type="button" id="p1">Example: they meet</button>
+      <button class="btn" type="button" id="p0">Example: never meet</button>
+      <button class="btn" type="button" id="pinf">Example: walk together</button>
+    </div>
+  </div>
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Write one equation for each hiker: Ana <b data-k="ea"></b> and Beto <b data-k="eb"></b>. x = minutes, y = feet above the gate.</span><span lang="es">Escribe una ecuación para cada excursionista: Ana <b data-k="ea"></b> y Beto <b data-k="eb"></b>. x = minutos, y = pies sobre la entrada.</span></li>
+        <li><span lang="en">When they meet, the two heights are the same. So set the right sides equal: <b data-k="eq"></b>. Then get all the x's on one side.</span><span lang="es">Cuando se encuentran, las dos alturas son iguales. Iguala los lados derechos: <b data-k="eq"></b>. Luego pon todas las x en un solo lado.</span></li>
+        <li><span lang="en">Check your answer in BOTH equations, and look at Way 2: the lines cross at <b data-k="pt"></b>.</span><span lang="es">Comprueba tu respuesta en LAS DOS ecuaciones y mira la Forma 2: las rectas se cruzan en <b data-k="pt"></b>.</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">Beto starts <b>100 ft</b> above the gate and climbs <b>20 ft per minute</b>. Ana starts at the gate (0 ft). How fast must Ana climb to meet Beto after exactly <b>5 minutes</b>? Explain how you know.</p>
+        <p lang="es">Beto empieza a <b>100 pies</b> sobre la entrada y sube <b>20 pies por minuto</b>. Ana empieza en la entrada (0 pies). ¿Qué tan rápido debe subir Ana para encontrarse con Beto después de exactamente <b>5 minutos</b>? Explica cómo lo sabes.</p>
+        <button class="btn nostudent" type="button" id="chk1"><span lang="en">Check it in the tool</span><span lang="es">Compruébalo en la herramienta</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>40 ft per minute. After 5 minutes Beto is 20 × 5 + 100 = 200 ft up. Ana must also be at 200 ft after 5 minutes, so her rate is 200 ÷ 5 = 40 ft per minute. Check: 40 × 5 = 200 ✓ and 20 × 5 + 100 = 200 ✓.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">Ana: y = 30x. Beto: y = 20x + 100. Kai says they meet at <b>(4, 120)</b> because 30 × 4 = 120. Is Kai right? What did he forget?</p>
+        <p lang="es">Ana: y = 30x. Beto: y = 20x + 100. Kai dice que se encuentran en <b>(4, 120)</b> porque 30 × 4 = 120. ¿Tiene razón Kai? ¿Qué olvidó?</p>
+        <button class="btn" type="button" id="chk2"><span lang="en">Go to 4 minutes in the race</span><span lang="es">Ve a 4 minutos en la carrera</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>No. (4, 120) is only on Ana's line. Check Beto: 20 × 4 + 100 = 180, not 120 ✗. A solution must make BOTH equations true. Solve 30x = 20x + 100: 10x = 100, x = 10, y = 300. Check: 30 × 10 = 300 ✓ and 20 × 10 + 100 = 300 ✓.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Set them equal <span class="wayk">Traditional</span></h2>
+        <p class="small proj-hide" style="margin:0">Both equations give y. At the meet point the y's are equal, so set the right sides equal and solve, one step per click.</p>
+        <ol class="walk" id="walk" aria-live="polite"></ol>
+        <div class="btns"><button class="btn" type="button" id="wnext">Next step ▸</button><button class="btn" type="button" id="wall">Show all</button><button class="btn" type="button" id="wreset">Start over</button></div>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Two lines + table <span class="wayk">Creative</span></h2>
+        <div class="gwrap" id="graph"></div>
+        <p class="small" style="margin:0">Solid red = Ana. Dashed blue = Beto. Gold dashed line = the time in Way 3. Tap a row to jump to that time.</p>
+        <table class="ct"><thead><tr><th>Minutes (x)</th><th>Ana (ft)</th><th>Beto (ft)</th><th>Higher</th></tr></thead><tbody id="tb"></tbody></table>
+      </section>
+    </div>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Race + gap meter <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">Drag the time. Watch both hikers climb and the gap between them. The gap shrinks, grows, or stays the same each minute.</p>
+      <div><label class="ctl" for="t">Time: <span id="tv"></span></label><input id="t" type="range" min="0" max="20" step="any" value="0"></div>
+      <div class="hill"><svg id="hill" viewBox="0 0 360 230" role="img" aria-label="Two hikers on the Tumamoc Hill road and their height meters"></svg></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="btns">
+        <button class="btn" type="button" id="tminus">◂ 1 minute</button>
+        <button class="btn" type="button" id="tplus">1 minute ▸</button>
+        <button class="btn" type="button" id="tmeet">Jump to the meet point</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">Is there a time when Ana and Beto are at the same height? How do you know?</p>
+      <p lang="es" class="talkq">¿Hay un momento en que Ana y Beto están a la misma altura? ¿Cómo lo sabes?</p>
+      <ul>
+        <li data-ex="The lines cross at (10, 300), so after 10 minutes both hikers are 300 feet up.">The lines <span class="blank" data-k="talk" data-long></span>, so <span class="blank" data-k="talk2" data-long></span>.</li>
+        <li lang="es">Las rectas <span class="blank" data-k="talkEs" data-long></span>, así que <span class="blank" data-k="talk2Es" data-long></span>.</li>
+      </ul>
+    </div></div>
+  </section>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Solve it (one frame per step)</h3><ul>
+      <li data-ex="Both equations equal y, so I set 30x + 0 equal to 20x + 100.">Both equations equal y, so I set <span class="blank" data-k="ea0"></span> equal to <span class="blank" data-k="eb0"></span>.</li>
+      <li lang="es">Las dos ecuaciones son iguales a y, así que igualo <span class="blank" data-k="ea0"></span> a <span class="blank" data-k="eb0"></span>.</li>
+      <li data-ex="I subtract 20x from both sides to get the x's on one side.">I subtract <span class="blank" data-k="sx"></span> from both sides to get the x's on one side.</li>
+      <li lang="es">Resto <span class="blank" data-k="sx"></span> en los dos lados para dejar las x en un solo lado.</li>
+      <li data-ex="I subtract 0 from both sides to get the number alone.">I subtract <span class="blank" data-k="sb"></span> from both sides to get the number alone.</li>
+      <li lang="es">Resto <span class="blank" data-k="sb"></span> en los dos lados para dejar el número solo.</li>
+      <li data-ex="I divide both sides by 10, so x = 10.">I divide both sides by <span class="blank" data-k="d"></span>, so x = <span class="blank" data-k="x"></span>.</li>
+      <li lang="es">Divido los dos lados entre <span class="blank" data-k="d"></span>, así que x = <span class="blank" data-k="x"></span>.</li>
+      <li data-ex="I substitute x = 10 into Ana's equation, so y = 300.">I substitute x = <span class="blank" data-k="x"></span> into Ana's equation, so y = <span class="blank" data-k="y"></span>.</li>
+      <li lang="es">Sustituyo x = <span class="blank" data-k="x"></span> en la ecuación de Ana, así que y = <span class="blank" data-k="y"></span>.</li>
+      <li data-ex="Check: (10, 300) makes Ana's equation AND Beto's equation true.">Check: <span class="blank" data-k="pt"></span> makes Ana's equation AND Beto's equation true.</li>
+      <li lang="es">Comprobación: <span class="blank" data-k="pt"></span> hace verdadera la ecuación de Ana Y la ecuación de Beto.</li>
+    </ul></div>
+    <div class="card"><h3>Say it (how many solutions)</h3><ul>
+      <li data-ex="The rates are different, so the lines cross once: one solution.">The rates are <span class="blank" data-sel="kind" data-opts="different, so the lines cross once: one solution|the same and the starts are different, so the lines are parallel: no solution|the same and the starts are the same, so it is the same line: infinitely many solutions"></span>.</li>
+      <li lang="es">Las tasas son <span class="blank" data-sel="kind" data-opts="diferentes, así que las rectas se cruzan una vez: una solución|iguales y los inicios son diferentes, así que las rectas son paralelas: ninguna solución|iguales y los inicios son iguales, así que es la misma recta: infinitas soluciones"></span>.</li>
+      <li data-ex="The gap is 100 feet and it changes by 10 feet each minute.">The gap is <span class="blank" data-k="gap0"></span> feet and it changes by <span class="blank" data-k="dg"></span> feet each minute.</li>
+      <li lang="es">La diferencia es de <span class="blank" data-k="gap0"></span> pies y cambia <span class="blank" data-k="dg"></span> pies cada minuto.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: hikers that meet, and reading a graph. Medium: y = mx systems, negative answers, and a missing start or rate. Spicy: x + y = c form, decimals, and a two-step story. Use the ± button for a negative answer. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standard (Essential):</b> AZ 8.EE.C.8 — <q>Analyze and solve pairs of simultaneous linear equations.</q><br>AZ 8.EE.C.8a — <q>Understand that solutions to a system of two linear equations in two variables correspond to points of intersection of their graphs, because points of intersection satisfy both equations simultaneously.</q><br>AZ 8.EE.C.8b — <q>Solve systems of two linear equations in two variables algebraically, and estimate solutions by graphing the equations including cases of no solution and infinite number of solutions. Solve simple cases by inspection.</q><br>AZ 8.EE.C.8c — <q>Solve mathematical problems and problems in real-world context leading to two linear equations in two variables.</q></li>
+      <li><b>Launch (5 min):</b> "Beto starts 100 ft up the Tumamoc Hill road and climbs 20 ft per minute. Ana starts at the gate and climbs 30 ft per minute. Will Ana catch him? When?" Students guess, then drag the time in Way 3.</li>
+      <li><b>Explore (10 min):</b> Way 1 (traditional) sets the two expressions equal, one step per click, and ends with a check in both equations. Way 2 (creative) shows the crossing point on the graph and the "same height" row in the table. Way 3 (WOW) shows <i>why</i>: the gap shrinks by the difference of the rates each minute, so x = gap ÷ (difference of rates).</li>
+      <li><b>Discuss:</b> press "Example: never meet" and "Example: walk together". "Why does the gap never change?" (same rate) "Why is every point a solution?" (same line). Connect to the algebra: the x's cancel and leave a false (100 = 40) or a true (100 = 100) sentence.</li>
+      <li><b>Need a hint? / Challenge:</b> the hint shows one step at a time with the numbers on the sliders. The challenge asks students to work backward (what rate meets at 5 minutes?) or fix a mistake (a point checked in only one equation). Answers are hidden in student links.</li>
+      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 8 question types with new numbers: classify a system, match a graph, test a point in both equations, explain a meet point, find a mistake, who is higher, which system has no solution, read the solution from a graph.</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the algebra steps, the race and "Talk about it" in big text. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code (TH-…) and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+    </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Checking a point in only one equation</h4>
+        <dl><dt>What students do</dt><dd>Say (4, 120) is the solution of y = 30x and y = 20x + 100 because 30 × 4 = 120. They never test Beto's equation: 20 × 4 + 100 = 180.</dd>
+        <dt>I would ask</dt><dd>"Go to 4 minutes in the race. Is Beto at 120 ft too? What does the gap meter say?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show (4, 120) in the race</button>
+      </div>
+      <div class="mc">
+        <h4>2. Thinking every two lines cross once</h4>
+        <dl><dt>What students do</dt><dd>Look for a meet point when both hikers climb 20 ft per minute but start at 40 ft and 100 ft. They divide by 20 − 20 = 0 or give up.</dd>
+        <dt>I would ask</dt><dd>"Drag the time. Does the gap meter ever change? If the gap is always 60 ft, can they ever be at the same height?"</dd></dl>
+        <button class="btn" type="button" id="mc2">Show two parallel hikers</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js?v=20261207z"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const MA=$('ma'),BA=$('ba'),MB=$('mb'),BB=$('bb'),TT=$('t'),num=VM.num;
+let frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
+const N=v=>v<0?'−'+num(-v):num(v);                                   // signed number with a real minus sign
+const ft=v=>`${N(v)} ft`;
+const mins=v=>`${N(v)} ${Math.abs(v)===1?'minute':'minutes'}`;
+const r2=v=>Math.round(v*100)/100;
+const ex=(m,b)=>(m===0?'':(m===1?'':m===-1?'−':N(m))+'x')+(b===0?(m===0?'0':''):(m===0?N(b):(b<0?' − '+num(-b):' + '+num(b))));   // 30x + 100
+const ex0=(m,b)=>`${N(m)}x + ${N(b)}`;                                // keeps + 0 (frames read the same shape every time)
+const eq=(m,b)=>'y = '+ex(m,b);
+const XMAX=20,YMAX=1000;
+
+function st(){
+ const ma=+MA.value,ba=+BA.value,mb=+MB.value,bb=+BB.value,d=ma-mb;
+ const s={ma,ba,mb,bb,d};
+ if(d===0){s.kind=ba===bb?'inf':'none'}else{s.kind='one';s.x=r2((bb-ba)/d);s.y=r2(ma*(bb-ba)/d+ba);s.exact=Math.abs((bb-ba)/d-s.x)<1e-9}
+ return s;
+}
+const pt=s=>s.kind==='one'?`(${N(s.x)}, ${N(s.y)})`:s.kind==='none'?'no point':'every point';
+
+// ---------- Way 1: set them equal, one step per click (GUIDELINES §9) ----------
+function walkSteps(s){
+ const {ma,ba,mb,bb,d}=s,A=`<span class="m">${ex(ma,ba)}</span>`,B=`<span class="w">${ex(mb,bb)}</span>`,L=[];
+ L.push(`Ana: <span class="m">${eq(ma,ba)}</span>. Beto: <span class="w">${eq(mb,bb)}</span>. At the meet point both y's are the same, so set the right sides equal: ${A} = ${B}.`);
+ if(d===0){
+  L.push(`Subtract ${num(mb)}x from both sides (the opposite of + ${num(mb)}x is − ${num(mb)}x): ${num(ma)}x − ${num(mb)}x = 0x. The x's cancel and leave ${num(ba)} = ${num(bb)}.`);
+  if(s.kind==='none'){
+   L.push(`${num(ba)} = ${num(bb)} is false. No value of x makes it true, so there is <b>no solution</b>. Same rate (${num(ma)}), different starts: the lines are parallel.`);
+   L.push(`Check with x = 1: Ana ${num(ma)} × 1 + ${num(ba)} = ${num(ma+ba)}, Beto ${num(mb)} × 1 + ${num(bb)} = ${num(mb+bb)}. ${num(ma+ba)} ≠ ${num(mb+bb)} ✗. The gap stays ${num(Math.abs(bb-ba))} ft every minute.`);
+  }else{
+   L.push(`${num(ba)} = ${num(bb)} is always true. Every x works, so there are <b>infinitely many solutions</b>. Same rate and same start: it is the same line.`);
+   L.push(`Check with x = 1: Ana ${num(ma)} × 1 + ${num(ba)} = ${num(ma+ba)}, Beto ${num(mb)} × 1 + ${num(bb)} = ${num(mb+bb)} ✓. Try x = 5: both give ${num(5*ma+ba)} ✓.`);
+  }
+  return L;
+ }
+ // move the smaller rate so the x term stays positive
+ const big=ma>mb?'A':'B',ms=Math.min(ma,mb),dd=Math.abs(d),bBig=big==='A'?ba:bb,bSm=big==='A'?bb:ba;
+ const lhs=big==='A'?`${num(dd)}x + ${num(ba)} = ${num(bb)}`:`${num(ba)} = ${num(dd)}x + ${num(bb)}`;
+ L.push(`Subtract ${num(ms)}x from both sides (the opposite of + ${num(ms)}x is − ${num(ms)}x): ${num(Math.max(ma,mb))}x − ${num(ms)}x = ${num(dd)}x, so ${lhs}.`);
+ const rhs=bSm-bBig;
+ L.push(bBig===0?`The x side has + 0, so there is nothing to subtract: ${num(dd)}x = ${N(rhs)}.`:`Subtract ${num(bBig)} from both sides (the opposite of + ${num(bBig)} is − ${num(bBig)}): ${num(dd)}x = ${num(bSm)} − ${num(bBig)} = ${N(rhs)}.`);
+ L.push(`Divide both sides by ${num(dd)} (the opposite of × ${num(dd)} is ÷ ${num(dd)}): x = ${N(rhs)} ÷ ${num(dd)} ${s.exact?'=':'≈'} <b>${N(s.x)}</b>.`);
+ L.push(`Substitute x = ${N(s.x)} into Ana's equation: y = ${num(ma)} × ${N(s.x)} + ${num(ba)} ${s.exact?'=':'≈'} <b>${N(s.y)}</b>.`);
+ const yb=r2(mb*s.x+bb);
+ L.push(`Check in BOTH equations: Ana ${num(ma)} × ${N(s.x)} + ${num(ba)} = ${N(s.y)} ✓ · Beto ${num(mb)} × ${N(s.x)} + ${num(bb)} = ${N(yb)} ✓. Solution <b>${pt(s)}</b>`+
+  (s.x<0?`. x is negative: that is before the hike starts. On the hike, ${ma>mb?'Ana':'Beto'} is faster AND already ahead, so they never meet.`:s.x>XMAX?`: they meet after ${XMAX} minutes, past the end of the graph.`:`: after ${mins(s.x)}, both hikers are ${N(s.y)} ft above the gate.`));
+ return L;
+}
+let shown=1,lastKey='';
+function walk(s){
+ const key=s.kind,L=walkSteps(s);
+ if(key!==lastKey){shown=1;lastKey=key}
+ shown=Math.min(shown,L.length);
+ $('walk').innerHTML=L.slice(0,shown).map((l,i)=>`<li class="${i===shown-1?'now':''}">${l}</li>`).join('');
+ $('wnext').hidden=shown>=L.length;$('wall').hidden=shown>=L.length;$('wreset').hidden=shown<2;
+ $('wnext').textContent=`Next step ▸ (${shown} of ${L.length})`;
+}
+$('wnext').addEventListener('click',()=>{shown++;update();$('wnext').hidden?$('wreset').focus():0});
+$('wall').addEventListener('click',()=>{shown=99;update();$('wreset').focus()});
+$('wreset').addEventListener('click',()=>{shown=1;update();$('wnext').focus()});
+
+// ---------- Way 2: two lines on a square grid + comparison table ----------
+function graph(s){
+ const pts=s.kind==='one'&&s.x>=0&&s.x<=XMAX&&s.y<=YMAX?[[s.x,s.y,pt(s)]]:[];
+ $('graph').innerHTML=VM.fig.lines({lines:[{m:s.ma,b:s.ba,c:'m',lab:'A'},{m:s.mb,b:s.bb,c:'w',lab:'B'}],xmax:XMAX,xstep:2,ymax:YMAX,ystep:100,xlab:'minutes (x)',ylab:'feet (y)',pts,vx:+TT.value,S:26,aria:`Graph: Ana ${eq(s.ma,s.ba)}, Beto ${eq(s.mb,s.bb)}`});
+ const rows=[];for(let x=0;x<=XMAX;x+=2)rows.push(x);
+ if(s.kind==='one'&&s.x>=0&&s.x<=XMAX&&!rows.includes(s.x)){rows.push(s.x);rows.sort((a,b)=>a-b)}
+ const t=+TT.value;
+ $('tb').innerHTML=rows.map(x=>{const ya=r2(s.ma*x+s.ba),yb=r2(s.mb*x+s.bb),same=Math.abs(ya-yb)<1e-9;
+  return`<tr class="${same?'meet':''} ${x===t?'hi':''}" data-k="${x}"><td>${N(x)}</td><td class="m">${N(ya)}</td><td class="w">${N(yb)}</td><td>${same?'<b>Same ✓</b>':ya>yb?'<span class="who m">Ana</span>':'<span class="who w">Beto</span>'}</td></tr>`}).join('');
+}
+$('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){TT.value=Math.min(XMAX,+r.dataset.k);update()}});
+VM.rowKeys($('tb'));
+
+// ---------- Way 3: race up the hill + gap meter ----------
+const ROAD='M18 214 C70 210 92 182 118 160 S168 106 196 82 S236 40 262 30';
+function hill(s){
+ const t=+TT.value,ya=s.ma*t+s.ba,yb=s.mb*t+s.bb,svg=$('hill');
+ if(!svg.firstChild){
+  svg.innerHTML=`<path d="M0 222 L0 214 C70 210 92 182 118 160 S168 106 196 82 S236 40 262 30 L272 28 L272 222 Z" fill="var(--soft)"/>
+   <path id="road" d="${ROAD}" fill="none" stroke="var(--mute)" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+   <path d="${ROAD}" fill="none" stroke="var(--paper)" stroke-width="1.5" stroke-dasharray="6 7"/>
+   <g stroke="var(--g6,var(--line))" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"><path d="M46 206v-26M46 196h-7v-8M46 192h7v-9"/><path d="M232 62v-22M232 54h-6v-7M232 50h6v-8"/></g>
+   <text x="10" y="226" font-size="11" fill="var(--mute)">gate 0 ft</text><text x="262" y="20" text-anchor="end" font-size="11" fill="var(--mute)">1,000 ft</text>
+   <line x1="288" y1="214" x2="358" y2="214" stroke="var(--ink)" stroke-width="2"/>
+   <rect class="bar" id="barA" x="294" y="34" width="22" height="180" rx="3" fill="var(--mark)" fill-opacity=".55"/>
+   <rect class="bar" id="barB" x="330" y="34" width="22" height="180" rx="3" fill="var(--line)" fill-opacity=".35" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 4"/>
+   <text x="305" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="var(--mark)">A</text><text x="341" y="228" text-anchor="middle" font-size="12" font-weight="800" fill="var(--line)">B</text>
+   <text id="valA" x="305" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--mark)"></text><text id="valB" x="341" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="var(--line)"></text>
+   <g id="gap"><line id="gapL" x1="287" x2="287" stroke="var(--gold)" stroke-width="3"/><text id="gapT" x="283" text-anchor="end" font-size="11" font-weight="800" fill="var(--ink)" paint-order="stroke" stroke="var(--paper)" stroke-width="4"></text></g>
+   <g class="hiker" id="hA"><circle cx="0" cy="-20" r="5" fill="var(--mark)"/><path d="M0 -15v9M0 -6l-4 6M0 -6l4 6M-4 -12h8" stroke="var(--mark)" stroke-width="2.5" stroke-linecap="round" fill="none"/><text y="-29" text-anchor="middle" font-size="11" font-weight="800" fill="var(--mark)">A</text></g>
+   <g class="hiker" id="hB"><circle cx="0" cy="-20" r="5" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5"/><path d="M0 -15v9M0 -6l-4 6M0 -6l4 6M-4 -12h8" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round" fill="none"/><text y="-29" text-anchor="middle" font-size="11" font-weight="800" fill="var(--line)">B</text></g>`;
+ }
+ const road=$('road'),len=road.getTotalLength(),at=h=>road.getPointAtLength(len*Math.max(0,Math.min(1,h/YMAX)));
+ const pa=at(ya),pb=at(yb),same=Math.abs(ya-yb)<1e-9,off=same?7:0;
+ $('hA').setAttribute('transform',`translate(${(pa.x-off).toFixed(1)} ${pa.y.toFixed(1)})`);
+ $('hB').setAttribute('transform',`translate(${(pb.x+off).toFixed(1)} ${pb.y.toFixed(1)})`);
+ const H=180,top=h=>214-H*Math.max(0,Math.min(1,h/YMAX));
+ $('barA').style.transform=`scaleY(${Math.max(0.001,Math.min(1,ya/YMAX))})`;$('barB').style.transform=`scaleY(${Math.max(0.001,Math.min(1,yb/YMAX))})`;
+ $('valA').textContent=N(r2(ya));$('valB').textContent=N(r2(yb));
+ $('valA').setAttribute('y',Math.min(top(ya)-5,206));$('valB').setAttribute('y',Math.min(top(yb)-5,206));
+ const y1=top(Math.max(ya,yb)),y2=top(Math.min(ya,yb));
+ $('gapL').setAttribute('y1',y1);$('gapL').setAttribute('y2',y2);
+ $('gapT').setAttribute('y',same?y1-18:(y1+y2)/2+4);$('gapT').textContent=same?'gap 0':`gap ${num(r2(Math.abs(ya-yb)))}`;
+ // status: what happens to the gap each minute
+ const g=r2(Math.abs(ya-yb)),dg=Math.abs(s.d),lead=ya>yb?'Ana':'Beto';
+ let msg=`At ${mins(t)}: Ana ${ft(r2(ya))}, Beto ${ft(r2(yb))}. `;
+ if(s.kind==='inf')msg+=`<b class="ok">Gap 0 ft at every minute.</b> They walk together: same line, every point is a solution (infinitely many solutions).`;
+ else if(s.kind==='none')msg+=`${lead} is ahead by ${g} ft. <b class="bad">Same rate, so the gap stays ${g} ft every minute.</b> It never shrinks: they never meet (no solution).`;
+ else if(same)msg+=`<b class="ok">Same height! ${pt(s)} is on both lines.</b> This is the one solution of the system.`;
+ else{const closing=(t<s.x);msg+=`${lead} is ahead by ${g} ft. Each minute the gap ${closing?'shrinks':'grows'} by ${num(Math.max(s.ma,s.mb))} − ${num(Math.min(s.ma,s.mb))} = ${num(dg)} ft.`+
+   (s.x<0?' They met before the hike started (x is negative), so on the hike they never meet.':closing?` ${g} ÷ ${num(dg)} = ${num(r2(g/dg))} more minutes to meet.`:` They met at ${pt(s)}.`)}
+ $('status').innerHTML=msg;
+ $('tmeet').hidden=!(s.kind==='one'&&s.x>=0&&s.x<=XMAX);
+}
+$('tminus').addEventListener('click',()=>{TT.value=Math.max(0,+TT.value-1);update()});
+$('tplus').addEventListener('click',()=>{TT.value=Math.min(XMAX,+TT.value+1);update()});
+$('tmeet').addEventListener('click',()=>{const s=st();if(s.kind==='one'){TT.value=s.x;update()}});
+
+function update(){
+ const s=st(),t=+TT.value;
+ $('mav').textContent=`${s.ma} ft per minute`;$('bav').textContent=ft(s.ba);$('mbv').textContent=`${s.mb} ft per minute`;$('bbv').textContent=ft(s.bb);
+ $('tv').textContent=mins(t);
+ $('eqs').innerHTML=`<div><span class="m">Ana: ${eq(s.ma,s.ba)}</span></div><div><span class="w">Beto: ${eq(s.mb,s.bb)}</span></div>`;
+ $('big').innerHTML=s.kind==='one'?`Meet at <span class="m">${pt(s)}</span>${s.exact?'':' (rounded)'}`:s.kind==='none'?'Never meet: no solution':'Always together: infinitely many solutions';
+ walk(s);graph(s);hill(s);frRefresh();supRefresh();talkRefresh();
+}
+[MA,BA,MB,BB].forEach(x=>x.addEventListener('input',update));
+// time: snaps to half minutes, and to the exact meet point when it is close
+TT.addEventListener('input',()=>{const s=st(),v=+TT.value;TT.value=s.kind==='one'&&Math.abs(v-s.x)<0.3?s.x:Math.round(v*2)/2;update()});
+const set=(ma,ba,mb,bb,t)=>{MA.value=ma;BA.value=ba;MB.value=mb;BB.value=bb;if(t!=null)TT.value=t;shown=1;update()};
+const show=el=>el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+$('p1').addEventListener('click',()=>set(30,0,20,100,0));
+$('p0').addEventListener('click',()=>set(20,40,20,100,0));
+$('pinf').addEventListener('click',()=>set(25,60,25,60,0));
+$('chk1').addEventListener('click',()=>{set(40,0,20,100,5);show($('hill'))});
+$('chk2').addEventListener('click',()=>{set(30,0,20,100,4);show($('hill'))});
+$('mc1').addEventListener('click',()=>{set(30,0,20,100,4);show($('hill'))});
+$('mc2').addEventListener('click',()=>{set(20,40,20,100,6);show($('hill'))});
+update();
+
+// differentiation: Need a hint? (live numbers) + Challenge, EN | ES
+supRefresh=VM.supports($('diff'),()=>{const s=st();return{ea:eq(s.ma,s.ba),eb:eq(s.mb,s.bb),eq:`${ex(s.ma,s.ba)} = ${ex(s.mb,s.bb)}`,pt:pt(s)}});
+// "Talk about it" (also the big frame in Projector Mode)
+talkRefresh=VM.frames($('talk'),()=>{const s=st();
+ if(s.kind==='inf')return{talk:'are the same line',talk2:'Ana and Beto are always at the same height (infinitely many solutions)',talkEs:'son la misma recta',talk2Es:'Ana y Beto siempre están a la misma altura (infinitas soluciones)'};
+ if(s.kind==='none')return{talk:'are parallel and never cross',talk2:`the gap stays ${num(Math.abs(s.bb-s.ba))} feet and they never meet (no solution)`,talkEs:'son paralelas y nunca se cruzan',talk2Es:`la diferencia sigue siendo ${num(Math.abs(s.bb-s.ba))} pies y nunca se encuentran (ninguna solución)`};
+ return{talk:`cross at ${pt(s)}`,talk2:`after ${mins(s.x)} both hikers are ${N(s.y)} feet up`,talkEs:`se cruzan en ${pt(s)}`,talk2Es:`después de ${N(s.x)} minutos los dos están a ${N(s.y)} pies`}},{talk:'m',talk2:'k',talkEs:'m',talk2Es:'k'});
+
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['system of equations','sistema de ecuaciones','Two equations about the same x and y, solved together.'],
+ ['solution','solución','An (x, y) pair that makes BOTH equations true.'],
+ ['intersection','intersección','The point where two lines cross.'],
+ ['simultaneous','simultáneo','At the same time. Both equations are true at once.'],
+ ['parallel','paralelo','Lines with the same slope that never cross.'],
+ ['substitute','sustituir','Put a number or expression in place of a letter.'],
+ ['rate of change','tasa de cambio','How much y changes for each 1 of x. Feet per minute.'],
+ ['initial value','valor inicial','The y value when x = 0. The start height.'],
+ ['no solution','ninguna solución','No (x, y) works in both equations. Parallel lines.'],
+ ['infinitely many solutions','infinitas soluciones','Every point works. The two equations are the same line.']]);
+frRefresh=VM.frames($('frames'),()=>{const s=st(),one=s.kind==='one',big=s.ma>=s.mb;
+ return{ea0:ex0(s.ma,s.ba),eb0:ex0(s.mb,s.bb),sx:num(Math.min(s.ma,s.mb))+'x',sb:num(big?s.ba:s.bb),d:num(Math.abs(s.d)),x:one?N(s.x):'—',y:one?N(s.y):'—',pt:pt(s),gap0:num(Math.abs(s.bb-s.ba)),dg:num(Math.abs(s.d))}},
+ {ea0:'m',eb0:'w',sx:'k',sb:'k',d:'k',x:'m',y:'m',pt:'m',gap0:'k',dg:'k'});
+
+// ---------- practice generator: 9 templates (3 per level), never the same template twice in a row ----------
+const R=VM.rnd,P=VM.pick,F=VM.fig;
+const NAMES=[['Ana','Beto'],['Lucía','Marcus'],['Jada','Diego'],['Mei','Omar'],['Sofía','Andre'],['Kai','Rosa']];
+const W_ADDM='You added the rates. The gap shrinks by the DIFFERENCE of the rates: subtract them.';
+const CHECK2=(m1,b1,m2,b2,x,y)=>`Check in both: ${N(m1)} × ${N(x)} + ${N(b1)} = ${N(y)} and ${N(m2)} × ${N(x)} + ${N(b2)} = ${N(y)}.`;
+// a context pair: A is faster, B starts higher; they meet at whole minute x
+function hikers(bA0){const x=R(2,12),mA=P([20,25,30,35,40]),d=P([5,10,15]),mB=mA-d,bA=bA0!=null?bA0:P([20,40,60,80]),bB=bA+d*x;
+ if(mB<10||bB>300)return hikers(bA0);const [A,B]=P(NAMES);return{x,mA,mB,d,bA,bB,y:mA*x+bA,A,B}}
+const T=[
+ // ----- Mild -----
+ // 1 when do they meet (x)
+ ()=>{const h=hikers(),{x,mA,mB,d,bA,bB,y,A,B}=h,g=bB-bA;
+  return{pos:1,q:`On Tumamoc Hill, ${A} starts ${bA} ft above the gate and climbs ${mA} ft per minute. ${B} starts ${bB} ft above the gate and climbs ${mB} ft per minute. After how many minutes are they at the same height?`,fig:'',a:x,unit:'minutes',
+   w:[y,g/(mA+mB),g/mB,g],ww:['That is the height y. The question asks for the time x.',W_ADDM,`You divided by ${B}'s rate only. Divide by the difference of the rates.`,`That is the starting gap. Divide it by ${d}, the gap closed each minute.`],
+   hint:'set the two heights equal, then get the x terms on one side.',
+   steps:[`Set the heights equal: ${mA}x + ${bA} = ${mB}x + ${bB}.`,`Subtract ${mB}x from both sides: ${d}x + ${bA} = ${bB}.`,`Subtract ${bA} from both sides: ${d}x = ${g}.`,`Divide by ${d}: x = ${x}. `+CHECK2(mA,bA,mB,bB,x,y)],
+   tips:[`Gap thinking: the gap is ${g} ft and it shrinks by ${mA} − ${mB} = ${d} ft each minute. ${g} ÷ ${d} = ${x}.`,`Check: ${mA} × ${x} + ${bA} = ${y} and ${mB} × ${x} + ${bB} = ${y}. Same height ✓`]}},
+ // 2 at what height (y), equations given
+ ()=>{const h=hikers(),{x,mA,mB,d,bA,bB,y,A,B}=h;
+  return{pos:1,q:`Two hikers climb Tumamoc Hill. x = minutes and y = feet above the gate. ${A}: y = ${mA}x + ${bA}. ${B}: y = ${mB}x + ${bB}. At what height do they meet?`,fig:'',a:y,unit:'feet',
+   w:[x,mB*x,mA*x+bB,bB-bA],ww:['That is the time x. Put x into one equation to find y.',`You forgot ${B}'s start of ${bB} ft.`,`You mixed the equations: ${A}'s rate with ${B}'s start.`,'That is the starting gap, not the height.'],
+   hint:'find x first, then substitute it into one of the equations.',
+   steps:[`Set them equal: ${mA}x + ${bA} = ${mB}x + ${bB}.`,`Subtract ${mB}x from both sides: ${d}x + ${bA} = ${bB}.`,`Subtract ${bA} from both sides: ${d}x = ${bB-bA}.`,`Divide by ${d}: x = ${x}.`,`Substitute: y = ${mA} × ${x} + ${bA} = ${y}. Check: ${mB} × ${x} + ${bB} = ${y} ✓`],
+   tips:[`Substitute into the easier equation, then check with the other one: ${mB} × ${x} + ${bB} = ${y}.`,`Estimate: the height must be more than both starts (${bA} and ${bB} ft).`]}},
+ // 3 read the meet point from a graph
+ ()=>{let x,mA,mB,bA,bB,y;for(let t=0;t<200;t++){x=P([2,4,6,8,10]);mA=P([20,30,40,50,60]);mB=mA-P([10,20,30]);bA=P([0,20,40,60,80,100]);bB=bA+(mA-mB)*x;y=mA*x+bA;if(mB>=10&&bB<=300&&y%100===0&&y<=600)break}
+  const [A,B]=P(NAMES),askX=Math.random()<.5;
+  const fig=F.lines({lines:[{m:mA,b:bA,c:'m',lab:A[0]},{m:mB,b:bB,c:'w',lab:B[0]}],xmax:12,xstep:2,ymax:600,ystep:100,xlab:'minutes',ylab:'feet',pts:[[x,y,'']],S:22});
+  return askX?{pos:1,q:`The graph shows the heights of ${A} (${A[0]}, solid) and ${B} (${B[0]}, dashed) on Tumamoc Hill. After how many minutes are they at the same height?`,fig,a:x,unit:'minutes',
+    w:[x/2,y,x+2],ww:['You counted boxes. Each box across is 2 minutes.','That is the height (y). Time is on the x-axis.','You read one grid line too far right.'],
+    hint:'find where the two lines cross, then read straight down to the x-axis.',
+    steps:[`The lines cross at the dot.`,`Read straight down to the x-axis: ${x} minutes.`,`Read across to the y-axis: ${y} ft, so the point is (${x}, ${y}).`,`Answer: x = ${x} minutes.`],
+    tips:[`Read the axis labels, not the boxes: each box is 2 minutes across.`,`Check: the point (${x}, ${y}) must be on BOTH lines.`]}
+   :{pos:1,q:`The graph shows the heights of ${A} (${A[0]}, solid) and ${B} (${B[0]}, dashed) on Tumamoc Hill. At what height do they meet?`,fig,a:y,unit:'feet',
+    w:[y/100,x,y+100],ww:['You counted boxes. Each box up is 100 ft.','That is the time (x). Height is on the y-axis.','You read one grid line too high.'],
+    hint:'find where the two lines cross, then read straight across to the y-axis.',
+    steps:[`The lines cross at the dot.`,`Read straight across to the y-axis: ${y} ft.`,`The point is (${x}, ${y}). Answer: y = ${y} ft.`],
+    tips:[`Read the axis labels, not the boxes: each box is 100 ft up.`,`Check: the point (${x}, ${y}) must be on BOTH lines.`]}},
+ // ----- Medium -----
+ // 4 proportional + linear: y = mx and y = nx + b
+ ()=>{const x=R(2,9),d=R(1,4),n=R(1,6),m=n+d,b=d*x,y=m*x,askY=Math.random()<.4;
+  const base={pos:1,fig:'',unit:'',hint:'both equations equal y, so set mx equal to nx + b.',
+   steps:[`Set them equal: ${m}x = ${n}x + ${b}.`,`Subtract ${n}x from both sides: ${d}x = ${b}.`,`Divide by ${d}: x = ${x}.`,`Substitute: y = ${m} × ${x} = ${y}. Check: ${n} × ${x} + ${b} = ${y} ✓`]};
+  return askY?Object.assign(base,{q:`Solve the system: y = ${m}x and y = ${n}x + ${b}. What is y?`,a:y,w:[x,n*x,m*x+b],ww:['That is x. Substitute it to find y.',`You forgot the + ${b} in the second equation.`,`You added the ${b} to the first equation. y = ${m}x has no + ${b}.`],
+    tips:[`Check with the other equation: ${n} × ${x} + ${b} = ${y}.`,`The line y = ${m}x goes through (0, 0), so y is just ${m} times x.`]})
+   :Object.assign(base,{q:`Solve the system: y = ${m}x and y = ${n}x + ${b}. What is x?`,a:x,w:[b/(m+n),y,b/m,b],ww:['You added the x terms. Subtract them to get the x\'s on one side.','That is y, not x.',`You divided by ${m} only. Divide by ${m} − ${n} = ${d}.`,`You forgot to divide by ${d}.`],
+    tips:[`${m}x − ${n}x = ${d}x, so ${d}x = ${b} and x = ${b} ÷ ${d}.`,`Check: ${m} × ${x} = ${y} and ${n} × ${x} + ${b} = ${y}.`]})},
+ // 5 negative slopes / negative coordinates (no context: answers may be negative)
+ ()=>{let m1,m2,x,b1,y,b2;for(let t=0;t<200;t++){m1=P([-3,-2,-1,1,2,3]);m2=P([-3,-2,-1,1,2,3]);x=P([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]);b1=R(-9,9);y=m1*x+b1;b2=y-m2*x;
+   if(m1!==m2&&Math.abs(b2)<=20&&b1!==b2&&(x<0||y<0||m1<0||m2<0)&&x!==y&&y!==0&&b1!==0&&b2!==0)break}
+  const d=m1-m2,rhs=b2-b1,askY=Math.random()<.4;
+  const pn=v=>v<0?'('+N(v)+')':N(v),mul=(m,v)=>`${N(m)} × ${pn(v)}`,plus=b=>b<0?`− ${num(-b)}`:`+ ${num(b)}`;
+  const steps=[`Set them equal: ${ex(m1,b1)} = ${ex(m2,b2)}.`,
+   m2>0?`Subtract ${ex(m2,0)} from both sides: ${ex(d,b1)} = ${N(b2)}.`:`Add ${ex(-m2,0)} to both sides (the opposite of − ${ex(-m2,0)} is + ${ex(-m2,0)}): ${ex(d,b1)} = ${N(b2)}.`,
+   b1>0?`Subtract ${b1} from both sides: ${ex(d,0)} = ${N(b2)} − ${b1} = ${N(rhs)}.`:`Add ${-b1} to both sides (the opposite of − ${-b1} is + ${-b1}): ${ex(d,0)} = ${N(b2)} + ${-b1} = ${N(rhs)}.`,
+   d===1?`The x is alone now (1x = x): x = ${N(x)}.`:`Divide both sides by ${pn(d)}: x = ${N(rhs)} ÷ ${pn(d)} = ${N(x)}.`];
+  steps.push(`${askY?'Substitute':'Check'}: y = ${mul(m1,x)} ${plus(b1)} = ${N(y)}${askY?'. Check:':' and'} ${mul(m2,x)} ${plus(b2)} = ${N(y)} ✓`);
+  return askY?{q:`Solve the system: y = ${ex(m1,b1)} and y = ${ex(m2,b2)}. What is y?`,fig:'',a:y,unit:'',
+    w:[-y,x,m1*-x+b1,m1*x],ww:['Watch the sign: your y has the wrong sign.','That is x. Substitute it to find y.','You used the opposite of x. Check the sign of x first.',`You forgot the ${N(b1)} at the end.`],
+    hint:'find x first. Keep the signs: subtracting a negative is adding.',steps,
+    tips:[`Find x = ${N(x)} first, then use the equation with friendlier numbers.`,`Check with both equations: each must give y = ${N(y)}.`]}
+   :{q:`Solve the system: y = ${ex(m1,b1)} and y = ${ex(m2,b2)}. What is x?`,fig:'',a:x,unit:'',
+    w:[-x,y,(b2+b1)/d,rhs],ww:['Sign mistake: your x has the wrong sign. Divide with the signs.','That is y, not x.','You added the numbers. Subtract to move a number to the other side.',`You forgot to divide by ${N(d)}.`],
+    hint:'subtract one x term from both sides. Keep the signs.',steps,
+    tips:[`Signs: ${N(rhs)} ÷ ${N(d)} — same signs give +, different signs give −.`,`Check: put x = ${N(x)} into both equations. Both must give ${N(y)}.`]}},
+ // 6 work backward: missing start (b) or missing rate (m) from the meet point
+ ()=>{const h=hikers(),{x,mA,mB,bA,bB,y,A,B}=h;
+  if(Math.random()<.5)return{pos:1,q:`${A}'s height on Tumamoc Hill is y = ${mA}x + ${bA} (x = minutes, y = feet). ${B} climbs ${mB} ft per minute. They meet after ${x} minutes. How many feet above the gate did ${B} start?`,fig:'',a:bB,unit:'feet',
+   w:[y,y+mB*x,mA*x-mB*x],ww:[`That is the meeting height. Subtract what ${B} climbs in ${x} minutes.`,`You added ${B}'s climb. Take it away: start = height − climb.`,`You forgot ${A}'s start of ${bA} ft.`],
+   hint:`find the meeting height with ${A}'s equation first.`,
+   steps:[`Meeting height: y = ${mA} × ${x} + ${bA} = ${y}.`,`${B} climbs ${mB} × ${x} = ${mB*x} ft in ${x} minutes.`,`Start: ${y} − ${mB*x} = ${bB} ft.`,`Check: ${mB} × ${x} + ${bB} = ${y} ✓`],
+   tips:[`Work backward from the meet point (${x}, ${y}): start = ${y} − ${mB} × ${x}.`,`Check: ${B}'s equation y = ${mB}x + ${bB} must give ${y} at x = ${x}.`]};
+  return{pos:1,q:`${A}'s height on Tumamoc Hill is y = ${mA}x + ${bA} (x = minutes, y = feet). ${B} starts ${bB} ft above the gate. They meet after ${x} minutes. How many feet per minute does ${B} climb?`,fig:'',a:mB,unit:'feet per minute',
+   w:[y/x,(y+bB)/x,y-bB],ww:[`You forgot ${B}'s start. Take away ${bB} first.`,`You added the start. Take it away: climb = height − start.`,`That is how far ${B} climbs in ${x} minutes. Divide by ${x}.`],
+   hint:`find the meeting height with ${A}'s equation first.`,
+   steps:[`Meeting height: y = ${mA} × ${x} + ${bA} = ${y}.`,`${B} climbs ${y} − ${bB} = ${y-bB} ft in ${x} minutes.`,`Rate: ${y-bB} ÷ ${x} = ${mB} ft per minute.`,`Check: ${mB} × ${x} + ${bB} = ${y} ✓`],
+   tips:[`Rate = change in height ÷ time = (${y} − ${bB}) ÷ ${x}.`,`Check: the rate must be less than ${A}'s ${mA}, because ${B} started higher and still got caught.`]}},
+ // ----- Spicy -----
+ // 7 one equation in standard form: kx + y = c and y = mx + b (substitution)
+ ()=>{const k=P([1,1,2]),m=R(1,4),b=R(-5,8),x=R(1,8),y=m*x+b,c=k*x+y;if(b===0||y<=0||c===x||c===y)return null;
+  const askY=Math.random()<.4,kx=k===1?'x':k+'x',s=k+m;
+  const steps=[`Substitute y = ${ex(m,b)} into ${kx} + y = ${c}: ${kx} + ${ex(m,b)} = ${c}.`,`Combine like terms: ${ex(s,b)} = ${c}.`,`${b<0?`Add ${num(-b)}`:`Subtract ${b}`} on both sides: ${s}x = ${c-b}.`,`Divide by ${s}: x = ${x}.`,`Substitute: y = ${m===1?'':m+' × '}${x} ${b<0?'− '+num(-b):'+ '+b} = ${y}. Check: ${k===1?'':k+' × '}${x} + ${y} = ${c} ✓`];
+  return askY?{q:`Solve the system: ${kx} + y = ${c} and y = ${ex(m,b)}. What is y?`,fig:'',a:y,unit:'',w:[x,m*x-b,c,m*x],ww:['That is x. Substitute it to find y.','You used the wrong sign for the number. Check y = mx + b with your x.',`That is c = ${c}, the total of ${kx} + y, not y.`,`You forgot the ${N(b)}.`],
+    hint:`replace y in the first equation with ${ex(m,b)}.`,steps,tips:[`Find x = ${x} first. Then ${kx} + y = ${c} gives y = ${c} − ${k*x} fast.`,`Check: ${m===1?'':m+' × '}${x} ${b<0?'− '+num(-b):'+ '+b} = ${y} ✓`]}
+   :{q:`Solve the system: ${kx} + y = ${c} and y = ${ex(m,b)}. What is x?`,fig:'',a:x,unit:'',w:[(c-b)/m,(c+b)/s,y,(c-b)],ww:[`You forgot the ${kx}. Combine ${kx} + ${m}x = ${s}x first.`,`Sign mistake: you added ${N(b)}. Move it with the opposite operation.`,'That is y, not x.',`You forgot to divide by ${s}.`],
+    hint:`replace y in the first equation with ${ex(m,b)}.`,steps,tips:[`Substitution: y is already alone, so put ${ex(m,b)} in place of y.`,`Check: ${k===1?'':k+' × '}${x} + ${y} = ${c} ✓ and ${m===1?'':m+' × '}${x} ${b<0?'− '+num(-b):'+ '+b} = ${y} ✓`]}},
+ // 8 decimal / halves rates
+ ()=>{let m1,m2,b1,b2,x,y,d;for(let t=0;t<200;t++){m1=P([0.5,1.5,2,2.5,3]);d=P([0.5,1.5,2]);m2=m1+d;x=R(2,12);b2=R(0,8);b1=b2+d*x;y=m1*x+b1;if(Number.isInteger(b1)&&b1<=30&&Number.isInteger(y*2)&&y!==x)break}
+  const [A]=P(NAMES),askY=Math.random()<.4;
+  const steps=[`Set them equal: ${num(m1)}x + ${b1} = ${num(m2)}x + ${b2}.`,`Subtract ${num(m1)}x from both sides: ${b1} = ${num(d)}x + ${b2}.`,`Subtract ${b2} from both sides: ${b1-b2} = ${num(d)}x.`,`Divide by ${num(d)}: x = ${b1-b2} ÷ ${num(d)} = ${x}.`];
+  steps.push(`Substitute: y = ${num(m1)} × ${x} + ${b1} = ${num(y)}. Check: ${num(m2)} × ${x} + ${b2} = ${num(y)} ✓`);
+  const q0=`A water cooler at the Tumamoc Hill gate has y = ${num(m1)}x + ${b1} gallons after x hours. A second cooler has y = ${num(m2)}x + ${b2} gallons.`;
+  return askY?{pos:1,q:`${q0} How many gallons are in each cooler when they hold the same amount?`,fig:'',a:y,unit:'gallons',w:[x,m1*x,y+b2],ww:['That is the time x. Substitute it to find y.',`You forgot the + ${b1} in the first equation.`,`You added the second start too. Use only one equation.`],
+    hint:'set the two expressions equal, find x, then substitute.',steps,tips:[`Halves are easier doubled: ${num(d)}x = ${b1-b2} is the same as ${num(2*d)}x = ${2*(b1-b2)}.`,`Check with the second cooler: ${num(m2)} × ${x} + ${b2} = ${num(y)}.`]}
+   :{pos:1,q:`${q0} After how many hours do they hold the same amount?`,fig:'',a:x,unit:'hours',w:[(b1-b2)/(m1+m2),(b1-b2)*d,b1-b2],ww:[W_ADDM.replace(' The gap shrinks by',' Use'),`You multiplied by ${num(d)}. Divide to undo × ${num(d)}.`,`You forgot to divide by ${num(d)}.`],
+    hint:'set the two expressions equal. Move the x terms to one side.',steps,tips:[`The coolers differ by ${b1-b2} gallons at the start, and the gap closes by ${num(m2)} − ${num(m1)} = ${num(d)} gallons each hour.`,`Dividing by ${num(d)}: ${b1-b2} ÷ ${num(d)} = ${x}.`]}},
+ // 9 multi-step story: write both equations (head start from a time delay)
+ ()=>{let mA,mB,k,H,d,x;for(let t=0;t<200;t++){mB=P([10,15,20,25]);mA=mB+P([5,10,15]);k=R(2,6);H=mB*k;d=mA-mB;x=H/d;if(Number.isInteger(x)&&x>=2&&x<=15&&mA*x<=900)break}
+  const [B,A]=P(NAMES),y=mA*x;
+  return{pos:1,q:`${B} starts up Tumamoc Hill from the gate and climbs ${mB} ft per minute. ${A} starts from the gate ${k} minutes later and climbs ${mA} ft per minute. How many feet above the gate are they when ${A} catches up?`,fig:'',a:y,unit:'feet',
+   w:[x,H,y+H],ww:[`That is the time after ${A} starts. Substitute it to find the height.`,`That is ${B}'s head start (${mB} × ${k}), not the meeting height.`,'You added the head start twice. It is already inside the height.'],
+   hint:`first find how far ${B} climbs in the ${k} minutes before ${A} starts.`,
+   steps:[`Head start: ${mB} × ${k} = ${H} ft. Let x = minutes after ${A} starts.`,`${A}: y = ${mA}x. ${B}: y = ${mB}x + ${H}.`,`Set equal: ${mA}x = ${mB}x + ${H}, so ${d}x = ${H} and x = ${x}.`,`Height: y = ${mA} × ${x} = ${y}. Check: ${mB} × ${x} + ${H} = ${y} ✓`],
+   tips:[`Gap thinking: ${A} closes ${mA} − ${mB} = ${d} ft each minute, so ${H} ÷ ${d} = ${x} minutes.`,`Check: ${B} climbed ${k} + ${x} minutes in all: ${mB} × ${k+x} = ${y} ✓`]}}
+];
+const LV={1:[0,1,2],2:[3,4,5],3:[6,7,8]},last={};
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));   // the answer must not be the only whole number / only decimal
+function gen(lv){lv=lv||1;
+ for(let t=0;t<120;t++){const opts=LV[lv].filter(i=>i!==last[lv]),ti=P(opts),it=T[ti]();if(!it)continue;
+  const a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+  it.w.forEach((v,i)=>{const x=r2(v);if(wrong.length<3&&Number.isFinite(x)&&(!it.pos||x>0)&&!seen.has(x)&&Math.abs(x-v)<1e-9){seen.add(x);wrong.push(x);why.push(it.ww[i])}});
+  if(wrong.length===3&&fair(a,wrong)&&(!it.pos||a>0)){last[lv]=ti;delete it.w;delete it.ww;return Object.assign(it,{a,wrong,why})}}}
+VM.practice($('prac'),gen);
+// ± key: phone number pads have no minus sign (Medium template 5 can have negative answers)
+{const pin=$('pin'),pm=document.createElement('button');pm.type='button';pm.className='btn';pm.textContent='±';pm.setAttribute('aria-label','Make the answer negative or positive');
+ pm.addEventListener('click',()=>{const v=pin.value.trim().replace(/^[−–]/,'-');pin.value=v.startsWith('-')?v.slice(1):'-'+v;pin.focus()});
+ pin.addEventListener('input',()=>{const v=pin.value.replace(/[−–]/g,'-');if(v!==pin.value)pin.value=v});pin.after(pm);}
+const rebuild=VM.worksheet($('ws'),{title:'Systems of Linear Equations',std:'Grade 8 · AZ 8.EE.C.8',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+// ---------- exit ticket: 8 types, 3 drawn at random, new numbers every time ----------
+const uniq=o=>new Set(o).size===o.length;
+const first=(opts,k)=>{const o=opts.slice();o.unshift(o.splice(k,1)[0]);return o};   // move the right option to index 0
+const KINDS=['One solution','No solution','Infinitely many solutions'];
+const smallSys=()=>{const m1=R(1,3),m2=P([1,2,3].filter(v=>v!==m1)),x=R(1,5),b1=R(0,6),y=m1*x+b1,b2=y-m2*x;return(b2<0||b2>8||y>10)?null:{m1,b1,m2,b2,x,y}};
+const g10=(ls,pts)=>F.lines({lines:ls,xmax:10,xstep:1,ymax:10,ystep:1,pts:pts||[],S:19});
+const TK=[
+ // 1 classify by inspection
+ ()=>{const k=R(0,2),m=R(1,5),b=R(1,9),c=R(2,3);let e2;
+  if(k===0)e2=`y = ${ex(P([1,2,3,4,5,6].filter(v=>v!==m)),b)}`;else if(k===1)e2=`y = ${ex(m,P([1,2,3,4,5,6,7,8,9,10].filter(v=>v!==b)))}`;else e2=`${c}y = ${ex(c*m,c*b)}`;
+  return{q:`How many solutions does this system have? y = ${ex(m,b)} and ${e2}`,fig:'',opts:first(KINDS,k),ans:0,
+   hint:'compare the slopes first. If they are the same, compare the y-intercepts.',
+   why:k===0?['','The slopes are different, so the lines are not parallel.','The slopes are different, so it is not the same line.']:k===1?['','The slopes are the same, so the lines cannot cross just once.','The y-intercepts are different, so it is not the same line.']:['',`Divide ${e2} by ${c}: it is the same line, so the lines do not cross just once.`,`They are not parallel: divide ${e2} by ${c} and you get the same line.`],
+   tips:[k===2?`Divide ${e2} by ${c} on both sides: y = ${ex(m,b)}. Same equation!`:'Slope-intercept form: y = mx + b. Same m + different b → parallel. Same m + same b → same line. Different m → one crossing.']}},
+ // 2 which graph matches the system (optFigs)
+ ()=>{const s=smallSys();if(!s)return null;const {m1,b1,m2,b2}=s;
+  const sets=[[[m1,b1],[m2,b2]],[[m1,b2],[m2,b1]],[[b1||1,m1],[b2||1,m2]],[[m1,b1],[m1,b2]]];
+  const keys=sets.map(z=>z.map(l=>l.join(',')).sort().join('|'));if(new Set(keys).size<4||b1===b2)return null;
+  const figs=sets.map(z=>g10([{m:z[0][0],b:z[0][1],c:'m',lab:'1'},{m:z[1][0],b:z[1][1],c:'w',lab:'2'}]));
+  return{q:`Which graph shows the system y = ${ex(m1,b1)} (line 1) and y = ${ex(m2,b2)} (line 2)?`,fig:'',opts:['Graph A','Graph B','Graph C','Graph D'],optFigs:figs,ans:0,
+   hint:'check where each line crosses the y-axis (b), then its slope (up m for each 1 across).',
+   why:['','The y-intercepts are swapped. Line 1 must cross the y-axis at '+b1+'.','The slope and the y-intercept are mixed up.','Line 2 has the wrong slope: these lines are parallel.'],
+   tips:[`Start at (0, ${b1}) and go up ${m1} for each 1 across for line 1.`,'Eliminate: parallel lines cannot be the answer when the slopes are different.']}},
+ // 3 is the point a solution? (test BOTH equations)
+ ()=>{const h=hikers(0),{x,mA,mB,bB,y,A,B}=h,c=R(0,3),xt=c===0?x:R(1,9);if(c&&xt===x)return null;
+  const yt=c===0?y:c===1?mA*xt:c===2?mB*xt+bB:mA*xt+5;if(c===3&&yt===mB*xt+bB)return null;
+  const okA=mA*xt===yt,okB=mB*xt+bB===yt,cA=`${mA} × ${xt} = ${mA*xt}`,cB=`${mB} × ${xt} + ${bB} = ${mB*xt+bB}`;
+  const O=['Yes: it makes both equations true',`No: it works only for ${A}`,`No: it works only for ${B}`,'No: it works for neither'];
+  return{q:`${A}: y = ${mA}x. ${B}: y = ${mB}x + ${bB}. Is (${xt}, ${yt}) a solution of the system?`,fig:'',opts:first(O,c),ans:0,
+   hint:'put x and y into BOTH equations. A solution must make both true.',
+   why:first([`It is not true for ${okA?B:A}: ${okA?cB:cA}, not ${yt}.`,okA?`It is true for ${B} too: ${cB}.`:`It is not true for ${A}: ${cA}, not ${yt}.`,okB?`It is true for ${A} too: ${cA}.`:`It is not true for ${B}: ${cB}, not ${yt}.`,`It is true for ${okA?A:B}: ${okA?cA:cB}.`],c).map((w,i)=>i===0?'':w),
+   tips:[`${A}: ${mA} × ${xt} = ${mA*xt}. ${B}: ${mB} × ${xt} + ${bB} = ${mB*xt+bB}. Compare each with ${yt}.`]}},
+ // 4 meaning of the meet point
+ ()=>{const h=hikers(),{x,y,A,B}=h;
+  return{q:`${A} and ${B} hike up Tumamoc Hill. x = minutes, y = feet above the gate. Their lines cross at (${x}, ${y}). What does this mean?`,fig:'',
+   opts:[`After ${x} minutes, both hikers are ${y} ft above the gate.`,`After ${y} minutes, both hikers are ${x} ft above the gate.`,`${A} climbs ${x} ft per minute and ${B} climbs ${y} ft per minute.`,`After ${x} minutes, the hikers are ${y} ft apart.`],ans:0,
+   hint:'the first number is x (minutes). The second number is y (feet).',
+   why:['','You swapped x and y. The first number is the minutes.','A point is not a rate. It is one time and one height.','At the crossing point the gap is 0 ft: they are at the same height.'],
+   tips:['(x, y) = (minutes, feet). At the crossing, both hikers have the same x AND the same y.']}},
+ // 5 find the mistake in the work
+ ()=>{const h=hikers(),{x,mA,mB,d,bA,bB}=h,e=R(0,3),g=bB-bA;
+  const s1=e===0?`${mA+mB}x + ${bA} = ${bB}`:`${d}x + ${bA} = ${bB}`,v1=e===0?mA+mB:d;
+  const s2=e===1?`${v1}x = ${bB+bA}`:`${v1}x = ${g}`,v2=e===1?bB+bA:g;
+  const s3=e===2?`x = ${v2*v1}`:`x ${Number.isInteger(v2/v1)?'=':'≈'} ${r2(v2/v1)}`;
+  if(e===2&&v2*v1===x)return null;
+  const O=['Step 1','Step 2','Step 3','There is no mistake'],k=e===3?3:e;
+  return{q:`Solve ${mA}x + ${bA} = ${mB}x + ${bB}. Step 1: ${s1}. Step 2: ${s2}. Step 3: ${s3}. Where is the first mistake?`,fig:'',opts:first(O,k),ans:0,
+   hint:'redo each step yourself and compare.',
+   why:first([[`Step 1 is right: ${mA}x − ${mB}x = ${d}x.`,`Step 2 is right: ${bB} − ${bA} = ${g}.`,`Step 3 is right: ${g} ÷ ${d} = ${x}.`].map((w,i)=>i<e?w:`Step ${i+1} only carries on the earlier mistake. Find the FIRST mistake.`),'Look again: one step does not match. Redo each step.'].flat(),k).map((w,i)=>i===0?'':w),
+   tips:[`Check the answer: ${mA} × ${x} + ${bA} = ${mA*x+bA} and ${mB} × ${x} + ${bB} = ${mB*x+bB}. Equal? Then x = ${x} is right.`]}},
+ // 6 who is higher before / after the meet point
+ ()=>{const h=hikers(),{x,mA,mB,bA,bB,A,B}=h,before=Math.random()<.5,t=before?R(0,x-1):x+R(1,5);
+  const O=[A,B,'They are at the same height'],k=before?1:0;
+  return{q:`${A}: y = ${mA}x + ${bA}. ${B}: y = ${mB}x + ${bB}. They meet after ${x} minutes. Who is higher after ${t} ${t===1?'minute':'minutes'}?`,fig:'',opts:first(O,k),ans:0,
+   hint:'put the time into both equations, or think: who started higher, and who climbs faster?',
+   why:first([before?`Before ${x} minutes, ${A} has not caught up yet.`:`${A} is faster, so after the meet point ${A} pulls ahead.`,before?`${B} started higher and is still ahead.`:`After ${x} minutes, ${B} is behind: ${A} is faster.`,`They are at the same height only at ${x} minutes.`],k).map((w,i)=>i===0?'':w),
+   tips:[`At ${t}: ${A} ${mA} × ${t} + ${bA} = ${mA*t+bA} ft, ${B} ${mB} × ${t} + ${bB} = ${mB*t+bB} ft.`]}},
+ // 7 which system has no solution
+ ()=>{const m=R(2,6),b=R(1,7),c=b+R(1,5),n=P([1,2,3,4,5,6,7].filter(v=>v!==m));
+  const O=[`y = ${ex(m,b)} and y = ${ex(m,c)}`,`y = ${ex(m,b)} and y = ${ex(n,b)}`,`y = ${ex(m,b)} and 2y = ${ex(2*m,2*b)}`,`y = ${ex(m,b)} and y = ${ex(n,c)}`];
+  return{q:'Which system has NO solution?',fig:'',opts:O,ans:0,hint:'no solution = parallel lines: same slope, different y-intercept.',
+   why:['','Different slopes: the lines cross at (0, '+b+'), one solution.','Divide 2y = '+ex(2*m,2*b)+' by 2: same line, infinitely many solutions.','Different slopes: these lines cross once.'],
+   tips:['Look for the same slope (m) with different y-intercepts (b).']}},
+ // 8 read the solution from a graph
+ ()=>{const s=smallSys();if(!s)return null;const {m1,b1,m2,b2,x,y}=s;if(x===y)return null;
+  return{q:'The graph shows a system of two linear equations. What is the solution?',fig:g10([{m:m1,b:b1,c:'m',lab:'1'},{m:m2,b:b2,c:'w',lab:'2'}],[[x,y,'']]),
+   opts:[`(${x}, ${y})`,`(${y}, ${x})`,`(0, ${b1})`,`(${x}, ${y+1})`],ans:0,hint:'find where the lines cross. Read x first (across), then y (up).',
+   why:['','You swapped x and y. Read across first, then up.','That is where line 1 crosses the y-axis, not where the lines cross.','You read one grid line too high.'],
+   tips:[`Check: ${m1} × ${x} + ${b1} = ${y} and ${m2} × ${x} + ${b2} = ${y}.`]}}
+];
+function ticket(){const order=TK.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let t=0;t<40&&!(q&&uniq(q.opts));t++)q=TK[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket,{code:'TH',title:'Tumamoc Hill hikers: systems of equations',std:'Grade 8 · AZ 8.EE.C.8'});
+VM.register({id:'8.EE.C.8-systems',grade:8,std:['8.EE.C.8'],title:'Tumamoc Hill hikers: systems of linear equations',gen,ticket});
+}
+</script>
+</body>
+</html>

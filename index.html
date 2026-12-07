@@ -222,6 +222,7 @@ body:not([data-g=all]) .trust{display:none}
 .run .k-flip{animation:kFlip var(--t) var(--d) forwards ease-in-out}
 .run .k-glint{animation:kGlint var(--t) var(--d) forwards ease-in-out}
 .run .k-to{animation:kTo var(--t) var(--d) var(--n,1) forwards ease-in-out}
+.run .k-go{animation:kGo var(--t) var(--d) both cubic-bezier(.45,0,.25,1)}
 .on .k-wave{animation:kWave 2.4s linear infinite}.on .k-slow{animation-duration:4s;animation-direction:reverse}
 .on .k-bob{animation:kBob 2.6s ease-in-out infinite}.on .k-late{animation-delay:-1.3s}
 .on .k-flap{animation:kFlap .9s ease-in-out infinite}.on .k-kick{animation:kKick .7s ease-in-out infinite}
@@ -242,6 +243,7 @@ body:not([data-g=all]) .trust{display:none}
 @keyframes kFly{from{opacity:0;transform:translate(-80px,-8px)}}
 @keyframes kFlip{0%{opacity:.9;transform:scaleY(1)}80%{opacity:.9}100%{opacity:0;transform:scaleY(-1)}}
 @keyframes kGlint{0%{opacity:0;transform:none}20%,70%{opacity:.9}100%{opacity:0;transform:translateX(250px)}}
+@keyframes kGo{from{transform:translate(var(--fx),var(--fy))}}
 @keyframes kTo{0%{opacity:0;transform:none}15%,85%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 @keyframes kWave{to{transform:translateX(-40px)}}
 @keyframes kBob{50%{transform:translateY(-3px)}}
@@ -266,7 +268,7 @@ body:not([data-g=all]) .trust{display:none}
 <main id="list"></main>
 <p class="wrap band empty" id="empty" hidden>No tool matches that yet. New tools are added every week.</p>
 
-<script src="assets/vm.js?v=20261207y"></script>
+<script src="assets/vm.js?v=20261207z"></script>
 <script>
 {
 VM.chrome('');
@@ -282,7 +284,8 @@ const grades=[
   {href:'grade-7/two-step-inequalities/index.html',title:'Pima County Fair: two-step inequalities',std:['7.EE.B.4','7.EE.B.4b'],kw:'inequality inequalities two-step two step solve solution set graph number line ray open circle closed circle open dot closed dot boundary point flip the sign reverse negative divide test value at least at most no more than fewer than less than greater than more than desigualdad como mínimo como máximo pima county fair rides tickets entry fee phone battery limit meter px+q>r px+q<r',desc:'Solve px + q < r for fair rides and a phone battery. Test x values on a limit meter: green dots build the solution ray, and a falling meter shows why dividing by a negative flips the sign.',ways:'Inequality steps · Number line + test point · <b>Limit meter</b>'}]},
  {g:8,topic:'Functions, linear equations, geometry',tools:[
   {href:'grade-8/pythagorean/index.html',title:'The Reid Park shortcut: Pythagorean squares',std:['8.G.B.6','8.G.B.7','8.G.B.8'],kw:'pythagorean theorem converse hypotenuse leg right triangle distance coordinate grid square root shortcut water pour proof 3d box',desc:'Grow a square on each side of a right triangle and pour the water: the two small squares fill the big one only at 90°. Find shortcuts and distances on a grid.',ways:'Equation steps · Park map · <b>Water-pour proof</b>'},
-  {href:'grade-8/linear-functions/index.html',title:'Monsoon rain tank: rate of change and initial value',std:['8.F.B.4','8.EE.B.6'],kw:'linear function rate of change initial value slope y-intercept y=mx+b rise run slope triangle similar triangles table graph equation increasing decreasing negative rate rain tank monsoon water bike rental',desc:'A rain tank starts with some water and gains the same amount each minute. Find the rate of change and the initial value in a table, a tank and a graph, and drag slope triangles that keep the same rise ÷ run.',ways:'Table to equation · Tank story · <b>Slope triangles</b>'}]}];
+  {href:'grade-8/linear-functions/index.html',title:'Monsoon rain tank: rate of change and initial value',std:['8.F.B.4','8.EE.B.6'],kw:'linear function rate of change initial value slope y-intercept y=mx+b rise run slope triangle similar triangles table graph equation increasing decreasing negative rate rain tank monsoon water bike rental',desc:'A rain tank starts with some water and gains the same amount each minute. Find the rate of change and the initial value in a table, a tank and a graph, and drag slope triangles that keep the same rise ÷ run.',ways:'Table to equation · Tank story · <b>Slope triangles</b>'},
+  {href:'grade-8/systems-of-equations/index.html',title:'Tumamoc Hill hikers: systems of linear equations',std:['8.EE.C.8'],kw:'system systems of equations simultaneous linear equations two equations intersection intersect crossing point meet catch up break-even solve by graphing substitution set equal inspection one solution no solution infinitely many solutions parallel same line y-intercept gap tumamoc hill hike hikers race sistema de ecuaciones',desc:'Two hikers climb Tumamoc Hill at different rates. Set the equations equal, find where the two lines cross, and race them with a gap meter to see one, no, or infinitely many solutions.',ways:'Set them equal · Two lines + table · <b>Race + gap meter</b>'}]}];
 // Card pictures (decorative, 320 × 130, animated: docs/GUIDELINES.md §8). New tool → add one here keyed by its href (else PICS.none is used).
 // The SVG markup without animation = the finished picture (shown with reduced motion). Classes k-* play a short story
 // when the card is on screen (.run on the svg, replayed every data-t seconds); --d = start delay, --t = duration.
@@ -407,6 +410,20 @@ const PICS={
   ${[0,1,2,3].map(i=>`<polyline class="k-pop" ${S((5.3+i*.35).toFixed(2))} points="${130+30*i},${96-18*i} ${160+30*i},${96-18*i} ${160+30*i},${78-18*i}" fill="var(--gold)" fill-opacity=".28" stroke="var(--mark)" stroke-width="2" stroke-linejoin="round"/>`).join('')}
   <g font-size="11" font-weight="800" fill="var(--mark)"><text class="k-in" ${S(5.4)} x="135" y="109">run 1</text><text class="k-in" ${S(5.5)} x="164" y="90">rise 3</text></g>
   <text class="k-in" ${S(7)} x="306" y="104" text-anchor="end" font-size="19" font-weight="800" fill="var(--ink)">y = <tspan fill="var(--mark)">3</tspan>x + <tspan fill="var(--line)">10</tspan></text>`),
+ 'grade-8/systems-of-equations/index.html':SC(10,`<path d="M0 126 L0 118 C40 116 60 98 80 84 S120 44 150 26 L156 24 L156 126Z" fill="var(--soft)"/>
+  <path d="M4 118 C40 116 60 98 80 84 S120 44 150 26" fill="none" stroke="var(--mute)" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+  <g class="k-sway" style="--d:0s" stroke="var(--g6)" stroke-width="4" stroke-linecap="round" fill="none" opacity=".75"><path d="M138 64v-20M138 56h-5v-6M138 52h5v-7"/></g>
+  <g transform="translate(103 66)"><g class="k-go" ${S(.4,4.2,';--fx:-88px;--fy:52px')}><circle cx="0" cy="-12" r="4.5" fill="var(--mark)" stroke="var(--mark)" stroke-width="2"/><path d="M0 -8v8M0 -4l-3 4M0 -4l3 4" stroke="var(--mark)" stroke-width="2.2" stroke-linecap="round" fill="none"/></g></g>
+  <g transform="translate(113 60)"><g class="k-go" ${S(.4,4.2,';--fx:-56px;--fy:30px')}><circle cx="0" cy="-12" r="4.5" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/><path d="M0 -8v8M0 -4l-3 4M0 -4l3 4" stroke="var(--line)" stroke-width="2.2" stroke-linecap="round" fill="none"/></g></g>
+  <g stroke="var(--ink)" stroke-width="2"><line x1="176" y1="118" x2="310" y2="118"/><line x1="180" y1="122" x2="180" y2="10"/></g>
+  <line class="k-draw" ${S(.4,4.2)} pathLength="1" stroke-dasharray="1" x1="180" y1="118" x2="300" y2="22" stroke="var(--mark)" stroke-width="3.5" stroke-linecap="round"/>
+  <line class="k-draw" ${S(.4,4.2)} pathLength="1" stroke-dasharray="1" x1="180" y1="86" x2="300" y2="38" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="180" y1="86" x2="300" y2="38" stroke="var(--paper)" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <g font-size="12" font-weight="800"><text class="k-in" ${S(4.4)} x="304" y="24" fill="var(--mark)">A</text><text class="k-in" ${S(4.4)} x="304" y="46" fill="var(--line)">B</text></g>
+  <circle class="k-pop" ${S(4.7)} cx="260" cy="54" r="6" fill="var(--mark)" stroke="var(--paper)" stroke-width="2"/>
+  ${SPARK(274,42,7,5.1)}
+  <text class="k-in" ${S(5.5)} x="250" y="46" text-anchor="end" font-size="13" font-weight="800" fill="var(--mark)">(10, 300)</text>
+  <text class="k-in" ${S(6.5)} x="8" y="22" font-size="13" font-weight="800" fill="var(--ink)"><tspan fill="var(--mark)">30x</tspan> = <tspan fill="var(--line)">20x + 100</tspan></text>`),
  none:SC(6,`<text class="k-pop" ${S(.2)} x="160" y="76" text-anchor="middle" font-size="26" font-weight="800" fill="var(--acc)">VisibleMath</text>`)};
 let gsel='all';
 const setChips=()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===gsel));

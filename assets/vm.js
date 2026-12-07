@@ -434,6 +434,7 @@ window.VM = (() => {
 
   // ---------- small pictures for questions (HTML/SVG strings, work on screen and in print) ----------
   // colours: 'm' = red accent, 'w' = blue line colour
+  let figN = 0;   // unique ids for clipPaths inside figures
   const fig = {
     // tape([['Melon', 3, 'm'], ['Water', 2, 'w']], '?') -> rows of equal boxes, each labelled.
     // Every box is the same size in every row (one "part"); a shorter row is just shorter — no empty grid slots.
@@ -466,6 +467,49 @@ window.VM = (() => {
       const xe = Math.min(xm, (ym - b0) / o.k);
       s += `<line class="ln" x1="${X(0)}" y1="${Y(b0)}" x2="${X(xe)}" y2="${Y(b0 + o.k * xe)}"/>`;
       (o.pts || []).forEach(p => { s += `<circle class="pt" cx="${X(p[0])}" cy="${Y(p[1])}" r="6"/>` + (p[2] ? `<text class="pl" x="${X(p[0]) + 9}" y="${Y(p[1]) - 8}">${esc(p[2])}</text>` : ''); });
+      return s + '</svg>';
+    },
+    // lines({lines:[{m:30,b:0,c:'m',lab:'A'},{m:20,b:100,c:'w',lab:'B'}], xmax:20, xstep:2, ymax:1000, ystep:100,
+    //   xmin:0, ymin:0, xlab:'minutes', ylab:'feet', pts:[[10,300,'(10, 300)']], vx:6, S:22})
+    // -> two (or more) lines on a grid with SQUARE cells (1 cell = xstep across = ystep up). Line c 'w' is dashed so it
+    // never relies on colour alone; each line gets its label at its end. Lines are clipped to the window. vx = a dashed
+    // vertical marker. Only svg tags + CSS variables (safe for the game and for print). Clip ids are unique per call.
+    lines(o) {
+      const xn = o.xmin || 0, yn = o.ymin || 0, xm = o.xmax, ym = o.ymax, xs = o.xstep || 1, ys = o.ystep || 1;
+      const nx = Math.round((xm - xn) / xs), ny = Math.round((ym - yn) / ys), S = o.S || Math.min(24, Math.floor(250 / Math.max(nx, ny)));
+      const sg = v => v < 0 ? '−' + num(-v) : num(v), wl = Math.max(...[yn, ym].map(v => sg(v).length));
+      const L = 14 + wl * 7.5, T = o.ylab ? 24 : 12, R = 26, B = o.xlab ? 40 : 24, W = L + nx * S + R, H = T + ny * S + B;
+      const X = x => L + (x - xn) / xs * S, Y = y => T + (ym - y) / ys * S, id = 'fl' + (++figN);
+      let s = `<svg viewBox="0 0 ${+W.toFixed(1)} ${H}" class="fgraph" role="img" aria-label="${esc(o.aria || 'Graph of two lines')}">`;
+      for (let i = 0; i <= nx; i++) { const v = xn + i * xs, every = nx > 12 ? 2 : 1;
+        s += `<line class="g" x1="${X(v)}" y1="${T}" x2="${X(v)}" y2="${Y(yn)}"/>` + (i % every === 0 ? `<text x="${X(v)}" y="${Y(yn) + 16}" text-anchor="middle">${sg(v)}</text>` : ''); }
+      for (let i = 0; i <= ny; i++) { const v = yn + i * ys, every = ny > 12 ? 2 : 1;
+        s += `<line class="g" x1="${L}" y1="${Y(v)}" x2="${X(xm)}" y2="${Y(v)}"/>` + (i % every === 0 ? `<text x="${L - 5}" y="${Y(v) + 4}" text-anchor="end">${sg(v)}</text>` : ''); }
+      const ax = Math.max(xn, Math.min(xm, 0)), ay = Math.max(yn, Math.min(ym, 0));
+      s += `<line class="ax" x1="${L}" y1="${Y(ay)}" x2="${X(xm)}" y2="${Y(ay)}"/><line class="ax" x1="${X(ax)}" y1="${Y(yn)}" x2="${X(ax)}" y2="${T}"/>`;
+      if (o.xlab) s += `<text x="${(L + X(xm)) / 2}" y="${H - 6}" text-anchor="middle" font-weight="800">${esc(o.xlab)}</text>`;
+      if (o.ylab) s += `<text x="4" y="14" font-weight="800">${esc(o.ylab)}</text>`;
+      s += `<defs><clipPath id="${id}"><rect x="${L}" y="${T}" width="${nx * S}" height="${ny * S}"/></clipPath></defs>`;
+      if (o.vx != null && o.vx >= xn && o.vx <= xm) s += `<line x1="${X(o.vx)}" y1="${T}" x2="${X(o.vx)}" y2="${Y(yn)}" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="4 4"/>`;
+      const used = [];
+      (o.lines || []).forEach((l, k) => {
+        let lo = xn, hi = xm;
+        if (l.m) { const xa = (yn - l.b) / l.m, xb = (ym - l.b) / l.m; lo = Math.max(xn, Math.min(xa, xb)); hi = Math.min(xm, Math.max(xa, xb)); }
+        else if (l.b < yn || l.b > ym) return;
+        if (!(hi > lo)) return;
+        const col = l.c === 'w' ? 'var(--line)' : 'var(--mark)', dash = l.c === 'w' || l.dash ? ' stroke-dasharray="9 6"' : '';
+        s += `<line clip-path="url(#${id})" x1="${X(lo)}" y1="${Y(l.m * lo + l.b)}" x2="${X(hi)}" y2="${Y(l.m * hi + l.b)}" stroke="${col}" stroke-width="${dash ? 3 : 4}" stroke-linecap="round"${dash}/>`;
+        if (l.lab) {   // label at the end of the line, kept inside and away from the other label
+          let lx = X(hi) + 6, ly = Y(l.m * hi + l.b) + 4, anc = 'start';
+          if (lx > W - 14) { lx = X(hi) - 6; anc = 'end'; ly += l.m >= 0 ? 14 : -8; }
+          ly = Math.max(T + 10, Math.min(Y(yn) - 4, ly));
+          while (used.some(u => Math.abs(u[0] - lx) < 26 && Math.abs(u[1] - ly) < 14)) ly += 15;
+          used.push([lx, ly]);
+          s += `<text x="${lx}" y="${ly}" text-anchor="${anc}" font-size="14" font-weight="800" fill="${col}" paint-order="stroke" stroke="var(--paper)" stroke-width="4">${esc(l.lab)}</text>`;
+        }
+      });
+      (o.pts || []).forEach(p => { const px = X(p[0]), py = Y(p[1]), right = px > L + nx * S * 0.6;
+        s += `<circle class="pt" cx="${px}" cy="${py}" r="6"/>` + (p[2] ? `<text class="pl" x="${right ? px - 9 : px + 9}" y="${py > T + 20 ? py - 9 : py + 20}" text-anchor="${right ? 'end' : 'start'}">${esc(p[2])}</text>` : ''); });
       return s + '</svg>';
     },
     // tri('3 ft', '4 ft', '?') -> right triangle; legs a (bottom) and b (side); w,h set the shape
