@@ -21,7 +21,7 @@ window.VM = (() => {
     bar.className = 'bar';
     bar.innerHTML = `<a class="brand" href="${root}index.html">Visible<span>Math</span></a>
       <nav aria-label="Grades"><a href="${root}index.html#grade-6">Grade 6</a><a href="${root}index.html#grade-7">Grade 7</a><a href="${root}index.html#grade-8">Grade 8</a><a href="${root}about.html">About</a></nav>
-      ${tool ? `<div class="bartools"><button type="button" class="tb teacher" id="vm-copy">Copy student link</button><a class="tb teacher" id="vm-gc" target="_blank" rel="noopener">Share to Classroom</a><button type="button" class="tb nostudent" id="vm-ans" aria-pressed="false">Show answers</button><div class="modes" role="group" aria-label="View mode"><button type="button" data-m="teacher">Teacher</button><button type="button" data-m="student">Student</button><button type="button" data-m="present">Present</button></div></div>` : ''}`;
+      ${tool ? `<div class="bartools"><button type="button" class="tb teacher" id="vm-copy">Copy student link</button><a class="tb teacher" id="vm-gc" target="_blank" rel="noopener">Share to Classroom</a><div class="modes" role="group" aria-label="View mode"><button type="button" data-m="teacher">Teacher</button><button type="button" data-m="student">Student</button><button type="button" data-m="present">Present</button></div></div>` : ''}`;
     document.body.prepend(bar);
     const f = document.createElement('footer');
     f.className = 'band foot';
@@ -39,10 +39,6 @@ window.VM = (() => {
         try { await navigator.clipboard.writeText(link); b.textContent = 'Copied!'; tip('Student link copied. Paste it into Classroom, Canvas or an email.'); }
         catch (err) { tip('Copy this student link: ' + link); }
         setTimeout(() => { b.textContent = 'Copy student link'; }, 2000);
-      });
-      document.getElementById('vm-ans').addEventListener('click', e => {
-        const on = document.body.classList.toggle('show-ans');
-        e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Hide answers' : 'Show answers';
       });
       setTimeout(() => mini(), 0);
     }
@@ -273,6 +269,14 @@ window.VM = (() => {
   // qs: array of [question, [options], correctIndex, hint]  (fixed ticket)
   //  or a function returning [{q, fig, opts:[...], ans: index, hint, optFigs?:[fig per option]}]  (new random ticket each time)
   //  optFigs = picture answers (e.g. "Which graph is proportional?"): opts stay short labels ('Graph A'…), optFigs[i] is VM.fig.* for opts[i]
+  // "Show answer(s)" toggle that sits inside its own section (practice / exit ticket), teacher + present only
+  function ansBtn(box, label) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn nostudent ansbtn'; b.setAttribute('aria-pressed', 'false'); b.textContent = 'Show ' + label;
+    b.addEventListener('click', () => { const on = box.classList.toggle('show-ans'); b.setAttribute('aria-pressed', on); b.textContent = (on ? 'Hide ' : 'Show ') + label; });
+    return b;
+  }
+
   function quiz(el, scoreEl, qs) {
     const right = new Set(); let cur = [];
     const norm = q => Array.isArray(q) ? { q: q[0], opts: q[1], ans: q[2], hint: q[3] } : q;
@@ -290,7 +294,8 @@ window.VM = (() => {
     if (typeof qs === 'function') {
       el.insertAdjacentHTML('beforebegin', `<div class="btns" style="margin:4px 0 6px"><button type="button" class="btn">New exit ticket</button></div>`);
       el.previousElementSibling.querySelector('button').addEventListener('click', build);
-    }
+      el.previousElementSibling.append(ansBtn(el, 'answers'));
+    } else el.insertAdjacentElement('beforebegin', ansBtn(el, 'answers'));
     el.addEventListener('click', e => {
       const b = e.target.closest('button[data-q]'); if (!b) return;
       const i = +b.dataset.q, ok = +b.dataset.o === cur[i].ans;
@@ -376,9 +381,10 @@ window.VM = (() => {
     let cur, tries = 0, streak = 0, level = 1;
     el.innerHTML = `<div class="lvls" role="group" aria-label="Difficulty">${LEVELS.map((l, i) => `<button type="button" class="lvl" data-l="${i + 1}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>
       <div class="pq" aria-live="polite"></div><div class="qfig pfig" hidden></div>
-      <form class="pform"><label class="sr" for="pin">Your answer</label><input id="pin" inputmode="decimal" autocomplete="off" placeholder="Your answer"><span class="punit"></span><button class="btn" type="submit">Check</button><button class="btn" type="button" data-new>New problem</button></form>
+      <form class="pform"><label class="sr" for="pin">Your answer</label><input id="pin" inputmode="decimal" autocomplete="off" placeholder="Your answer"><span class="punit"></span><button class="btn" type="submit">Check</button><button class="btn" type="button" data-new>New problem</button><span class="ansslot"></span></form>
       <div class="pfb" aria-live="polite"></div><p class="pans"></p><ol class="psteps" hidden></ol><p class="small pstreak"></p>`;
     const $ = s => el.querySelector(s);
+    $('.ansslot').replaceWith(ansBtn(el, 'answer'));
     function next() {
       cur = gen(level); tries = 0;
       $('.pq').textContent = cur.q; $('.punit').textContent = cur.unit || '';
