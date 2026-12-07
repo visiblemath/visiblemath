@@ -49,6 +49,9 @@
     return S.alias.get(p.pid);
   }
   const nameHTML = p => `<span class="nm-r">${esc(p.name)}</span><span class="nm-a">${alias(p)}</span>`;
+  // animal avatar given by the server (Southwest animals first); same animal everywhere: lobby, board, podium, report, phone
+  const avHTML = (p, size = 28) => window.VMA && p.av ? VMA.svg(p.av, p.avv || 0, { size }) : '';
+  const avName = p => window.VMA && p.av ? VMA.name(p.av, p.avv || 0) : '';
   const anon = () => document.body.classList.contains('vm-anon');
   function setAnon(on) {
     document.body.classList.toggle('vm-anon', on);
@@ -199,7 +202,7 @@
   function renderPlayers() {
     const n = S.players.length;
     $('pcount').textContent = n === 1 ? '1 player' : `${n} players`;
-    $('players').innerHTML = S.players.map(p => `<button type="button" class="pl" data-pid="${esc(p.pid)}" title="Remove ${esc(p.name)}">${esc(p.name)}</button>`).join('') || '<span class="small">Waiting for students to join…</span>';
+    $('players').innerHTML = S.players.map(p => `<button type="button" class="pl" data-pid="${esc(p.pid)}" title="Remove ${esc(p.name)}">${avHTML(p, 30)}<span>${nameHTML(p)}</span></button>`).join('') || '<span class="small">Waiting for students to join…</span>';
     $('start').disabled = !n;
     if (S.cur && !S.cur.closed) $('answered').textContent = `${S.cur.answers.size} / ${n} answered`;
   }
@@ -340,13 +343,13 @@
   }
 
   function renderBoard(list) {
-    $('lb').innerHTML = list.slice(0, 5).map((p, i) => `<li>${i + 1}. ${nameHTML(p)}${p.streak >= 3 ? ` <span title="streak">🔥${p.streak}</span>` : ''}<span class="s">${p.score.toLocaleString()}</span></li>`).join('') || '<li>No players.</li>';
+    $('lb').innerHTML = list.slice(0, 5).map((p, i) => `<li><span class="lbn">${i + 1}</span>${avHTML(p, 34)}<span class="lbname">${nameHTML(p)}</span>${p.streak >= 3 ? ` <span title="streak">🔥${p.streak}</span>` : ''}<span class="s">${p.score.toLocaleString()}</span></li>`).join('') || '<li>No players.</li>';
   }
 
   // ---------- end + class report ----------
   function finish() {
     S.ended = true; send({ t: 'end' });
-    $('podium').innerHTML = '<div class="p2"></div><div class="p1">Scoring…</div><div class="p3"></div>';
+    $('podium').innerHTML = '<p class="pod-wait">Scoring…</p>';
     show('end');
   }
   // student table cell: typed answers shown in the answer key's format ("13,25" → $13.25, "4" → 4 ft); raw typing kept as a tooltip
@@ -366,9 +369,19 @@
     if (rest) out.push({ label: 'Other answers', n: rest, ok: false, why: '' });
     return out;
   }
+  // Final results podium: 2nd · 1st · 3rd, each with the student's animal, rank medal, name (or "Student 07"), score + accuracy
+  function podium(top, nq) {
+    const MED = ['1st', '2nd', '3rd'];
+    const slot = (p, r) => p ? `<figure class="pod pod${r}" style="--d:${[1, 0, 2][r - 1] * 0.25}s">
+        <div class="pod-av">${avHTML(p, r === 1 ? 128 : 96)}<span class="medal m${r}" aria-hidden="true">${r}</span></div>
+        <figcaption><b class="pod-name">${nameHTML(p)}</b><span class="pod-animal">${esc(avName(p))}</span>
+          <span class="pod-score">${p.score.toLocaleString('en-US')} pts</span><span class="pod-acc">${p.right}/${nq} correct</span></figcaption>
+        <div class="pod-step" aria-hidden="true">${MED[r - 1]}</div><span class="sr">${MED[r - 1]} place</span></figure>` : `<figure class="pod pod${r} empty"><div class="pod-step" aria-hidden="true">${MED[r - 1]}</div></figure>`;
+    return `<div class="pods">${slot(top[1], 2)}${slot(top[0], 1)}${slot(top[2], 3)}</div>`;
+  }
   function renderEnd() {
     const L = S.final, t = L.slice(0, 3), qs = S.log;
-    $('podium').innerHTML = `<div class="p2">${t[1] ? '2<br>' + nameHTML(t[1]) : ''}</div><div class="p1">1<br>${t[0] ? nameHTML(t[0]) : '—'}</div><div class="p3">${t[2] ? '3<br>' + nameHTML(t[2]) : ''}</div>`;
+    $('podium').innerHTML = podium(t, qs.length);
     // headline numbers
     const given = qs.reduce((n, q) => n + q.answers.size, 0), right = qs.reduce((n, q) => n + [...q.answers.values()].filter(a => a.ok).length, 0);
     const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
@@ -384,7 +397,7 @@
     $('repmeta').textContent = `${new Date().toLocaleDateString('en-US', { dateStyle: 'long' })} · ${S.banks.map(b => `${b.title} (Grade ${b.grade}${b.std && b.std.length ? ', AZ ' + b.std.join(', ') : ''})`).join(' · ')}`;
     $('fbcards').innerHTML = qs.map(q => VMFB.card({ n: q.n, text: q.text, fig: q.fig, level: LV[q.lv], tool: q.b.title, right: q.show, rightFig: q.showFig || '',
       hint: q.hint, steps: q.steps, tips: q.tips, cls: { rate: q.rate, top: q.top ? q.top.label : '', topN: q.top ? q.top.n : 0, topWhy: q.topWhy || '', dist: distOf(q) } })).join('');
-    $('reptab').innerHTML = `<thead><tr><th>Student</th>${qs.map(q => `<th>Q${q.n}</th>`).join('')}<th>Correct</th><th>Score</th></tr></thead><tbody>${L.map(p => `<tr><td>${nameHTML(p)}</td>${qs.map(q => { const c = cell(p, q); return `<td class="${c.c}"${c.tip ? ` title="${esc(c.tip)}"` : ''}>${esc(c.t)}</td>`; }).join('')}<td>${p.right}/${qs.length}</td><td>${p.score.toLocaleString('en-US')}</td></tr>`).join('')}</tbody>`;
+    $('reptab').innerHTML = `<thead><tr><th>Student</th>${qs.map(q => `<th>Q${q.n}</th>`).join('')}<th>Correct</th><th>Score</th></tr></thead><tbody>${L.map(p => `<tr><td><span class="av-cell">${avHTML(p, 24)}<span>${nameHTML(p)}</span></span></td>${qs.map(q => { const c = cell(p, q); return `<td class="${c.c}"${c.tip ? ` title="${esc(c.tip)}"` : ''}>${esc(c.t)}</td>`; }).join('')}<td>${p.right}/${qs.length}</td><td>${p.score.toLocaleString('en-US')}</td></tr>`).join('')}</tbody>`;
   }
 
   // ---------- downloaded class report: one self-contained, printable file (also readable by Claude: JSON inside) ----------
@@ -397,7 +410,7 @@
       questions: qs.map(q => ({ n: q.n, level: LV[q.lv], tool: q.b.title, type: q.kind === 'mc' ? 'multiple choice' : 'typed', text: q.text,
         choices: q.kind === 'mc' ? q.choices : null, correct: q.show, answered: q.answers.size, pctCorrect: q.rate === null ? null : Math.round(100 * q.rate),
         answers: distOf(q).map(d => ({ answer: d.label, n: d.n, correct: d.ok, why: d.why })), solution: (VMFB.solution(q) || { list: [] }).list, tips: q.tips || [] })),
-      students: L.map(p => ({ name: hide ? alias(p) : p.name, score: p.score, correct: p.right, answers: qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? (c.raw ? { answer: c.t, typed: c.raw } : c.t) : null; }) }))
+      students: L.map(p => ({ name: hide ? alias(p) : p.name, avatar: p.av ? { id: p.av, animal: avName(p), variant: (p.avv || 0) + 1 } : null, score: p.score, correct: p.right, answers: qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? (c.raw ? { answer: c.t, typed: c.raw } : c.t) : null; }) }))
     };
   }
   function downloadReport(forceHide) {
@@ -418,8 +431,8 @@
   function csv() {
     const qs = S.log, L = S.final || S.players;
     const e = v => `"${String(v).replace(/"/g, '""')}"`;
-    const rows = [['Student', 'Score', 'Correct', ...qs.map(q => 'Q' + q.n)]];
-    L.forEach(p => rows.push([anon() ? alias(p) : p.name, p.score, `${p.right}/${qs.length}`, ...qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? 'wrong: ' + c.t : 'no answer'; })]));
+    const rows = [['Student', 'Animal', 'Score', 'Correct', ...qs.map(q => 'Q' + q.n)]];
+    L.forEach(p => rows.push([anon() ? alias(p) : p.name, avName(p), p.score, `${p.right}/${qs.length}`, ...qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? 'wrong: ' + c.t : 'no answer'; })]));
     rows.push([], ['Question', 'Level', 'Tool', '% correct', 'Correct answer', 'Most common mistake', 'Text']);
     qs.forEach(q => rows.push(['Q' + q.n, LV[q.lv], q.b.title, q.rate === null ? 'no answers' : Math.round(100 * q.rate) + '%', q.show, q.top ? `${q.top.label} (${q.top.n})` : '', q.text]));
     const blob = new Blob(['﻿' + rows.map(r => r.map(e).join(',')).join('\r\n')], { type: 'text/csv' });

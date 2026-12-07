@@ -66,9 +66,32 @@ iframe.bank{position:absolute;left:-9999px;top:0;width:800px;height:600px;visibi
 @media(max-width:820px){.reveal{grid-template-columns:1fr}}
 
 /* end + report */
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;text-align:center;max-width:720px;margin:10px auto}
-.podium div{background:var(--soft);border-radius:14px 14px 0 0;padding:14px 8px;font-weight:800}
-.podium .p1{min-height:200px;background:var(--mark);color:#fff;font-size:22px}.podium .p2{min-height:150px}.podium .p3{min-height:110px}
+/* Final results podium (2nd · 1st · 3rd): animal, medal, name, score — see podium() in game-engine.js */
+.podium{max-width:880px;margin:6px auto 8px}
+.pod-wait{text-align:center;font-size:22px;font-weight:800;color:var(--mute)}
+.pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,18px);align-items:end}
+.pod{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;animation:pod-rise .6s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:var(--d,0s)}
+.pod-av{position:relative;line-height:0;margin-bottom:8px}
+.pod-av .av{width:clamp(64px,13vw,96px);height:auto;filter:drop-shadow(0 6px 0 color-mix(in srgb,var(--ink) 12%,transparent))}
+.pod1 .pod-av .av{width:clamp(84px,17vw,128px)}
+.medal{position:absolute;right:-4px;bottom:-2px;display:grid;place-items:center;width:clamp(28px,4vw,38px);aspect-ratio:1;border-radius:50%;font-weight:800;font-size:clamp(14px,2vw,19px);color:var(--av-k);border:3px solid var(--paper);line-height:1}
+.medal.m1{background:var(--av-go)}.medal.m2{background:var(--av-gy)}.medal.m3{background:var(--av-ta)}
+.pod figcaption{display:grid;gap:2px;margin-bottom:10px;width:100%}
+.pod-name{font-size:clamp(16px,2.4vw,24px);line-height:1.2;overflow-wrap:break-word;hyphens:manual;text-wrap:balance}
+.pod1 .pod-name{font-size:clamp(18px,3vw,30px)}
+.pod-animal{font-size:13px;color:var(--mute);font-weight:600}
+.pod-score{font-size:clamp(14px,1.8vw,18px);font-weight:800;font-variant-numeric:tabular-nums}.pod-acc{font-size:13px;color:var(--mute);font-weight:600}
+.pod-step{width:100%;border-radius:14px 14px 0 0;display:grid;place-items:center;font-weight:800;font-size:clamp(18px,3vw,28px);color:var(--ink);background:var(--soft);border:2px solid var(--grid);border-bottom:0}
+.pod1 .pod-step{min-height:clamp(90px,14vw,150px);background:color-mix(in srgb,var(--av-go) 45%,var(--paper));border-color:var(--av-go)}
+.pod2 .pod-step{min-height:clamp(64px,10vw,110px);background:color-mix(in srgb,var(--av-gy) 40%,var(--paper))}
+.pod3 .pod-step{min-height:clamp(44px,7vw,76px);background:color-mix(in srgb,var(--av-ta) 35%,var(--paper))}
+.pod.empty .pod-step{opacity:.5}
+@keyframes pod-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pod{animation:none}}
+/* avatars in lists */
+.pl{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px}
+.lb li{gap:8px}.lb .lbn{min-width:1.4em;font-variant-numeric:tabular-nums}.lb .lbname{min-width:0;overflow-wrap:anywhere}
+.myav{margin:6px 0 0;line-height:0}.myav .av{width:112px;height:auto}
 .rep{overflow-x:auto}.rep table td,.rep table th{text-align:center}.rep td:first-child,.rep th:first-child{text-align:left}
 .rep td.y{color:var(--line);font-weight:800}.rep td.x{color:var(--mark)}
 .rq{display:grid;grid-template-columns:4ch minmax(0,1fr) 7ch minmax(0,14ch);gap:10px;padding:8px 0;border-bottom:1px solid var(--grid);align-items:baseline}
@@ -179,3 +202,26 @@ body.rp-doc{background:var(--paper)}.rp-doc h2{margin-top:28px;font-size:22px}.r
   .kpi,.fd-bar,.fd-bar i,.fb-tips,.fb-why{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{color:inherit;text-decoration:none}
 }
+
+/* ---------- animal avatars (assets/avatars.js) — ONE style for all 100: 2px round outline, flat palette ----------
+   The palette stays the same in light and dark mode (animals keep their colours); only the page around them changes. */
+:root{--av-k:#2b2622;--av-bk:#3a3431;--av-wh:#ffffff;--av-cr:#f7eedc;--av-sa:#e7c591;--av-ta:#c8935a;--av-br:#8b5a36;--av-db:#5b3e2c;
+  --av-gy:#aab0b4;--av-sl:#66737c;--av-ru:#c4573a;--av-or:#ea8b3a;--av-go:#f2c14e;--av-re:#d63f2a;--av-pk:#f2a9a0;--av-gr:#6ba566;
+  --av-ol:#8e9a5a;--av-te:#2f8f8a;--av-bl:#3f7fc0;--av-pu:#7d5ba6;--av-ye:#f6d64a;
+  --av-b0:#fbe8c6;--av-b1:#d8ecf7;--av-b2:#e1efd8;--av-b3:#fde0d3;--av-b4:#ebe1f5;--av-b5:#d5f1ea;--av-rsw:#d9a441;--av-rus:#4f86c6}
+.av{display:inline-block;flex:none;vertical-align:middle;clip-path:circle(50%);overflow:hidden}
+.av *{stroke:var(--av-k);stroke-width:2}
+.av .n{stroke:none}.av .no{fill:none}.av .thin{stroke-width:1.2}.av .thick{stroke-width:3}
+.av .k{fill:var(--av-k)}.av .bk{fill:var(--av-bk)}.av .wh{fill:var(--av-wh)}.av .cr{fill:var(--av-cr)}.av .sa{fill:var(--av-sa)}.av .ta{fill:var(--av-ta)}
+.av .br{fill:var(--av-br)}.av .db{fill:var(--av-db)}.av .gy{fill:var(--av-gy)}.av .sl{fill:var(--av-sl)}.av .ru{fill:var(--av-ru)}.av .or{fill:var(--av-or)}
+.av .go{fill:var(--av-go)}.av .re{fill:var(--av-re)}.av .pk{fill:var(--av-pk)}.av .gr{fill:var(--av-gr)}.av .ol{fill:var(--av-ol)}.av .te{fill:var(--av-te)}
+.av .bl{fill:var(--av-bl)}.av .pu{fill:var(--av-pu)}.av .ye{fill:var(--av-ye)}
+.av .whl{stroke:var(--av-wh)}.av .orl{stroke:var(--av-or)}.av .bll{stroke:var(--av-bl)}.av .bkl{stroke:var(--av-bk)}.av .brl{stroke:var(--av-br)}
+.av .crl{stroke:var(--av-cr)}.av .gol{stroke:var(--av-go)}.av .rel{stroke:var(--av-re)}.av .sal{stroke:var(--av-sa)}.av .rul{stroke:var(--av-ru)}.av .sll{stroke:var(--av-sl)}
+.av .tk{fill:none;stroke-width:6}.av .tta,.av .tsa,.av .tcr,.av .tbk{fill:none;stroke-width:2.2}
+.av .tta{stroke:var(--av-ta)}.av .tsa{stroke:var(--av-sa)}.av .tcr{stroke:var(--av-cr)}.av .tbk{stroke:var(--av-bk)}
+.av .b0{fill:var(--av-b0)}.av .b1{fill:var(--av-b1)}.av .b2{fill:var(--av-b2)}.av .b3{fill:var(--av-b3)}.av .b4{fill:var(--av-b4)}.av .b5{fill:var(--av-b5)}
+.av .ring{fill:none;stroke-width:3}.av .rsw{stroke:var(--av-rsw)}.av .rus{stroke:var(--av-rus)}
+.av .avv{font:800 13px Lexend,system-ui,sans-serif;fill:var(--av-k);stroke:var(--av-wh);stroke-width:3;paint-order:stroke;text-anchor:middle}
+.av-cell{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+@media print{.av,.av *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
