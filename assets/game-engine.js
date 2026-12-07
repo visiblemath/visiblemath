@@ -3,7 +3,7 @@
 // is opened in a hidden iframe and its gen()/ticket() are used directly. No tool page needs game code.
 // Better-than-Kahoot ideas: answers are checked on the server (no peeking), wrong choices are real
 // student mistakes so the board shows WHICH mistake the class made + the worked steps, typed answers,
-// adaptive Mild/Medium/Spicy, accuracy + streak points (no speed points), ELL read-aloud + Spanish words,
+// adaptive Mild/Medium/Spicy, speed points (500–1,000 per correct answer, faster = more; can be switched to accuracy only) + streak bonus, ELL read-aloud + Spanish words,
 // and an end-of-class report (student × question) as CSV / print. Nothing is stored after the game.
 (() => {
   const ROOT = '../';
@@ -36,7 +36,7 @@
 
   const S = {
     catalog: [], chosen: new Set(),
-    o: { n: 10, style: 'mix', level: 1, adapt: true, timer: 60, vocab: true },
+    o: { n: 10, style: 'mix', level: 1, adapt: true, timer: 60, vocab: true, speed: true },
     banks: [], order: [], pin: '', token: '', ws: null, players: [],
     level: 1, qi: 0, cur: null, log: [], timer: null, left: 0, ended: false, retry: 0,
     alias: new Map()   // pid → "Student 07" (numbered in join order, so the number says nothing about the score)
@@ -251,7 +251,7 @@
     S.cur = { ...q, n: S.qi, answers: new Map(), closed: false };
     send({
       t: 'q',
-      q: { text: q.text, fig: q.fig, choices: q.kind === 'mc' ? q.choices : null, choiceFigs: q.choiceFigs || null, typed: q.kind === 'num', unit: q.unit, level: q.lv, tool: q.b.title, vocab: S.o.vocab ? q.b.vocab : [], total: S.o.n, time: S.o.timer },
+      q: { text: q.text, fig: q.fig, choices: q.kind === 'mc' ? q.choices : null, choiceFigs: q.choiceFigs || null, typed: q.kind === 'num', unit: q.unit, level: q.lv, tool: q.b.title, vocab: S.o.vocab ? q.b.vocab : [], total: S.o.n, time: S.o.timer, speed: S.o.speed },
       key: q.kind === 'mc' ? { type: 'mc', ans: q.ans, level: q.lv, show: q.show, showFig: q.showFig || '', hint: q.hint, steps: q.steps, tips: q.tips, whyC: q.whyC || [] } : { type: 'num', a: q.a, level: q.lv, show: q.show, hint: q.hint, steps: q.steps, tips: q.tips, wrong: q.wrongVals, why: q.why }
     });
     renderQ();
@@ -369,6 +369,9 @@
     if (rest) out.push({ label: 'Other answers', n: rest, ok: false, why: '' });
     return out;
   }
+  const scoreRule = () => S.o.speed
+    ? 'correct answers earn 500–1,000 points (faster = more) × level, + streak bonus (+100 per answer in a row, max +500), + 200 for a typed answer; wrong or no answer = 0'
+    : 'every correct answer earns 1,000 points × level (no speed points), + streak bonus (+100 per answer in a row, max +500), + 200 for a typed answer; wrong or no answer = 0';
   // Final results podium: 2nd · 1st · 3rd, each with the student's animal, rank medal, name (or "Student 07"), score + accuracy
   function podium(top, nq) {
     const MED = ['1st', '2nd', '3rd'];
@@ -406,7 +409,7 @@
     return {
       app: 'VisibleMath Live', kind: 'class-report', version: 2, date: new Date().toISOString().slice(0, 10), namesHidden: hide,
       tools: S.banks.map(b => ({ title: b.title, grade: b.grade, std: b.std || [] })),
-      summary: { students: L.length, questions: qs.length, reteach: qs.filter(q => q.rate !== null && q.rate < 0.6).map(q => 'Q' + q.n) },
+      summary: { students: L.length, questions: qs.length, scoring: S.o.speed ? 'speed: 500–1,000 per correct answer, faster = more' : 'accuracy only: 1,000 per correct answer', reteach: qs.filter(q => q.rate !== null && q.rate < 0.6).map(q => 'Q' + q.n) },
       questions: qs.map(q => ({ n: q.n, level: LV[q.lv], tool: q.b.title, type: q.kind === 'mc' ? 'multiple choice' : 'typed', text: q.text,
         choices: q.kind === 'mc' ? q.choices : null, correct: q.show, answered: q.answers.size, pctCorrect: q.rate === null ? null : Math.round(100 * q.rate),
         answers: distOf(q).map(d => ({ answer: d.label, n: d.n, correct: d.ok, why: d.why })), solution: (VMFB.solution(q) || { list: [] }).list, tips: q.tips || [] })),
@@ -420,7 +423,7 @@
       + `<div class="row noprint">${hide ? '' : '<button type="button" class="btn anonbtn" aria-pressed="false">Hide names</button>'}<button type="button" class="btn" data-print>Print / Save as PDF</button></div></header>`
       + $('kpis').outerHTML + $('reteach').outerHTML
       + `<h2>Questions</h2>${$('repq').outerHTML}<h2>Feedback: every question, step by step</h2><p class="small">Correct answer, how the class answered, the most common mistake and why it happens, worked steps and smart ways.</p>${$('fbcards').innerHTML}`
-      + `<h2 class="rp-students">Students</h2><p class="small">✓ correct · answer shown = the wrong answer chosen · – no answer. Score = accuracy + streak points (no speed points).${hide ? ' Names hidden: students are numbered in the order they joined.' : ''}</p><div class="rep">${$('reptab').outerHTML}</div>`;
+      + `<h2 class="rp-students">Students</h2><p class="small">✓ correct · answer shown = the wrong answer chosen · – no answer. Score = ${scoreRule()}.${hide ? ' Names hidden: students are numbered in the order they joined.' : ''}</p><div class="rep">${$('reptab').outerHTML}</div>`;
     if (hide) t.content.querySelectorAll('.nm-r').forEach(x => x.remove());   // real names never leave the tab
     VMFB.download(`VisibleMath-class-report-${new Date().toISOString().slice(0, 10)}`, 'VisibleMath class report', t.innerHTML, ROOT, {
       theme: 'light', bodyClass: 'rp-doc' + (hide ? ' vm-anon' : ''), data: reportData(hide),
@@ -445,7 +448,7 @@
   function init() {
     loadCatalog();
     $('picks').addEventListener('click', e => { const b = e.target.closest('.pick'); if (b) togglePick(b); });
-    chips('oN', 'n', Number); chips('oStyle', 'style', String); chips('oLevel', 'level', Number); chips('oTimer', 'timer', Number);
+    chips('oN', 'n', Number); chips('oStyle', 'style', String); chips('oLevel', 'level', Number); chips('oTimer', 'timer', Number); chips('oSpeed', 'speed', v => v === '1');
     $('oAdapt').addEventListener('change', e => { S.o.adapt = e.target.checked; });
     $('oVocab').addEventListener('change', e => { S.o.vocab = e.target.checked; });
     $('open').addEventListener('click', openGame);
