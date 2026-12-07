@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agua Fresca Ratios</title>
 <meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3, 6.RP.A.2, 6.RP.A.1): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207m">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207n">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 </head>
-<body>
+<body class="vm-proj">
 
 <header class="band top"><div class="wrap">
   <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.RP.A.3</span><span class="tag">AZ 6.RP.A.2</span><span class="tag">AZ 6.RP.A.1</span><span class="tag">Traditional · Creative · WOW</span></div>
@@ -51,8 +51,8 @@
 <main class="band" style="padding-top:12px"><div class="wrap">
   <div class="card">
     <div class="ctlrow">
-      <div><label class="ctl" for="a">Watermelon juice per batch: <span id="av"></span></label><input id="a" type="range" min="1" max="6" step="1" value="3"></div>
-      <div><label class="ctl" for="b">Water per batch: <span id="bv"></span></label><input id="b" type="range" min="1" max="6" step="1" value="2"></div>
+      <div><label class="ctl" for="a">Watermelon juice per batch: <span id="av"></span></label><input id="a" type="range" min="1" max="6" step="1" value="2"></div>
+      <div><label class="ctl" for="b">Water per batch: <span id="bv"></span></label><input id="b" type="range" min="1" max="6" step="1" value="3"></div>
       <div><label class="ctl" for="n">Number of batches: <span id="nv"></span></label><input id="n" type="range" min="1" max="6" step="1" value="3"></div>
     </div>
     <div class="sumline" style="margin-top:10px">
@@ -61,19 +61,51 @@
     </div>
   </div>
 
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Look at one single batch: <b><b data-k="a"></b> cups watermelon</b> to <b><b data-k="b"></b> cups water</b>.</span><span lang="es">Mira una sola tanda: <b><b data-k="a"></b> tazas de sandía</b> por <b><b data-k="b"></b> tazas de agua</b>.</span></li>
+        <li><span lang="en">To keep the same taste, every new batch must add the exact same <b data-k="r"></b> group.</span><span lang="es">Para que sepa igual, cada tanda nueva tiene que agregar exactamente el mismo grupo de <b data-k="r"></b>.</span></li>
+        <li><span lang="en">Multiply both numbers by the same factor (e.g., ×2 gives <b data-k="r2"></b>, ×3 gives <b data-k="r3"></b>). Check the double number line to verify they line up.</span><span lang="es">Multiplica los dos números por el mismo factor (por ejemplo, ×2 da <b data-k="r2"></b> y ×3 da <b data-k="r3"></b>). Revisa la recta numérica doble para comprobar que quedan alineados.</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">You need to make <b>25 cups total</b> of agua fresca with the exact same 2 : 3 taste. How many cups of watermelon and how many cups of water do you need? Explain how you know.</p>
+        <p lang="es">Necesitas preparar <b>25 tazas en total</b> de agua fresca con exactamente el mismo sabor de 2 : 3. ¿Cuántas tazas de sandía y cuántas tazas de agua necesitas? Explica cómo lo sabes.</p>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>10 cups watermelon and 15 cups water. One 2 : 3 batch makes 2 + 3 = 5 cups, so 25 ÷ 5 = 5 batches. 2 × 5 = 10 and 3 × 5 = 15. Check: 10 + 15 = 25, and 10 : 15 = 2 : 3.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">A student poured <b>6 cups of watermelon</b> and <b>6 cups of water</b>. Is it too strong or too watery compared to 2 : 3? What should they add to fix the taste without pouring anything out?</p>
+        <p lang="es">Un estudiante echó <b>6 tazas de sandía</b> y <b>6 tazas de agua</b>. Comparado con 2 : 3, ¿quedó muy fuerte o muy aguado? ¿Qué debe agregar para arreglar el sabor sin tirar nada?</p>
+        <button class="btn" type="button" id="ch6"><span lang="en">Pour 6 and 6 into the jug</span><span lang="es">Echa 6 y 6 en el jarrón</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>Too strong: 2 : 3 has less melon than water, but 6 : 6 has equal amounts. 6 cups of melon is 3 batches (6 ÷ 2), and 3 batches need 3 × 3 = 9 cups of water. Add 3 more cups of water: 6 : 9 = 2 : 3.</p></details>
+      </div>
+    </section>
+  </div>
+
   <div class="ways">
     <div class="stack2">
-      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Ratio table <span class="wayk">Traditional</span></h2>
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Ratio table <span class="wayk">Traditional</span></h2>
         <div class="scale" id="scale"></div>
         <table class="rt"><thead><tr><th>Batches</th><th>Watermelon (c)</th><th>Water (c)</th><th>Total (c)</th></tr></thead><tbody id="tb"></tbody></table>
-        <p class="small" style="margin:4px 0 0">Tap a row to jump to that many batches.</p>
+        <p class="small proj-hide" style="margin:4px 0 0">Tap a row to jump to that many batches.</p>
       </section>
       <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Double number line <span class="wayk">Creative</span></h2>
         <div class="dnl" id="dnl"><svg id="dsvg" role="img" aria-label="Double number line of watermelon cups and water cups"></svg></div>
       </section>
     </div>
-    <section class="card way" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Taste test <span class="wayk wow">WOW!</span></h2>
-      <p class="small" style="margin:0">Same ratio, same taste. Fill the big jug, then compare its color and taste with one batch of the recipe.</p>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Taste test <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">Same ratio, same taste. Fill the big jug, then compare its color and taste with one batch of the recipe.</p>
       <div class="wow3">
         <div class="jugbox"><svg id="cup" viewBox="0 0 120 150" role="img" aria-label="One batch of the recipe"></svg><b>1 batch (recipe)</b><span id="cupnote"></span></div>
         <div class="jugbox"><svg id="jug" viewBox="0 0 160 200" role="img" aria-label="Big jug"></svg><b>Big jug</b><span id="jugnote"></span></div>
@@ -88,6 +120,18 @@
       </div>
     </section>
   </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">Does the big jug taste the same as one batch? How do you know?</p>
+      <p lang="es" class="talkq">¿El jarrón grande sabe igual que una tanda? ¿Cómo lo sabes?</p>
+      <ul>
+        <li data-ex="{an} cups of watermelon and {bn} cups of water taste the same as {a} to {b}, because I multiplied both amounts by {n}."><span class="blank" data-k="an"></span> cups of watermelon and <span class="blank" data-k="bn"></span> cups of water taste the same as <span class="nw"><span class="blank" data-k="a"></span> : <span class="blank" data-k="b"></span></span>, because I multiplied both amounts by <span class="blank" data-k="n"></span>.</li>
+        <li lang="es"><span class="blank" data-k="an"></span> tazas de sandía y <span class="blank" data-k="bn"></span> tazas de agua saben igual que <span class="nw"><span class="blank" data-k="a"></span> : <span class="blank" data-k="b"></span></span>, porque multipliqué las dos cantidades por <span class="blank" data-k="n"></span>.</li>
+      </ul>
+    </div></div>
+  </section>
 </div></main>
 
 <section class="band ell" aria-labelledby="ellh"><div class="wrap">
@@ -113,7 +157,7 @@
   </div>
 </div></section>
 
-<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
   <div class="card">
     <h2 id="prh">Practice</h2>
     <p class="small" style="margin-top:0">Choose a level. Mild: whole numbers. Medium: unit rates and missing values. Spicy: decimals and multi-step word problems. Two wrong tries show the steps.</p>
@@ -137,22 +181,36 @@
     <h2>Teacher notes</h2>
     <ol class="notes">
       <li><b>Standards:</b> AZ 6.RP.A.3 — <q>Use ratio and rate reasoning to solve mathematical problems and problems in real-world context (e.g., by reasoning about data collected from measurements, tables of equivalent ratios, tape diagrams, double number line diagrams, or equations).</q><br>AZ 6.RP.A.3a — <q>Make tables of equivalent ratios relating quantities with whole-number measurements, find missing values in the tables, and plot the pairs of values on the coordinate plane. Use tables to compare ratios.</q><br>AZ 6.RP.A.2 — <q>Understand the concept of a unit rate a/b associated with a ratio a : b with b ≠ 0, and use rate language (e.g., for every, for each, for each 1, per) in the context of a ratio relationship. (Complex fraction notation is not an expectation for unit rates in this grade level.)</q><br>AZ 6.RP.A.1 — <q>Understand the concept of a ratio as comparing two quantities multiplicatively or joining/composing the two quantities in a way that preserves a multiplicative relationship. Use ratio language to describe a ratio relationship between two quantities. For example, "There were 2/3 as many men as women at the concert.”</q></li>
-      <li><b>Launch (5 min):</b> "The stand uses 3 cups of watermelon for every 2 cups of water. They need a big jug: 9 cups of watermelon. How much water?" Students guess, then set 3 batches.</li>
+      <li><b>Launch (5 min):</b> "The stand uses 2 cups of watermelon for every 3 cups of water. They need a big jug: 8 cups of watermelon. How much water?" Students guess, then set 4 batches.</li>
       <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: multiply both amounts by the same number. Way 2 (creative) lines the amounts up. Way 3 (WOW) lets students <i>see</i> why: pour the batches, then press "Mistake: +2 of each" and watch the color and taste change.</li>
-      <li><b>Discuss:</b> "Where do you see 3 : 2 in each way?" In the table it is row 1, on the number line it is the first tick, in the jug it is the color. "Why does 5 : 4 taste different?"</li>
-      <li><b>Misconception:</b> adding the same amount (3 : 2 → 5 : 4) instead of multiplying. The taste test makes this visible: the jug turns too watery or too strong.</li>
+      <li><b>Discuss:</b> "Where do you see 2 : 3 in each way?" In the table it is row 1, on the number line it is the first tick, in the jug it is the color. "Why does 4 : 5 taste different?"</li>
+      <li><b>Need a hint? / Challenge:</b> the hint shows one step at a time with the recipe on the sliders. The challenge asks students to work backward (25 cups total) or fix a mistake (6 : 6). Answers are hidden in student links.</li>
       <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 10 question types with new numbers and pictures. Wrong choices are the common mistakes (adding instead of multiplying, flipping the ratio).</li>
-      <li><b>Present mode</b> hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the jug, the ratio table and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
     </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Additive instead of multiplicative reasoning</h4>
+        <dl><dt>What students do</dt><dd>Add the same amount to both quantities (e.g., changing 2 : 3 to 4 : 5 by adding 2 to each) and expect the same taste.</dd>
+        <dt>I would ask</dt><dd>"If you add 2 cups of watermelon and 2 cups of water, did you double the recipe? Pour it into the jug and compare the flavor—why did the taste change?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show 2 : 3 → 4 : 5 in the jug</button>
+      </div>
+      <div class="mc">
+        <h4>2. Reversing the order of a ratio</h4>
+        <dl><dt>What students do</dt><dd>Write 3 : 2 instead of 2 : 3 or swap watermelon and water when reading the ratio table.</dd>
+        <dt>I would ask</dt><dd>"Which number stands for watermelon and which stands for water? Point to the labels in the table before reading the ratio aloud."</dd></dl>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207m"></script>
+<script src="../../assets/vm.js?v=20261207n"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 VM.chrome('../../',true);
-const A=$('a'),B=$('b'),N=$('n'),num=VM.num;let frRefresh=()=>{};
+const A=$('a'),B=$('b'),N=$('n'),num=VM.num;let frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
 const cups=v=>`${num(v)} ${v===1?'cup':'cups'}`;
 
 // WOW: pitcher taste test. Liquid color = share of melon; same ratio -> same color and taste.
@@ -221,13 +279,24 @@ function update(){
  $('big').innerHTML=`<span class="m">${a}</span> : <span class="w">${b}</span> <span class="eqs">=</span> <span class="m">${a*n}</span> : <span class="w">${b*n}</span>`;
  $('rates').innerHTML=`<span><b>${num(a/b)}</b> c melon per 1 c water</span><span><b>${num(b/a)}</b> c water per 1 c melon</span>`;
  $('scale').innerHTML=`<span><span class="m">${a}</span> : <span class="w">${b}</span></span><span class="x">× ${n}</span><span><span class="m">${a*n}</span> : <span class="w">${b*n}</span></span>`;
- dnl();jugUpdate();frRefresh();
+ dnl();jugUpdate();frRefresh();supRefresh();talkRefresh();
  $('tb').innerHTML=[1,2,3,4,5,6].map(k=>`<tr class="${k===n?'hi':''}" data-k="${k}"><td>${k}</td><td class="m">${k*a}</td><td class="w">${k*b}</td><td>${k*(a+b)}</td></tr>`).join('');
 }
 [A,B,N].forEach(x=>x.addEventListener('input',update));
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){N.value=r.dataset.k;update()}});
 VM.rowKeys($('tb'));
 const ro=new ResizeObserver(dnl);ro.observe($('dnl'));update();
+
+// differentiation: Need a hint? (live recipe numbers) + Challenge, EN | ES
+supRefresh=VM.supports($('diff'),()=>{const a=+A.value,b=+B.value;return{a,b,r:`${a} : ${b}`,r2:`${2*a} : ${2*b}`,r3:`${3*a} : ${3*b}`}});
+// "Talk about it" frame (also the big frame in Projector Mode)
+talkRefresh=VM.frames($('talk'),()=>{const a=+A.value,b=+B.value,n=+N.value;return{a,b,n,an:a*n,bn:b*n}},{a:'m',an:'m',b:'w',bn:'w',n:'k'});
+// demos: set the 2 : 3 recipe, then pour a given mix into the jug and show it
+function demo(steps){A.value=2;B.value=3;update();clearInterval(pouring);jm=0;jw=0;jugUpdate();
+ $('jug').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});pour(steps)}
+const rep=(k,n)=>Array(n).fill(k);
+$('ch6').addEventListener('click',()=>demo([...rep('m',6),...rep('w',6)]));
+$('mc1').addEventListener('click',()=>demo(['m','m','w','w','w','m','m','w','w']));
 
 VM.voicePicker($('voices'));
 VM.vocab($('vocab'),[
@@ -350,7 +419,7 @@ function ticket(){const order=TYPES.map((_,i)=>i),out=[];
  for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
  for(const i of order){let q=null;for(let t=0;t<30&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
  return out}
-VM.quiz($('quiz'),$('score'),ticket);
+VM.quiz($('quiz'),$('score'),ticket,{code:'AF',title:'Agua fresca ratios',std:'Grade 6 · AZ 6.RP.A.3, 6.RP.A.2, 6.RP.A.1'});
 VM.register({id:'6.RP.A.3-ratios',grade:6,std:['6.RP.A.3','6.RP.A.2','6.RP.A.1'],title:'Agua fresca ratios: same ratio, same taste',gen,ticket});
 }
 </script>

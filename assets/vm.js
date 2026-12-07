@@ -5,11 +5,19 @@ window.VM = (() => {
   const MODES = ['teacher', 'student', 'present'];
   const SPK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
-  // ---------- modes: #teacher (default), #student, #present ----------
+  // ---------- modes: #teacher (default), #student, #present (shown as "Projector") ----------
+  // The Projector button toggles: a second press (or Esc) goes back to the mode used before.
+  // A page that adds class "vm-proj" to <body> gets the full Projector Mode layout (docs/LESSON_GUIDELINES.md):
+  // bigger base font, .proj-hide elements hidden, .proj-max elements enlarged.
+  let prevMode = 'teacher';
   function setMode(m) {
+    if (m === 'projector') m = 'present';
     if (!MODES.includes(m)) m = 'teacher';
+    const was = document.body.dataset.mode;
+    if (was && was !== 'present') prevMode = was;
     document.body.dataset.mode = m;
-    document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    document.querySelectorAll('.modes button[data-m]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    if (m === 'present' && was && was !== 'present') tip('Projector Mode is on. Press Esc to exit.');
     if (location.hash.slice(1) !== m && (m !== 'teacher' || location.hash)) {
       try { history.replaceState(null, '', m === 'teacher' ? location.pathname : '#' + m); } catch (e) { location.hash = m; }
     }
@@ -21,7 +29,7 @@ window.VM = (() => {
     bar.className = 'bar';
     bar.innerHTML = `<a class="brand" href="${root}index.html">Visible<span>Math</span></a>
       <nav aria-label="Grades"><a href="${root}index.html#grade-6">Grade 6</a><a href="${root}index.html#grade-7">Grade 7</a><a href="${root}index.html#grade-8">Grade 8</a><a href="${root}about.html">About</a></nav>
-      ${tool ? `<div class="bartools"><button type="button" class="tb teacher" id="vm-copy">Copy student link</button><a class="tb teacher" id="vm-gc" target="_blank" rel="noopener">Share to Classroom</a><div class="modes" role="group" aria-label="View mode"><button type="button" data-m="teacher">Teacher</button><button type="button" data-m="student">Student</button><button type="button" data-m="present">Present</button></div></div>` : ''}`;
+      ${tool ? `<div class="bartools"><button type="button" class="tb teacher" id="vm-copy">Copy student link</button><a class="tb teacher" id="vm-gc" target="_blank" rel="noopener">Share to Classroom</a><div class="modes" role="group" aria-label="View mode"><button type="button" data-m="teacher">Teacher</button><button type="button" data-m="student">Student</button><button type="button" data-m="present" title="Projector Mode: big text for the back of the room. Esc exits.">Projector</button></div></div>` : ''}`;
     document.body.prepend(bar);
     const f = document.createElement('footer');
     f.className = 'band foot';
@@ -29,8 +37,12 @@ window.VM = (() => {
     const s = document.querySelector('body > script');
     document.body.insertBefore(f, s || null);
     if (tool) {
-      bar.querySelector('.modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+      bar.querySelector('.modes').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        setMode(b.dataset.m === 'present' && document.body.dataset.mode === 'present' ? prevMode : b.dataset.m);
+      });
       addEventListener('hashchange', () => setMode(location.hash.slice(1)));
+      addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && document.body.dataset.mode === 'present') setMode(prevMode); });
       setMode(location.hash.slice(1));
       const link = location.origin + location.pathname + '#student';
       document.getElementById('vm-gc').href = 'https://classroom.google.com/share?url=' + encodeURIComponent(link) + '&title=' + encodeURIComponent(document.title + ' · VisibleMath');
@@ -307,8 +319,10 @@ window.VM = (() => {
     return b;
   }
 
-  function quiz(el, scoreEl, qs) {
-    const right = new Set(); let cur = [];
+  // opt (optional) = {code: 'AF', title, std}: adds a Form Code (e.g. AF-104) to each new ticket and a
+  // "Print (4-per-page)" button: page 1 = 4 copies of this exact ticket, page 2 = teacher answer key, same code.
+  function quiz(el, scoreEl, qs, opt) {
+    const right = new Set(); let cur = [], form = '';
     const norm = q => Array.isArray(q) ? { q: q[0], opts: q[1], ans: q[2], hint: q[3] } : q;
     function shuffle(q) {
       const idx = q.opts.map((_, i) => i);
@@ -319,12 +333,21 @@ window.VM = (() => {
     function build() {
       cur = (typeof qs === 'function' ? qs().map(norm).map(shuffle) : qs.map(norm));
       right.clear(); scoreEl.textContent = '';
+      if (opt && opt.code) { form = opt.code + '-' + rnd(100, 999); const fc = el.parentNode.querySelector('.formcode'); if (fc) fc.textContent = 'Form ' + form; }
       el.innerHTML = cur.map((q, i) => `<div class="q"><p>${i + 1}. ${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<div class="opts${q.optFigs ? ' figopts' : ''}">${q.opts.map((o, j) => `<button type="button" data-q="${i}" data-o="${j}"${j === q.ans ? ' data-c' : ''}>${q.optFigs ? `<span class="qfig">${q.optFigs[j] || ''}</span>` : ''}${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
     }
     if (typeof qs === 'function') {
       el.insertAdjacentHTML('beforebegin', `<div class="btns" style="margin:4px 0 6px"><button type="button" class="btn">New exit ticket</button></div>`);
       el.previousElementSibling.querySelector('button').addEventListener('click', build);
       el.previousElementSibling.append(ansBtn(el, 'answers'));
+      if (opt && opt.code) {
+        const pb = document.createElement('button');
+        pb.type = 'button'; pb.className = 'btn teacher'; pb.textContent = 'Print (4-per-page)';
+        pb.title = 'Page 1: 4 copies of this ticket to cut apart. Page 2: answer key with the same Form Code.';
+        pb.addEventListener('click', () => printTickets(cur, form, opt));
+        const fc = document.createElement('span'); fc.className = 'formcode teacher'; fc.title = 'Form Code: printed on each ticket and on the answer key';
+        el.previousElementSibling.append(pb, fc);
+      }
     } else el.insertAdjacentElement('beforebegin', ansBtn(el, 'answers'));
     el.addEventListener('click', e => {
       const b = e.target.closest('button[data-q]'); if (!b) return;
@@ -336,6 +359,77 @@ window.VM = (() => {
       scoreEl.textContent = `Score: ${right.size} / ${cur.length}`;
     });
     build();
+  }
+
+
+  // ---------- printable exit tickets: 4 per page + answer key (same Form Code) ----------
+  // Built on demand in #vmtix, laid out in inches so it can be measured on screen and shrunk to fit a quarter page.
+  function printTickets(items, form, opt) {
+    let box = document.getElementById('vmtix');
+    if (!box) { box = document.createElement('div'); box.id = 'vmtix'; box.setAttribute('aria-hidden', 'true'); document.body.append(box); }
+    const L = 'ABCD', title = opt.title || document.title, std = opt.std || '';
+    const one = `<div class="tix"><div class="tix-in"><div class="tix-head"><b>Exit ticket · ${esc(title)}</b><span class="tix-code">Form ${esc(form)}</span></div>
+      <div class="tix-name">Name: ______________________ Date: ________</div>
+      <ol class="tix-qs">${items.map(q => `<li><p>${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<ol class="tix-opts${q.optFigs ? ' figs' : ''}">${q.opts.map((o, j) => `<li><b>${L[j]}.</b> ${q.optFigs ? `<span class="qfig">${q.optFigs[j] || ''}</span>` : ''}${esc(o)}</li>`).join('')}</ol></li>`).join('')}</ol>
+      <div class="tix-foot">visiblemath.org</div></div></div>`;
+    box.innerHTML = `<div class="tix-page">${one.repeat(4)}</div>
+      <div class="tix-key"><div class="tix-head"><b>Teacher answer key · ${esc(title)}</b><span class="tix-code">Form ${esc(form)}</span></div>
+      <p class="small">${esc(std)} · Match the Form Code on each ticket before grading.</p>
+      <p class="key-quick">${items.map((q, i) => `<span>${i + 1}. <b>${L[q.ans]}</b></span>`).join('')}</p>
+      <ol>${items.map(q => `<li><p>${esc(q.q)}</p><p><b>Answer: ${L[q.ans]}. ${esc(q.opts[q.ans])}</b></p>${(q.tips || []).length ? `<p>Solution: ${esc(q.tips[0])}</p>` : ''}${(q.why || []).some(Boolean) ? `<ul>${q.opts.map((o, j) => j !== q.ans && q.why && q.why[j] ? `<li>${L[j]}. ${esc(o)}: ${esc(q.why[j])}</li>` : '').join('')}</ul>` : ''}</li>`).join('')}</ol></div>`;
+    document.body.classList.add('print-tix');
+    // shrink the tickets (all 4 are the same) so one fits its quarter page; measured in screen pixels
+    const t = box.querySelector('.tix'), ins = box.querySelectorAll('.tix-in');
+    ins.forEach(x => { x.style.zoom = ''; });
+    const cs = getComputedStyle(t), avail = t.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const need = t.querySelector('.tix-in').getBoundingClientRect().height;
+    if (need > avail) { const z = Math.max(0.55, Math.floor(avail / need * 50) / 50); ins.forEach(x => { x.style.zoom = z; }); }
+    const done = () => { document.body.classList.remove('print-tix'); removeEventListener('afterprint', done); };
+    addEventListener('afterprint', done);
+    try { window.print(); } catch (e) {}
+    setTimeout(() => { if (!matchMedia('print').matches) done(); }, 1000);
+  }
+
+  // ---------- differentiation: "Need a hint?" (one step at a time) + "Challenge", with EN | ES ----------
+  // el = <div class="vmlang diff"> holding: .diffbar with buttons [data-panel="<id>"], and panels <section id> hidden.
+  // Any element with lang="en" / lang="es" inside el shows one language at a time (toggle added to .diffbar).
+  // A hint panel has <ol class="hsteps"> (one <li> per step) and buttons .hnext / .hreset: steps show one at a time.
+  // <b data-k="a"> spans fill from vals() (live numbers, same as VM.frames). Returns refresh().
+  function supports(el, vals) {
+    const bar = el.querySelector('.diffbar');
+    bar.insertAdjacentHTML('beforeend', '<span class="modes frlang" role="group" aria-label="Language / Idioma"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="es" aria-pressed="false" aria-label="Español">ES</button></span>');
+    bar.querySelectorAll('.frlang button').forEach(b => b.addEventListener('click', () => {
+      el.classList.toggle('l-es', b.dataset.l === 'es');
+      bar.querySelectorAll('.frlang button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    }));
+    const btns = [...bar.querySelectorAll('button[data-panel]')];
+    btns.forEach(b => {
+      const p = document.getElementById(b.dataset.panel);
+      b.setAttribute('aria-controls', p.id); b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', () => {
+        const open = p.hidden;
+        btns.forEach(x => { if (x !== b) { x.setAttribute('aria-expanded', 'false'); document.getElementById(x.dataset.panel).hidden = true; } });
+        p.hidden = !open; b.setAttribute('aria-expanded', open);
+      });
+    });
+    el.querySelectorAll('.hsteps').forEach(ol => {
+      const p = ol.closest('section'), steps = [...ol.children], nx = p.querySelector('.hnext'), rs = p.querySelector('.hreset'), ct = p.querySelector('.hcount');
+      let shown = 1;
+      const show = () => {
+        steps.forEach((s, i) => { s.hidden = i >= shown; });
+        nx.hidden = shown >= steps.length; rs.hidden = shown < 2;
+        if (ct) ct.innerHTML = `<span lang="en">Step ${shown} of ${steps.length}</span><span lang="es">Paso ${shown} de ${steps.length}</span>`;
+      };
+      nx.addEventListener('click', () => { shown++; show(); if (nx.hidden) rs.focus(); });
+      rs.addEventListener('click', () => { shown = 1; show(); nx.focus(); });
+      show();
+    });
+    function refresh() {
+      const v = vals ? vals() : {};
+      el.querySelectorAll('[data-k]').forEach(s => { if (s.dataset.k in v) s.textContent = v[s.dataset.k]; });
+    }
+    refresh();
+    return refresh;
   }
 
   // ---------- small pictures for questions (HTML/SVG strings, work on screen and in print) ----------
@@ -481,5 +575,5 @@ window.VM = (() => {
     try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
     return t;
   }
-  return { esc, rowKeys, chrome, mini, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money, register, tools };
+  return { esc, rowKeys, chrome, mini, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, supports, practice, worksheet, rnd, pick, num, money, register, tools };
 })();
