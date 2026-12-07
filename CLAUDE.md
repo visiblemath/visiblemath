@@ -3,7 +3,7 @@
 Static site (plain HTML/CSS/JS, no build step). Push to `main` of visiblemath/visiblemath → Cloudflare Pages publishes visiblemath.org in about 1 minute.
 Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), Arizona Mathematics Standards, English with ELL support (Spanish).
 
-**Read `docs/GUIDELINES.md` before any tool work.** It is the full standard (question bank, why + smart ways, figures, game, feedback, ELL, tests) and has the change process: when Kevin adds a rule → write it there + change log, retrofit every page it touches, add a check to `tests/check-tools.mjs`, commit `Guideline: …`.
+**Read `docs/GUIDELINES.md` before any tool work**, and `docs/LESSON_GUIDELINES.md` for the classroom features (misconceptions, hint + challenge, Projector Mode, 4-per-page exit tickets). It is the full standard (question bank, why + smart ways, figures, game, feedback, ELL, tests) and has the change process: when Kevin adds a rule → write it there + change log, retrofit every page it touches, add a check to `tests/check-tools.mjs`, commit `Guideline: …`.
 
 ## Working rules (save tokens)
 - Spec step: show Kevin the spec, and give him 2–3 WOW options as clickable choices (AskUserQuestion), one marked (Recommended). Build only after he picks.
@@ -37,7 +37,7 @@ Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), 
 4. `section.band.ell`: `VM.voicePicker`, `VM.vocab` ([en, es, simple definition]), `VM.frames` sentence frames, each with a Spanish twin `<li lang="es">` (EN | ES toggle, GUIDELINES §6).
 5. `section.band.extra`: Practice + Printable worksheet.
 6. Exit ticket + Teacher notes.
-- Modes: `body[data-mode]` = teacher | student | present. `.teacher` = teacher only, `.nostudent` = hidden in student mode.
+- Modes: `body[data-mode]` = teacher | student | present (button label "Projector", Esc exits; full layout with `body.vm-proj`, see docs/LESSON_GUIDELINES.md). `.teacher` = teacher only, `.nostudent` = hidden in student mode.
 
 ## Look
 - Colours only through CSS variables: `--ink --mute --soft --paper --grid --gold`, `--mark` (red: quantity 1 / the answer), `--line` (blue: quantity 2). Light + dark via `light-dark()`. No new hex values in pages.
@@ -76,6 +76,6 @@ VM.register({id: '7.RP.A.2-unit-rate', grade: 7, std: ['7.RP.A.2'], title: 'Unit
 - No game code in tool pages. The game (`game/`, `play/`, `assets/game-engine.js`, `assets/game.css`, server in `live/` + `functions/live/`) finds tools from the homepage `grades` array and opens each in a hidden iframe to use its `gen`/`ticket`. `why` + `tips` (required, see docs/GUIDELINES.md §1–3) power the after-game feedback that students and the teacher save.
 
 ## Done checklist (each tool)
-- AZ standard tags right (`node standards/check.mjs` passes); the 3 ways stay in sync; works at 360px, in Present mode and in print preview.
+- AZ standard tags right (`node standards/check.mjs` passes); the 3 ways stay in sync; works at 360px, in Projector Mode and in print preview.
 - `node tests/check-tools.mjs` passes (gen/ticket fields incl. why + tips, no NaN, 360px). Needs `npm i playwright`.
 - Homepage entry + animated thumbnail (GUIDELINES §8) added; `?v=` bumped if shared files changed; committed and pushed.

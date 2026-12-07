@@ -182,3 +182,73 @@ tr[tabindex]:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){#vmmini{transition:none}}
 @media print{#vmmini{display:none}}
 .opts.figopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}.opts.figopts button{display:grid;gap:4px;justify-items:center;padding:8px}.opts.figopts .qfig{margin:0;width:100%}
+
+/* ---------- v4: lesson features (docs/LESSON_GUIDELINES.md) ---------- */
+/* EN | ES inside one block: .vmlang shows lang="en" or (with .l-es) lang="es" */
+.vmlang [lang=es]{display:none}.vmlang.l-es [lang=es]{display:revert}.vmlang.l-es [lang=en]{display:none}
+/* differentiation: Need a hint? + Challenge */
+.diff{margin-top:16px}
+.diffbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.diffbar .frlang{margin-left:auto}
+.diffbar button[data-panel]{display:inline-flex;gap:8px;align-items:center}
+.diffbar button[data-panel] svg{flex:none}
+.diffbar button[aria-expanded=true]{border-color:var(--ink);background:var(--soft)}
+.diffbar button[data-panel]::after{content:"▾";font-size:12px;color:var(--mute)}.diffbar button[aria-expanded=true]::after{content:"▴"}
+.dpanel{margin-top:10px;border-left:6px solid var(--line)}.dpanel.chal{border-left-color:var(--mark)}
+.dpanel h3{margin:0 0 6px}
+.hsteps{margin:0 0 10px;padding-left:1.4em}.hsteps li{margin:.4em 0;font-size:17px}.hsteps li::marker{font-weight:800}
+.hcount{font-size:13px;color:var(--mute);font-weight:600}
+.chq{padding:10px 0;border-top:1px solid var(--grid)}.chq:first-of-type{border-top:0;padding-top:0}
+.chq p{margin:.2em 0 .5em;font-size:17px}.chk-k{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.chq details{margin-top:6px}.chq summary{cursor:pointer;font-weight:600;color:var(--line);min-height:32px}
+.chq details p{font-size:15px}
+/* common misconceptions (teacher notes) */
+.miscon{margin-top:14px;border-top:1px solid var(--grid);padding-top:12px}
+.miscon h3{display:flex;gap:8px;align-items:center}
+.mc{background:var(--soft);border-radius:12px;padding:12px 14px;margin:10px 0}
+.mc h4{margin:0 0 6px;font-size:16px}
+.mc dl{margin:0;display:grid;gap:6px}.mc dt{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}.mc dd{margin:0}
+.mc .btn{margin-top:8px}
+/* exit ticket Form Code (screen) */
+.formcode{align-self:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mute);border:2px dashed var(--grid);border-radius:8px;padding:6px 10px}
+/* Projector Mode (body.vm-proj + data-mode=present): big text, secondary text hidden, key parts enlarged */
+body.vm-proj[data-mode=present]{font-size:20px}
+body.vm-proj[data-mode=present] .proj-hide,body.vm-proj[data-mode=present] .top .meta,body.vm-proj[data-mode=present] .top p{display:none!important}
+body.vm-proj[data-mode=present] .bar{padding-block:8px}
+body.vm-proj[data-mode=present] .proj-max table td{font-size:24px;padding:8px 10px}body.vm-proj[data-mode=present] .proj-max table th{font-size:16px;padding:8px 10px}
+body.vm-proj[data-mode=present] .frtools .small{display:none}
+body.vm-proj[data-mode=present] .proj-max .frames li{font-size:clamp(22px,2.6vw,30px)}
+body.vm-proj[data-mode=present] .proj-max h2{font-size:24px}
+body.vm-proj[data-mode=present] .hsteps li,body.vm-proj[data-mode=present] .chq p{font-size:22px}
+/* printable exit tickets: 4 per letter page + answer key (built by VM.quiz → printTickets) */
+#vmtix{display:none}
+body.print-tix #vmtix{display:block;position:fixed;left:-20in;top:0;color-scheme:light;background:#fff;color:#111;font-size:11px;line-height:1.35}
+.tix-page{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:7.7in;height:10.1in}
+.tix{overflow:hidden;border:1px dashed #888;padding:.16in}
+.tix-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px}
+.tix-code{font-weight:800;font-size:13px;border:1.5px solid #111;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.tix-name{margin:4px 0 6px}
+.tix-qs{margin:0;padding-left:1.3em}.tix-qs>li{margin:0 0 7px}.tix-qs p{margin:0 0 3px;font-weight:600}
+.tix .qfig{margin:3px 0;max-width:2.6in;color:#1f6f8b}.tix .qfig svg{max-height:1.25in;width:auto;max-width:100%}
+.tix .ftape{font-size:10px}.tix .ftape i{height:18px}.tix .ftab{min-width:0}.tix .ftab th,.tix .ftab td{padding:1px 6px;font-size:10px}
+.tix .ficons svg{width:24px;height:16px}
+.tix-opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px 10px}
+.tix-opts.figs .qfig svg{max-height:.8in}
+.tix-foot{font-size:9px;color:#555;margin-top:4px}
+.tix-key{break-before:page;width:7.7in;font-size:13px}.tix-key .tix-head{font-size:16px}
+.key-quick{display:flex;gap:24px;font-size:20px;border:2px solid #111;border-radius:8px;padding:6px 12px;width:max-content}
+.tix-key ol>li{margin:0 0 12px}.tix-key p{margin:2px 0}.tix-key ul{margin:2px 0;padding-left:1.2em;color:#333}
+@media print{
+  @page{size:letter;margin:.4in}
+  body.print-tix>*:not(#vmtix){display:none!important}
+  body.print-tix #vmtix,body.print-tix #vmtix *{visibility:visible}
+  body.print-tix #vmtix{position:absolute;left:0;top:0}
+  body.print-tix #vmtix .small{color:#444}
+}
+.vmfr p[lang=es]{display:none}.vmfr.fr-es p[lang=es]{display:block}.vmfr.fr-es p[lang=en]{display:none}
+.talk{margin-top:16px}.talk .frames{margin-top:6px}.talkq{font-weight:600;font-size:18px;margin:0 0 4px}
+body.vm-proj[data-mode=present] .talkq{font-size:26px}
+/* tape boxes keep their colour and an outline on paper (browsers drop backgrounds by default) */
+@media print{.ftape i{-webkit-print-color-adjust:exact;print-color-adjust:exact;border:1.5px solid #111}}
+.tix .ftape i{border:1.5px solid #111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tix .ftag{background:none;color:#111;border:1.5px solid #111}

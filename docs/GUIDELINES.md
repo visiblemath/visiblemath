@@ -3,6 +3,8 @@
 Kevin's standing rules. Read this file before building or editing any tool.
 `CLAUDE.md` = short working rules + page structure + look. This file = everything a tool must contain so the
 tool page, the worksheet, the exit ticket, the live game and the after-game feedback all work.
+[`LESSON_GUIDELINES.md`](LESSON_GUIDELINES.md) = the classroom features from the Agua fresca pilot (Common
+Misconceptions, Need a hint? + Challenge, Projector Mode, 4-per-page exit tickets with answer key) and how to add them.
 
 ## How to use this file
 - **New tool:** follow every section below, then run the checks in "Testing". Nothing ships with a ✗.
@@ -122,3 +124,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Animated homepage thumbnail for every tool, Grades 6–8 (§8) (done: ratios, sea-level, unit-rate, pythagorean).
 - 2026-12-07 — Spanish sentence frames with an EN | ES toggle on every tool (§6) (done: ratios, sea-level, unit-rate, pythagorean).
 - 2026-12-07 — Negative answers allowed for 8.F.B tools (falling rate of change), with a ± button on the practice input (§7).
+- 2026-12-07 — Lesson features from the Agua fresca pilot (docs/LESSON_GUIDELINES.md); "Present" is now "Projector" (Esc exits) on every tool (done: ratios; to do: sea-level, equations, unit-rate, rational-numbers, pythagorean, linear-functions).
