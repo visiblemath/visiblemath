@@ -35,6 +35,11 @@
 .calc li{overflow-wrap:anywhere}
 .tankbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
 .tankbox svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.tankbox .rd{opacity:0;animation:tRain 1.2s var(--d) linear infinite backwards}
+.tankbox .bolt{opacity:0;animation:tBolt 5s 1s ease-out infinite backwards}
+@keyframes tRain{0%{opacity:0;transform:translateY(-4px)}15%,80%{opacity:.9}100%{opacity:0;transform:translateY(var(--fall))}}
+@keyframes tBolt{0%,86%{opacity:0}89%{opacity:.95}100%{opacity:0}}   /* one soft flash every 5 s, far below 3 flashes a second */
+@media(prefers-reduced-motion:reduce){.tankbox .rd{animation:none;opacity:.85}.tankbox .bolt{animation:none;opacity:.9}}
 .tanknote{display:grid;gap:8px;font-size:15px}
 .tanknote span{display:block;background:var(--soft);border-radius:10px;padding:6px 10px}
 .tanknote .m{color:var(--mark)}.tanknote .w{color:var(--line)}
@@ -193,11 +198,19 @@ function tank(m,b,t){
  }
  s+=`</g>`;
  for(let g=0;g<=CAP;g+=20)s+=`<line x1="${TX+TW}" y1="${TB-g*PX}" x2="${TX+TW+7}" y2="${TB-g*PX}" stroke="var(--mute)" stroke-width="1.5"/><text x="${TX+TW+10}" y="${TB-g*PX+4}" font-size="11" fill="var(--mute)">${g}</text>`;
- s+=`<rect x="${TX}" y="${TB-CAP*PX}" width="${TW}" height="${CAP*PX}" rx="6" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+ s+=`<path d="M${TX} ${TB-CAP*PX}V${TB-6}q0 6 6 6H${TX+TW-6}q6 0 6-6V${TB-CAP*PX}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
  s+=`<line x1="${TX}" y1="${TB-b*PX}" x2="${TX-10}" y2="${TB-b*PX}" stroke="var(--line)" stroke-width="2"/><text x="${TX-12}" y="${TB-b*PX+4}" text-anchor="end" font-size="12" font-weight="800" fill="var(--line)">${num(b)}</text>`;
- if(m>0)s+=`<g fill="var(--line)">${[0,1,2,3].map(i=>`<path d="M${TX+18+i*25} ${8+(i%2)*6}q-4 7 0 9q4-2 0-9z"/>`).join('')}</g>`;
+ // monsoon sky: cloud, rain falling into the tank, a soft lightning flash. Kept in its own group and only rebuilt
+ // when it changes, so the falling rain does not restart on every slider move.
+ let sky='';
+ if(m>0){
+  sky+=`<path class="bolt" d="M192 2L182 20H189L183 34L200 13H192L198 2Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="1" stroke-linejoin="round"/>`;
+  sky+=`<g fill="var(--mute)" fill-opacity=".6"><ellipse cx="95" cy="14" rx="44" ry="9"/><ellipse cx="78" cy="9" rx="20" ry="8"/><ellipse cx="112" cy="8" rx="16" ry="7"/></g>`;
+  sky+=[[52,0],[66,.5],[80,.2],[94,.7],[108,.35],[122,.85],[136,.1],[59,.95],[115,.6]].map(([x,d])=>`<line class="rd" style="--d:${d}s" x1="${x}" y1="22" x2="${x-2}" y2="30" stroke="var(--line)" stroke-width="2.2" stroke-linecap="round"/>`).join('')}
  if(m<0)s+=`<path d="M${TX} ${TB-8}h-16v10" fill="none" stroke="var(--ink)" stroke-width="5"/>`+(y>0&&t>0?`<path d="M${TX-16} ${TB+4}v12" stroke="var(--line)" stroke-width="3" stroke-dasharray="3 3"/>`:'');
- $('tank').innerHTML=s;
+ const T=$('tank');if(!T.querySelector('#tk'))T.innerHTML='<g id="tk"></g><g id="sky"></g>';
+ T.querySelector('#tk').innerHTML=s;const SK=T.querySelector('#sky');if(SK.dataset.k!==sky){SK.innerHTML=sky;SK.dataset.k=sky}
+ SK.style.setProperty('--fall',Math.max(12,TB-y*PX-32)+'px');   // rain falls down to the water surface
  const full=yv>CAP,empty=yv<0;
  $('tanknote').innerHTML=`<span><b class="w">${gal(b)}</b> at the start (initial value)</span>`+
   (m===0?`<span><b class="m">0 gallons</b> change each minute: the water stays the same</span>`:

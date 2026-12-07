@@ -88,7 +88,7 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
   math in big text (2 : 3 = 4 : 6, |3| = |−3| = 3, 9 + 16 = 25).
 - **Smooth.** Built with the shared `k-*` classes (CSS keyframes in `index.html`): `k-pop k-in k-rise k-down k-rd
   k-gx k-gxr k-drop k-draw k-fly k-flip k-glint k-to` for the story (`--d` delay, `--t` duration), and small
-  ambient loops `k-wave k-bob k-flap k-kick k-bub k-sway k-ping`. Wrap it in `SC(T, …)`: the story replays every
+  ambient loops `k-wave k-bob k-flap k-kick k-bub k-sway k-ping k-rain k-bolt` (`k-bub` rises, `k-rain` falls by `--fall`; `k-bolt` = one soft lightning flash every 5 s, never faster than 3 flashes a second). Motion must match the story: rain falls down, bubbles rise. Wrap it in `SC(T, …)`: the story replays every
   `T` = 6–12 s and fades out at the end. Easing, never jumps; one thing moves at a time.
 - **Light.** SVG + CSS only, no libraries, no images, no JS per picture. Animate only `transform` and `opacity`
   (plus `stroke-dashoffset` for a line that draws). The page plays pictures only while they are on screen.
