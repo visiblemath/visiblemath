@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pima County Fair: Two-Step Inequalities</title>
+<meta name="description" content="Grade 7 two-step inequalities (AZ 7.EE.B.4b): px + q > r and px + q < r. Inequality steps, a number line with a test point, and a limit meter that builds the solution ray dot by dot. ELL supports, practice and worksheet.">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207y">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body class="vm-proj">
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 7</span><span class="tag">AZ 7.EE.B.4</span><span class="tag">AZ 7.EE.B.4b</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Pima County Fair: how many rides can you go on?</h1>
+  <p>Choose a story: ride tickets or your phone battery. Write the inequality, solve it, graph it, and say what it means at the fair. All three ways change together.</p>
+</div></header>
+
+<style>
+.big{font-size:clamp(26px,4.4vw,40px);font-weight:800;font-variant-numeric:tabular-nums}
+.big .m{color:var(--mark)}.big .eqs{color:var(--mute);font-weight:400}
+.story{margin:10px 0 0;font-size:17px}
+.formrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.meanl{margin:6px 0 0;font-weight:600;color:var(--line)}
+.ctlrow[hidden]{display:none}
+/* Way 1: a ledger, one inequality per line, with what was done on the right */
+.ledger{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ledger li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 14px;align-items:center;padding:10px 4px;border-top:1px dashed var(--grid)}
+.ledger li:first-child{border-top:0}
+.ledger small{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.ledger .mt{font-size:clamp(19px,2.8vw,24px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger .nt{font-size:15px;line-height:1.45}
+.ledger li.now{background:var(--soft);border-radius:10px}
+.ledger li.flip .mt,.ledger li.bad .mt{color:var(--mark)}
+.ledger li.flip .nt b,.ledger li.bad .nt b{color:var(--mark)}
+.ledger li.flip small::after{content:" · FLIP";color:var(--mark)}
+.ledger li.ok .mt{color:var(--g6)}
+.ledger li.bad small::after{content:" · MISTAKE";color:var(--mark)}
+@media(max-width:520px){.ledger li{grid-template-columns:1fr}}
+.wstat{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:700;margin:10px 0 0}
+.wstat.ok{color:var(--g6)}.wstat.bad{color:var(--mark)}
+.tnext{font-weight:800}
+/* Way 2: number line with a test point you drag */
+.rayw{touch-action:none;cursor:ew-resize;border-radius:10px;padding:4px 0}
+.rayw:focus-visible{outline:3px solid var(--mark)}
+.tout{font-size:17px;font-weight:700;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.tout .ok{color:var(--g6)}.tout .no{color:var(--mark)}
+.dlist{margin:8px 0 0;padding-left:22px;display:grid;gap:4px}
+/* Way 3: limit meter */
+.mrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.mrow svg{width:100%;height:auto;display:block}
+.mfill{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s ease,fill .25s}
+.mread{font-variant-numeric:tabular-nums}
+.mread .mx{font-size:clamp(22px,3.4vw,30px);font-weight:800;color:var(--mark)}
+.mread .mcalc{font-size:18px;font-weight:700}
+.mread .mv{font-size:18px;font-weight:800;margin-top:4px}
+.mread .mv.ok{color:var(--g6)}.mread .mv.no{color:var(--mark)}
+.step3{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.step3 .xv{font-weight:800;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.mlog{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px;max-height:240px;overflow:auto}
+.mlog li{background:var(--soft);border-radius:10px;padding:7px 11px;font-size:15px;line-height:1.4;border-left:6px solid var(--grid);font-variant-numeric:tabular-nums}
+.mlog li.ok{border-left-color:var(--g6)}.mlog li.no{border-left-color:var(--mark)}.mlog li.fin{border-left-color:var(--ink);font-weight:700}
+.mlog li.now{outline:2px solid var(--ink);outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.mfill{transition:none}}
+@media(max-width:420px){.mrow{grid-template-columns:96px minmax(0,1fr);gap:10px}}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="formrow">
+      <span class="ctl" id="sl">Story:</span>
+      <span class="modes" role="group" aria-labelledby="sl"><button type="button" id="sa" aria-pressed="true">Ride tickets</button><button type="button" id="sb" aria-pressed="false">Phone battery</button></span>
+    </div>
+    <div class="ctlrow" id="setA">
+      <div><label class="ctl" for="pA">Price per ride p: <span id="pAv"></span></label><input id="pA" type="range" min="0.5" max="3" step="0.5" value="1.5"></div>
+      <div><label class="ctl" for="qA">Entry fee q: <span id="qAv"></span></label><input id="qA" type="range" min="4" max="12" step="1" value="8"></div>
+      <div><label class="ctl" for="rA">Spending limit r: <span id="rAv"></span></label><input id="rA" type="range" min="12" max="40" step="1" value="20"></div>
+    </div>
+    <div class="ctlrow" id="setB" hidden>
+      <div><label class="ctl" for="pB">Battery change per hour p: <span id="pBv"></span></label><input id="pB" type="range" min="-12" max="-2" step="1" value="-6"></div>
+      <div><label class="ctl" for="qB">Battery at the start q: <span id="qBv"></span></label><input id="qB" type="range" min="50" max="100" step="5" value="90"></div>
+      <div><label class="ctl" for="rB">Battery limit r: <span id="rBv"></span></label><input id="rB" type="range" min="10" max="50" step="5" value="30"></div>
+    </div>
+    <div class="ctlrow">
+      <div><label class="ctl" for="sym">Symbol: <span id="symv"></span></label><input id="sym" type="range" min="0" max="3" step="1" value="0"></div>
+    </div>
+    <p class="small proj-hide" style="margin:0">Symbol slider: &lt; and &gt; first, then ≤ and ≥ (extra).</p>
+    <p class="story" id="story" aria-live="polite"></p>
+    <div class="big" id="big" aria-live="polite" style="margin-top:6px"></div>
+    <p class="meanl" id="mean"></p>
+  </div>
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Undo <b data-k="q1"></b> first, on both sides: <b data-k="s1"></b>. Now you have <b data-k="ex1"></b>.</span><span lang="es">Primero deshaz <b data-k="q1"></b> en los dos lados: <b data-k="s1Es"></b>. Ahora tienes <b data-k="ex1"></b>.</span></li>
+        <li><span lang="en">Undo <b data-k="p1"></b>: <b data-k="s2"></b>. <b data-k="flipS"></b></span><span lang="es">Deshaz <b data-k="p1"></b>: <b data-k="s2Es"></b>. <b data-k="flipSEs"></b></span></li>
+        <li><span lang="en">Check: test x = <b data-k="t"></b> in Way 2 (drag the point there). <b data-k="calc"></b>. Is <b data-k="cmp"></b>? It should be true ✓.</span><span lang="es">Comprueba: prueba x = <b data-k="t"></b> en la Forma 2 (arrastra el punto). <b data-k="calc"></b>. ¿Es <b data-k="cmp"></b>? Debe ser verdadero ✓.</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">The answer is <b>x ≤ 10 rides</b>. Entry costs <b>$6</b>, and you can spend <b>at most $26</b>. How much does one ride cost? Write the inequality.</p>
+        <p lang="es">La respuesta es <b>x ≤ 10 juegos</b>. La entrada cuesta <b>$6</b> y puedes gastar <b>como máximo $26</b>. ¿Cuánto cuesta un juego? Escribe la desigualdad.</p>
+        <button class="btn nostudent" type="button" id="ch1"><span lang="en">Check it in the tool</span><span lang="es">Compruébalo en la herramienta</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>$2 per ride: 2x + 6 ≤ 26. The 10 rides cost 26 − 6 = 20 dollars, and 20 ÷ 10 = 2. Check: 2 × 10 + 6 = 26, and 26 ≤ 26 ✓. One more ride: 2 × 11 + 6 = 28, and 28 ≤ 26 is false ✗.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">Maya's battery is at 50% and drops 4% each hour. It must stay at least 20%. She solved <b>−4x + 50 ≥ 20</b> and got <b>x ≥ 7.5</b>. Test x = 10 in the first inequality. What did she do wrong? Fix it.</p>
+        <p lang="es">La batería de Maya está en 50% y baja 4% cada hora. Debe quedar como mínimo en 20%. Ella resolvió <b>−4x + 50 ≥ 20</b> y obtuvo <b>x ≥ 7.5</b>. Prueba x = 10 en la primera desigualdad. ¿Qué hizo mal? Corrígelo.</p>
+        <button class="btn" type="button" id="ch2"><span lang="en">Show Maya's way, step by step</span><span lang="es">Muestra el camino de Maya, paso a paso</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>Check: −4 × 10 + 50 = 10, and 10 ≥ 20 is false ✗. She divided by −4 but did not flip the sign. Right way: −4x ≥ 20 − 50 = −30, then −30 ÷ (−4) = 7.5 and ≥ flips to ≤: x ≤ 7.5. At most 7.5 hours. Check x = 7: −4 × 7 + 50 = 22, and 22 ≥ 20 ✓.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Inequality steps <span class="wayk">Traditional</span></h2>
+        <p class="small proj-hide" style="margin:0">Solve it like an equation, one step per click. Watch the sign: it flips only when you multiply or divide by a negative number.</p>
+        <ol class="ledger" id="led" aria-live="polite"></ol>
+        <div class="btns">
+          <button class="btn tnext" type="button" id="w1n">Next step ▸</button>
+          <button class="btn" type="button" id="w1r">Start over</button>
+          <button class="btn" type="button" id="w1m">Mistake: forgot to flip</button>
+        </div>
+        <p class="wstat" id="w1s" aria-live="polite"></p>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Number line + test point <span class="wayk">Creative</span></h2>
+        <p class="small proj-hide" style="margin:0">The red ray is the solution set. Drag the test point (or use the arrow keys). The tool puts your x into the first inequality: true ✓ or false ✗?</p>
+        <div class="rayw" id="ray" tabindex="0" role="slider" aria-label="Test point x"></div>
+        <p class="tout" id="tout" aria-live="polite"></p>
+        <div class="btns"><button class="btn" type="button" id="w2m">Mistake: wrong dot</button><button class="btn tnext" type="button" id="w2n" hidden>Next step ▸</button></div>
+        <ol class="dlist" id="w2l" aria-live="polite" hidden></ol>
+      </section>
+    </div>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Limit meter <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">The meter shows px + q for one x. The red line is the limit r. Test x values one at a time: each test drops a green ✓ or red ✗ dot on the number line. The green dots build the solution ray.</p>
+      <div class="mrow">
+        <svg id="msvg" viewBox="0 0 120 190" role="img" aria-label="Limit meter"></svg>
+        <div class="mread" id="mread" aria-live="polite"></div>
+      </div>
+      <div id="mline"></div>
+      <div class="step3">
+        <button class="btn" type="button" id="m3m" aria-label="x minus 1">−</button><span class="xv" id="m3x"></span><button class="btn" type="button" id="m3p" aria-label="x plus 1">+</button>
+        <button class="btn" type="button" id="m3t">Test this x</button>
+        <button class="btn tnext" type="button" id="m3n">Next step ▸</button>
+        <button class="btn" type="button" id="m3c">Clear dots</button>
+      </div>
+      <ol class="mlog" id="mlog" aria-live="polite"></ol>
+    </section>
+  </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">Is the test point in Way 2 a solution? How do you know?</p>
+      <p lang="es" class="talkq">¿El punto de prueba de la Forma 2 es una solución? ¿Cómo lo sabes?</p>
+      <ul>
+        <li data-ex="x = {tt} {is} a solution, because {tcalc}, and {tcmp} is {tf}.">x = <span class="blank" data-k="tt"></span> <span class="blank" data-k="is"></span> a solution, because <span class="blank" data-k="tcalc" data-long></span>, and <span class="blank" data-k="tcmp"></span> is <span class="blank" data-k="tf"></span>.</li>
+        <li lang="es">x = <span class="blank" data-k="tt"></span> <span class="blank" data-k="isEs"></span> una solución, porque <span class="blank" data-k="tcalc" data-long></span>, y <span class="blank" data-k="tcmp"></span> es <span class="blank" data-k="tfEs"></span>.</li>
+      </ul>
+    </div></div>
+  </section>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Say it (one frame per step)</h3><ul>
+      <li data-ex="First I undo {q1}, then I undo {p1}.">First I undo <span class="blank" data-k="q1"></span>, then I undo <span class="blank" data-k="p1"></span>.</li>
+      <li lang="es">Primero deshago <span class="blank" data-k="q1"></span>, luego deshago <span class="blank" data-k="p1"></span>.</li>
+      <li data-ex="Step 1: The opposite of {q1} is {q1i}: {r} {q1i} = {v1}, so {ex1}.">Step 1: The opposite of <span class="blank" data-k="q1"></span> is <span class="blank" data-k="q1i"></span>: <span class="blank" data-k="r"></span> <span class="blank" data-k="q1i"></span> = <span class="blank" data-k="v1"></span>, so <span class="blank" data-k="ex1"></span>.</li>
+      <li lang="es">Paso 1: Lo opuesto de <span class="blank" data-k="q1"></span> es <span class="blank" data-k="q1i"></span>: <span class="blank" data-k="r"></span> <span class="blank" data-k="q1i"></span> = <span class="blank" data-k="v1"></span>, entonces <span class="blank" data-k="ex1"></span>.</li>
+      <li data-ex="Step 2: The opposite of {p1} is {p1i}: {v1} {p1i} = {b}. {flipS}">Step 2: The opposite of <span class="blank" data-k="p1"></span> is <span class="blank" data-k="p1i"></span>: <span class="blank" data-k="v1"></span> <span class="blank" data-k="p1i"></span> = <span class="blank" data-k="b"></span>. <span class="blank" data-k="flipS" data-long></span></li>
+      <li lang="es">Paso 2: Lo opuesto de <span class="blank" data-k="p1"></span> es <span class="blank" data-k="p1i"></span>: <span class="blank" data-k="v1"></span> <span class="blank" data-k="p1i"></span> = <span class="blank" data-k="b"></span>. <span class="blank" data-k="flipSEs" data-long></span></li>
+      <li data-ex="Check: x = {t} is in {sol}. {calc}, and {cmp} is true.">Check: x = <span class="blank" data-k="t"></span> is in <span class="blank" data-k="sol"></span>. <span class="blank" data-k="calc" data-long></span>, and <span class="blank" data-k="cmp"></span> is true.</li>
+      <li lang="es">Compruebo: x = <span class="blank" data-k="t"></span> está en <span class="blank" data-k="sol"></span>. <span class="blank" data-k="calc" data-long></span>, y <span class="blank" data-k="cmp"></span> es verdadero.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li data-ex="The solution is {sol}. At the fair, this means: {mean}">The solution is <span class="blank" data-k="sol"></span>. At the fair, this means: <span class="blank" data-k="mean" data-long></span></li>
+      <li lang="es">La solución es <span class="blank" data-k="sol"></span>. En la feria, esto quiere decir: <span class="blank" data-k="meanEs" data-long></span></li>
+      <li data-ex="I used the number line because it shows that every point on the red ray makes the inequality true.">I used the <span class="blank" data-sel="way" data-opts="inequality steps|number line|limit meter"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Usé <span class="blank" data-sel="way" data-opts="los pasos de la desigualdad|la recta numérica|el medidor de límite"></span> porque ahí veo <span class="blank" data-k="whyEs" data-long></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: px + q &lt; r with whole numbers, the first step, the greatest number of rides. Medium: at least / more than, a minus q, and signed numbers after the first step. Spicy: a negative p, so the sign flips. Use the ± button for a negative answer. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standards:</b> AZ 7.EE.B.4 — <q>Use variables to represent quantities in mathematical problems and problems in real-world context, and construct simple equations and inequalities to solve problems.</q><br>AZ 7.EE.B.4b — <q>Solve word problems leading to inequalities of the form px+q > r or px+q < r, where p, q, and r are rational numbers. Graph the solution set of the inequality and interpret it in the context of the problem.</q><br>Part 4a (equations) is Desert Trail gear packs.</li>
+      <li><b>Launch (5 min):</b> "Entry is $8 and each ride costs $1.50. You have less than $20 to spend. How many rides?" Students guess and test a few numbers, then share. Then switch to the phone battery story.</li>
+      <li><b>Explore (10 min):</b> Way 1 (traditional) solves it like an equation, one step per click, and stops on the step where dividing by a negative flips the sign. Way 2 (creative) graphs the ray: drag the test point and see true ✓ / false ✗, open dot for &lt; &gt;, closed dot for ≤ ≥. Way 3 (WOW) tests one x at a time on a limit meter: the green dots build the ray. In the battery story the meter goes down, so the green dots end up on the left: the sign flip, made visible.</li>
+      <li><b>Discuss:</b> "Why does the sign flip in the battery story but not in the ticket story?" "Is 8 a solution of x &lt; 8? Of x ≤ 8? How does the dot show it?" "Can you go on 7.5 rides? What does x &lt; 8 mean at the fair?"</li>
+      <li><b>Need a hint? / Challenge:</b> the hint shows one step at a time with the numbers on the sliders. The challenge asks students to work backward (x ≤ 10 rides) or fix Maya's mistake (she forgot to flip). Answers are hidden in student links.</li>
+      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 8 question types with new numbers (words → symbol in English and Spanish, pick the graph, spot the sign-flip mistake, spot the dot mistake, what it means at the fair, is this value a solution, which inequality matches, solve with a flip). Wrong choices are common mistakes.</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the steps, the meter and "Talk about it" in big text. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code (PF-…), and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+    </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Forgetting to flip the sign</h4>
+        <dl><dt>What students do</dt><dd>For −6x + 90 &gt; 30 they get −6x &gt; −60, divide by −6 and keep &gt;: x &gt; 10. Check x = 11: −6 × 11 + 90 = 24, and 24 &gt; 30 is false.</dd>
+        <dt>I would ask</dt><dd>"Test a few hours on the limit meter. Does the battery go up or down as x grows? So are the green dots on the left or on the right?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show "forgot to flip", step by step</button>
+      </div>
+      <div class="mc">
+        <h4>2. Open dot or closed dot?</h4>
+        <dl><dt>What students do</dt><dd>Graph x &lt; 8 with a filled dot at 8 (or x ≤ 8 with an empty dot). Test x = 8: 1.5 × 8 + 8 = 20, and 20 &lt; 20 is false, so 8 is not a solution: the dot must be open.</dd>
+        <dt>I would ask</dt><dd>"Drag the test point onto the boundary. True or false? What does that tell you about the dot?"</dd></dl>
+        <button class="btn" type="button" id="mc2">Show the dot mistake, step by step</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js?v=20261207y"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const num=VM.num,E=VM.esc,R=VM.rnd,Pk=VM.pick;
+const pA=$('pA'),qA=$('qA'),rA=$('rA'),pB=$('pB'),qB=$('qB'),rB=$('rB'),SY=$('sym');
+let S='A',frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- number helpers ----------
+const r2=v=>Math.round(v*100)/100;
+const isW=v=>Math.abs(v-Math.round(v))<1e-9;
+const N=v=>v<0?'−'+num(-v):num(v);                         // signed number with a real minus sign
+const P=v=>v<0?`(${N(v)})`:N(v);                            // (−6) in a product or quotient
+const sg=v=>v<0?` − ${num(-v)}`:` + ${num(v)}`;
+const M=v=>Number.isInteger(v)?'$'+v:VM.money(v);           // money: $8 or $8.50
+const B=v=>Math.abs(r2(v)-v)<1e-9?N(r2(v)):(v<0?'−':'')+(Math.floor(Math.abs(v)*100)/100).toFixed(2)+'…';   // boundary: exact, or cut to 2 decimals + …
+const coef=p=>p===1?'':p===-1?'−':N(p);
+const expr=(p,q)=>`${coef(p)}x${sg(q)}`;
+const SYM=['<','>','≤','≥'],FLIP={'<':'>','>':'<','≤':'≥','≥':'≤'},DOT={'<':'≤','≤':'<','>':'≥','≥':'>'};
+const STRICT=o=>o==='<'||o==='>',LEFT=o=>o==='<'||o==='≤';
+const holds=(v,o,r)=>o==='<'?v<r-1e-9:o==='>'?v>r+1e-9:o==='≤'?v<=r+1e-9:v>=r-1e-9;
+// the whole number in the solution set closest to the boundary (greatest if the ray points left, least if right)
+const edge=(b,o)=>LEFT(o)?(STRICT(o)?(isW(b)?Math.round(b)-1:Math.floor(b)):Math.floor(b+1e-9)):(STRICT(o)?(isW(b)?Math.round(b)+1:Math.ceil(b)):Math.ceil(b-1e-9));
+const WORD={A:{'<':'less than','≤':'at most','>':'more than','≥':'at least'},B:{'>':'above','≥':'at least','<':'below','≤':'at most'}};
+const WORD_ES={A:{'<':'menos de','≤':'como máximo','>':'más de','≥':'como mínimo'},B:{'>':'arriba de','≥':'como mínimo','<':'abajo de','≤':'como máximo'}};
+const rides=n=>n===1?'ride':'rides',hours=n=>n===1?'hour':'hours';
+
+// ---------- shared state ----------
+function st(){
+ let p,q,r;
+ if(S==='A'){p=+pA.value;q=+qA.value;r=+rA.value;if(r<q+1){r=q+1;rA.value=r}}
+ else{p=+pB.value;q=+qB.value;r=+rB.value;if(r>q-5){r=q-5;rB.value=r}}
+ const op=SYM[+SY.value],v1=r2(r-q),b=v1/p,fop=p<0?FLIP[op]:op;
+ const mn=b<=10?0:Math.floor(b)-6,mx=mn+12;                   // number line window, 12 wide
+ const val=x=>r2(p*x+q),calc=x=>`${N(p)} × ${P(x)}${sg(q)} = ${N(val(x))}`;
+ return{p,q,r,op,v1,b,fop,mn,mx,val,calc,ex:expr(p,q),ineq:`${expr(p,q)} ${op} ${num(r)}`,sol:`x ${fop} ${B(b)}`,t:edge(b,fop)};
+}
+function story(s){
+ const {p,q,r,op}=s,w=WORD[S][op];
+ if(S==='A')return op==='<'||op==='≤'?`Entry to the Pima County Fair costs ${M(q)}. Each ride costs ${M(p)}. You want to spend ${w} ${M(r)} in all. x = the number of rides.`
+  :`Entry to the Pima County Fair costs ${M(q)}. Each ride costs ${M(p)}. Spend ${w} ${M(r)} and you win a free prize. x = the number of rides.`;
+ return op==='>'||op==='≥'?`Your phone battery is at ${q}% when you get to the fair. It drops ${-p}% for each hour of rides. It must stay ${w} ${r}%. x = hours of rides.`
+  :`Your phone battery is at ${q}% when you get to the fair. It drops ${-p}% for each hour of rides. When is it ${w} ${r}%? x = hours of rides.`;
+}
+function meaning(s){
+ const {r,op,b,fop,t}=s;
+ if(S==='A'){const u=r=>M(r);
+  return LEFT(fop)?[`You can go on at most ${t} ${rides(t)} (0 to ${t}).`,`Puedes subir a ${t} juegos como máximo (de 0 a ${t}).`]
+   :[`You must go on at least ${t} ${rides(t)} to spend ${WORD.A[op]} ${u(r)}.`,`Tienes que subir a ${t} juegos como mínimo para gastar ${WORD_ES.A[op]} ${u(r)}.`];}
+ return LEFT(fop)?[`The battery stays ${WORD.B[op]} ${r}% for ${STRICT(fop)?'less than':'at most'} ${B(b)} hours of rides.`,`La batería queda ${WORD_ES.B[op]} ${r}% durante ${STRICT(fop)?'menos de':'como máximo'} ${B(b)} horas de juegos.`]
+  :[`After ${STRICT(fop)?'more than':'at least'} ${B(b)} hours of rides, the battery is ${WORD.B[op]} ${r}%.`,`Después de ${STRICT(fop)?'más de':'como mínimo'} ${B(b)} horas de juegos, la batería está ${WORD_ES.B[op]} ${r}%.`];
+}
+
+// ---------- Way 1: inequality steps, one per click ----------
+let w1k=0,w1bad=false;
+function w1lines(s,bad){
+ const {p,q,r,op,v1,b,fop,ex,ineq}=s,qo=q<0?`− ${num(-q)}`:`+ ${num(q)}`,qi=q<0?`+ ${num(-q)}`:`− ${num(q)}`;
+ const L=[{lab:'Start',m:ineq,n:`The story as an inequality. x = ${S==='A'?'the number of rides':'hours of rides'}.`}];
+ L.push({lab:`Step 1 · undo ${qo}`,m:`${coef(p)}x ${op} ${N(v1)}`,n:`The opposite of ${qo} is ${qi}. Do it to both sides: ${num(r)} ${qi} = ${N(v1)}. Adding or subtracting never flips the sign.`});
+ if(p>0)L.push({lab:`Step 2 · undo × ${num(p)}`,m:`x ${op} ${B(b)}`,n:`The opposite of × ${num(p)} is ÷ ${num(p)}. Divide both sides: ${N(v1)} ÷ ${num(p)} = ${B(b)}. ${num(p)} is positive, so the sign stays ${op}.`});
+ else if(!bad)L.push({lab:`Step 2 · undo × ${P(p)}`,cls:'flip',m:`x ${fop} ${B(b)}`,n:`The opposite of × ${P(p)} is ÷ ${P(p)}. Divide both sides: ${N(v1)} ÷ ${P(p)} = ${B(b)}. <b>Dividing by a negative flips the sign: ${op} becomes ${fop}.</b>`});
+ else L.push({lab:`Step 2 · undo × ${P(p)}`,cls:'bad',m:`x ${op} ${B(b)}`,n:`Divide both sides by ${N(p)}: ${N(v1)} ÷ ${P(p)} = ${B(b)}. <b>But the sign stays ${op}.</b> (Is that right? Check it.)`});
+ if(!bad){const t=s.t,v=s.val(t);
+  L.push({lab:'Check · test one value',cls:'ok',m:`x = ${N(t)} ✓`,n:`x = ${N(t)} is in ${s.sol}. Put it into the first inequality: ${s.calc(t)}. Is ${N(v)} ${op} ${num(r)}? True ✓`});}
+ else{const t=edge(b,STRICT(op)?op:DOT[op]),v=s.val(t);
+  L.push({lab:'Check · test one value',cls:'bad',m:`x = ${N(t)} ✗`,n:`x = ${N(t)} is in x ${op} ${B(b)}. Put it into the first inequality: ${s.calc(t)}. Is ${N(v)} ${op} ${num(r)}? <b>False ✗.</b> Dividing by ${N(p)} must flip the sign: x ${fop} ${B(b)}.`});}
+ return L;
+}
+function way1(s){
+ const L=w1lines(s,w1bad&&s.p<0),k=Math.min(w1k,L.length-1);
+ // notes are built from our own numbers and words only; the inequality signs are escaped
+ const esc2=t=>E(t).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
+ $('led').innerHTML=L.slice(0,k+1).map((l,i)=>`<li class="${l.cls||''}${i===k&&k>0?' now':''}"><small>${E(l.lab)}</small><span class="mt">${E(l.m)}</span><span class="nt">${esc2(l.n)}</span></li>`).join('');
+ $('w1n').hidden=k>=L.length-1;
+ const w=$('w1s');
+ if(k<L.length-1){w.textContent=k?'Press Next step for the next line.':'Press Next step to undo the first operation.';w.className='wstat'}
+ else if(w1bad&&s.p<0){w.textContent=`Fix: x ${s.fop} ${B(s.b)}. Dividing by a negative number flips the sign.`;w.className='wstat bad'}
+ else{w.textContent=`Solution: ${s.sol}. ${meaning(s)[0]}`;w.className='wstat ok'}
+ $('w1m').textContent=s.p<0?'Mistake: forgot to flip':'Mistake: forgot to flip (battery story)';
+}
+$('w1n').addEventListener('click',()=>{w1k++;way1(st())});
+$('w1r').addEventListener('click',()=>{w1k=0;w1bad=false;way1(st())});
+function forgotFlip(){if(S!=='B'){setStory('B');update()}w1bad=true;w1k=0;way1(st());$('w1n').focus({preventScroll:true})}
+$('w1m').addEventListener('click',forgotFlip);
+
+// ---------- Way 2: number line (VM.fig.ray) + draggable test point ----------
+let tx=null,demo=0;          // demo: 0 = off, 1–3 = steps of the "wrong dot" walkthrough
+function way2(s){
+ const {b,fop,op,r,mn,mx}=s;
+ if(tx==null||tx<mn||tx>mx)tx=Math.max(mn,Math.min(mx,s.t));
+ const v=s.val(tx),ok=holds(v,op,r),el=$('ray');
+ let o={b,op:fop,min:mn,max:mx,bl:B(b),test:tx,ok};
+ if(demo){o=demo<3?{b,op:DOT[fop],min:mn,max:mx,bl:B(b)}:{b,op:fop,min:mn,max:mx,bl:B(b),test:b,ok:!STRICT(op)};if(demo===2)Object.assign(o,{test:b,ok:!STRICT(op)})}
+ el.innerHTML=VM.fig.ray(o);
+ el.setAttribute('aria-valuemin',mn);el.setAttribute('aria-valuemax',mx);el.setAttribute('aria-valuenow',tx);el.setAttribute('aria-valuetext',`x = ${N(tx)}`);
+ const atB=Math.abs(tx-b)<1e-9;
+ $('tout').innerHTML=demo?'':`Test x = ${E(N(tx))}: ${E(s.calc(tx))}. Is ${E(N(v))} ${E(op)} ${num(r)}? <span class="${ok?'ok':'no'}">${ok?'True ✓':'False ✗'}</span><br><span style="font-weight:600">${atB?(ok?`${E(B(b))} is a solution, so the dot is closed (filled).`:`${E(B(b))} is the boundary, but not a solution, so the dot is open (empty).`):(ok?`${E(N(tx))} is on the red ray.`:`${E(N(tx))} is not on the red ray.`)}</span>`;
+ // the wrong-dot walkthrough, one line per click
+ const l=$('w2l');l.hidden=!demo;$('w2n').hidden=!demo||demo>=3;
+ if(demo){const wrongDot=STRICT(fop)?'closed (filled)':'open (empty)',v0=s.val(b);
+  const lines=[`A student graphs ${s.sol} with a ${wrongDot} dot. That dot says ${B(b)} ${STRICT(fop)?'IS':'is NOT'} a solution.`,
+   `Test the boundary x = ${B(b)} in the first inequality: ${N(s.p)} × ${b<0?'('+B(b)+')':B(b)}${sg(s.q)} = ${N(v0)}.`,
+   `Check: is ${N(v0)} ${op} ${num(r)}? ${STRICT(op)?`False ✗. ${B(b)} is not a solution, so the dot must be open (empty).`:`True ✓. ${B(b)} is a solution, so the dot must be closed (filled).`} Fixed graph above.`];
+  l.innerHTML=lines.slice(0,demo).map(t=>`<li>${E(t)}</li>`).join('')}
+}
+function dotDemo(){demo=1;way2(st());$('w2n').focus({preventScroll:true})}
+$('w2m').addEventListener('click',dotDemo);
+$('w2n').addEventListener('click',()=>{demo=Math.min(3,demo+1);way2(st())});
+{const el=$('ray');let drag=false;
+ const at=e=>{const sv=el.querySelector('svg');if(!sv)return;const k=sv.getBoundingClientRect(),d=sv.dataset,W=+d.w,L=+d.l,Rr=+d.r,mn=+d.min,mx=+d.max;
+  const u=(e.clientX-k.left)/k.width*W,v=mn+(u-L)/(W-L-Rr)*(mx-mn);tx=Math.max(mn,Math.min(mx,Math.round(v*2)/2));demo=0;way2(st());talkRefresh()};
+ el.addEventListener('pointerdown',e=>{drag=true;try{el.setPointerCapture(e.pointerId)}catch(_){}at(e)});
+ el.addEventListener('pointermove',e=>{if(drag)at(e)});
+ ['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>{drag=false}));
+ el.addEventListener('keydown',e=>{const s=st(),d={ArrowLeft:-.5,ArrowDown:-.5,ArrowRight:.5,ArrowUp:.5}[e.key];
+  if(d==null&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();demo=0;
+  tx=e.key==='Home'?s.mn:e.key==='End'?s.mx:Math.max(s.mn,Math.min(s.mx,tx+d));way2(s);talkRefresh()});}
+
+// ---------- Way 3: limit meter; each test drops a green ✓ / red ✗ dot; the dots build the ray ----------
+let tests=[],cx=0,fin=false;
+const seq=s=>{const a=[];for(let v=s.mn;v<=s.mx;v++)a.push(v);if(!isW(s.b)&&isW(s.b*2)&&s.b>s.mn&&s.b<s.mx)a.push(s.b);return a.sort((x,y)=>x-y)};
+function pinned(s){const g=tests.filter(t=>t.ok),n=tests.filter(t=>!t.ok);
+ return g.some(a=>n.some(c=>Math.abs(a.x-c.x)<=1+1e-9&&Math.min(a.x,c.x)<=s.b+1e-9&&s.b<=Math.max(a.x,c.x)+1e-9))}
+function way3(s){
+ const {p,q,r,op,mn,mx,b,fop}=s,unit=S==='A'?'$':'%';
+ const top=S==='A'?Math.ceil(Math.max(r*1.35,q*1.25)/5)*5:100,Y=v=>166-Math.max(0,Math.min(top,v))/top*150;
+ const v=s.val(cx),tested=tests.find(t=>t.x===cx),ok=holds(v,op,r);
+ const lab=v=>S==='A'?'$'+num(v):num(v)+'%';
+ let g=`<text x="36" y="20" text-anchor="end" font-size="11" fill="var(--mute)">${lab(top)}</text><text x="36" y="168" text-anchor="end" font-size="11" fill="var(--mute)">${lab(0)}</text>`;
+ if(S==='B')g+=`<rect x="53" y="8" width="20" height="9" rx="3" fill="var(--ink)"/>`;
+ g+=`<rect x="40" y="16" width="46" height="150" rx="8" fill="var(--soft)" stroke="var(--ink)" stroke-width="3"/>`;
+ const f=Math.max(0,Math.min(1,v/top));
+ g+=`<rect class="mfill" x="44" y="20" width="38" height="143" rx="5" fill="${tested?(ok?'var(--g6)':'var(--mark)'):'var(--line)'}" fill-opacity=".8" style="transform:scaleY(${f.toFixed(3)})"/>`;
+ if(v>top)g+=`<text x="63" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="var(--paper)">▲</text>`;
+ g+=`<line x1="34" y1="${Y(r)}" x2="118" y2="${Y(r)}" stroke="var(--mark)" stroke-width="3" stroke-dasharray="6 4"/><text x="118" y="${Y(r)-6}" text-anchor="end" font-size="13" font-weight="800" fill="var(--mark)">${lab(r)}</text>`;
+ $('msvg').innerHTML=g;
+ $('msvg').setAttribute('aria-label',`Limit meter: ${lab(v)} for x = ${N(cx)}, limit ${lab(r)}`);
+ const xw=S==='A'?`${N(cx)} ${rides(cx)}`:`${N(cx)} ${hours(cx)}`;
+ $('mread').innerHTML=`<div class="mx">x = ${E(xw)}</div><div class="mcalc">${E(s.calc(cx))}</div>`+(tested?`<div class="mv ${ok?'ok':'no'}">Is ${E(N(v))} ${E(op)} ${num(r)}? ${ok?'True ✓':'False ✗'}</div>`:`<div class="small" style="margin-top:4px">Press "Test this x" or "Next step".</div>`);
+ $('m3x').textContent=`x = ${N(cx)}`;
+ // number line from VM.fig.ray (plain), dots above it, the green ray once the dots pin the boundary
+ let line=VM.fig.ray({b,min:mn,max:mx});const X=x=>18+(x-mn)/(mx-mn)*284,yl=30;
+ let add='';
+ if(fin){const left=LEFT(fop),xb=X(b),xe=left?4:316;
+  add+=`<line x1="${xb}" y1="${yl}" x2="${left?xe+10:xe-10}" y2="${yl}" stroke="var(--g6)" stroke-width="7" stroke-linecap="round" opacity=".85"/><polygon points="${xe},${yl} ${left?xe+14:xe-14},${yl-9} ${left?xe+14:xe-14},${yl+9}" fill="var(--g6)"/><circle cx="${xb}" cy="${yl}" r="7.5" fill="${STRICT(fop)?'var(--paper)':'var(--g6)'}" stroke="var(--g6)" stroke-width="3"/>`;}
+ tests.forEach(t=>{add+=`<circle cx="${X(t.x)}" cy="${yl-17}" r="8" fill="${t.ok?'var(--g6)':'var(--mark)'}"${t.x===cx?' stroke="var(--ink)" stroke-width="2.5"':''}/><text x="${X(t.x)}" y="${yl-13}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--paper)">${t.ok?'✓':'✗'}</text>`});
+ $('mline').innerHTML=line.replace('</svg>',add+'</svg>');
+}
+function test3(x){
+ const s=st();cx=x;
+ if(!tests.some(t=>t.x===x)){
+  const v=s.val(x),ok=holds(v,s.op,s.r);tests.push({x,ok});
+  const li=document.createElement('li');li.className=ok?'ok':'no';
+  li.textContent=`x = ${N(x)}: ${s.calc(x)}. Is ${N(v)} ${s.op} ${num(s.r)}? ${ok?'True ✓ → green dot':'False ✗ → red dot'} at ${N(x)}.`;
+  logAdd(li);
+  if(!fin&&pinned(s)){fin=true;const f=document.createElement('li');f.className='fin';
+   const side=LEFT(s.fop)?'left':'right';
+   f.textContent=`The green and red dots meet at ${B(s.b)}. Every solution is on the ${side}: the green ray is ${s.sol} (${STRICT(s.fop)?'open dot: '+B(s.b)+' does not work':'closed dot: '+B(s.b)+' works'}).`+(s.p<0?` The meter goes DOWN as x grows, so the solutions are on the ${side}: the sign flipped from ${s.op} to ${s.fop}.`:` The meter goes up as x grows, so the sign stays ${s.op}.`);
+   logAdd(f)}
+ }
+ way3(s);
+}
+function logAdd(li){const l=$('mlog');l.querySelectorAll('.now').forEach(x=>x.classList.remove('now'));li.classList.add('now');l.append(li);l.scrollTop=l.scrollHeight}
+function reset3(){tests=[];fin=false;const s=st();cx=s.mn;$('mlog').innerHTML='';way3(s)}
+$('m3m').addEventListener('click',()=>{const s=st();cx=Math.max(s.mn,Math.ceil(cx)-1);way3(s)});
+$('m3p').addEventListener('click',()=>{const s=st();cx=Math.min(s.mx,Math.floor(cx)+1);way3(s)});
+$('m3t').addEventListener('click',()=>test3(cx));
+$('m3n').addEventListener('click',()=>{const s=st(),nx=seq(s).find(x=>!tests.some(t=>t.x===x));if(nx!=null)test3(nx)});
+$('m3c').addEventListener('click',reset3);
+
+// ---------- update everything ----------
+function setStory(k){S=k;$('sa').setAttribute('aria-pressed',k==='A');$('sb').setAttribute('aria-pressed',k==='B');$('setA').hidden=k!=='A';$('setB').hidden=k!=='B';SY.value=k==='A'?0:1}
+function update(){
+ const s=st(),[mEn]=meaning(s);
+ $('pAv').textContent=M(+pA.value);$('qAv').textContent=M(+qA.value);$('rAv').textContent=M(+rA.value);
+ $('pBv').textContent=`${N(+pB.value)}% (drops ${-pB.value}% each hour)`;$('qBv').textContent=qB.value+'%';$('rBv').textContent=rB.value+'%';
+ $('symv').textContent=`${s.op} (${WORD[S][s.op]})`;
+ $('story').textContent=story(s);
+ $('big').innerHTML=`${E(s.ineq)} <span class="eqs">→</span> <span class="m">${E(s.sol)}</span>`;
+ $('mean').textContent=mEn;
+ way1(s);way2(s);
+ tests=[];fin=false;cx=s.mn;$('mlog').innerHTML='';way3(s);
+ frRefresh();supRefresh();talkRefresh();
+}
+[pA,qA,rA,pB,qB,rB,SY].forEach(e=>e.addEventListener('input',()=>{w1k=0;w1bad=false;demo=0;tx=null;update()}));
+$('sa').addEventListener('click',()=>{setStory('A');w1k=0;w1bad=false;demo=0;tx=null;update()});
+$('sb').addEventListener('click',()=>{setStory('B');w1k=0;w1bad=false;demo=0;tx=null;update()});
+update();
+
+// shared values for hint, frames and the talk card
+const vals=()=>{const s=st(),{p,q,r,op,v1,b,fop}=s,qo=q<0?`− ${num(-q)}`:`+ ${num(q)}`,qi=q<0?`+ ${num(-q)}`:`− ${num(q)}`,[mean,meanEs]=meaning(s);
+ const tv=s.val(s.t),ttv=s.val(tx),tok=holds(ttv,op,r);
+ return{q1:qo,q1i:qi,r:num(r),v1:N(v1),ex1:`${coef(p)}x ${op} ${N(v1)}`,p1:`× ${P(p)}`,p1i:`÷ ${P(p)}`,b:B(b),sol:s.sol,
+  s1:`${q<0?'add':'subtract'} ${num(Math.abs(q))}: ${num(r)} ${qi} = ${N(v1)}`,s1Es:`${q<0?'suma':'resta'} ${num(Math.abs(q))}: ${num(r)} ${qi} = ${N(v1)}`,
+  s2:`divide both sides by ${P(p)}: ${N(v1)} ÷ ${P(p)} = ${B(b)}`,s2Es:`divide los dos lados entre ${P(p)}: ${N(v1)} ÷ ${P(p)} = ${B(b)}`,
+  flipS:p<0?`${N(p)} is negative, so the sign flips: ${op} becomes ${fop}.`:`${num(p)} is positive, so the sign stays ${op}.`,
+  flipSEs:p<0?`${N(p)} es negativo, así que el signo cambia: ${op} se vuelve ${fop}.`:`${num(p)} es positivo, así que el signo no cambia: ${op}.`,
+  t:N(s.t),calc:s.calc(s.t),cmp:`${N(tv)} ${op} ${num(r)}`,mean,meanEs,
+  tt:N(tx),is:tok?'is':'is not',isEs:tok?'es':'no es',tcalc:s.calc(tx),tcmp:`${N(ttv)} ${op} ${num(r)}`,tf:tok?'true':'false',tfEs:tok?'verdadero':'falso'}};
+supRefresh=VM.supports($('diff'),vals);
+talkRefresh=VM.frames($('talk'),vals,{tt:'m',is:'k',isEs:'k',tf:'k',tfEs:'k'});
+function show(k,p,q,r,o,id){setStory(k);if(k==='A'){pA.value=p;qA.value=q;rA.value=r}else{pB.value=p;qB.value=q;rB.value=r}SY.value=SYM.indexOf(o);w1k=0;w1bad=false;demo=0;tx=null;update();
+ $(id).scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
+$('ch1').addEventListener('click',()=>{show('A',2,6,26,'≤','ray');tx=10;way2(st());talkRefresh()});
+$('ch2').addEventListener('click',()=>{show('B',-4,50,20,'≥','led');forgotFlip()});
+$('mc1').addEventListener('click',()=>{show('B',-6,90,30,'>','led');forgotFlip()});
+$('mc2').addEventListener('click',()=>{show('A',1.5,8,20,'<','ray');dotDemo()});
+
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['inequality','desigualdad','A math sentence with <, >, ≤ or ≥. 1.5x + 8 < 20.'],
+ ['solution set','conjunto solución','All the numbers that make the inequality true.'],
+ ['boundary point','punto límite','The number where the solutions start or stop. In x < 8, it is 8.'],
+ ['open circle','círculo abierto','An empty dot: that number is NOT a solution. Use it for < and >.'],
+ ['closed circle','círculo cerrado','A filled dot: that number IS a solution. Use it for ≤ and ≥.'],
+ ['ray','rayo','A line that starts at a point and goes on forever in one direction.'],
+ ['at least','como mínimo','That number or more: ≥.'],
+ ['at most','como máximo','That number or less: ≤.'],
+ ['no more than','no más de','The same as at most: ≤.'],
+ ['fewer than','menos de','Less than that number: <.'],
+ ['flip the sign','invertir el signo','Change < to > (or ≤ to ≥). Do it when you multiply or divide by a negative number.'],
+ ['test a value','probar un valor','Put a number in for x. Is the inequality true or false?']]);
+const WHY={'inequality steps':'each step and when the sign flips','number line':'that every point on the red ray makes the inequality true','limit meter':'which x values stay inside the limit'};
+const WHY_ES={'inequality steps':'cada paso y cuándo cambia el signo','number line':'que cada punto del rayo rojo hace verdadera la desigualdad','limit meter':'qué valores de x quedan dentro del límite'};
+frRefresh=VM.frames($('frames'),(c={})=>Object.assign(vals(),{why:WHY[c.way]||WHY['number line'],whyEs:WHY_ES[c.way]||WHY_ES['number line']}),{sol:'m',b:'m',t:'m',q1:'k',p1:'k',q1i:'w',p1i:'w',why:'k',whyEs:'k'});
+
+// ---------- practice generator (Pima County Fair, US units) ----------
+const G=(b,o)=>edge(b,o);   // greatest (ray left) or least (ray right) whole number that works
+let curT=0;const lastT={};   // never the same template twice in a row (per level)
+function gen0(lv){
+ lv=lv||1;let t=R(0,2);if(t===lastT[lv])t=(t+R(1,2))%3;curT=t;
+ if(lv===1){
+  if(t===0){const p=Pk([1,1.5,2,2.5,3]),b=R(4,12),q=R(3,10),r=r2(p*b+q),op=Pk(['<','≤']),w=op==='<'?'less than':'at most',tt=b-1;
+   return{pos:1,q:`Entry to the Pima County Fair costs $${q}. Each ride costs ${M(p)}. You want to spend ${w} ${M(r)}. Solve ${expr(p,q)} ${op} ${num(r)}. You get x ${op} ?. What number goes in the blank?`,fig:'',a:b,unit:'rides',
+    w:[(r+q)/p,r/p-q,r-q,r/p],ww:[`You added the $${q} entry. Undo + ${q} by subtracting ${q}.`,`You divided first but did not divide the ${q} too. Subtract ${q} first.`,`You forgot to divide by ${num(p)}, the price of one ride.`,`You forgot the $${q} entry fee. Subtract it first.`],
+    hint:`subtract the $${q} entry from both sides first, then divide by ${num(p)}.`,
+    steps:[`Subtract ${q} from both sides: ${num(r)} − ${q} = ${num(r2(r-q))}, so ${coef(p)}x ${op} ${num(r2(r-q))}.`,`Divide both sides by ${num(p)}: ${num(r2(r-q))} ÷ ${num(p)} = ${b}. ${num(p)} is positive, so the sign stays: x ${op} ${b}.`,`Check: test x = ${tt}: ${num(p)} × ${tt} + ${q} = ${num(r2(p*tt+q))}, and ${num(r2(p*tt+q))} ${op} ${num(r)} ✓.`],
+    tips:[`Solve it like an equation: ${num(r)} − ${q} = ${num(r2(r-q))}, then ÷ ${num(p)}.`,`Check the boundary: ${num(p)} × ${b} + ${q} = ${num(r)}, exactly the limit.`]}}
+  if(t===1){const p=R(2,6),q=R(2,9),x=R(2,10),r=p*x+q,op=Pk(SYM);
+   return{q:`To solve ${p}x + ${q} ${op} ${r}, you first undo + ${q} on both sides. Then ${p}x ${op} ?. What number goes in the blank?`,fig:'',a:r-q,unit:'',
+    w:[r+q,r/p,r-p,(r-q)/p],ww:[`You added ${q}. The opposite of + ${q} is − ${q}.`,`You divided first. Undo + ${q} first: it was the last step.`,`You subtracted ${p}. The number to undo first is the + ${q}.`,`That is x. The question asks what ${p}x is after the first step.`],
+    hint:`the opposite of + ${q} is − ${q}. Do it to both sides.`,
+    steps:[`The last thing done to x was + ${q}, so undo it first.`,`Subtract ${q} from both sides: ${r} − ${q} = ${r-q}.`,`So ${p}x ${op} ${r-q}. The sign stays: subtracting never flips it.`,`Check: ${r-q} + ${q} = ${r} ✓.`],
+    tips:[`Subtracting ${q} from both sides keeps the sign ${op}. Only × or ÷ by a negative flips it.`,`Check: ${r-q} + ${q} = ${r}.`]}}
+  for(;;){const p=Pk([1.5,2,2.5,3]),q=R(3,10),r=R(q+8,q+30),op=Pk(['<','≤']),b=(r-q)/p,g=G(b,op);if(g<2)continue;
+   const w=op==='<'?'less than':'at most',c1=r2(p*g+q),c2=r2(p*(g+1)+q);
+   const why1=op==='<'&&isW(b)?`${b} rides cost exactly $${r}. "Less than $${r}" means ${b} is too many.`:`${g+1} rides cost ${M(c2)}. That is more than $${r}.`;
+   return{pos:1,q:`Entry to the fair costs $${q}. Each ride costs ${M(p)}. You can spend ${w} $${r}. What is the greatest number of rides you can go on?`,fig:'',a:g,unit:'rides',
+    w:[g+1,Math.floor(r/p),Math.floor((r+q)/p),g-1],ww:[why1,`You forgot the $${q} entry fee. Subtract it first.`,`You added the $${q} entry. Subtract it.`,`You can go on one more ride. Check ${g} rides: ${M(c1)}.`],
+    hint:`solve ${expr(p,q)} ${op} ${r} first. Then find the greatest whole number that works.`,
+    steps:[`Solve: ${r} − ${q} = ${r-q}, then ${r-q} ÷ ${num(p)} = ${B(b)}, so x ${op} ${B(b)}.`,`Rides come in whole numbers. The greatest whole number in x ${op} ${B(b)} is ${g}.`,`Check: ${g} rides cost ${num(p)} × ${g} + ${q} = ${M(c1)}, and ${M(c1)} is ${w} $${r} ✓. But ${g+1} rides cost ${num(p)} × ${g+1} + ${q} = ${M(c2)}, and that is not ${w} $${r} ✗.`],
+    tips:[`Solve first, then think about whole rides: x ${op} ${B(b)} → ${g} rides.`,`Check the next number: ${g+1} rides cost ${M(c2)}. That is not ${w} $${r}.`]}}
+ }
+ if(lv===2){
+  if(t===0){for(;;){const p=R(3,8),q=R(5,20),r=R(q+2*p,q+60),op=Pk(['>','≥']),b=(r-q)/p,l=G(b,op);
+   const w=op==='>'?'more than':'at least',c0=p*(l-1)+q;
+   const why1=op==='>'&&isW(b)?`${b} games give exactly ${r} points. "More than ${r}" needs one more game.`:`${l-1} games give only ${c0} points. That is not enough: round up, not down.`;
+   return{pos:1,q:`At a fair game booth you start with ${q} points and win ${p} points for each game. You need ${w} ${r} points for a prize. What is the least number of games you must play?`,fig:'',a:l,unit:'games',
+    w:[l-1,Math.ceil(r/p),Math.ceil((r+q)/p),l+1],ww:[why1,`You forgot the ${q} points you start with. Subtract them first.`,`You added the ${q} start points. Subtract them.`,`One fewer game is enough. Check ${l} games: ${p*l+q} points.`],
+    hint:`solve ${p}x + ${q} ${op} ${r}. Then find the least whole number that works.`,
+    steps:[`Subtract ${q}: ${r} − ${q} = ${r-q}, so ${p}x ${op} ${r-q}.`,`Divide by ${p}: ${r-q} ÷ ${p} = ${B(b)}. ${p} is positive, so the sign stays: x ${op} ${B(b)}.`,`Games come in whole numbers. The least whole number that works is ${l}.`,`Check: ${p} × ${l} + ${q} = ${p*l+q}, and ${p*l+q} ${op} ${r} ✓. One less: ${p} × ${l-1} + ${q} = ${c0} ✗.`],
+    tips:[`The ray points right (${op}), so look for the LEAST whole number: ${l}.`,`Check one less: ${p} × ${l-1} + ${q} = ${c0}. Not enough.`]}}}
+  if(t===1){const p=Pk([1.5,2,2.5,3]),c=Pk([20,25,30,40,50,60]),b0=Math.ceil((c+10)/p),b=R(b0,b0+20),R0=r2(p*b-c),op=Pk(['>','≥']),w=op==='>'?'more than':'at least';
+   return{pos:1,q:`A lemonade booth at the fair earns ${M(p)} for each cup. It paid $${c} for supplies, so its profit is ${num(p)}x − ${c}. The booth wants a profit of ${w} ${M(R0)}. Solve ${num(p)}x − ${c} ${op} ${num(R0)}. You get x ${op} ? cups. What number goes in the blank?`,fig:'',a:b,unit:'cups',
+    w:[(R0-c)/p,R0/p+c,R0+c,R0/p],ww:[`You subtracted ${c}. Undo − ${c} by adding ${c}.`,`You divided first but did not divide the ${c} too. Add ${c} first.`,`You forgot to divide by ${num(p)}, the price of one cup.`,`You forgot the $${c} for supplies. Add it first.`],
+    hint:`the opposite of − ${c} is + ${c}. Then divide by ${num(p)}.`,
+    steps:[`Add ${c} to both sides: ${num(R0)} + ${c} = ${num(r2(R0+c))}, so ${num(p)}x ${op} ${num(r2(R0+c))}.`,`Divide by ${num(p)}: ${num(r2(R0+c))} ÷ ${num(p)} = ${b}. ${num(p)} is positive, so the sign stays: x ${op} ${b}.`,`Check: test x = ${b+1}: ${num(p)} × ${b+1} − ${c} = ${num(r2(p*(b+1)-c))}, and ${num(r2(p*(b+1)-c))} ${op} ${num(R0)} ✓.`],
+    tips:[`Undo − ${c} with + ${c}: ${num(R0)} + ${c} = ${num(r2(R0+c))}.`,`Check the boundary: ${num(p)} × ${b} − ${c} = ${num(R0)}, exactly the goal.`]}}
+  const p=-R(2,6),q=R(5,20),x=Pk([-5,-4,-3,-2,-1,1,2,3,4,5]),r=p*x+q,op=Pk(SYM);
+  return{q:`To solve ${N(p)}x + ${q} ${op} ${N(r)}, you first undo + ${q} on both sides. Then ${N(p)}x ${op} ?. What number goes in the blank?`,fig:'',a:r-q,unit:'',
+   w:[r+q,r/p,q-r,(r-q)/p],ww:[`You added ${q}. The opposite of + ${q} is − ${q}.`,`You divided first. Undo + ${q} first: it was the last step.`,`You did ${q} − ${P(r)}. The order is ${N(r)} − ${q}: start with the right side.`,`That is x. The question asks what ${N(p)}x is after the first step.`],
+   hint:`subtract ${q} from both sides. Be careful with the signs.`,
+   steps:[`The last thing done to x was + ${q}, so undo it first.`,`Subtract ${q} from both sides: ${N(r)} − ${q} = ${N(r-q)}.`,`So ${N(p)}x ${op} ${N(r-q)}. The sign stays: subtracting never flips it.`,`Check: ${N(r-q)} + ${q} = ${N(r)} ✓.`],
+   tips:[`Subtracting ${q} keeps the sign ${op}. The flip comes later, when you divide by ${N(p)}.`,`Check: ${N(r-q)} + ${q} = ${N(r)}.`]}}
+ // Spicy: negative p, the sign flips
+ if(t===0){for(;;){const d=R(4,12),s0=Pk([60,65,70,75,80,85,90,95,100]),L=Pk([10,15,20,25,30,35,40,45,50]);if(s0-L<2*d)continue;
+  const op=Pk(['>','≥']),fo=FLIP[op],b=(s0-L)/d,g=G(b,fo),w=op==='>'?'above':'at least',cg=s0-d*g,c1=s0-d*(g+1);
+  const why2=op==='>'&&isW(b)?`At ${b} hours the battery is exactly ${L}%, not above ${L}%.`:`After ${g+1} hours the battery is ${c1}%. That is below ${L}%.`;
+  return{pos:1,q:`Your phone battery is at ${s0}% at the fair. It drops ${d}% for each hour of rides. It must stay ${w} ${L}%. Solve −${d}x + ${s0} ${op} ${L}. What is the greatest whole number of hours you can ride?`,fig:'',a:g,unit:'hours',
+   w:[G(b,op),g+1,Math.floor((s0+L)/d),Math.floor(s0/d)],ww:[`You forgot to flip the sign. Dividing by −${d} turns ${op} into ${fo}, so x is LESS than ${B(b)}.`,why2,`You added ${L} and ${s0}. Subtract: ${s0} − ${L}.`,`You forgot the ${L}% limit: the battery cannot go down to 0%.`],
+   hint:`subtract ${s0} from both sides, then divide by −${d}. Dividing by a negative flips the sign.`,
+   steps:[`Subtract ${s0} from both sides: ${L} − ${s0} = −${s0-L}, so −${d}x ${op} −${s0-L}.`,`Divide both sides by −${d}: −${s0-L} ÷ (−${d}) = ${B(b)}. Dividing by a negative flips the sign: x ${fo} ${B(b)}.`,`Whole hours: the greatest whole number in x ${fo} ${B(b)} is ${g}.`,`Check: −${d} × ${g} + ${s0} = ${cg}, and ${cg} ${op} ${L} ✓. One more hour: −${d} × ${g+1} + ${s0} = ${c1} ✗.`],
+   tips:[`Sign sense: the battery goes DOWN, so the answer is a "most hours" answer: x ${fo} ${B(b)}.`,`Check one more hour: −${d} × ${g+1} + ${s0} = ${c1}. Too low!`]}}}
+ if(t===1){for(;;){const p=-R(2,6),b=Pk([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]),q=Pk([-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]),r=p*b+q,op=Pk(SYM),fo=FLIP[op];
+  const tt=LEFT(fo)?b-1:b+1,tv=p*tt+q;
+  return{q:`Solve ${N(p)}x${sg(q)} ${op} ${N(r)}. Write the answer as x ${fo} ?. What number goes in the blank?`,fig:'',a:b,unit:'',
+   w:[-b,(r+q)/p,r/p-q,r-q],ww:[`You lost the negative sign: ${N(r-q)} ÷ ${P(p)} = ${N(b)}.`,`You ${q<0?'subtracted':'added'} ${num(Math.abs(q))}. Undo it with the opposite operation.`,`You divided first but did not divide the ${num(Math.abs(q))} too.`,`You forgot to divide by ${N(p)}.`],
+   hint:`${q<0?'add':'subtract'} ${num(Math.abs(q))} on both sides, then divide by ${N(p)} and flip the sign.`,
+   steps:[`${q<0?'Add':'Subtract'} ${num(Math.abs(q))} on both sides: ${N(r)} ${q<0?'+':'−'} ${num(Math.abs(q))} = ${N(r-q)}, so ${N(p)}x ${op} ${N(r-q)}.`,`Divide both sides by ${N(p)}: ${N(r-q)} ÷ ${P(p)} = ${N(b)}.`,`Dividing by a negative flips the sign: x ${fo} ${N(b)}.`,`Check: test x = ${N(tt)}: ${N(p)} × ${P(tt)}${sg(q)} = ${N(tv)}, and ${N(tv)} ${op} ${N(r)} ✓.`],
+   tips:[`Divide by ${N(p)}, then flip ${op} to ${fo}.`,`Check: ${N(p)} × ${P(tt)}${sg(q)} = ${N(tv)} ✓.`]}}}
+ for(;;){const T0=R(92,104),d=R(2,5),Tt=R(70,T0-2*d),op=Pk(['<','≤']),fo=FLIP[op],b=(T0-Tt)/d,l=G(b,fo),w=op==='<'?'below':'at most',c0=T0-d*(l-1),cl=T0-d*l;
+  const why2=op==='<'&&isW(b)?`After ${b} hours it is exactly ${Tt}°F, not below ${Tt}°F.`:`After ${l-1} hours it is still ${c0}°F.`;
+  return{pos:1,q:`At 5 pm it is ${T0}°F at the Pima County Fair. The temperature drops ${d}°F each hour. When is it ${w} ${Tt}°F? Solve −${d}x + ${T0} ${op} ${Tt}. What is the least whole number of hours?`,fig:'',a:l,unit:'hours',
+   w:[G(b,op),l-1,Math.ceil((T0+Tt)/d),l+1],ww:[`You forgot to flip the sign. Dividing by −${d} turns ${op} into ${fo}, so x is MORE than ${B(b)}.`,why2,`You added ${T0} and ${Tt}. Subtract: ${T0} − ${Tt}.`,`One hour less is enough. Check ${l} hours: ${cl}°F.`],
+   hint:`subtract ${T0} from both sides, then divide by −${d}. Dividing by a negative flips the sign.`,
+   steps:[`Subtract ${T0} from both sides: ${Tt} − ${T0} = −${T0-Tt}, so −${d}x ${op} −${T0-Tt}.`,`Divide both sides by −${d}: −${T0-Tt} ÷ (−${d}) = ${B(b)}. Dividing by a negative flips the sign: x ${fo} ${B(b)}.`,`Whole hours: the least whole number in x ${fo} ${B(b)} is ${l}.`,`Check: −${d} × ${l} + ${T0} = ${cl}, and ${cl} ${op} ${Tt} ✓. One hour less: −${d} × ${l-1} + ${T0} = ${c0} ✗.`],
+   tips:[`Sign sense: it gets colder over time, so you wait that long or longer: x ${fo} ${B(b)}.`,`Check one hour less: −${d} × ${l-1} + ${T0} = ${c0}. Still too warm.`]}}
+}
+// wrong answers: the first 3 tidy, distinct common mistakes (≤ 2 decimals); money and count answers stay positive
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));
+function gen(lv){for(let t=0;t<150;t++){const it=gen0(lv),a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+  it.w.forEach((v,i)=>{const x=r2(v);if(wrong.length<3&&Number.isFinite(x)&&Math.abs(x-v)<1e-9&&(!it.pos||x>0)&&!seen.has(x)){seen.add(x);wrong.push(x);why.push(it.ww[i])}});
+  const pos=it.pos;delete it.w;delete it.ww;delete it.pos;
+  if(wrong.length===3&&fair(a,wrong)&&(!pos||a>0)){lastT[lv]=curT;return Object.assign(it,{a,wrong,why})}}}
+VM.practice($('prac'),gen);
+// ± key: phone number pads have no minus sign
+{const pin=$('pin'),pm=document.createElement('button');pm.type='button';pm.className='btn';pm.textContent='±';pm.setAttribute('aria-label','Make the answer negative or positive');
+ pm.addEventListener('click',()=>{const v=pin.value.trim().replace(/^[−–]/,'-');pin.value=v.startsWith('-')?v.slice(1):'-'+v;pin.focus()});
+ pin.addEventListener('input',()=>{const v=pin.value.replace(/[−–]/g,'-');if(v!==pin.value)pin.value=v});pin.after(pm);}
+const rebuild=VM.worksheet($('ws'),{title:'Two-Step Inequalities',std:'Grade 7 · AZ 7.EE.B.4b',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+// ---------- exit ticket: 8 question types, 3 drawn at random, new numbers every time ----------
+const Fg=VM.fig,uniq=o=>new Set(o).size===o.length;
+const WORDS={'<':'less than','>':'more than','≤':'at most','≥':'at least'};
+const TYPES=[
+ // 1 words (English or Spanish) → symbol
+ ()=>{const [ph,sy,en]=Pk([['at least','≥'],['at most','≤'],['no more than','≤'],['fewer than','<'],['more than','>'],['como mínimo','≥','at least'],['como máximo','≤','at most'],['no más de','≤','no more than'],['menos de','<','fewer than']]),n=R(3,12),es=!!en;
+  const opts=[sy,...SYM.filter(s=>s!==sy)].map(s=>`x ${s} ${n}`);
+  return{q:es?`A sign in Spanish at the fair says "${ph} ${n} boletos" (x = tickets). Which inequality matches?`:`A sign at the fair says "${ph} ${n} tickets" (x = tickets). Which inequality matches?`,fig:'',opts,ans:0,
+   hint:`does ${n} itself count? "At least" and "at most" include ${n}.`,
+   why:['',...SYM.filter(s=>s!==sy).map(s=>`"${ph}"${es?` ("${en}")`:''} means ${sy}: ${n} ${STRICT(sy)?'is not':'is'} allowed. ${s} means ${WORDS[s]}${STRICT(s)===STRICT(sy)?'':`: ${n} ${STRICT(s)?'is not':'is'} allowed`}.`)],
+   tips:[`"${ph}"${es?` = "${en}"`:''} → ${sy}.`,`Ask: is ${n} itself allowed? Yes → ≤ or ≥. No → < or >.`]}},
+ // 2 pick the graph (picture answers)
+ ()=>{const p=Pk([-4,-3,-2,2,3,4]),b=R(-4,8),q=R(-6,9);if(!q)return null;const r=p*b+q,op=Pk(SYM),fo=p<0?FLIP[op]:op,mn=b-6,mx=b+6;
+  const b2=isW((r+q)/p)&&(r+q)/p!==b&&Math.abs((r+q)/p-b)<6?(r+q)/p:b+(b>2?-2:2),ray=(bb,o)=>Fg.ray({b:bb,op:o,min:mn,max:mx});
+  const wrongDir=p<0?`You forgot to flip the sign. Dividing by ${N(p)} turns ${op} into ${fo}.`:`The ray points the wrong way. ${fo} means ${LEFT(fo)?'smaller numbers: left':'bigger numbers: right'}.`;
+  return{q:`Which graph shows the solution of ${expr(p,q)} ${op} ${N(r)}?`,fig:'',opts:['Graph A','Graph B','Graph C','Graph D'],ans:0,
+   optFigs:[ray(b,fo),ray(b,DOT[fo]),ray(b,FLIP[fo]),ray(b2,fo)],
+   hint:`solve it first${p<0?`. You divide by ${N(p)}, so flip the sign`:''}. Then choose the dot and the direction.`,
+   why:['',`Wrong dot. ${fo} ${STRICT(fo)?'does not include':'includes'} ${N(b)}, so the dot is ${STRICT(fo)?'open':'closed'}.`,wrongDir,`Wrong boundary. ${N(r)} ${q<0?'+':'−'} ${num(Math.abs(q))} = ${N(r-q)}, and ${N(r-q)} ÷ ${P(p)} = ${N(b)}.`],
+   tips:[`Solution: x ${fo} ${N(b)}. ${STRICT(fo)?'Open':'Closed'} dot at ${N(b)}, ray to the ${LEFT(fo)?'left':'right'}.`,'Eliminate: first check the dot, then the direction.']}},
+ // 3 spot the sign-flip mistake
+ ()=>{const p=-R(2,6),b=Pk([-5,-4,-3,-2,2,3,4,5,6,7]),q=R(2,12),r=p*b+q,op=Pk(SYM),fo=FLIP[op],t=edge(b,STRICT(op)?op:DOT[op]),tv=p*t+q;
+  return{q:`Lu solved ${expr(p,q)} ${op} ${N(r)}. Where is the first mistake?`,fig:Fg.table(['Line','Work'],[['Start',`${expr(p,q)} ${op} ${N(r)}`],['Line 1',`${N(p)}x ${op} ${N(r-q)}`],['Line 2',`x ${op} ${N(b)}`]]),
+   opts:['Line 2: the sign must flip','Line 1: the sign must flip','No mistake',`Line 2: x should be ${N(-b)}`],ans:0,
+   hint:`what do you do to the sign when you divide by ${N(p)}?`,
+   why:['',`Line 1 subtracts ${q} from both sides. Subtracting never flips the sign.`,`Test x = ${N(t)} from Lu's answer: ${N(p)} × ${P(t)} + ${q} = ${N(tv)}, and ${N(tv)} ${op} ${N(r)} is false.`,`The number is right: ${N(r-q)} ÷ ${P(p)} = ${N(b)}. The sign is wrong.`],
+   tips:[`Divide by ${N(p)} → flip ${op} to ${fo}: x ${fo} ${N(b)}.`,`Check Lu's answer with x = ${N(t)}: ${N(tv)} ${op} ${N(r)} is false, so there is a mistake.`]}},
+ // 4 spot the open / closed dot mistake
+ ()=>{const b=R(-5,9);if(!b)return null;const o=Pk(SYM),st_=STRICT(o);
+  return{q:`Kim graphed x ${o} ${N(b)} like this. What is wrong?`,fig:Fg.ray({b,op:DOT[o]}),
+   opts:[st_?`The dot must be open: ${N(b)} is not a solution`:`The dot must be closed: ${N(b)} is a solution`,'The ray must point the other way',`The dot must be at ${N(-b)}`,'Nothing is wrong'],ans:0,
+   hint:`is ${N(b)} itself a solution of x ${o} ${N(b)}?`,
+   why:['',`The ray points ${LEFT(o)?'left':'right'}. That is right for ${o}.`,`x ${o} ${N(b)} starts at ${N(b)}, not at ${N(-b)}.`,`Look at the dot: ${o} ${st_?'does not include':'includes'} ${N(b)}, so the dot must be ${st_?'open':'closed'}.`],
+   tips:['< and > → open dot. ≤ and ≥ → closed dot.',`Test x = ${N(b)}: is ${N(b)} ${o} ${N(b)}? ${st_?'No':'Yes'}.`]}},
+ // 5 what the solution means at the fair
+ ()=>{if(Math.random()<.5){const p=R(2,4),b=R(5,10),q=R(3,9),r=p*b+q,op=Pk(['<','≤']),w=op==='<'?'less than':'at most',g=op==='<'?b-1:b;
+   return{q:`Entry costs $${q} and each ride costs $${p}. You can spend ${w} $${r}. Solving ${p}x + ${q} ${op} ${r} gives x ${op} ${b}. What does this mean?`,fig:'',
+    opts:[`You can go on at most ${g} rides`,`You can go on at most ${op==='<'?b:b-1} rides`,`You must go on at least ${b} rides`,`You can spend at most $${b}`],ans:0,
+    hint:`x is the number of rides. Is ${b} allowed?`,
+    why:['',op==='<'?`${b} rides cost ${p} × ${b} + ${q} = $${r}. That is not less than $${r}.`:`${b} rides cost exactly $${r}, and "at most $${r}" allows that.`,`The sign is ${op}: fewer rides, not more.`,'x counts rides, not dollars.'],
+    tips:[`Test the boundary: ${p} × ${b} + ${q} = ${r}. ${op==='<'?'Not less than':'At most'} ${r}, so ${b} rides ${op==='<'?'do not':'do'} work.`]}}
+  const d=R(4,10),b=R(4,9),L=Pk([10,15,20,25,30]),s0=L+d*b,op=Pk(['>','≥']),w=op==='>'?'above':'at least',fo=FLIP[op],ph=op==='>'?'Less than':'At most';
+  if(s0>100)return null;
+  return{q:`A phone battery is at ${s0}% and drops ${d}% each hour. It must stay ${w} ${L}%. Solving −${d}x + ${s0} ${op} ${L} gives x ${fo} ${b}. What does this mean?`,fig:'',
+   opts:[`${ph} ${b} hours of rides`,`${op==='>'?'More than':'At least'} ${b} hours of rides`,`Exactly ${b} hours of rides`,`${ph} ${b}% battery`],ans:0,
+   hint:`x is hours. Does the battery go up or down?`,
+   why:['','The sign flipped: the battery goes down, so more hours is worse.',`${b} is the boundary. ${op==='>'?`At ${b} hours the battery is exactly ${L}%, not above it.`:'Fewer hours also work.'}`,'x counts hours, not battery percent.'],
+   tips:[`Test: −${d} × ${b} + ${s0} = ${L}. That is the limit, so ${b} is the boundary.`]}},
+ // 6 is this value a solution?
+ ()=>{const p=Pk([-5,-4,-3,-2,2,3,4,5]),b=R(-3,8),q=R(-6,12),r=p*b+q,op=Pk(SYM),fo=p<0?FLIP[op]:op;
+  const t=Pk([b,edge(b,fo),edge(b,FLIP[fo])]),v=p*t+q,ok=holds(v,op,r),direct=holds(t,op,r);
+  if(direct===ok)return null;
+  const calc=`${N(p)} × ${P(t)}${sg(q)} = ${N(v)}`;
+  return{q:`Is x = ${N(t)} a solution of ${expr(p,q)} ${op} ${N(r)}?`,fig:'',
+   opts:[`${ok?'Yes':'No'}: ${calc}, and ${N(v)} ${op} ${N(r)} is ${ok?'true':'false'}`,`${ok?'No':'Yes'}: ${calc}, and ${N(v)} ${op} ${N(r)} is ${ok?'false':'true'}`,`${direct?'Yes':'No'}: ${N(t)} ${op} ${N(r)} is ${direct?'true':'false'}`],ans:0,
+   hint:`put ${N(t)} in for x first, then compare with ${N(r)}.`,
+   why:['',`Look again: is ${N(v)} really ${op} ${N(r)}?`,`You compared x with ${N(r)}. Put x into ${expr(p,q)} first.`],
+   tips:[`Plug in: ${calc}. Then compare: ${N(v)} ${op} ${N(r)}?`]}},
+ // 7 which inequality matches the story
+ ()=>{const p=R(2,5),q=R(3,9);if(p===q)return null;const r=R(q+3*p,q+10*p),[ph,op]=Pk([['less than','<'],['at most','≤'],['no more than','≤'],['more than','>'],['at least','≥']]);
+  return{q:`Entry to the fair costs $${q}. Each ride costs $${p}. You want to spend ${ph} $${r}. Which inequality matches? (x = rides)`,fig:'',
+   opts:[`${p}x + ${q} ${op} ${r}`,`${q}x + ${p} ${op} ${r}`,`${p}x + ${q} ${DOT[op]} ${r}`,`${p}x + ${q} ${FLIP[op]} ${r}`],ans:0,
+   hint:`the price per ride multiplies x. The entry fee is paid once.`,
+   why:['',`You swapped them: each ride costs $${p}, so ${p}x. The $${q} entry is paid once.`,`"${ph}" ${STRICT(op)?'does not include':'includes'} $${r}. ${DOT[op]} ${STRICT(DOT[op])?'does not include':'includes'} it.`,`The sign points the wrong way: "${ph}" is ${op}.`],
+   tips:[`Price × rides + entry: ${p}x + ${q}. "${ph}" → ${op}.`]}},
+ // 8 solve with a negative p
+ ()=>{const p=-R(2,6),b=Pk([-6,-5,-4,-3,-2,2,3,4,5,6]),q=R(-8,10);if(!q)return null;const r=p*b+q,op=Pk(SYM),fo=FLIP[op];
+  return{q:`Solve ${expr(p,q)} ${op} ${N(r)}.`,fig:'',opts:[`x ${fo} ${N(b)}`,`x ${op} ${N(b)}`,`x ${fo} ${N(-b)}`,`x ${op} ${N(-b)}`],ans:0,
+   hint:`undo ${sg(q).trim()} first. Then divide by ${N(p)} and flip the sign.`,
+   why:['',`You forgot to flip the sign when you divided by ${N(p)}.`,`Watch the signs: ${N(r-q)} ÷ ${P(p)} = ${N(b)}.`,`Two mistakes: the sign did not flip, and ${N(r-q)} ÷ ${P(p)} = ${N(b)}.`],
+   tips:[`${N(r)} ${q<0?'+':'−'} ${num(Math.abs(q))} = ${N(r-q)}. Then ${N(r-q)} ÷ ${P(p)} = ${N(b)}, flip ${op} to ${fo}.`,`Check: x = ${N(edge(b,fo))} must make it true.`]}}];
+function ticket(){const order=TYPES.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let t=0;t<30&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket,{code:'PF',title:'Pima County Fair inequalities',std:'Grade 7 · AZ 7.EE.B.4b'});
+VM.register({id:'7.EE.B.4b-two-step-inequalities',grade:7,std:['7.EE.B.4','7.EE.B.4b'],title:'Pima County Fair: two-step inequalities',gen,ticket});
+}
+</script>
+</body>
+</html>

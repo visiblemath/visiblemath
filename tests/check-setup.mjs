@@ -60,7 +60,7 @@ ok((await shown()).length === total, 'Esc clears the search');
 
 // grade filter + empty state + reset
 await page.click('#fgrade [data-v="7"]');
-r = await shown(); ok(r.length === 3 && r.every(h => ['unit-rate', 'rational-numbers', 'two-step-equations'].includes(h)), 'Grade 7 filter → ' + r);
+r = await shown(); ok(r.length === 4 && r.every(h => ['unit-rate', 'rational-numbers', 'two-step-equations', 'two-step-inequalities'].includes(h)), 'Grade 7 filter → ' + r);
 ok(await page.$$eval('#picks .pgrp:not([hidden])', g => g.map(x => x.dataset.g).join()) === '7', 'other grade headings hide');
 await page.fill('#fq', 'pythagorean');
 ok(await page.isVisible('#fempty') && (await shown()).length === 0, 'Grade 7 + pythagorean → empty state with Reset filters');

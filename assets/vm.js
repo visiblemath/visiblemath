@@ -491,6 +491,37 @@ window.VM = (() => {
       [[p, 'A', 6, 22], [q, 'B', 8, -10]].forEach(([pt, l, dx, dy]) => s += `<circle class="pt" cx="${X(pt[0])}" cy="${Y(pt[1])}" r="6"/><text class="pl" x="${X(pt[0]) + dx}" y="${Y(pt[1]) + dy}">${l}(${pt[0]}, ${pt[1]})</text>`);
       return s + '</svg>';
     },
+    // ray({b: 8, op: '<'}) -> number line with the solution of x op b: open dot for < >, closed (filled) dot for ≤ ≥,
+    // shaded ray with an arrow toward the solutions. Options: min, max (window; default 12 wide around b), bl (label
+    // for b, e.g. '6.85…'), test: value + ok: true/false (a test point above the line with ✓ / ✗), name ('x').
+    // No op → a plain number line (for dots added by a page). The svg carries data-min/max/l/r/w so a page can map a
+    // pointer to a value. Only svg tags + CSS variables (safe for the game and for print).
+    ray(o) {
+      const W = 320, H = o.test != null ? 78 : 60, L = 18, R = 18, y = H - 30;
+      let mn = o.min, mx = o.max;
+      if (mn == null) { mn = o.b <= 9 && o.b >= 0 ? 0 : Math.floor(o.b) - 6; }
+      if (mx == null) mx = mn + 12;
+      const X = v => L + (v - mn) / (mx - mn) * (W - L - R), span = mx - mn;
+      const step = o.step || (span <= 14 ? 1 : span <= 28 ? 2 : 5), lab = span / step > 14 ? 2 : 1;
+      let s = `<svg viewBox="0 0 ${W} ${H}" class="fray" role="img" aria-label="${o.op ? `Number line: ${esc(o.name || 'x')} ${esc(o.op)} ${esc(o.bl || num(o.b))}` : 'Number line'}" data-min="${mn}" data-max="${mx}" data-l="${L}" data-r="${R}" data-w="${W}">`;
+      s += `<line x1="${L - 10}" y1="${y}" x2="${W - L + 10}" y2="${y}" stroke="var(--ink)" stroke-width="2"/><polygon points="${W - 2},${y} ${W - 12},${y - 5} ${W - 12},${y + 5}" fill="var(--ink)"/><polygon points="2,${y} 12,${y - 5} 12,${y + 5}" fill="var(--ink)"/>`;
+      for (let v = Math.ceil(mn / step) * step, i = 0; v <= mx + 1e-9; v += step, i++) {
+        s += `<line x1="${X(v)}" y1="${y - 6}" x2="${X(v)}" y2="${y + 6}" stroke="var(--ink)" stroke-width="1.5"/>`;
+        if (i % lab === 0) s += `<text x="${X(v)}" y="${y + 22}" text-anchor="middle" font-size="12" fill="var(--mute)">${v < 0 ? '−' + num(-v) : num(v)}</text>`;
+      }
+      if (o.op) {
+        const left = o.op === '<' || o.op === '≤', closed = o.op === '≤' || o.op === '≥', xb = X(o.b), xe = left ? 4 : W - 4;
+        s += `<line x1="${xb}" y1="${y}" x2="${left ? xe + 10 : xe - 10}" y2="${y}" stroke="var(--mark)" stroke-width="7" stroke-linecap="round" opacity=".85"/>`;
+        s += `<polygon points="${xe},${y} ${left ? xe + 14 : xe - 14},${y - 9} ${left ? xe + 14 : xe - 14},${y + 9}" fill="var(--mark)"/>`;
+        s += `<circle cx="${xb}" cy="${y}" r="7.5" fill="${closed ? 'var(--mark)' : 'var(--paper)'}" stroke="var(--mark)" stroke-width="3"/>`;
+        s += `<text x="${xb}" y="${y - 13}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mark)">${esc(o.bl || (o.b < 0 ? '−' + num(-o.b) : num(o.b)))}</text>`;
+      }
+      if (o.test != null) {
+        const xt = Math.max(L, Math.min(W - R, X(o.test))), c = o.ok ? 'var(--g6)' : 'var(--ink)';
+        s += `<line x1="${xt}" y1="${y - 26}" x2="${xt}" y2="${y - 2}" stroke="${c}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="${xt}" cy="${y - 36}" r="11" fill="${c}"/><text x="${xt}" y="${y - 31}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--paper)">${o.ok ? '✓' : '✗'}</text>`;
+      }
+      return s + '</svg>';
+    },
     // icons(5, 'taco') -> a row of simple drawn items, with an optional price tag
     icons(n, kind, tag) {
       const one = kind === 'taco'
