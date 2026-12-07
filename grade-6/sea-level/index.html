@@ -44,20 +44,26 @@
 @media(prefers-reduced-motion:reduce){.wave,.bub,.spark{animation:none}.bub{opacity:.6}}
 .wnote{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:600}
 .wnote.ok{color:var(--line)}
-.ctlcard{position:sticky;top:0;z-index:20;transition:padding .2s}
-.ctlcard.stuck{padding-top:8px;padding-bottom:8px;border-radius:0 0 14px 14px;box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 18%,transparent)}
-.ctlcard.stuck{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px}
-.ctlcard.stuck .btns,.ctlcard.stuck .rates{display:none}
-.ctlcard.stuck .sumline{margin-top:2px!important}.ctlcard.stuck .big{font-size:22px}
-.ctlcard.stuck .ctl{font-size:13px}.ctlcard.stuck .ctlrow{gap:2px 16px}
-@media(max-width:600px){.ctlcard.stuck .ctlrow{grid-template-columns:1fr 1fr}.ctlcard.stuck .ctl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+#mini{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--grid);box-shadow:0 6px 18px color-mix(in srgb,var(--ink) 18%,transparent);transform:translateY(-110%);transition:transform .2s ease;visibility:hidden}
+#mini.show{transform:none;visibility:visible}
+#mini .in{max-width:1180px;margin:0 auto;padding:8px max(4vw,14px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:4px 18px;align-items:center}
+#mini label{font-size:13px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini input{width:100%;margin:2px 0 0}#mini .big{font-size:22px}
+@media(prefers-reduced-motion:reduce){#mini{transition:none}}
+@media print{#mini{display:none}}
 .lbl rect{fill:var(--paper);fill-opacity:.92}.lbl text{font-size:12.5px;font-weight:800}
-@media print{.ctlcard{position:static}}
+
 @media print{.scene svg{max-height:520px}}
 </style>
+<div id="mini" aria-label="Quick controls">
+  <div class="in">
+    <div><label for="ma">A (red): <span id="mav"></span></label><input id="ma" type="range" min="-50" max="50" step="1"></div>
+    <div><label for="mb">B (blue): <span id="mbv"></span></label><input id="mb" type="range" min="-50" max="50" step="1"></div>
+    <div class="big" id="mbig" aria-hidden="true"></div>
+  </div>
+</div>
 <main class="band" style="padding-top:12px"><div class="wrap">
-  <div id="pin" aria-hidden="true"></div>
-  <div class="card ctlcard" id="ctl">
+  <div class="card" id="ctl">
     <div class="ctlrow">
       <div><label class="ctl" for="a">A (red): <span id="av"></span></label><input id="a" type="range" min="-50" max="50" step="1" value="-18"></div>
       <div><label class="ctl" for="b">B (blue): <span id="bv"></span></label><input id="b" type="range" min="-50" max="50" step="1" value="12"></div>
@@ -220,7 +226,7 @@ function sea(){
   if(Math.abs(v)>=4)s+=`<text x="${x+sd*20}" y="${Y(-v)+4}" text-anchor="${sd>0?'start':'end'}" font-size="11" font-weight="700" fill="${c}" paint-order="stroke" stroke="var(--paper)" stroke-width="3">opposite ${neg(-v)}</text>`});
  // ropes = absolute value
  const pill0=(x,y,t,c,anc)=>{const w=t.length*7.3+12,x0=anc==='end'?x-w:x;return`<g class="lbl"><rect x="${x0}" y="${y-11}" width="${w}" height="21" rx="10.5" stroke="${c}" stroke-width="1.5"/><text x="${x0+w/2}" y="${y+4}" text-anchor="middle" fill="${c}">${t}</text></g>`};
- const ry=v=>Math.abs(v)>=10?(300+Y(v))/2:Y(v)+(v>0?-26:26);
+ const ry=v=>Math.abs(v)>=18?(300+Y(v))/2:Y(v)+(v>0?-26:26);
  const rope=(v,x,c)=>v?`<line x1="${x}" y1="300" x2="${x}" y2="${Y(v)}" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity=".85"/>`:'';
  s+=rope(a,xa,'var(--mark)')+rope(b,xb,'var(--line)');
  const ropeL=(a?pill0(xa-10,ry(a),`${ab(a)} = ${Math.abs(a)}`,'var(--mark)','end'):'')+(b?pill0(xb+10,ry(b),`${ab(b)} = ${Math.abs(b)}`,'var(--line)','start'):'');
@@ -294,6 +300,7 @@ function update(){
   <li><small>Absolute value</small><b><span class="m">${ab(a)} = ${Math.abs(a)}</span>, <span class="w">${ab(b)} = ${Math.abs(b)}</span></b><span class="small">${Math.abs(a)} ${acmp} ${Math.abs(b)}</span></li>
   <li><small>Opposite of A</small><b>−(<span class="m">${neg(a)}</span>) = ${neg(-a)}</b></li>
   <li><small>Distance A to B</small><b>${D.eq} ft</b></li>`;
+ $('ma').value=a;$('mb').value=b;$('mav').textContent=neg(a)+' ft';$('mbv').textContent=neg(b)+' ft';$('mbig').innerHTML=$('big').innerHTML;
  nline();words();sea();frRefresh();
 }
 [A,B].forEach(x=>x.addEventListener('input',update));
@@ -301,7 +308,11 @@ $('opp').addEventListener('click',()=>{B.value=-A.value;update()});
 $('swap').addEventListener('click',()=>{const t=A.value;A.value=B.value;B.value=t;update()});
 $('rand').addEventListener('click',()=>{let a,b;do{a=R(-50,50);b=R(-50,50)}while(a===b);A.value=a;B.value=b;update()});
 new ResizeObserver(nline).observe($('nl'));
-new IntersectionObserver(([e])=>$('ctl').classList.toggle('stuck',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('pin'));
+// quick controls: a fixed bar (no layout shift) while the big controls are off screen and the 3 ways are on screen
+{const mini=$('mini');let ctlOut=false,waysIn=false;const show=()=>{const on=ctlOut&&waysIn;mini.classList.toggle('show',on);mini.inert=!on};
+ new IntersectionObserver(([e])=>{ctlOut=!e.isIntersecting&&e.boundingClientRect.top<0;show()}).observe($('ctl'));
+ new IntersectionObserver(([e])=>{waysIn=e.isIntersecting;show()}).observe(document.querySelector('.ways'));
+ $('ma').addEventListener('input',e=>{A.value=e.target.value;update()});$('mb').addEventListener('input',e=>{B.value=e.target.value;update()});show()}
 
 // ---------- ELL ----------
 VM.voicePicker($('voices'));
