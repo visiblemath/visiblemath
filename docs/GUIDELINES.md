@@ -67,6 +67,11 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
 - `VM.vocab` words: [English, Spanish, simple definition]. Words used in questions should appear here
   (they become tappable on student phones), common word-problem words are in `assets/glossary.js`.
 - Sentence frames with live numbers; read-aloud works with `VM.speakable` (write math as × ÷ − ² √).
+- **Spanish frames (EN | ES):** every sentence frame `<li>` has a Spanish twin `<li lang="es">` right after it, with the
+  same blanks. Spanish words get their own keys (`whyEs`, `asideEs`…) in the `VM.frames` values; a dropdown keeps
+  its `data-sel` and lists the same options in Spanish, in the same order (the two stay in sync). `VM.frames` then adds
+  an EN | ES toggle, and the speaker reads Spanish with a Spanish voice (`VM.speakableEs`). Write simple, school
+  Spanish (US), same meaning as the English. `tests/check-tools.mjs` checks it.
 
 ## 7. Sanity rules (checked by code)
 - Lengths, prices, rates, areas > 0 (only signed-number tools such as sea level may have negatives).
@@ -115,3 +120,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Sample audit + math sanity checks + answer-format fairness (`fair`) + fair shuffle in VM.quiz (done: all 4 tools).
 - 2026-12-07 — After-game feedback: `why` + `tips` required in `gen` and `ticket` (done: ratios, sea-level, unit-rate, pythagorean).
 - 2026-12-07 — Animated homepage thumbnail for every tool, Grades 6–8 (§8) (done: ratios, sea-level, unit-rate, pythagorean).
+- 2026-12-07 — Spanish sentence frames with an EN | ES toggle on every tool (§6) (done: ratios, sea-level, unit-rate, pythagorean).

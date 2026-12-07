@@ -169,6 +169,19 @@ window.VM = (() => {
       .replace(/\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)/g, ' $1 comma $2 ')
       .replace(/\s+/g, ' ').trim();
   }
+  // the same for Spanish voices: 3 : 2 -> "3 a 2", √25 -> "la raíz cuadrada de 25"
+  function speakableEs(t) {
+    return String(t)
+      .replace(/\|\s*([−-]?\s*[\d.]+)\s*\|/g, ' el valor absoluto de $1 ')
+      .replace(/(\d)\s*:\s*(\d)/g, '$1 a $2')
+      .replace(/√\s*([\d.]+)/g, ' la raíz cuadrada de $1 ')
+      .replace(/([\w)])²/g, '$1 al cuadrado')
+      .replace(/(^|[\s(=,:])[−-](?=\s*\$?\d)/g, '$1menos ')
+      .replace(/\s\+\s/g, ' más ').replace(/×/g, ' por ').replace(/÷/g, ' entre ')
+      .replace(/\s<\s/g, ' es menor que ').replace(/\s>\s/g, ' es mayor que ')
+      .replace(/\s=\s/g, ' es igual a ').replace(/°/g, ' grados')
+      .replace(/\s+/g, ' ').trim();
+  }
   function say(text, lang) {
     let s;
     try { s = window.speechSynthesis; } catch (e) {}
@@ -205,17 +218,27 @@ window.VM = (() => {
   // A frame without data-ex reads its words with a short pause at each blank.
   // Blanks with data-k="a" are filled live with vals().a; cls = {a:'m', b:'w'} colours them.
   // Returns refresh(), to call whenever the tool changes. A "Hide numbers" button lets students try first.
+  // Spanish (docs/GUIDELINES.md §6): put a Spanish twin <li lang="es"> right after each English <li>, with the same
+  // blanks (Spanish words in their own keys, e.g. data-k="whyEs"; a dropdown keeps its data-sel and lists the same
+  // options in Spanish, in the same order). An EN | ES toggle then shows one language at a time.
   function frames(el, vals, cls) {
     cls = cls || {};
     el.classList.add('vmfr');
     const live = el.querySelectorAll('.blank[data-k]');
-    if (live.length) {
-      el.insertAdjacentHTML('beforebegin', `<div class="frtools"><button type="button" class="btn" aria-pressed="false">Hide numbers</button><span class="small">Numbers match the tool above. Hide them to let students try first.</span></div>`);
-      el.previousElementSibling.querySelector('.btn').addEventListener('click', e => {
+    const hasEs = !!el.querySelector('li[lang="es"]');
+    if (live.length || hasEs) {
+      el.insertAdjacentHTML('beforebegin', `<div class="frtools">${hasEs ? '<span class="modes frlang" role="group" aria-label="Sentence language"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="es" aria-pressed="false" aria-label="Español">ES</button></span>' : ''}${live.length ? '<button type="button" class="btn frhide" aria-pressed="false">Hide numbers</button><span class="small">Numbers match the tool above. Hide them to let students try first.</span>' : ''}</div>`);
+      const bar = el.previousElementSibling, hb = bar.querySelector('.frhide');
+      if (hb) hb.addEventListener('click', e => {
         const h = el.classList.toggle('hidenums');
         e.currentTarget.textContent = h ? 'Show numbers' : 'Hide numbers';
         e.currentTarget.setAttribute('aria-pressed', h);
       });
+      bar.querySelectorAll('.frlang button').forEach(b => b.addEventListener('click', () => {
+        const es = b.dataset.l === 'es';
+        el.classList.toggle('fr-es', es);
+        bar.querySelectorAll('.frlang button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      }));
     }
     // <span class="blank" data-sel="way" data-opts="a|b|c"> becomes a dropdown students choose from
     el.querySelectorAll('.blank[data-opts]').forEach(bl => {
@@ -224,9 +247,14 @@ window.VM = (() => {
       sel.setAttribute('aria-label', 'Choose one');
       sel.innerHTML = bl.dataset.opts.split('|').map(o => `<option>${esc(o)}</option>`).join('');
       bl.replaceWith(sel);
-      sel.addEventListener('change', refresh);
+      sel.addEventListener('change', () => {
+        // English and Spanish dropdowns with the same data-sel stay on the same choice
+        el.querySelectorAll(`select.frsel[data-sel="${sel.dataset.sel}"]`).forEach(x => { x.selectedIndex = sel.selectedIndex; });
+        refresh();
+      });
     });
-    const choices = () => { const o = {}; el.querySelectorAll('select.frsel').forEach(x => o[x.dataset.sel] = x.value); return o; };
+    // the English dropdown's value is the key (tools look up their reasons by the English option)
+    const choices = () => { const o = {}; el.querySelectorAll('li:not([lang="es"]) select.frsel').forEach(x => o[x.dataset.sel] = x.value); return o; };
     function refresh() {
       const v = vals ? vals(choices()) : {};
       live.forEach(s => { const k = s.dataset.k; s.textContent = k in v ? v[k] : ''; s.className = 'blank fill ' + (cls[k] || '') + (s.hasAttribute('data-long') ? ' long' : ''); });
@@ -246,7 +274,8 @@ window.VM = (() => {
       li.append(ft);
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'spk'; b.innerHTML = SPK;
-      b.setAttribute('aria-label', li.dataset.ex ? 'Listen to an example sentence' : 'Listen to this sentence');
+      const es = li.lang === 'es';
+      b.setAttribute('aria-label', es ? 'Escuchar esta oración' : li.dataset.ex ? 'Listen to an example sentence' : 'Listen to this sentence');
       b.addEventListener('click', () => {
         refresh(); // read exactly what is on screen right now
         const hidden = el.classList.contains('hidenums');
@@ -256,8 +285,9 @@ window.VM = (() => {
           x.replaceWith(v);
         });
         c.querySelectorAll('select').forEach(x => x.replaceWith(ft.querySelector(`select[data-sel="${x.dataset.sel}"]`).value));
-        let t = c.textContent.replace(/\s+/g, ' ').replace(/(\d)\s*:\s*(\d)/g, '$1 to $2').trim();
-        say(t, 'en-US');
+        let t = c.textContent.replace(/\s+/g, ' ').trim();
+        if (es) say(speakableEs(t), 'es-US');
+        else say(t.replace(/(\d)\s*:\s*(\d)/g, '$1 to $2'), 'en-US');
       });
       li.prepend(b);
     });
@@ -451,5 +481,5 @@ window.VM = (() => {
     try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
     return t;
   }
-  return { esc, rowKeys, chrome, mini, setMode, say, speakable, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money, register, tools };
+  return { esc, rowKeys, chrome, mini, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, practice, worksheet, rnd, pick, num, money, register, tools };
 })();

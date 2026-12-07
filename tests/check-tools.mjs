@@ -129,6 +129,23 @@ for (const t of tools) {
     if (kinds.size < 6) bad('ticket types', kinds.size + ' kinds seen (need ≥ 6)');
     if (document.documentElement.scrollWidth > innerWidth + 1) bad('360px', 'page scrolls sideways');
 
+    // ELL: every English sentence frame has a Spanish twin (li[lang=es]) and the EN | ES toggle shows it (GUIDELINES §6)
+    const fr = document.querySelector('.frames.vmfr');
+    if (!fr) bad('ELL frames', 'no VM.frames block');
+    else {
+      const en = fr.querySelectorAll('li:not([lang="es"])').length, es = fr.querySelectorAll('li[lang="es"]').length;
+      if (!en || en !== es) bad('ELL frames ES', `${en} English frames, ${es} Spanish`);
+      const tg = fr.previousElementSibling && fr.previousElementSibling.querySelector('.frlang button[data-l="es"]');
+      if (!tg) bad('ELL frames ES', 'no EN | ES toggle');
+      else {
+        tg.click();
+        const shown = [...fr.querySelectorAll('li')].filter(l => l.offsetParent);
+        if (!shown.length || shown.some(l => l.lang !== 'es')) bad('ELL frames ES', 'ES toggle does not show only Spanish');
+        fr.querySelectorAll('li[lang="es"] .blank[data-k]').forEach(x => { if (!x.textContent.trim() || /undefined|NaN/.test(x.textContent)) bad('ELL frames ES', 'empty blank ' + x.dataset.k); });
+        fr.previousElementSibling.querySelector('.frlang button[data-l="en"]').click();
+      }
+    }
+
     // where the right answer lands after VM.quiz shuffles (each position 18–32% for 4 choices)
     const quiz = document.getElementById('quiz'), again = quiz && quiz.previousElementSibling && quiz.previousElementSibling.querySelector('button');
     if (quiz && again) {

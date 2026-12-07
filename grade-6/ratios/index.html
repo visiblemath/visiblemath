@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agua Fresca Ratios</title>
 <meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3, 6.RP.A.2, 6.RP.A.1): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207h">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207m">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -98,12 +98,17 @@
   <div class="frames" id="frames">
     <div class="card"><h3>Say it (speaking frames)</h3><ul>
       <li data-ex="For every {a} cups of watermelon, there are {b} cups of water.">For every <span class="blank" data-k="a"></span> cups of watermelon, there are <span class="blank" data-k="b"></span> cups of water.</li>
+      <li lang="es">Por cada <span class="blank" data-k="a"></span> tazas de sandía, hay <span class="blank" data-k="b"></span> tazas de agua.</li>
       <li data-ex="The ratio of watermelon to water is {a} to {b}.">The ratio of watermelon to water is <span class="blank" data-k="a"></span> to <span class="blank" data-k="b"></span>.</li>
+      <li lang="es">La razón de sandía a agua es <span class="blank" data-k="a"></span> a <span class="blank" data-k="b"></span>.</li>
       <li data-ex="There are {u} cups of watermelon for each 1 cup of water.">There are <span class="blank" data-k="u"></span> cups of watermelon for each 1 cup of water.</li>
+      <li lang="es">Hay <span class="blank" data-k="u"></span> tazas de sandía por cada 1 taza de agua.</li>
     </ul></div>
     <div class="card"><h3>Write it (reasoning frames)</h3><ul>
       <li data-ex="{a} to {b} is equivalent to {an} to {bn} because I multiplied both numbers by {n}."><span class="nw"><span class="blank" data-k="a"></span> to <span class="blank" data-k="b"></span></span> is equivalent to <span class="nw"><span class="blank" data-k="an"></span> to <span class="blank" data-k="bn"></span></span> because I multiplied both by <span class="blank" data-k="n"></span>.</li>
+      <li lang="es"><span class="nw"><span class="blank" data-k="a"></span> a <span class="blank" data-k="b"></span></span> es equivalente a <span class="nw"><span class="blank" data-k="an"></span> a <span class="blank" data-k="bn"></span></span> porque multipliqué los dos por <span class="blank" data-k="n"></span>.</li>
       <li data-ex="I used the ratio table because it shows every batch in one place.">I used the <span class="blank" data-sel="way" data-opts="ratio table|double number line|taste test"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Usé <span class="blank" data-sel="way" data-opts="la tabla de razones|la recta numérica doble|la prueba de sabor"></span> porque ahí veo <span class="blank" data-k="whyEs" data-long></span>.</li>
     </ul></div>
   </div>
 </div></section>
@@ -131,7 +136,7 @@
   <div class="card teacher">
     <h2>Teacher notes</h2>
     <ol class="notes">
-      <li><b>Standards:</b> AZ 6.RP.A.3 — use ratio and rate reasoning with tables, tape diagrams and double number lines. Supports 6.RP.A.2 (unit rate and rate language) and 6.RP.A.1 (ratio language, and joining batches keeps the same ratio).</li>
+      <li><b>Standards:</b> AZ 6.RP.A.3 — <q>Use ratio and rate reasoning to solve mathematical problems and problems in real-world context (e.g., by reasoning about data collected from measurements, tables of equivalent ratios, tape diagrams, double number line diagrams, or equations).</q><br>AZ 6.RP.A.3a — <q>Make tables of equivalent ratios relating quantities with whole-number measurements, find missing values in the tables, and plot the pairs of values on the coordinate plane. Use tables to compare ratios.</q><br>AZ 6.RP.A.2 — <q>Understand the concept of a unit rate a/b associated with a ratio a : b with b ≠ 0, and use rate language (e.g., for every, for each, for each 1, per) in the context of a ratio relationship. (Complex fraction notation is not an expectation for unit rates in this grade level.)</q><br>AZ 6.RP.A.1 — <q>Understand the concept of a ratio as comparing two quantities multiplicatively or joining/composing the two quantities in a way that preserves a multiplicative relationship. Use ratio language to describe a ratio relationship between two quantities. For example, "There were 2/3 as many men as women at the concert.”</q></li>
       <li><b>Launch (5 min):</b> "The stand uses 3 cups of watermelon for every 2 cups of water. They need a big jug: 9 cups of watermelon. How much water?" Students guess, then set 3 batches.</li>
       <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: multiply both amounts by the same number. Way 2 (creative) lines the amounts up. Way 3 (WOW) lets students <i>see</i> why: pour the batches, then press "Mistake: +2 of each" and watch the color and taste change.</li>
       <li><b>Discuss:</b> "Where do you see 3 : 2 in each way?" In the table it is row 1, on the number line it is the first tick, in the jug it is the color. "Why does 5 : 4 taste different?"</li>
@@ -142,7 +147,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207k"></script>
+<script src="../../assets/vm.js?v=20261207m"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -232,8 +237,9 @@ VM.vocab($('vocab'),[
  ['equivalent ratios','razones equivalentes','Ratios that mean the same thing. 3 : 2 and 9 : 6.'],
  ['tape diagram','diagrama de cinta','Boxes in a row. Each box is the same size.'],
  ['double number line','recta numérica doble','Two number lines that line up, one for each amount.']]);
+const WHY_ES={'ratio table':'cada tanda en un solo lugar','double number line':'las dos cantidades alineadas en cada tanda','taste test':'que la misma razón siempre da el mismo sabor'};
 const WHY={'ratio table':'every batch in one place','double number line':'the two amounts lining up for each batch','taste test':'that the same ratio always makes the same taste'};
-frRefresh=VM.frames($('frames'),(c={})=>{const a=+A.value,b=+B.value,n=+N.value;return{a,b,n,an:a*n,bn:b*n,u:num(a/b),why:WHY[c.way]||WHY['ratio table']}},{a:'m',an:'m',u:'m',b:'w',bn:'w',n:'k',why:'k'});
+frRefresh=VM.frames($('frames'),(c={})=>{const a=+A.value,b=+B.value,n=+N.value;return{a,b,n,an:a*n,bn:b*n,u:num(a/b),why:WHY[c.way]||WHY['ratio table'],whyEs:WHY_ES[c.way]||WHY_ES['ratio table']}},{whyEs:'k',a:'m',an:'m',u:'m',b:'w',bn:'w',n:'k',why:'k'});
 
 // practice generator (Tucson contexts, US units)
 const R=VM.rnd,P=VM.pick;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taco Money Stacks: Proportional or Not?</title>
 <meta name="description" content="Grade 7 proportional relationships (AZ 7.RP.A.2): table to y = kx, graph through the origin, and money stacks that turn into the graph. ELL supports, practice, worksheet and exit tickets.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207h">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207m">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -78,13 +78,19 @@
   <div class="frames" id="frames">
     <div class="card"><h3>Say it (speaking frames)</h3><ul>
       <li data-ex="One taco costs {k}, so the unit rate is {k} per taco.">One taco costs <span class="blank" data-k="k"></span>, so the unit rate is <span class="blank" data-k="k"></span> per taco.</li>
+      <li lang="es">Un taco cuesta <span class="blank" data-k="k"></span>, así que la tasa unitaria es <span class="blank" data-k="k"></span> por taco.</li>
       <li data-ex="When x is {x}, y is {y}.">When x is <span class="blank" data-k="x"></span>, y is <span class="blank" data-k="y"></span>.</li>
+      <li lang="es">Cuando x es <span class="blank" data-k="x"></span>, y es <span class="blank" data-k="y"></span>.</li>
       <li data-ex="This relationship {is} proportional because {why}.">This relationship <span class="blank" data-k="is"></span> proportional because <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Esta relación <span class="blank" data-k="isEs"></span> proporcional porque <span class="blank" data-k="whyEs" data-long></span>.</li>
     </ul></div>
     <div class="card"><h3>Write it (reasoning frames)</h3><ul>
       <li data-ex="The point (1, {k0}) means 1 taco costs {k}.">The point <span class="nw">(1, <span class="blank" data-k="k0"></span>)</span> means 1 taco costs <span class="blank" data-k="k"></span>.</li>
+      <li lang="es">El punto <span class="nw">(1, <span class="blank" data-k="k0"></span>)</span> significa que 1 taco cuesta <span class="blank" data-k="k"></span>.</li>
       <li data-ex="If I buy 10 tacos, I pay {y10} because {calc}.">If I buy 10 tacos, I pay <span class="blank" data-k="y10"></span> because <span class="blank" data-k="calc" data-long></span>.</li>
+      <li lang="es">Si compro 10 tacos, pago <span class="blank" data-k="y10"></span> porque <span class="blank" data-k="calc" data-long></span>.</li>
       <li data-ex="I can find k in the table by dividing y by x in any row.">I can find k in the <span class="blank" data-sel="way" data-opts="table|graph|money stacks"></span> by <span class="blank" data-k="how" data-long></span>.</li>
+      <li lang="es">Puedo encontrar k en <span class="blank" data-sel="way" data-opts="la tabla|la gráfica|las pilas de dinero"></span> <span class="blank" data-k="howEs" data-long></span>.</li>
     </ul></div>
   </div>
 </div></section>
@@ -112,7 +118,7 @@
   <div class="card teacher">
     <h2>Teacher notes</h2>
     <ol class="notes">
-      <li><b>Standard:</b> AZ 7.RP.A.2 — decide if two quantities are proportional (table, graph through the origin), find the constant of proportionality, write y = kx, and explain what (0, 0) and (1, k) mean.</li>
+      <li><b>Standard:</b> AZ 7.RP.A.2 — <q>Recognize and represent proportional relationships between quantities.</q><br>AZ 7.RP.A.2a — <q>Decide whether two quantities are in a proportional relationship (e.g., by testing for equivalent ratios in a table or graphing on a coordinate plane and observing whether the graph is a straight line through the origin).</q><br>AZ 7.RP.A.2b — <q>Identify the constant of proportionality (unit rate) in tables, graphs, equations, diagrams, and verbal descriptions of proportional relationships.</q><br>AZ 7.RP.A.2c — <q>Represent proportional relationships by equations. For example, if total cost t is proportional to the number n of items purchased at a constant price p, the relationship between the total cost and the number of items can be expressed as t = pn.</q><br>AZ 7.RP.A.2d — <q>Explain what a point (x, y) on the graph of a proportional relationship means in terms of the situation, with special attention to the points (0, 0) and (1, r) where r is the unit rate.</q></li>
       <li><b>Launch (5 min):</b> "One taco costs $2.50. What do 4 tacos cost? What do 0 tacos cost?" Students answer, then check in the tool.</li>
       <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: y ÷ x is the same in every row, so y = kx. Way 2 (creative) reads k at the point (1, k). Way 3 (WOW) shows <i>why</i>: every taco adds the same block, so the tops climb in a straight line from 0. Press "Turn the stacks into a graph": the stacks become way 2.</li>
       <li><b>Contrast (5 min):</b> add the $3 fee block. It sits under every stack, even the 0-taco stack, so the line starts at (0, 3). y ÷ x changes in the table. Not proportional.</li>
@@ -123,7 +129,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207k"></script>
+<script src="../../assets/vm.js?v=20261207m"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -214,11 +220,12 @@ VM.vocab($('vocab'),[
  ['origin','origen','The point (0, 0) where the axes meet.'],
  ['equation','ecuación','A math sentence with an equal sign, like y = 2.5x.'],
  ['fee','cargo','Money you pay one time, not for each item.']]);
+const HOW_ES={table:'al dividir y entre x en cualquier fila',graph:'al leer el punto (1, k)','money stacks':'al leer el tamaño de un bloque'};
 const HOW={table:'dividing y by x in any row',graph:'reading the point (1, k)','money stacks':'reading the size of one block'};
 frRefresh=VM.frames($('frames'),(c={})=>{const kk=+K.value,xx=+Xs.value,f=fee.checked?3:0;
  return{k:money(kk),x:xx,y:money(f+kk*xx),is:f?'is not':'is',why:f?'the line starts at (0, 3), not at the origin':'the line is straight and goes through the origin',
-  k0:kk.toFixed(2),y10:money(f+kk*10),calc:`10 × ${money(kk)}${f?' + $3':''} = ${money(f+kk*10)}`,how:HOW[c.way]||HOW.table}},
- {k:'m',x:'w',y:'m',is:'k',why:'k',k0:'m',y10:'m',calc:'k',how:'k'});
+  k0:kk.toFixed(2),y10:money(f+kk*10),calc:`10 × ${money(kk)}${f?' + $3':''} = ${money(f+kk*10)}`,how:HOW[c.way]||HOW.table,isEs:f?'no es':'es',whyEs:f?'la recta empieza en (0, 3), no en el origen':'la recta es derecha y pasa por el origen',howEs:HOW_ES[c.way]||HOW_ES.table}},
+ {isEs:'k',whyEs:'k',howEs:'k',k:'m',x:'w',y:'m',is:'k',why:'k',k0:'m',y10:'m',calc:'k',how:'k'});
 
 // ---------- questions (game socket: gen + ticket) ----------
 const R=VM.rnd,P=VM.pick,F=VM.fig,r2=v=>Math.round(v*100)/100;
