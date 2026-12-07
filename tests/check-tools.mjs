@@ -301,6 +301,32 @@ for (const t of tools) {
     lay.forEach(x => errs.push(`${w}px: ${x}`));
     await pg.close();
   }
+  // print: the worksheet fits on ≤ 4 pages (questions + answer key) and the 4-per-page exit ticket on 2 (tickets + key), at A4 and Letter.
+  // Hidden page parts must not take space in print (visibility:hidden alone made 8–9 pages, mostly blank).
+  {
+    const pg = await browser.newPage({ viewport: { width: 390, height: 800 } });
+    await pg.goto(base + t);
+    try { await pg.waitForFunction(() => window.VM && VM.tools.length, null, { timeout: 8000 }); } catch (e) {}
+    const pages = buf => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    for (const format of ['A4', 'Letter']) {
+      await pg.emulateMedia({ media: 'print' });
+      const ws = pages(await pg.pdf({ format }));
+      const ink = await pg.evaluate(() => { const w = document.getElementById('ws'); return w && w.offsetHeight > 0 && /Answer key/.test(w.innerText); });
+      await pg.emulateMedia({ media: 'screen' });
+      if (ws > 4) errs.push(`print ${format}: worksheet is ${ws} pages (max 4) — hidden parts take space in print?`);
+      if (!ink) errs.push(`print ${format}: worksheet or its answer key is not shown in print`);
+      const has = await pg.evaluate(() => { const b = document.querySelector('.printgrp button'); if (!b) return false; window.print = () => {}; b.click(); return true; });
+      if (!has) { errs.push('print: no "Print (4-per-page)" exit-ticket button'); break; }
+      await pg.emulateMedia({ media: 'print' });
+      const tx = pages(await pg.pdf({ format }));
+      const fit = await pg.evaluate(() => { const p = document.querySelector('#vmtix .tix-page'); return p ? p.getBoundingClientRect().width <= 7.47 * 96 + 1 : false; });
+      await pg.emulateMedia({ media: 'screen' });
+      await pg.evaluate(() => document.body.classList.remove('print-tix'));
+      if (tx !== 2) errs.push(`print ${format}: exit tickets are ${tx} pages (want 2: tickets + key)`);
+      if (!fit) errs.push(`print ${format}: exit-ticket page is wider than A4 (7.47 in inside .4 in margins)`);
+    }
+    await pg.close();
+  }
   // §9 step by step: walkthroughs move one step per click ("Next step"), never on a timer
   // (a timer that is not a walkthrough, e.g. a pour animation, ends its line with `// §9 ok: <reason>`)
   const src = fs.readFileSync(path.join(ROOT, t.endsWith('/') ? t + 'index.html' : t), 'utf8').split('\n').filter(l => !l.includes('// §9 ok:')).join('\n');

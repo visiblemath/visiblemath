@@ -93,9 +93,14 @@ body[data-mode=student] .nostudent{display:none!important}
 .ws-list{padding-left:1.4em}.ws-list li{margin:0 0 22px}.ws-ans{margin-top:10px;color:#444}
 .ws-key{border-top:2px dashed #999;margin-top:20px;padding-top:12px}
 @media print{
+  /* print only the worksheet: hidden parts must be display:none (visibility:hidden still takes space = blank pages) */
+  body:has(#ws):not(.print-tix) *:not(#ws):not(#ws *):not(:has(#ws)){display:none!important}
+  body:has(#ws):not(.print-tix),body:not(.print-tix) :has(#ws){margin:0!important;padding:0!important;border:0!important;min-height:0!important;height:auto!important;background:none!important;box-shadow:none!important}
   body *{visibility:hidden}#ws,#ws *{visibility:visible}
-  #ws{position:absolute;left:0;top:0;width:100%;border:0;margin:0;padding:0}
+  #ws{position:static;width:100%;border:0;margin:0;padding:0}
   .ws-key{break-before:page;border:0}
+  .ws-list li,.ws-head{break-inside:avoid}
+  #ws .qfig svg{max-height:1.9in;width:auto;max-width:100%}
   body[data-mode=student] .ws-key{display:none}
 }
 #ws{display:none}#ws.open{display:block}
@@ -227,7 +232,7 @@ body.vm-proj[data-mode=present] .hsteps li,body.vm-proj[data-mode=present] .chq 
 /* printable exit tickets: 4 per letter page + answer key (built by VM.quiz → printTickets) */
 #vmtix{display:none}
 body.print-tix #vmtix{display:block;position:fixed;left:-20in;top:0;color-scheme:light;background:#fff;color:#111;font-size:11px;line-height:1.35}
-.tix-page{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:7.7in;height:10.1in}
+.tix-page{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:7.4in;height:10.1in}   /* fits Letter and A4 inside .4in margins */
 .tix{overflow:hidden;border:1px dashed #888;padding:.16in}
 .tix-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px}
 .tix-code{font-weight:800;font-size:13px;border:1.5px solid #111;border-radius:5px;padding:1px 6px;white-space:nowrap}
@@ -239,11 +244,11 @@ body.print-tix #vmtix{display:block;position:fixed;left:-20in;top:0;color-scheme
 .tix-opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px 10px}
 .tix-opts.figs .qfig svg{max-height:.8in}
 .tix-foot{font-size:9px;color:#555;margin-top:4px}
-.tix-key{break-before:page;width:7.7in;font-size:13px}.tix-key .tix-head{font-size:16px}
+.tix-key{break-before:page;width:7.4in;font-size:13px}.tix-key .tix-head{font-size:16px}
 .key-quick{display:flex;gap:24px;font-size:20px;border:2px solid #111;border-radius:8px;padding:6px 12px;width:max-content}
 .tix-key ol>li{margin:0 0 12px}.tix-key p{margin:2px 0}.tix-key ul{margin:2px 0;padding-left:1.2em;color:#333}
 @media print{
-  @page{size:letter;margin:.4in}
+  @page{margin:.4in}   /* no fixed size: Letter and A4 both work */
   body.print-tix>*:not(#vmtix){display:none!important}
   body.print-tix #vmtix,body.print-tix #vmtix *{visibility:visible}
   body.print-tix #vmtix{position:absolute;left:0;top:0}
