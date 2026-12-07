@@ -110,6 +110,8 @@ body[data-mode=student] .nostudent{display:none!important}
 .frames.vmfr li{display:flex;gap:10px;align-items:flex-start;margin:.6em 0}
 .frames.vmfr li .spk{margin-top:-4px}
 .frames.vmfr .ft{flex:1;line-height:2}
+.frames.vmfr li[lang=es]{display:none}.frames.vmfr.fr-es li[lang=es]{display:flex}.frames.vmfr.fr-es li:not([lang=es]){display:none}
+.frtools .frlang{margin:0}.frtools .frlang button{min-width:44px;font-weight:800}
 .nw{white-space:nowrap}
 .blank.fill{padding:0 2px}
 .blank[data-ph]{min-width:7.5em;text-align:center;font-size:13px;color:var(--mute);font-style:italic;line-height:1.4}

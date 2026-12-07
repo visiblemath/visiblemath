@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pythagorean Squares: the Reid Park Shortcut</title>
 <meta name="description" content="Grade 8 Pythagorean Theorem and its converse (AZ 8.G.B.6, 8.G.B.7, 8.G.B.8): equation steps, a park map on a coordinate grid, and a water-pour proof, synced. ELL supports, practice, worksheet and exit ticket.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207h">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207m">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -102,13 +102,19 @@
   <div class="frames" id="frames">
     <div class="card"><h3>Say it (speaking frames)</h3><ul>
       <li data-ex="The legs are {a} yards and {b} yards. The hypotenuse is {c} yards.">The legs are <span class="blank" data-k="a"></span> yards and <span class="blank" data-k="b"></span> yards. The hypotenuse is <span class="blank" data-k="c"></span> yards.</li>
+      <li lang="es">Los catetos miden <span class="blank" data-k="a"></span> yardas y <span class="blank" data-k="b"></span> yardas. La hipotenusa mide <span class="blank" data-k="c"></span> yardas.</li>
       <li data-ex="The blue square plus the gold square equals the red square: {a2} plus {b2} equals {c2}.">The blue square plus the gold square equals the red square: <span class="blank" data-k="a2"></span> + <span class="blank" data-k="b2"></span> = <span class="blank" data-k="c2"></span>.</li>
+      <li lang="es">El cuadrado azul más el cuadrado dorado es igual al cuadrado rojo: <span class="blank" data-k="a2"></span> + <span class="blank" data-k="b2"></span> = <span class="blank" data-k="c2"></span>.</li>
       <li data-ex="The shortcut is {save} yards shorter than walking the edges.">The shortcut is <span class="blank" data-k="save"></span> yards shorter than walking the edges.</li>
+      <li lang="es">El atajo es <span class="blank" data-k="save"></span> yardas más corto que caminar por los bordes.</li>
     </ul></div>
     <div class="card"><h3>Write it (reasoning frames)</h3><ul>
       <li data-ex="I squared {a} and {b}, added them to get {c2}, then took the square root to get {c}.">I squared <span class="blank" data-k="a"></span> and <span class="blank" data-k="b"></span>, added them to get <span class="blank" data-k="c2"></span>, then took the square root to get <span class="blank" data-k="c"></span>.</li>
+      <li lang="es">Elevé <span class="blank" data-k="a"></span> y <span class="blank" data-k="b"></span> al cuadrado, los sumé para obtener <span class="blank" data-k="c2"></span> y luego saqué la raíz cuadrada para obtener <span class="blank" data-k="c"></span>.</li>
       <li data-ex="The water fills the big square exactly only when the corner is 90 degrees.">The water fills the big square exactly only when the corner is <span class="blank" data-k="ninety"></span>.</li>
+      <li lang="es">El agua llena el cuadrado grande exactamente solo cuando la esquina mide <span class="blank" data-k="ninetyEs"></span>.</li>
       <li data-ex="I used the equation steps because they show each step of the calculation.">I used the <span class="blank" data-sel="way" data-opts="equation steps|park map|water-pour proof"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Usé <span class="blank" data-sel="way" data-opts="los pasos de la ecuación|el mapa del parque|la prueba del agua"></span> porque ahí veo <span class="blank" data-k="whyEs" data-long></span>.</li>
     </ul></div>
   </div>
 </div></section>
@@ -148,7 +154,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207k"></script>
+<script src="../../assets/vm.js?v=20261207m"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -291,10 +297,11 @@ VM.vocab($('vocab'),[
  ['converse','recíproco','The rule turned around: if a² + b² = c², then the corner is 90°.'],
  ['distance','distancia','How far apart two points are.'],
  ['shortcut','atajo','A shorter way to go from one place to another.']]);
+const WHY_ES={'equation steps':'cada paso del cálculo','park map':'la distancia entre dos puntos como una hipotenusa','water-pour proof':'que los dos cuadrados pequeños llenan el cuadrado grande'};
 const WHY={'equation steps':'each step of the calculation','park map':'the distance between two points as a hypotenuse','water-pour proof':'that the two small squares fill the big square'};
 frRefresh=VM.frames($('frames'),(cx={})=>{const s=state();
- return{a:s.a,b:fy(s.b),c:fy(s.c),a2:s.a2,b2:Math.round(s.b2),c2:Math.round(s.c2),save:fy(s.a+s.b-s.c),ninety:'90 degrees',why:WHY[cx.way]||WHY['equation steps']}},
- {a:'w',b:'w',c:'m',a2:'w',b2:'w',c2:'m',save:'m',ninety:'k',why:'k'});
+ return{a:s.a,b:fy(s.b),c:fy(s.c),a2:s.a2,b2:Math.round(s.b2),c2:Math.round(s.c2),save:fy(s.a+s.b-s.c),ninety:'90 degrees',why:WHY[cx.way]||WHY['equation steps'],ninetyEs:'90 grados',whyEs:WHY_ES[cx.way]||WHY_ES['equation steps']}},
+ {ninetyEs:'k',whyEs:'k',a:'w',b:'w',c:'m',a2:'w',b2:'w',c2:'m',save:'m',ninety:'k',why:'k'});
 
 // ---------- practice generator: Tucson contexts, yards and feet ----------
 const R=VM.rnd,P=VM.pick;
