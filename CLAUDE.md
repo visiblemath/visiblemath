@@ -66,6 +66,7 @@ VM.register({id: '7.RP.A.2-unit-rate', grade: 7, std: ['7.RP.A.2'], title: 'Unit
 - Never ship a `gen` without `wrong`. Inside `gen`, retry until `a` and the 3 wrongs are all different and tidy (≤ 2 decimals).
 - `ticket()` must be random on every build: ≥ 6 question types, pick 3 at random, new numbers each time (VM.quiz shuffles choices). Never a fixed question set — students would memorize it.
 - Text answers (Yes/No, which equation…) go in `ticket()`, not `gen()`.
+- Picture answers ("Which graph…?"): in a `ticket()` item add `optFigs: [VM.fig…, …]` (one per option); name options `'Graph A'`, `'Graph B'`… — VM.quiz and the game re-letter them after shuffling. Figures may use only svg/table tags (the game strips scripts, links and unknown tags on student phones).
 - No game code in tool pages. The game (`game/`, `play/`, `assets/game-engine.js`, `assets/game.css`, server in `live/` + `functions/live/`) finds tools from the homepage `grades` array and opens each in a hidden iframe to use its `gen`/`ticket`. Optional in `gen`: `why: ['reason for wrong[0]', …]` — shown on the board as the mistake's explanation.
 - Older tools (sea-level) may not have `wrong` + `VM.register` yet: add them the next time that tool is edited.
 

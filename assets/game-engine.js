@@ -163,9 +163,14 @@
     const b = nextBank(), lv = S.level;
     if (b.ticket && S.o.style !== 'type' && Math.random() < 0.25) {
       try {
-        const t = VM.pick(b.ticket());
+        let t = VM.pick(b.ticket());
         const idx = shuffle(t.opts.map((_, i) => i));
-        return { b, lv, kind: 'mc', text: t.q, fig: t.fig || '', unit: '', choices: idx.map(i => t.opts[i]), ans: idx.indexOf(t.ans), show: t.opts[t.ans], hint: t.hint || '', steps: [], wrongVals: [], why: [] };
+        // picture answers labelled "Graph A"…: after shuffling, rename so the letter matches the position
+        if (t.optFigs && t.opts.every(o => /^\S+(\s\S+)?\s[A-D]$/.test(o))) {
+          t = { ...t, opts: t.opts.map((o, i) => o.replace(/[A-D]$/, LETTERS[idx.indexOf(i)])) };
+        }
+        return { b, lv, kind: 'mc', text: t.q, fig: t.fig || '', unit: '', choices: idx.map(i => t.opts[i]), choiceFigs: t.optFigs ? idx.map(i => t.optFigs[i] || '') : null,
+          ans: idx.indexOf(t.ans), show: t.opts[t.ans], showFig: t.optFigs ? t.optFigs[t.ans] || '' : '', hint: t.hint || '', steps: t.steps || [], wrongVals: [], why: [] };
       } catch (e) {}
     }
     let it;
@@ -187,8 +192,8 @@
     S.cur = { ...q, n: S.qi, answers: new Map(), closed: false };
     send({
       t: 'q',
-      q: { text: q.text, fig: q.fig, choices: q.kind === 'mc' ? q.choices : null, typed: q.kind === 'num', unit: q.unit, level: q.lv, tool: q.b.title, vocab: S.o.vocab ? q.b.vocab : [], total: S.o.n, time: S.o.timer },
-      key: q.kind === 'mc' ? { type: 'mc', ans: q.ans, level: q.lv, show: q.show, hint: q.hint, steps: q.steps } : { type: 'num', a: q.a, level: q.lv, show: q.show, hint: q.hint, steps: q.steps }
+      q: { text: q.text, fig: q.fig, choices: q.kind === 'mc' ? q.choices : null, choiceFigs: q.choiceFigs || null, typed: q.kind === 'num', unit: q.unit, level: q.lv, tool: q.b.title, vocab: S.o.vocab ? q.b.vocab : [], total: S.o.n, time: S.o.timer },
+      key: q.kind === 'mc' ? { type: 'mc', ans: q.ans, level: q.lv, show: q.show, showFig: q.showFig || '', hint: q.hint, steps: q.steps } : { type: 'num', a: q.a, level: q.lv, show: q.show, hint: q.hint, steps: q.steps }
     });
     renderQ();
     show('play');
@@ -201,7 +206,7 @@
     $('qlv').textContent = LV[q.lv]; $('qlv').className = 'lvlbadge l' + q.lv;
     $('qtool').textContent = q.b.title;
     $('qbody').innerHTML = `<p class="qtext">${esc(q.text)}</p>${figHTML(q.fig)}` + (q.kind === 'mc'
-      ? `<div class="ch">${q.choices.map((c, i) => `<div class="c"><span class="k">${LETTERS[i]}</span><span class="lab">${esc(c)}</span></div>`).join('')}</div>`
+      ? `<div class="ch">${q.choices.map((c, i) => `<div class="c${q.choiceFigs ? ' pic' : ''}"><span class="k">${LETTERS[i]}</span>${q.choiceFigs ? `<span class="cfig">${q.choiceFigs[i]}</span>` : ''}<span class="lab">${esc(c)}</span></div>`).join('')}</div>`
       : `<p class="typed">Type your answer on your device${q.unit ? ` (in ${esc(q.unit)})` : ''}. Fractions like 1/2 are OK.</p>`);
     $('answered').textContent = `0 / ${S.players.length} answered`;
     clearInterval(S.timer);
@@ -219,7 +224,7 @@
     send({ t: 'reveal' });
     const ans = [...q.answers.values()];
     const right = ans.filter(a => a.ok).length;
-    q.rate = ans.length ? right / ans.length : 0;
+    q.rate = ans.length ? right / ans.length : null;
     let groups;
     if (q.kind === 'mc') {
       groups = q.choices.map((c, i) => ({ label: c, i, n: ans.filter(a => a.v === i).length, ok: i === q.ans }));
@@ -242,7 +247,7 @@
     const tot = Math.max(1, ans.length);
     let body = `<p class="qtext">${esc(q.text)}</p>${figHTML(q.fig)}`;
     if (q.kind === 'mc') {
-      body += `<div class="ch">${groups.map(g => `<div class="c${g.ok ? ' right' : ''}${q.top && q.top.i === g.i ? ' top-wrong' : ''}"><span class="bar" style="width:${Math.round(100 * g.n / tot)}%"></span><span class="k">${g.ok ? '✓' : LETTERS[g.i]}</span><span class="lab">${esc(g.label)}</span><span class="n">${g.n}</span></div>`).join('')}</div>`;
+      body += `<div class="ch">${groups.map(g => `<div class="c${q.choiceFigs ? ' pic' : ''}${g.ok ? ' right' : ''}${q.top && q.top.i === g.i ? ' top-wrong' : ''}"><span class="cbar" style="width:${Math.round(100 * g.n / tot)}%"></span><span class="k">${g.ok ? '✓' : LETTERS[g.i]}</span>${q.choiceFigs ? `<span class="cfig">${q.choiceFigs[g.i]}</span>` : ''}<span class="lab">${esc(g.label)}</span><span class="n">${g.n}</span></div>`).join('')}</div>`;
     } else {
       body += `<p class="note">Correct answer: <b>${esc(q.show)}</b></p><div class="groups">${groups.slice(0, 8).map(g => `<div class="grp${g.ok ? ' ok' : ''}${g.known ? ' known' : ''}"><b>${esc(g.label)}</b><div class="gbar" style="width:${Math.max(4, Math.round(100 * g.n / tot))}%"></div><span>${g.n} ${g.ok ? '✓' : g.known ? 'common mistake' : ''}</span></div>`).join('')}</div>`;
     }
@@ -257,7 +262,7 @@
       miss = `<h3>Most common mistake: ${esc(q.top.label)}</h3><p style="margin:0">${q.top.n} student${q.top.n > 1 ? 's' : ''} (${pct}%) ${q.kind === 'mc' ? 'chose' : 'typed'} this.${why ? ' ' + esc(why) : ' Ask: “How did you get this?”'}</p>`;
     } else if (ans.length) miss = '<h3 style="color:var(--line)">No mistakes! Everyone who answered got it right.</h3>';
     else miss = '<h3>No answers this time.</h3>';
-    const steps = q.steps.length ? `<details${q.rate < 0.6 ? ' open' : ''}><summary><b>Re-teach: worked steps</b></summary><ol class="steps">${q.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '';
+    const steps = q.steps.length ? `<details${q.rate !== null && q.rate < 0.6 ? ' open' : ''}><summary><b>Re-teach: worked steps</b></summary><ol class="steps">${q.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '';
     $('rmiss').innerHTML = miss + steps;
 
     // adaptive level
@@ -291,8 +296,9 @@
     const L = S.final, t = L.slice(0, 3);
     $('podium').innerHTML = `<div class="p2">${t[1] ? '2<br>' + esc(t[1].name) : ''}</div><div class="p1">1<br>${t[0] ? esc(t[0].name) : '—'}</div><div class="p3">${t[2] ? '3<br>' + esc(t[2].name) : ''}</div>`;
     const qs = S.log;
-    $('repq').innerHTML = qs.map(q => `<div class="rq${q.rate < 0.6 ? ' low' : ''}"><b>Q${q.n}</b><span>${esc(q.text)} <span class="small">(${LV[q.lv]} · ${esc(q.b.title)})</span></span><b>${Math.round(100 * q.rate)}%</b><span class="small">${q.top ? 'Top mistake: ' + esc(q.top.label) : ''}</span></div>`).join('');
-    const weak = qs.filter(q => q.rate < 0.6);
+    $('repq').innerHTML = qs.map(q => `<div class="rq${q.rate !== null && q.rate < 0.6 ? ' low' : ''}"><b>Q${q.n}</b><span>${esc(q.text)} <span class="small">(${LV[q.lv]} · ${esc(q.b.title)})</span></span><b>${q.rate === null ? '—' : Math.round(100 * q.rate) + '%'}</b><span class="small">${q.rate === null ? 'No answers' : q.top ? 'Top mistake: ' + esc(q.top.label) : ''}</span></div>`).join('');
+    const weak = qs.filter(q => q.rate !== null && q.rate < 0.6);
+    $('repmeta').textContent = `${new Date().toLocaleDateString(undefined, { dateStyle: 'long' })} · ${S.banks.map(b => b.title).join(' · ')} · ${L.length} student${L.length === 1 ? '' : 's'}`;
     $('reteach').textContent = weak.length ? `Re-teach first: ${weak.map(q => 'Q' + q.n).join(', ')} (under 60% correct).` : 'Every question was 60% correct or better.';
     $('reptab').innerHTML = `<thead><tr><th>Student</th>${qs.map(q => `<th>Q${q.n}</th>`).join('')}<th>Correct</th><th>Score</th></tr></thead><tbody>${L.map(p => `<tr><td>${esc(p.name)}</td>${qs.map(q => { const c = cell(p, q); return `<td class="${c.c}">${esc(c.t)}</td>`; }).join('')}<td>${p.right}/${qs.length}</td><td>${p.score.toLocaleString()}</td></tr>`).join('')}</tbody>`;
   }
@@ -302,7 +308,7 @@
     const rows = [['Student', 'Score', 'Correct', ...qs.map(q => 'Q' + q.n)]];
     L.forEach(p => rows.push([p.name, p.score, `${p.right}/${qs.length}`, ...qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? 'wrong: ' + c.t : 'no answer'; })]));
     rows.push([], ['Question', 'Level', 'Tool', '% correct', 'Correct answer', 'Most common mistake', 'Text']);
-    qs.forEach(q => rows.push(['Q' + q.n, LV[q.lv], q.b.title, Math.round(100 * q.rate) + '%', q.show, q.top ? `${q.top.label} (${q.top.n})` : '', q.text]));
+    qs.forEach(q => rows.push(['Q' + q.n, LV[q.lv], q.b.title, q.rate === null ? 'no answers' : Math.round(100 * q.rate) + '%', q.show, q.top ? `${q.top.label} (${q.top.n})` : '', q.text]));
     const blob = new Blob(['﻿' + rows.map(r => r.map(e).join(',')).join('\r\n')], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `VisibleMath-game-${new Date().toISOString().slice(0, 10)}.csv`;

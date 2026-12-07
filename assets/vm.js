@@ -271,18 +271,20 @@ window.VM = (() => {
 
   // ---------- exit ticket: [[question, [options], correctIndex, hint], ...] ----------
   // qs: array of [question, [options], correctIndex, hint]  (fixed ticket)
-  //  or a function returning [{q, fig, opts:[...], ans: index, hint}]  (new random ticket each time)
+  //  or a function returning [{q, fig, opts:[...], ans: index, hint, optFigs?:[fig per option]}]  (new random ticket each time)
+  //  optFigs = picture answers (e.g. "Which graph is proportional?"): opts stay short labels ('Graph A'…), optFigs[i] is VM.fig.* for opts[i]
   function quiz(el, scoreEl, qs) {
     const right = new Set(); let cur = [];
     const norm = q => Array.isArray(q) ? { q: q[0], opts: q[1], ans: q[2], hint: q[3] } : q;
     function shuffle(q) {
       const idx = q.opts.map((_, i) => i).sort(() => Math.random() - .5);
-      return { ...q, opts: idx.map(i => q.opts[i]), ans: idx.indexOf(q.ans) };
+      const lab = q.optFigs && q.opts.every(o => /^\S+(\s\S+)?\s[A-D]$/.test(o));   // "Graph A"… keeps its letter in order
+      return { ...q, opts: idx.map((i, j) => lab ? q.opts[i].replace(/[A-D]$/, 'ABCD'[j]) : q.opts[i]), optFigs: q.optFigs ? idx.map(i => q.optFigs[i]) : null, ans: idx.indexOf(q.ans) };
     }
     function build() {
       cur = (typeof qs === 'function' ? qs().map(norm).map(shuffle) : qs.map(norm));
       right.clear(); scoreEl.textContent = '';
-      el.innerHTML = cur.map((q, i) => `<div class="q"><p>${i + 1}. ${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<div class="opts">${q.opts.map((o, j) => `<button type="button" data-q="${i}" data-o="${j}"${j === q.ans ? ' data-c' : ''}>${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
+      el.innerHTML = cur.map((q, i) => `<div class="q"><p>${i + 1}. ${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<div class="opts${q.optFigs ? ' figopts' : ''}">${q.opts.map((o, j) => `<button type="button" data-q="${i}" data-o="${j}"${j === q.ans ? ' data-c' : ''}>${q.optFigs ? `<span class="qfig">${q.optFigs[j] || ''}</span>` : ''}${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('');
     }
     if (typeof qs === 'function') {
       el.insertAdjacentHTML('beforebegin', `<div class="btns" style="margin:4px 0 6px"><button type="button" class="btn">New exit ticket</button></div>`);

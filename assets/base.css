@@ -178,3 +178,4 @@ tr[tabindex]:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
 @media(max-width:600px){#vmmini .in{gap:2px 12px}#vmmini .mi{flex-basis:88px}#vmmini .mi label{font-size:12px}#vmmini .big{order:-1;flex-basis:100%;font-size:17px!important}}
 @media(prefers-reduced-motion:reduce){#vmmini{transition:none}}
 @media print{#vmmini{display:none}}
+.opts.figopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}.opts.figopts button{display:grid;gap:4px;justify-items:center;padding:8px}.opts.figopts .qfig{margin:0;width:100%}

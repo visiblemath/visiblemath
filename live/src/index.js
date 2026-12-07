@@ -153,7 +153,7 @@ export class Room {
       for (const [pid, p] of this.players) {
         const a = this.cur.answers.get(pid);
         send(p.ws, { t: 'result', answered: !!a, ok: !!a?.ok, pts: a?.pts || 0, streak: p.streak, score: p.score, rank: rank.get(pid), of: list.length,
-          right: k.show, hint: k.hint || '', steps: k.steps || [], top });
+          right: k.show, rightFig: k.showFig || '', hint: k.hint || '', steps: k.steps || [], top });
       }
       send(this.host, { t: 'scores', list });
     } else if (m.t === 'end') {

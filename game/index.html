@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VisibleMath Live: class math game</title>
 <meta name="description" content="A free live math game for Grades 6–8. Students join on any device with a PIN. Questions come from the VisibleMath tools, wrong answers are real student mistakes, and the teacher sees which mistake the class made.">
-<link rel="stylesheet" href="../assets/base.css?v=20261207b">
-<link rel="stylesheet" href="../assets/game.css?v=20261207e">
+<link rel="stylesheet" href="../assets/base.css?v=20261207f">
+<link rel="stylesheet" href="../assets/game.css?v=20261207f">
 </head>
 <body>
 
@@ -88,23 +88,24 @@
 
 <!-- 5. end + report -->
 <section id="end" class="gm stack hidden">
-  <h1 style="text-align:center">Final results</h1>
-  <div class="podium" id="podium"></div>
+  <h1 style="text-align:center" class="noprint">Final results</h1>
+  <div class="podium noprint" id="podium"></div>
   <div class="card">
     <div class="spread"><h2>Class report</h2><div class="row noprint"><button type="button" class="btn" id="csv">Download CSV</button><button type="button" class="btn" id="print">Print</button><button type="button" class="btn" id="again">New game</button></div></div>
+    <p class="small" id="repmeta"></p>
     <p class="note" id="reteach"></p>
     <h3>Questions</h3><div id="repq"></div>
     <h3 style="margin-top:20px">Students</h3>
     <div class="rep"><table id="reptab"></table></div>
-    <p class="small">This report lives only in this browser tab. Download or print it before you close the tab.</p>
+    <p class="small noprint">This report lives only in this browser tab. Download or print it before you close the tab.</p>
   </div>
 </section>
 </main>
 <p class="status" id="status" hidden></p>
 
-<script src="../assets/vm.js?v=20261207b"></script>
+<script src="../assets/vm.js?v=20261207f"></script>
 <script>VM.chrome('../', false);</script>
 <script src="../assets/qrcode.js?v=20261207e"></script>
-<script src="../assets/game-engine.js?v=20261207e"></script>
+<script src="../assets/game-engine.js?v=20261207f"></script>
 </body>
 </html>

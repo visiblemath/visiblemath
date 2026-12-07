@@ -38,9 +38,9 @@ iframe.bank{position:absolute;left:-9999px;top:0;width:800px;height:600px;visibi
 .c{display:flex;align-items:center;gap:12px;font:inherit;font-size:clamp(20px,2.6vw,30px);font-weight:700;text-align:left;padding:14px 18px;border-radius:14px;border:3px solid var(--grid);background:var(--paper);color:var(--ink);min-height:72px;position:relative;overflow:hidden}
 .c .k{position:relative;z-index:1;flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:20px;font-weight:800}
 .c .lab{position:relative;z-index:1}
-.c .bar{position:absolute;inset:0 auto 0 0;background:var(--soft);z-index:0;transition:width .5s}
+.c .cbar{position:absolute;inset:0 auto 0 0;background:var(--soft);z-index:0;transition:width .5s}
 .c .n{margin-left:auto;position:relative;z-index:1;font-size:18px;color:var(--mute)}
-.c.right{border-color:var(--line)}.c.right .k{background:var(--line)}.c.right .bar{background:color-mix(in srgb,var(--line) 22%,var(--paper))}
+.c.right{border-color:var(--line)}.c.right .k{background:var(--line)}.c.right .cbar{background:color-mix(in srgb,var(--line) 22%,var(--paper))}
 .c.top-wrong{border-color:var(--mark)}.c.top-wrong .k{background:var(--mark)}
 .typed{font-size:clamp(20px,2.6vw,28px);font-weight:700;padding:16px;border:3px dashed var(--grid);border-radius:14px;color:var(--mute)}
 .timer{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
@@ -97,7 +97,7 @@ iframe.bank{position:absolute;left:-9999px;top:0;width:800px;height:600px;visibi
 .ph .scorebox b{font-size:26px}
 .status{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
 
-@media print{.bar,.foot,.noprint{display:none!important}.gm{padding:0}}
+@media print{body.ingame *{visibility:visible}.bar,.foot,.noprint,.status,iframe.bank{display:none!important}.gm{padding:0}.card{border:0;padding:0}.rep table{font-size:12px}}
 .ph [hidden]{display:none!important}
 .gm .qfig,.ph .qfig{padding-left:34px}.gm .qfig svg,.ph .qfig svg{overflow:visible}
 .tw{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:3px dotted var(--line);cursor:pointer}
@@ -105,3 +105,6 @@ iframe.bank{position:absolute;left:-9999px;top:0;width:800px;height:600px;visibi
 .lb li.me{outline:3px solid var(--mark)}
 .qr{width:clamp(180px,22vw,280px);aspect-ratio:1;background:#fff;border-radius:12px;padding:6px}.qr svg{display:block;width:100%;height:100%}
 .pinset{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:var(--soft);font-weight:800;font-size:18px}.pinset>span{white-space:nowrap}
+.c.pic{flex-direction:column;align-items:stretch;text-align:center}.c.pic .k{position:absolute;left:10px;top:10px}.c.pic .lab{font-size:18px}
+.cfig{display:block;position:relative;z-index:1;color:var(--line);font-size:14px}.cfig svg{width:100%;height:auto;max-height:220px}
+.ph .c.pic .cfig svg{max-height:180px}
