@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desert Trail Gear Packs: Two-Step Equations</title>
+<meta name="description" content="Grade 7 two-step equations (AZ 7.EE.B.4a): px + q = r and p(x + q) = r. Algebra vs arithmetic, an area model, and a rewind-the-trail visual, synced. ELL supports, practice and worksheet.">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207s">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body class="vm-proj">
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 7</span><span class="tag">AZ 7.EE.B.4</span><span class="tag">AZ 7.EE.B.4a</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Desert Trail gear packs: how much does one pack cost?</h1>
+  <p>Hikers buy trail packs at the Saguaro National Park visitor center. Choose the story, then find the price of one pack. All three ways change together.</p>
+</div></header>
+
+<style>
+.big{font-size:clamp(26px,4.4vw,40px);font-weight:800;font-variant-numeric:tabular-nums}
+.big .m{color:var(--mark)}.big .eqs{color:var(--mute);font-weight:400}
+.story{margin:10px 0 0;font-size:17px}
+.formrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+.formrow .modes button{font-variant-numeric:tabular-nums}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+/* Way 1: algebra vs arithmetic, same operations in the same order */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cmp h3{margin:0 0 6px;font-size:15px;color:var(--mute)}
+.cmp ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cmp li{border-radius:10px;background:var(--soft);padding:8px 10px;font-size:clamp(16px,2.4vw,20px);font-weight:700;font-variant-numeric:tabular-nums;border-left:6px solid var(--grid)}
+.cmp li small{display:block;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.cmp li.s1{border-left-color:var(--line)}.cmp li.s2{border-left-color:var(--g7)}
+.cmp li .m{color:var(--mark)}
+.same{margin:10px 0 0;font-size:15px}
+/* Way 2: area model */
+.area svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.area .row{transition:opacity .3s}
+.paths{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.psteps2{margin:6px 0 0;padding-left:22px;font-variant-numeric:tabular-nums}
+.psteps2 li{margin:2px 0}
+/* Way 3: rewind the trail */
+.trail svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.trail .hk{transition:transform .8s ease-in-out}
+.trail .sg{transition:opacity .3s}
+.tstat{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:700;margin-top:8px}
+.tstat.ok{color:var(--line)}.tstat.bad{color:var(--mark)}
+@media(prefers-reduced-motion:reduce){.trail .hk,.trail .sg,.area .row{transition:none}}
+@media(max-width:420px){.cmp{grid-template-columns:1fr}}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="formrow">
+      <span class="ctl" id="fl">Story:</span>
+      <span class="modes" role="group" aria-labelledby="fl"><button type="button" id="fa" aria-pressed="true">Fee once: px + q = r</button><button type="button" id="fb" aria-pressed="false">Map for each: p(x + q) = r</button></span>
+    </div>
+    <div class="ctlrow">
+      <div><label class="ctl" for="p">Number of packs or hikers p: <span id="pv"></span></label><input id="p" type="range" min="2" max="6" step="1" value="3"></div>
+      <div><label class="ctl" for="q">Extra q (− = coupon): <span id="qv"></span></label><input id="q" type="range" min="-6" max="9" step="1" value="5"></div>
+      <div><label class="ctl" for="x">Price of 1 pack x: <span id="xv"></span></label><input id="x" type="range" min="1" max="12" step="0.5" value="6.5"></div>
+      <div><label class="ctl"><input type="checkbox" id="hide"> Hide x (students solve)</label></div>
+    </div>
+    <p class="story" id="story" aria-live="polite"></p>
+    <div class="big" id="big" aria-live="polite" style="margin-top:6px"></div>
+  </div>
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Find the LAST thing that was done to x. In <b data-k="eq"></b>, it is <b data-k="last"></b>.</span><span lang="es">Busca lo ÚLTIMO que se le hizo a x. En <b data-k="eq"></b>, es <b data-k="lastEs"></b>.</span></li>
+        <li><span lang="en">Undo it first, on both sides: <b data-k="s1"></b>. Now you have <b data-k="after1"></b>.</span><span lang="es">Deshazlo primero, en los dos lados: <b data-k="s1Es"></b>. Ahora tienes <b data-k="after1"></b>.</span></li>
+        <li><span lang="en">Undo the other step: <b data-k="s2"></b>. Then check your x on the trail (Way 3): press Rewind.</span><span lang="es">Deshaz el otro paso: <b data-k="s2Es"></b>. Luego comprueba tu x en el sendero (Forma 3): presiona Rebobinar.</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en"><b>4 hikers</b> each buy one trail pack and one <b>$3 map</b>. Together they pay <b>$46</b>. Write an equation. How much does one trail pack cost? Solve it two ways: divide first, then distribute first.</p>
+        <p lang="es"><b>4 excursionistas</b> compran cada uno un paquete de sendero y un <b>mapa de $3</b>. En total pagan <b>$46</b>. Escribe una ecuación. ¿Cuánto cuesta un paquete? Resuélvelo de dos formas: primero divide y luego primero distribuye.</p>
+        <button class="btn nostudent" type="button" id="ch1"><span lang="en">Check it in the tool</span><span lang="es">Compruébalo en la herramienta</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>4(x + 3) = 46. Divide first: x + 3 = 46 ÷ 4 = 11.5, so x = 8.5. Distribute first: 4x + 12 = 46, 4x = 34, x = 8.5. One pack costs $8.50. Check: 4 × (8.50 + 3) = 4 × 11.50 = 46.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">Ana solved <b>3x + 6 = 27</b> like this: 27 ÷ 3 = 9, then 9 − 6 = 3, so x = 3. Check her answer. What did she do wrong? Show two correct ways.</p>
+        <p lang="es">Ana resolvió <b>3x + 6 = 27</b> así: 27 ÷ 3 = 9, luego 9 − 6 = 3, entonces x = 3. Comprueba su respuesta. ¿Qué hizo mal? Muestra dos formas correctas.</p>
+        <button class="btn" type="button" id="ch2"><span lang="en">Show Ana's way on the trail</span><span lang="es">Muestra el camino de Ana en el sendero</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>Check: 3 × 3 + 6 = 15, not 27. She divided first but did not divide the 6. Way 1: 27 − 6 = 21, 21 ÷ 3 = 7. Way 2: divide everything by 3: x + 2 = 9, so x = 7. Check: 3 × 7 + 6 = 27.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Algebra vs arithmetic <span class="wayk">Traditional</span></h2>
+        <div class="cmp">
+          <div><h3>Algebra (both sides)</h3><ol id="alg"></ol></div>
+          <div><h3>Arithmetic (work backward)</h3><ol id="ari"></ol></div>
+        </div>
+        <p class="same proj-hide" id="same"></p>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Area model <span class="wayk">Creative</span></h2>
+        <p class="small proj-hide" style="margin:0">Height = p, total area = r. Two paths reach the same width x.</p>
+        <div class="paths modes" role="group" aria-label="Solution path"><button type="button" id="pa" aria-pressed="true"></button><button type="button" id="pb" aria-pressed="false"></button></div>
+        <div class="area"><svg id="asvg" viewBox="0 0 400 230" role="img" aria-label="Area model"></svg></div>
+        <ol class="psteps2" id="psteps" aria-live="polite"></ol>
+      </section>
+    </div>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Rewind the trail <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">On the way up, x passes two signs. To find x, walk back down and undo each sign: the last sign first.</p>
+      <div class="trail"><svg id="tsvg" viewBox="0 0 400 250" role="img" aria-label="Trail from x up to the total r"></svg></div>
+      <div class="btns">
+        <button class="btn" type="button" id="up">Hike up</button>
+        <button class="btn" type="button" id="rw">Rewind</button>
+        <button class="btn" type="button" id="wr">Mistake: wrong order</button>
+      </div>
+      <p class="tstat" id="tstat" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">Why do we undo the steps in reverse order?</p>
+      <p lang="es" class="talkq">¿Por qué deshacemos los pasos en orden inverso?</p>
+      <ul>
+        <li data-ex="I undo {last} first because it was the last step on the way up. Then x = {xs}.">I undo <span class="blank" data-k="last"></span> first because it was the last step on the way up. Then x = <span class="blank" data-k="xs"></span>.</li>
+        <li lang="es">Deshago <span class="blank" data-k="lastEs"></span> primero porque fue el último paso de subida. Entonces x = <span class="blank" data-k="xs"></span>.</li>
+      </ul>
+    </div></div>
+  </section>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Say it (speaking frames)</h3><ul>
+      <li data-ex="First I {s1} on both sides, then I {s2}.">First I <span class="blank" data-k="s1"></span> on both sides, then I <span class="blank" data-k="s2"></span>.</li>
+      <li lang="es">Primero <span class="blank" data-k="s1Es"></span> en los dos lados, y luego <span class="blank" data-k="s2Es"></span>.</li>
+      <li data-ex="The solution is x = {xs}, because {chk}.">The solution is x = <span class="blank" data-k="xs"></span>, because <span class="blank" data-k="chk" data-long></span>.</li>
+      <li lang="es">La solución es x = <span class="blank" data-k="xs"></span>, porque <span class="blank" data-k="chk" data-long></span>.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li data-ex="The arithmetic way starts with {r}. It uses the same operations as the algebra, in the same order.">The arithmetic way starts with <span class="blank" data-k="r"></span>. It uses the same operations as the algebra, in the same order.</li>
+      <li lang="es">La forma aritmética empieza con <span class="blank" data-k="r"></span>. Usa las mismas operaciones que el álgebra, en el mismo orden.</li>
+      <li data-ex="I used the area model because it shows that the width of one row is x.">I used the <span class="blank" data-sel="way" data-opts="algebra steps|area model|trail"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Usé <span class="blank" data-sel="way" data-opts="los pasos de álgebra|el modelo de área|el sendero"></span> porque ahí veo <span class="blank" data-k="whyEs" data-long></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: whole numbers, px + q = r and px − q = r. Medium: p(x + q) = r, negative answers, distributing. Spicy: decimals, fractions and negative p. Use the ± button for a negative answer. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standards:</b> AZ 7.EE.B.4 — <q>Use variables to represent quantities in mathematical problems and problems in real-world context, and construct simple equations and inequalities to solve problems.</q><br>AZ 7.EE.B.4a — <q>Solve word problems leading to equations of the form px+q = r and p(x+q) = r, where p, q, and r are specific rational numbers. Solve equations of these forms fluently. Compare an algebraic solution to an arithmetic solution, identifying the sequence of the operations used in each approach.</q><br>Part 4b (inequalities) is a separate tool. Grade 6 one-step equations: Pecan balance.</li>
+      <li><b>Launch (5 min):</b> Turn on "Hide x". Read the story: "3 packs, a $5 parking fee, $24.50 in all. How much is one pack?" Students solve it any way they like, then share.</li>
+      <li><b>Explore (10 min):</b> Way 1 (traditional) puts the algebra next to the arithmetic: the same operations in the same order. Way 2 (creative) shows two paths in the area model: undo q first, or divide everything by p first. Way 3 (WOW) makes the order visible: hike up through ×p and +q, then rewind. Press "Mistake: wrong order" to see what goes wrong.</li>
+      <li><b>Discuss:</b> "Why is +q the first sign you undo in px + q, but the second one in p(x + q)?" "In the area model, why must you divide q by p too if you divide first?"</li>
+      <li><b>Need a hint? / Challenge:</b> the hint shows one step at a time with the numbers on the sliders. The challenge asks students to work backward (4 hikers, $46) or fix Ana's mistake. Answers are hidden in student links.</li>
+      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 8 question types with new numbers (first step, matching equation, arithmetic steps, find the mistake, which x works, distributing, area model, compare two methods). Wrong choices are common mistakes.</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the algebra, the trail and "Talk about it" in big text. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code (DT-…), and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+    </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Undoing in the wrong order</h4>
+        <dl><dt>What students do</dt><dd>For 3x + 6 = 27 they divide first (27 ÷ 3 = 9) but do not divide the 6, then subtract: 9 − 6 = 3. Check: 3 × 3 + 6 = 15, not 27.</dd>
+        <dt>I would ask</dt><dd>"Which sign did x pass LAST on the way up the trail? Rewind and undo that one first. What happens if you go the wrong way?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show the wrong order on the trail</button>
+      </div>
+      <div class="mc">
+        <h4>2. Treating p(x + q) like px + q</h4>
+        <dl><dt>What students do</dt><dd>For 4(x + 3) = 46 they subtract 3 once (46 − 3 = 43, 43 ÷ 4 = 10.75), but every hiker bought a map: the 3 counts 4 times (4 × 3 = 12).</dd>
+        <dt>I would ask</dt><dd>"In the area model, how many map pieces are there? What is their total area?"</dd></dl>
+        <button class="btn" type="button" id="mc2">Show 4(x + 3) = 46 in the area model</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js?v=20261207s"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const P_=$('p'),Q_=$('q'),X_=$('x'),HIDE=$('hide'),num=VM.num;
+let F='a',path='A',frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
+const r2=v=>Math.round(v*100)/100;
+const N=v=>v<0?'−'+num(-v):num(v);                       // signed number with a real minus sign
+const sg=v=>v<0?` − ${num(-v)}`:` + ${num(v)}`;          // " + 5" or " − 5"
+const M=v=>Number.isInteger(v)?'$'+v:VM.money(v);        // money: $8 or $8.50
+const AP=v=>Math.abs(r2(v)-v)<1e-9?N(r2(v)):'≈ '+N(r2(v));   // exact, or rounded with ≈
+const fr=(n,d)=>Math.abs(r2(n/d)-n/d)<1e-9?num(r2(n/d)):`${num(n)}/${d}`;   // n ÷ d, as a fraction when the decimal is not exact
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- shared state ----------
+function st(){
+ let p=+P_.value,q=+Q_.value,x=+X_.value;
+ if(q===0){q=1;Q_.value=1}
+ // keep every amount positive: p(x + q) needs x + q > 0, px + q needs px + q > 0
+ const min=F==='a'?Math.floor(-q/p*2)/2+0.5:-q+0.5;
+ if(x<min){x=Math.max(1,min);X_.value=x}
+ const r=r2(F==='a'?p*x+q:p*(x+q));
+ const eq=F==='a'?`${p}x${sg(q)} = ${num(r)}`:`${p}(x${sg(q)}) = ${num(r)}`;
+ return{p,q,x,r,eq,hide:HIDE.checked};
+}
+// the two inverse steps, in order, with their results
+function plan(s){
+ const {p,q,x,r}=s,neg=q<0,aq=Math.abs(q);
+ const und=neg?`add ${aq}`:`subtract ${aq}`,undEs=neg?`sumo ${aq}`:`resto ${aq}`;
+ if(F==='a')return{last:neg?`− ${aq}`:`+ ${aq}`,lastEs:neg?`− ${aq}`:`+ ${aq}`,s1:und,s1Es:undEs,s2:`divide by ${p}`,s2Es:`divido entre ${p}`,
+  op1:neg?`+ ${aq}`:`− ${aq}`,op2:`÷ ${p}`,v1:r2(r-q),after1:`${p}x = ${num(r2(r-q))}`};
+ return{last:`× ${p}`,lastEs:`× ${p}`,s1:`divide by ${p}`,s1Es:`divido entre ${p}`,s2:und,s2Es:undEs,
+  op1:`÷ ${p}`,op2:neg?`+ ${aq}`:`− ${aq}`,v1:r2(r/p),after1:`x${sg(q)} = ${num(r2(r/p))}`};
+}
+function story(s){
+ const {p,q,r}=s,aq=Math.abs(q);
+ if(F==='a')return q>0?`You buy ${p} trail packs that cost the same (x dollars each). You also pay a ${M(aq)} parking fee. You pay ${M(r)} in all.`
+  :`You buy ${p} trail packs that cost the same (x dollars each). A ${M(aq)} coupon takes ${M(aq)} off the bill. You pay ${M(r)}.`;
+ return q>0?`${p} hikers each buy one trail pack (x dollars) and one ${M(aq)} trail map. Together they pay ${M(r)}.`
+  :`${p} hikers each buy one trail pack (x dollars) with a ${M(aq)} student discount on each pack. Together they pay ${M(r)}.`;
+}
+
+// ---------- Way 1: algebra vs arithmetic ----------
+function way1(s,pl){
+ const {p,q,x,r,eq,hide}=s,xs=hide?'?':num(x),li=(c,lab,t)=>`<li class="${c}"><small>${lab}</small>${t}</li>`;
+ $('alg').innerHTML=li('','Start',eq)+li('s1',`Step 1 · ${pl.op1} on both sides`,pl.after1)+li('s2',`Step 2 · ${pl.op2} on both sides`,`<span class="m">x = ${xs}</span>`);
+ $('ari').innerHTML=li('','Start with the total',num(r))+li('s1',`Step 1 · ${pl.op1}`,`${num(r)} ${pl.op1} = ${num(pl.v1)}`)+li('s2',`Step 2 · ${pl.op2}`,`${num(pl.v1)} ${pl.op2} = <span class="m">${xs}</span>`);
+ $('same').textContent=`Same operations, same order: ${pl.op1}, then ${pl.op2}. The arithmetic way is the algebra way without writing x.`;
+}
+
+// ---------- Way 2: area model (height p; widths x and w2; area r) ----------
+// px + q = r  → the q part is a strip of height p and width q ÷ p.   p(x + q) = r → the q part has width q.
+function way2(s,pl){
+ const {p,q,x,r,hide}=s,w2=F==='a'?q/p:q,xs=hide?'?':num(x);
+ const L=54,T=40,H=120,Wd=320,sc=Wd/(x+Math.max(w2,0)),wx=x*sc,wq=Math.abs(w2)*sc,rowH=H/p;
+ const w2lab=F==='a'?(q<0?'−':'')+fr(Math.abs(q),p):N(q);
+ const qA=F==='a'?N(q):N(p*q);                 // area of the q part
+ const hiQ=(F==='a'&&path==='A')||(F==='b'&&path==='B');   // path A (and "distribute") removes the q part
+ let g=`<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--soft)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--mark)" stroke-width="3"/></pattern></defs>`;
+ // x part
+ g+=`<rect x="${L}" y="${T}" width="${wx}" height="${H}" fill="var(--line)" fill-opacity=".16" stroke="var(--line)" stroke-width="2"/>`;
+ // q part
+ if(w2>0)g+=`<rect x="${L+wx}" y="${T}" width="${wq}" height="${H}" fill="${hiQ?'url(#hat)':'var(--g7)'}" fill-opacity="${hiQ?1:.22}" stroke="var(--g7)" stroke-width="2"/>`;
+ else g+=`<rect x="${L+wx-wq}" y="${T}" width="${wq}" height="${H}" fill="url(#hat)" stroke="var(--mark)" stroke-width="2" stroke-dasharray="5 4"/>`;
+ // rows: p equal rows; path B (fee once) highlights ONE row = r ÷ p
+ for(let i=1;i<p;i++)g+=`<line x1="${L}" y1="${T+i*rowH}" x2="${L+wx+(w2>0?wq:0)}" y2="${T+i*rowH}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="4 4"/>`;
+ if((F==='a'&&path==='B')||(F==='b'&&path==='A'))g+=`<rect class="row" x="${L}" y="${T}" width="${wx+(w2>0?wq:0)}" height="${rowH}" fill="none" stroke="var(--mark)" stroke-width="4"/>`;
+ // labels: width on top, height on the left, areas inside
+ g+=`<text x="${L+wx/2}" y="${T-10}" text-anchor="middle" font-size="18" font-weight="800" fill="var(--mark)">x = ${xs}</text>`;
+ if(w2>0)g+=`<text x="${L+wx+wq/2}" y="${T-10}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--g7)">${w2lab}</text>`;
+ else g+=`<text x="${L+wx-wq/2}" y="${T+H+18}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--mark)">${w2lab}</text>`;
+ g+=`<text x="${L-12}" y="${T+H/2+6}" text-anchor="end" font-size="18" font-weight="800" fill="var(--ink)">${p}</text>`;
+ g+=`<text x="${L+(w2>0?wx:wx-wq)/2}" y="${T+H/2+6}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${p}x</text>`;
+ if(w2>0&&wq>34)g+=`<text x="${L+wx+wq/2}" y="${T+H/2+6}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${qA}</text>`;
+ g+=`<text x="${L}" y="${T+H+(w2>0?24:38)}" font-size="15" font-weight="700" fill="var(--mute)">Total area = ${num(r)}</text>`;
+ if(w2<0)g+=`<text x="${L}" y="${T+H+56}" font-size="13" font-weight="700" fill="var(--mark)">Dashed part = taken away (area ${qA})</text>`;
+ $('asvg').innerHTML=g;
+ // the two paths
+ const aq=Math.abs(q),und=q<0?'Add':'Subtract';
+ let A,B,la,lb;
+ if(F==='a'){la='Undo q first';lb='Divide everything by p first';
+  A=[`${und} the q part (area ${N(q)}): ${p}x = ${num(r)}${q<0?' + ':' − '}${aq} = ${num(r2(r-q))}.`,`Divide by the height ${p}: x = ${num(r2(r-q))} ÷ ${p} = ${xs}.`];
+  const ab=fr(Math.abs(q),p),ex=Math.abs(r2(r/p)-r/p)<1e-9,rp=ex?num(r2(r/p)):`${num(r)} ÷ ${p}`;
+  B=[`One row has area ${num(r)} ÷ ${p}${ex?' = '+rp:''}. So x${q<0?' − ':' + '}${ab} = ${rp}.`,
+     ex?`${q<0?'Add':'Take away'} the q width too: x = ${rp}${q<0?' + ':' − '}${ab} = ${xs}. Do not forget to divide q by ${p}!`
+       :`${q<0?'Add':'Take away'} the q width too: x = (${num(r)}${q<0?' + ':' − '}${Math.abs(q)}) ÷ ${p} = ${xs}. Do not forget to divide q by ${p}!`];}
+ else{la='Divide by p first';lb='Distribute first';
+  A=[`One row has area ${num(r)} ÷ ${p} = ${num(r2(r/p))}, so x${sg(q)} = ${num(r2(r/p))}.`,`${und} ${aq}: x = ${xs}.`];
+  B=[`Distribute: ${p}x + ${N(p*q)} = ${num(r)}. The q part has area ${p} × ${N(q)} = ${N(p*q)}.`,`${p}x = ${num(r2(r-p*q))}, so x = ${num(r2(r-p*q))} ÷ ${p} = ${xs}.`];}
+ $('pa').textContent='Path A: '+la;$('pb').textContent='Path B: '+lb;
+ $('psteps').innerHTML=(path==='A'?A:B).map(t=>`<li>${t}</li>`).join('');
+}
+$('pa').addEventListener('click',()=>{path='A';$('pa').setAttribute('aria-pressed',true);$('pb').setAttribute('aria-pressed',false);update()});
+$('pb').addEventListener('click',()=>{path='B';$('pb').setAttribute('aria-pressed',true);$('pa').setAttribute('aria-pressed',false);update()});
+
+// ---------- Way 3: rewind the trail ----------
+const NODES=[[44,214],[196,150],[340,60]];   // trailhead (x) → middle → summit (r)
+const SIGNS=[[128,172],[272,100]];
+let tmode='idle',tstep=2,timer=0;            // tstep = node the hiker stands on
+function forwardOps(s){const {p,q}=s,aq=Math.abs(q),add=q<0?`− ${aq}`:`+ ${aq}`;return F==='a'?[`× ${p}`,add]:[add,`× ${p}`]}
+function backOps(s,wrong){const pl=plan(s);return wrong?[pl.op2,pl.op1]:[pl.op1,pl.op2]}   // in walking order (from the summit)
+function trailVals(s,wrong){
+ const {p,q,x,r}=s;
+ if(!wrong)return[x,F==='a'?r2(p*x):r2(x+q),r];
+ // wrong order from the summit: apply the two inverse steps the other way round
+ if(F==='a'){const v1=r/p;return[v1-q,v1,r]}
+ const v1=r-q;return[v1/p,v1,r];
+}
+function way3(s){
+ const fo=forwardOps(s),down=tmode==='rw'||tmode==='wr',wrong=tmode==='wr',bo=backOps(s,wrong);
+ const v=trailVals(s,wrong);
+ const known=i=>!s.hide||i===2||(down&&i>=tstep);
+ let g=`<path d="M0 250 L120 150 L190 182 L330 30 L400 120 L400 250Z" fill="var(--g7)" fill-opacity=".12"/>`;
+ g+=`<g fill="var(--g6)" fill-opacity=".7"><rect x="368" y="160" width="10" height="70" rx="5"/><rect x="356" y="176" width="8" height="26" rx="4"/><rect x="356" y="196" width="18" height="8" rx="4"/><rect x="382" y="170" width="8" height="24" rx="4"/><rect x="372" y="188" width="18" height="8" rx="4"/></g>`;
+ g+=`<path d="M${NODES[0][0]} ${NODES[0][1]} Q120 200 ${NODES[1][0]} ${NODES[1][1]} T${NODES[2][0]} ${NODES[2][1]}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>`;
+ // signs: forward ops on the way up; when rewinding they show the inverse (walking down, the summit-side sign comes first)
+ SIGNS.forEach(([sx,sy],i)=>{
+  const t=down?bo[1-i]:fo[i],col=down?(wrong?'var(--mark)':'var(--line)'):'var(--g7)';
+  g+=`<g class="sg"><line x1="${sx}" y1="${sy+4}" x2="${sx}" y2="${sy+30}" stroke="var(--ink)" stroke-width="3"/><rect x="${sx-30}" y="${sy-20}" width="60" height="28" rx="6" fill="var(--paper)" stroke="${col}" stroke-width="3"/><text x="${sx}" y="${sy}" text-anchor="middle" font-size="17" font-weight="800" fill="${col}">${t}</text></g>`;
+ });
+ // value bubbles at the three stops
+ NODES.forEach(([nx,ny],i)=>{
+  const val=known(i)?AP(v[i]):'?',txt=i===0?(val[0]==='≈'?`x ${val}`:`x = ${val}`):val,w=Math.max(46,txt.length*10+16),yy=i===2?ny-40:ny-44,bx=Math.max(nx,w/2+2);
+  g+=`<circle cx="${nx}" cy="${ny}" r="7" fill="var(--ink)"/><rect x="${bx-w/2}" y="${yy-20}" width="${w}" height="26" rx="13" fill="var(--soft)" stroke="${i===0?'var(--mark)':'var(--grid)'}" stroke-width="2"/><text x="${bx}" y="${yy-2}" text-anchor="middle" font-size="16" font-weight="800" fill="${i===0?'var(--mark)':'var(--ink)'}">${txt}</text>`;
+ });
+ g+=`<text x="${NODES[0][0]-6}" y="${NODES[0][1]+28}" font-size="13" font-weight="700" fill="var(--mute)">trailhead</text><text x="${NODES[2][0]-20}" y="${NODES[2][1]+26}" font-size="13" font-weight="700" fill="var(--mute)">total</text>`;
+ const [hx,hy]=NODES[tstep],svg=$('tsvg');
+ if(!svg.querySelector('.hk'))svg.innerHTML=`<g id="tbg"></g><g class="hk"><circle cx="0" cy="-30" r="7" fill="var(--mark)"/><path d="M0 -23 V-8 M0 -18 L-8 -11 M0 -18 L8 -12 M0 -8 L-6 3 M0 -8 L6 3" stroke="var(--mark)" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M8 -12 L12 4" stroke="var(--ink)" stroke-width="2"/></g>`;
+ svg.querySelector('#tbg').innerHTML=g;svg.querySelector('.hk').style.transform=`translate(${hx}px,${hy}px)`;
+ // status line
+ const t=$('tstat'),{p,q,x,r}=s;
+ const chk=v0=>F==='a'?`${p} × ${N(r2(v0))}${sg(q)} = ${num(r2(p*v0+q))}`:`${p} × (${N(r2(v0))}${sg(q)}) = ${num(r2(p*(v0+q)))}`;
+ if(tmode==='up')t.textContent=tstep<2?'Hiking up…':`Up: ${s.hide?'x':N(x)} → ${fo[0]} → ${fo[1]} → ${num(r)}. To find x, rewind.`,t.className='tstat';
+ else if(tmode==='rw')t.textContent=tstep>0?'Rewinding: undo the last sign first…':`Back at the trailhead: x = ${N(x)}. Check: ${chk(x)} ✓`,t.className=tstep>0?'tstat':'tstat ok';
+ else if(tmode==='wr')t.textContent=tstep>0?`Wrong order: ${bo[0]} first…`:`Wrong order gives x ${AP(v[0]).startsWith('≈')?'':'= '}${AP(v[0])}. Check: ${chk(v[0])}, not ${num(r)} ✗. Undo the LAST sign first.`,t.className=tstep>0?'tstat':'tstat bad';
+ else t.textContent=`The hiker is at the total, ${num(r)}. Press Rewind to walk back down to x.`,t.className='tstat';
+}
+function walk(mode){
+ clearTimeout(timer);tmode=mode;const s=st();
+ const seq=mode==='up'?[0,1,2]:[2,1,0];
+ if(reduce){tstep=seq[2];way3(s);return}
+ tstep=seq[0];way3(s);
+ let i=1;const go=()=>{tstep=seq[i];way3(st());i++;if(i<3)timer=setTimeout(go,1000)};
+ timer=setTimeout(go,mode==='up'?300:500);
+}
+$('up').addEventListener('click',()=>walk('up'));
+$('rw').addEventListener('click',()=>walk('rw'));
+$('wr').addEventListener('click',()=>walk('wr'));
+
+// ---------- update everything ----------
+function setForm(f){F=f;$('fa').setAttribute('aria-pressed',f==='a');$('fb').setAttribute('aria-pressed',f==='b')}
+function update(){
+ const s=st(),pl=plan(s);
+ $('pv').textContent=s.p;$('qv').textContent=s.q<0?`${M(-s.q)} off (−${-s.q})`:M(s.q);$('xv').textContent=s.hide?'hidden':M(s.x);
+ $('story').textContent=story(s);
+ $('big').innerHTML=`${s.eq} <span class="eqs">→</span> <span class="m">x = ${s.hide?'?':num(s.x)}</span>`;
+ way1(s,pl);way2(s,pl);
+ if(tmode!=='idle'&&tstep!==(tmode==='up'?2:0))clearTimeout(timer);
+ if(tmode!=='idle')tstep=tmode==='up'?2:0;
+ way3(s);frRefresh();supRefresh();talkRefresh();
+}
+[P_,Q_,X_].forEach(e=>e.addEventListener('input',()=>{tmode='idle';tstep=2;update()}));
+HIDE.addEventListener('change',update);
+$('fa').addEventListener('click',()=>{setForm('a');tmode='idle';tstep=2;update()});
+$('fb').addEventListener('click',()=>{setForm('b');tmode='idle';tstep=2;update()});
+update();
+
+// shared values for hint, frames and the talk card
+const vals=()=>{const s=st(),pl=plan(s),xs=s.hide?'?':N(s.x);
+ const chk=s.hide?'it makes both sides equal':(F==='a'?`${s.p} × ${N(s.x)}${sg(s.q)} = ${num(s.r)}`:`${s.p} × (${N(s.x)}${sg(s.q)}) = ${num(s.r)}`);
+ return{eq:s.eq,r:num(s.r),xs,chk,last:pl.last,lastEs:pl.lastEs,s1:pl.s1,s1Es:pl.s1Es,s2:pl.s2,s2Es:pl.s2Es,after1:pl.after1}};
+supRefresh=VM.supports($('diff'),vals);
+talkRefresh=VM.frames($('talk'),vals,{xs:'m',last:'k',lastEs:'k'});
+function show(f,p,q,x,id){setForm(f);P_.value=p;Q_.value=q;X_.value=x;HIDE.checked=false;tmode='idle';tstep=2;update();
+ $(id).scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
+$('ch1').addEventListener('click',()=>{path='A';show('b',4,3,8.5,'asvg')});
+$('ch2').addEventListener('click',()=>{show('a',3,6,7,'tsvg');walk('wr')});
+$('mc1').addEventListener('click',()=>{show('a',3,6,7,'tsvg');walk('wr')});
+$('mc2').addEventListener('click',()=>{path='B';$('pb').setAttribute('aria-pressed',true);$('pa').setAttribute('aria-pressed',false);show('b',4,3,8.5,'asvg')});
+
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['equation','ecuación','Two expressions that are equal. 3x + 5 = 23.'],
+ ['variable','variable','A letter for a number we do not know yet, like x.'],
+ ['coefficient','coeficiente','The number that multiplies the variable. In 3x, it is 3.'],
+ ['constant','constante','A number alone, with no variable. In 3x + 5, it is 5.'],
+ ['inverse operation','operación inversa','The operation that undoes another one. Subtract undoes add. Divide undoes multiply.'],
+ ['work backward','trabajar al revés','Start with the answer and undo each step, the last step first.'],
+ ['distribute','distribuir','Multiply each part inside the parentheses. 4(x + 3) = 4x + 12.'],
+ ['solution','solución','The value of x that makes the equation true.'],
+ ['area model','modelo de área','A rectangle: height × width = area.']]);
+const WHY={'algebra steps':'the same steps on both sides','area model':'that the width of one row is x','trail':'that I undo the last step first'};
+const WHY_ES={'algebra steps':'los mismos pasos en los dos lados','area model':'que el ancho de una fila es x','trail':'que deshago primero el último paso'};
+frRefresh=VM.frames($('frames'),(c={})=>Object.assign(vals(),{why:WHY[c.way]||WHY['algebra steps'],whyEs:WHY_ES[c.way]||WHY_ES['algebra steps']}),{xs:'m',r:'k',s1:'w',s2:'w',why:'k',whyEs:'k'});
+
+// ---------- practice generator (Saguaro National Park, US units) ----------
+const R=VM.rnd,Pk=VM.pick;
+const AREA=(p,w1,w2,tot)=>`<svg viewBox="0 0 260 120" role="img" aria-label="Area model"><rect x="40" y="20" width="130" height="72" fill="var(--line)" fill-opacity=".16" stroke="var(--line)" stroke-width="2"/><rect x="170" y="20" width="60" height="72" fill="var(--g7)" fill-opacity=".22" stroke="var(--g7)" stroke-width="2"/><text x="105" y="14" text-anchor="middle" font-size="14" font-weight="800" fill="var(--mark)">${w1}</text><text x="200" y="14" text-anchor="middle" font-size="14" font-weight="800" fill="var(--g7)">${w2}</text><text x="30" y="61" text-anchor="end" font-size="15" font-weight="800" fill="var(--ink)">${p}</text><text x="40" y="112" font-size="13" font-weight="700" fill="var(--mute)">Total area = ${tot}</text></svg>`;
+const W_ADDQ='You added when you should subtract. Use the inverse operation.',W_NODIV='You undid only one step. Now divide by the number of packs.';
+let curT=0;const lastT={};   // never the same template twice in a row (per level)
+function gen0(lv){
+ lv=lv||1;let t=R(0,2);if(t===lastT[lv])t=(t+R(1,2))%3;curT=t;
+ if(lv===1){
+  if(t===0){const p=R(2,6),x=R(3,12),q=R(2,9),r=p*x+q;
+   return{pos:1,q:`At the Saguaro National Park visitor center, you buy ${p} trail packs that cost the same. You also pay a $${q} parking fee. You pay $${r} in all. How much does 1 trail pack cost?`,fig:'',a:x,unit:'dollars',
+    w:[r/p-q,(r+q)/p,r-q,r/p],ww:[`You divided first but did not divide the $${q} fee too. Subtract the fee first.`,W_ADDQ,'That is the cost of all the packs. Divide it by the number of packs.','You forgot the parking fee. Subtract it first.'],
+    hint:`first take away the $${q} fee, then share what is left among ${p} packs.`,
+    steps:[`Equation: ${p}x + ${q} = ${r}`,`Subtract ${q}: ${p}x = ${r-q}`,`Divide by ${p}: x = ${x}, so 1 pack costs ${M(x)}.`],
+    tips:[`Arithmetic way: ${r} − ${q} = ${r-q}, then ${r-q} ÷ ${p} = ${x}. Same steps as the algebra.`,`Check: ${p} × ${x} = ${p*x}, plus ${q} is ${r}.`]}}
+  if(t===1){const p=R(3,6),x=R(4,15),q=R(3,12),r=p*x+q;
+   return{q:`A ranger hiked x miles on each of ${p} days, plus a ${q}-mile walk. In all, ${p}x + ${q} = ${r}. Undo the first step on both sides. What does ${p}x equal?`,fig:'',a:r-q,unit:'miles',
+    w:[r+q,r/p,r-p],ww:[W_ADDQ,`You divided first. On the way back, undo + ${q} first.`,`You subtracted ${p}. The number to undo first is the + ${q}.`],
+    hint:`the last step on the way up was + ${q}. Undo it first.`,
+    steps:[`The last step was + ${q}, so subtract ${q} from both sides.`,`${r} − ${q} = ${r-q}, so ${p}x = ${r-q}.`],
+    tips:[`Rewind the trail: the last sign was + ${q}, so the first sign back is − ${q}.`,`Check: ${r-q} + ${q} = ${r}.`]}}
+  const p=R(2,5),x=R(3,10)+Pk([0,0.5]),q=R(2,6),r=r2(p*x-q);
+  return{pos:1,q:`You buy ${p} park passes. Each pass costs the same. A $${q} coupon takes $${q} off. You pay ${M(r)}. How much does 1 pass cost?`,fig:'',a:x,unit:'dollars',
+   w:[(r-q)/p,r/p+q,r/p,r+q],ww:[`The coupon took money off, so undo it by adding ${q}, not subtracting.`,`You divided first but did not divide the ${q} too. Undo the coupon first.`,'You forgot the coupon. Add it back first.',W_NODIV],
+   hint:`the coupon took $${q} off, so add it back first.`,
+   steps:[`Equation: ${p}x − ${q} = ${num(r)}`,`Add ${q}: ${p}x = ${num(r2(r+q))}`,`Divide by ${p}: x = ${num(x)}, so 1 pass costs ${M(x)}.`],
+   tips:[`Undo − ${q} with + ${q}: ${num(r)} + ${q} = ${num(r2(r+q))}.`,`Check: ${p} × ${num(x)} − ${q} = ${num(r)}.`]}}
+ if(lv===2){
+  if(t===0){const p=R(2,6),x=R(4,12)+Pk([0,0.5]),q=Pk([1.5,2,2.5,3,4]),r=r2(p*(x+q));
+   return{pos:1,q:`${p} hikers each buy a trail pack (x dollars) and a ${M(q)} trail map. Together they pay ${M(r)}. How much does 1 trail pack cost?`,fig:AREA(p,'x',num(q),num(r)),a:x,unit:'dollars',
+    w:[(r-q)/p,r/p+q,r/p,r-p*q],ww:[`You subtracted ${num(q)} only once. Each of the ${p} hikers bought a map.`,`You added the map. Each hiker's share includes the map, so subtract it.`,'That is what each hiker paid. Take away the map.','You distributed and subtracted, but did not divide by the number of hikers.'],
+    hint:`share the total among ${p} hikers first, then take away the map.`,
+    steps:[`Equation: ${p}(x + ${num(q)}) = ${num(r)}`,`Divide by ${p}: x + ${num(q)} = ${num(r2(r/p))}`,`Subtract ${num(q)}: x = ${num(x)}, so 1 pack costs ${M(x)}.`],
+    tips:[`Arithmetic way: ${num(r)} ÷ ${p} = ${num(r2(r/p))} for each hiker, then ${num(r2(r/p))} − ${num(q)} = ${num(x)}.`,`Or distribute: ${p}x + ${num(p*q)} = ${num(r)}.`]}}
+  if(t===1){const T0=R(55,72),p=R(3,6),x=-Pk([1.5,2,2.5,3,4]),r=r2(T0+p*x);
+   return{q:`On a night hike in Saguaro National Park, it is ${T0}°F at sunset. The temperature changes by the same amount x each hour. After ${p} hours it is ${num(r)}°F. So ${p}x + ${T0} = ${num(r)}. Find x, the change each hour.`,fig:'',a:x,unit:'°F per hour',
+    w:[-x,r/p-T0,r-T0],ww:['The sign is wrong. It got colder, so the change is negative.',`You divided first but did not divide the ${T0}. Subtract ${T0} first.`,`That is the change over all ${p} hours. Divide by ${p}.`],
+    hint:`subtract ${T0} from both sides first. It got colder, so x is negative.`,
+    steps:[`Equation: ${p}x + ${T0} = ${num(r)}`,`Subtract ${T0}: ${p}x = ${N(r2(r-T0))}`,`Divide by ${p}: x = ${N(x)} °F each hour.`],
+    tips:['Sign check: it got colder, so the change each hour must be negative.',`Arithmetic way: ${num(r)} − ${T0} = ${N(r2(r-T0))}, then ÷ ${p} = ${N(x)}.`]}}
+  const p=R(3,8),q=R(2,9),x=R(2,12),r=p*(x+q);
+  return{q:`To solve ${p}(x + ${q}) = ${r}, Jordan distributes first: ${p}x + ? = ${r}. What number goes in the blank?`,fig:'',a:p*q,unit:'',
+   w:[q,p+q,r/p],ww:[`You multiplied only x by ${p}. Multiply the ${q} by ${p} too.`,'You added. To distribute, multiply.','That is what you get if you divide first, not if you distribute.'],
+   hint:`multiply ${p} by each term inside the parentheses.`,
+   steps:[`${p} × x = ${p}x and ${p} × ${q} = ${p*q}.`,`So ${p}(x + ${q}) = ${p}x + ${p*q}, and ${p}x + ${p*q} = ${r}.`],
+   tips:[`Area model: the ${q} part of each of the ${p} rows adds up to ${p} × ${q} = ${p*q}.`,`Check: ${p}x + ${p*q} must equal ${p}(x + ${q}) for every x.`]}}
+ if(t===0){const q=Pk([4.5,6,7.5]),p=Pk([0.75,1.25,1.5,2.25]),x=R(4,16),r=r2(q+p*x);
+  return{pos:1,q:`An e-bike rental near Saguaro National Park costs ${M(q)} plus ${M(p)} per mile. Your bill is ${M(r)}. How many miles did you ride?`,fig:'',a:x,unit:'miles',
+   w:[(r+q)/p,r/p-q,r-q],ww:[W_ADDQ,`You divided first but did not divide the ${num(q)} fee too.`,`That is the cost of the miles. Divide by ${num(p)} per mile.`],
+   hint:`subtract the ${M(q)} fee first, then divide by the price per mile.`,
+   steps:[`Equation: ${num(p)}x + ${num(q)} = ${num(r)}`,`Subtract ${num(q)}: ${num(p)}x = ${num(r2(r-q))}`,`Divide by ${num(p)}: x = ${x} miles`],
+   tips:[`Arithmetic way: ${num(r)} − ${num(q)} = ${num(r2(r-q))}, then ÷ ${num(p)} = ${x}.`,`Check: ${x} × ${num(p)} = ${num(r2(p*x))}, plus ${num(q)} is ${num(r)}.`]}}
+ if(t===1){const b=Pk([3,4,5]),an=Pk({3:[2],4:[3],5:[2,3,4]}[b]),x=b*R(2,8),q=R(2,9),k=an*x/b,r=k-q;
+  return{q:`A trail crew uses the equation (${an}/${b})x − ${q} = ${N(r)}. Solve for x.`,fig:'',a:x,unit:'',
+   w:[(r-q)*b/an,(r+q)*an/b,r*b/an-q],ww:[`You subtracted ${q}. Undo − ${q} by adding ${q}.`,`You multiplied by ${an}/${b}. To undo it, multiply by ${b}/${an}.`,`You undid the fraction first but did not do it to the ${q} too. Add ${q} first.`],
+   hint:`add ${q} to both sides first, then multiply by ${b}/${an}.`,
+   steps:[`Add ${q}: (${an}/${b})x = ${k}`,`Multiply by ${b}/${an}: x = ${k} × ${b} ÷ ${an} = ${x}`],
+   tips:[`Dividing by ${an}/${b} is the same as multiplying by ${b}/${an}.`,`Check: ${an}/${b} of ${x} is ${k}, and ${k} − ${q} = ${N(r)}.`]}}
+ const p=-R(2,5),q=Pk([1.5,2,2.5,3,-1.5,-2]),x=Pk([-6,-5,-4,-3,-2,2,3,4,5,6]),r=r2(p*(x+q));
+ if(x+q===0)return gen0(3);
+ return{q:`Solve the equation ${N(p)}(x${sg(q)}) = ${N(r)}.`,fig:'',a:x,unit:'',
+  w:[r/-p-q,r/p+q,(r-q)/p],ww:[`You divided by ${-p} instead of ${N(p)}. Keep the negative sign.`,`You ${q<0?'subtracted':'added'} ${Math.abs(q)}. Undo it with the inverse operation.`,`You undid the ${N(q)} first, as if it were outside the parentheses. Divide by ${N(p)} first.`],
+  hint:`divide both sides by ${N(p)} first. A negative divided by a negative is positive.`,
+  steps:[`Divide by ${N(p)}: x${sg(q)} = ${N(r2(r/p))}`,`${q<0?'Add':'Subtract'} ${num(Math.abs(q))}: x = ${N(x)}`,`Check: ${N(p)} × (${N(x)}${sg(q)}) = ${N(r)}`],
+  tips:[`Signs: ${N(r)} ÷ ${N(p)} = ${N(r2(r/p))}.`,`Check: ${N(x)}${sg(q)} = ${N(r2(r/p))}, and ${N(p)} × ${N(r2(r/p))} = ${N(r)}.`]};
+}
+// wrong answers: the first 3 tidy, distinct common mistakes (≤ 2 decimals); money and distance stay positive
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));
+function gen(lv){for(let t=0;t<120;t++){const it=gen0(lv),a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+  it.w.forEach((v,i)=>{const x=r2(v);if(wrong.length<3&&Number.isFinite(x)&&Math.abs(x-v)<1e-9&&(!it.pos||x>0)&&!seen.has(x)){seen.add(x);wrong.push(x);why.push(it.ww[i])}});
+  const pos=it.pos;delete it.w;delete it.ww;delete it.pos;
+  if(wrong.length===3&&fair(a,wrong)&&(!pos||a>0)){lastT[lv]=curT;return Object.assign(it,{a,wrong,why})}}}
+VM.practice($('prac'),gen);
+// ± key: phone number pads have no minus sign
+{const pin=$('pin'),pm=document.createElement('button');pm.type='button';pm.className='btn';pm.textContent='±';pm.setAttribute('aria-label','Make the answer negative or positive');
+ pm.addEventListener('click',()=>{const v=pin.value.trim().replace(/^[−–]/,'-');pin.value=v.startsWith('-')?v.slice(1):'-'+v;pin.focus()});
+ pin.addEventListener('input',()=>{const v=pin.value.replace(/[−–]/g,'-');if(v!==pin.value)pin.value=v});pin.after(pm);}
+const rebuild=VM.worksheet($('ws'),{title:'Two-Step Equations',std:'Grade 7 · AZ 7.EE.B.4a',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+// ---------- exit ticket: 8 question types, 3 drawn at random, new numbers every time ----------
+const Fg=VM.fig,uniq=o=>new Set(o).size===o.length;
+const TYPES=[
+ // 1 first inverse step
+ ()=>{const p=R(2,7),q=R(2,9),x=R(2,9),minus=Math.random()<.5,r=minus?p*x-q:p*x+q;if(r<=0)return null;
+  const eq=`${p}x ${minus?'−':'+'} ${q} = ${r}`,good=minus?`Add ${q} to both sides`:`Subtract ${q} from both sides`,bad=minus?`Subtract ${q} from both sides`:`Add ${q} to both sides`;
+  return{q:`What is the best first step to solve ${eq}?`,fig:'',opts:[good,bad,`Divide only the ${p}x by ${p}`,minus?`Add ${q} to the left side only`:`Subtract ${q} from the left side only`],ans:0,
+   hint:`which step was done to x last? Undo it on both sides.`,why:['',`That makes it worse. Undo ${minus?'−':'+'} ${q} with the inverse operation.`,'Whatever you do to one side, do to the other side too. And undo the last step first.','An equation stays balanced only if you do the same thing to both sides.'],
+   tips:['Rewind the trail: undo the last step first.','Do the same thing to both sides.']}},
+ // 2 which equation matches the story
+ ()=>{const p=R(2,6),q=R(2,5),x=R(5,12);if(p===q)return null;const each=Math.random()<.5,r=each?p*(x+q):p*x+q;
+  const st=each?`${p} hikers each buy a trail pack (x dollars) and a $${q} map. They pay $${r} in all.`:`You buy ${p} trail packs (x dollars each) and pay one $${q} parking fee. You pay $${r} in all.`;
+  const A=`${p}(x + ${q}) = ${r}`,B=`${p}x + ${q} = ${r}`;
+  return{q:`${st} Which equation matches the story?`,fig:'',opts:[each?A:B,each?B:A,`${q}(x + ${p}) = ${r}`,`x + ${p*q} = ${r}`],ans:0,
+   hint:each?`every hiker buys a map, so the ${q} is inside the group for each hiker.`:'the parking fee is paid only once.',
+   why:['',each?`This adds the $${q} only once, but each of the ${p} hikers bought a map.`:`This charges the $${q} fee ${p} times, but it is paid once.`,`You swapped ${p} and ${q}.`,'This forgets that each pack costs x dollars: there must be a number times x.'],
+   tips:[each?'"Each" buys both things → p(x + q).':'Paid once → + q outside: px + q.']}},
+ // 3 arithmetic steps that match the algebra
+ ()=>{const p=R(2,6),q=R(2,9),x=R(2,9),fb=Math.random()<.5,r=fb?p*(x+q):p*x+q,eq=fb?`${p}(x + ${q}) = ${r}`:`${p}x + ${q} = ${r}`;
+  const o=fb?[`${r} ÷ ${p}, then − ${q}`,`${r} − ${q}, then ÷ ${p}`,`${r} × ${p}, then − ${q}`,`${r} ÷ ${p}, then + ${q}`]:[`${r} − ${q}, then ÷ ${p}`,`${r} ÷ ${p}, then − ${q}`,`${r} + ${q}, then ÷ ${p}`,`${r} − ${q}, then × ${p}`];
+  return{q:`Which arithmetic steps (work backward) solve ${eq}?`,fig:'',opts:o,ans:0,hint:'start with the total and undo the steps, the last one first.',
+   why:['',fb?`That undoes the + ${q} first, but in ${p}(x + ${q}) the × ${p} was done last.`:`That divides first without dividing the ${q} too.`,fb?`To undo × ${p}, divide. Do not multiply.`:`Undo + ${q} with − ${q}, not + ${q}.`,fb?`Undo + ${q} with − ${q}.`:`To undo × ${p}, divide. Do not multiply.`],
+   tips:['The arithmetic way uses the same operations as the algebra, in the same order.']}},
+ // 4 find the mistake in a worked solution
+ ()=>{const p=R(2,6),q=R(2,9),x=R(2,9),r=p*x+q,bad1=Math.random()<.5;
+  const l1=bad1?`${p}x = ${r+q}`:`${p}x = ${r-q}`,l2=bad1?`x = ${num(r2((r+q)/p))}`:`x = ${r-q-p}`;
+  if(!bad1&&r-q-p===x)return null;
+  return{q:`Sam solved ${p}x + ${q} = ${r}. Where is the first mistake?`,fig:Fg.table(['Line','Work'],[['Start',`${p}x + ${q} = ${r}`],['Line 1',l1],['Line 2',l2]]),
+   opts:bad1?['Line 1','Line 2','No mistake','Only in the check']:['Line 2','Line 1','No mistake','Only in the check'],ans:0,hint:'redo each line yourself and compare.',
+   why:bad1?['',`Line 2 divides correctly, but it uses the wrong number from Line 1.`,`Check: ${p} × ${num(r2((r+q)/p))} + ${q} is not ${r}.`,'The mistake is in the work, before any check.']:['',`Line 1 is right: ${r} − ${q} = ${r-q}.`,`Check: ${p} × ${r-q-p} + ${q} is not ${r}.`,'The mistake is in the work, before any check.'],
+   tips:[`Correct: ${p}x = ${r-q}, so x = ${x}.`,'Always check by putting x back into the equation.']}},
+ // 5 which value of x is the solution
+ ()=>{const p=R(2,6),q=R(2,8),x=R(2,10),r=p*(x+q);
+  const o=[x,r2((r-q)/p),r/p+q,r/p].map(v=>String(num(v)));
+  return{q:`Which value of x makes ${p}(x + ${q}) = ${r} true?`,fig:'',opts:o,ans:0,hint:`divide ${r} by ${p} first, then subtract ${q}. Or try each choice.`,
+   why:['',`That solves ${p}x + ${q} = ${r}. Here the ${q} is inside the parentheses.`,`You added ${q}. Undo + ${q} by subtracting.`,`That is x + ${q}. Subtract ${q} too.`],
+   tips:[`Try it: ${p} × (${x} + ${q}) = ${p} × ${x+q} = ${r}.`,'Eliminate choices by putting each one back into the equation.']}},
+ // 6 distributing
+ ()=>{const p=R(2,7),q=Pk([1.5,2,2.5,3,4,5]),x=R(2,9),r=r2(p*(x+q));if(r2(p*q)===p+q)return null;
+  return{q:`Which equation means the same as ${p}(x + ${num(q)}) = ${num(r)}?`,fig:'',opts:[`${p}x + ${num(r2(p*q))} = ${num(r)}`,`${p}x + ${num(q)} = ${num(r)}`,`x + ${num(r2(p*q))} = ${num(r)}`,`${p}x + ${num(p+q)} = ${num(r)}`],ans:0,
+   hint:`multiply ${p} by x AND by ${num(q)}.`,why:['',`You multiplied only x by ${p}. Multiply the ${num(q)} too.`,`You multiplied only the ${num(q)}. Multiply x by ${p} too.`,`You added ${p} and ${num(q)}. Distribute means multiply.`],
+   tips:[`${p} × ${num(q)} = ${num(r2(p*q))}.`,'Area model: every row has an x part and a q part.']}},
+ // 7 area model → equation
+ ()=>{const p=R(2,6),q=R(2,6),x=R(3,9),r=p*(x+q);if(p===q)return null;
+  return{q:`The rectangle has height ${p} and total area ${r}. Which equation matches the area model?`,fig:AREA(p,'x',q,r),
+   opts:[`${p}(x + ${q}) = ${r}`,`${p}x + ${q} = ${r}`,`${p} + x + ${q} = ${r}`,`${q}(x + ${p}) = ${r}`],ans:0,hint:'area = height × width. The width is x + something.',
+   why:['',`The ${q} part also has height ${p}, so its area is ${p} × ${q}, not ${q}.`,'Area means multiply height by width, not add.',`The height is ${p}, not ${q}.`],
+   tips:['Area = height × (whole width).']}},
+ // 8 two methods, same answer
+ ()=>{const p=R(2,6),q=R(2,6),x=R(2,10),r=p*(x+q);
+  return{q:`Ana solves ${p}(x + ${q}) = ${r} by dividing by ${p} first. Ben distributes first. Who is right?`,fig:'',
+   opts:[`Both: x = ${x}`,`Only Ana: x = ${x}`,`Only Ben: x = ${x}`,`Neither: x = ${r/p}`],ans:0,hint:`try both ways. Ana: ${r} ÷ ${p}. Ben: ${p}x + ${p*q} = ${r}.`,
+   why:['',`Ben is right too: ${p}x + ${p*q} = ${r}, so ${p}x = ${r-p*q} and x = ${x}.`,`Ana is right too: x + ${q} = ${r/p}, so x = ${x}.`,`${r/p} is x + ${q}. Both of them subtract ${q} at the end.`],
+   tips:['Both paths give the same x. Pick the one with easier numbers.',`Dividing first is easy here because ${r} ÷ ${p} is a whole number.`]}}];
+function ticket(){const order=TYPES.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let t=0;t<30&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket,{code:'DT',title:'Desert Trail gear packs',std:'Grade 7 · AZ 7.EE.B.4a'});
+VM.register({id:'7.EE.B.4-two-step-equations',grade:7,std:['7.EE.B.4'],title:'Desert Trail gear packs: two-step equations',gen,ticket});
+}
+</script>
+</body>
+</html>
