@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/game.css?v=20261207v">
+<link rel="stylesheet" href="../assets/game.css?v=20261207w">
 </head>
 <body>
 
@@ -24,7 +24,18 @@
   <div class="card">
     <h2>1. Choose tools</h2>
     <p class="small" style="margin:0">Questions are made fresh from each tool. Choose more than one tool to mix topics.</p>
+    <div class="finder" role="search">
+      <div class="fsearch">
+        <label class="sr" for="fq">Search tools</label>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input type="search" id="fq" placeholder="Standard (7.NS), topic (slope) or title" autocomplete="off" spellcheck="false" aria-describedby="fcount" aria-controls="picks">
+        <button type="button" class="fclear" id="fclear" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="lvls fgrades" id="fgrade" role="group" aria-label="Grade"><button type="button" class="lvl" data-v="0" aria-pressed="true">All</button><button type="button" class="lvl" data-v="6" aria-pressed="false" aria-label="Grade 6"><span class="gl">Grade </span>6</button><button type="button" class="lvl" data-v="7" aria-pressed="false" aria-label="Grade 7"><span class="gl">Grade </span>7</button><button type="button" class="lvl" data-v="8" aria-pressed="false" aria-label="Grade 8"><span class="gl">Grade </span>8</button></div>
+      <div class="frow"><span class="small" id="fcount" aria-live="polite"></span><button type="button" class="btn ghost flast" id="flast" hidden></button></div>
+    </div>
     <div id="picks"><p class="small">Loading tools…</p></div>
+    <div class="fempty" id="fempty" hidden><p><b>No tools match.</b> <span class="small">Try a standard code like 7.RP or a word like ratio, integer, slope.</span></p><button type="button" class="btn" id="freset">Reset filters</button></div>
   </div>
   <div class="card">
     <h2>2. Game options</h2>
@@ -38,8 +49,8 @@
         <label class="chk"><input type="checkbox" id="oVocab" checked> ELL help on student devices (Spanish words)</label></div>
     </div>
   </div>
-  <div class="spread">
-    <span class="small" id="chosenN">Choose at least 1 tool.</span>
+  <div class="launch" id="launch">
+    <div class="lsum"><b id="chosenN" aria-live="polite">Choose at least 1 tool.</b><span class="small" id="chosenEst"></span><span class="small lwarn" id="chosenWarn"></span></div>
     <button type="button" class="btn go" id="open" disabled>Open game</button>
   </div>
   <p class="err" id="setupErr" aria-live="polite"></p>
@@ -123,6 +134,6 @@
 <script src="../assets/qrcode.js?v=20261207e"></script>
 <script src="../assets/feedback.js?v=20261207t"></script>
 <script src="../assets/avatars.js?v=20261207v"></script>
-<script src="../assets/game-engine.js?v=20261207v"></script>
+<script src="../assets/game-engine.js?v=20261207w"></script>
 </body>
 </html>
