@@ -255,9 +255,9 @@
       const why = q.kind === 'mc' && q.vals ? (q.why[q.wrongVals.indexOf(q.vals[q.top.i])] || '') : (q.why[q.wrongVals.findIndex(w => sameNum(q.top.v, w))] || '');
       miss = `<h3>Most common mistake: ${esc(q.top.label)}</h3><p style="margin:0">${q.top.n} student${q.top.n > 1 ? 's' : ''} (${pct}%) ${q.kind === 'mc' ? 'chose' : 'typed'} this.${why ? ' ' + esc(why) : ' Ask: “How did you get this?”'}</p>`;
     } else if (ans.length) miss = '<h3 style="color:var(--line)">No mistakes! Everyone who answered got it right.</h3>';
+    else miss = '<h3>No answers this time.</h3>';
     const steps = q.steps.length ? `<details${q.rate < 0.6 ? ' open' : ''}><summary><b>Re-teach: worked steps</b></summary><ol class="steps">${q.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '';
-    $('rmiss').innerHTML = miss + (q.hint ? `<p class="small" style="margin:.5em 0 0">Hint: ${esc(q.hint)}</p>` : '') + steps;
-    $('rmiss').classList.toggle('hidden', !miss && !steps);
+    $('rmiss').innerHTML = miss + steps;
 
     // adaptive level
     let note = '';

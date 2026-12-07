@@ -6,7 +6,7 @@
 <title>Join a game · VisibleMath Live</title>
 <meta name="description" content="Join a VisibleMath Live math game with the PIN on your teacher's screen.">
 <link rel="stylesheet" href="../assets/base.css?v=20261207b">
-<link rel="stylesheet" href="../assets/game.css?v=20261207c">
+<link rel="stylesheet" href="../assets/game.css?v=20261207d">
 </head>
 <body>
 <main class="ph">
@@ -32,6 +32,8 @@
 <section id="ask" hidden>
   <div class="spread"><span class="small" id="qinfo"></span><span class="lvlbadge" id="qlv"></span></div>
   <p class="qtext" id="qtext"></p>
+  <p class="small" id="tapnote" hidden>Tap a <span class="tw" style="pointer-events:none">dotted word</span> to see it in Spanish. · Toca una palabra.</p>
+  <div class="wordlist" id="wordpop" hidden></div>
   <div id="qfig"></div>
   <div class="tools">
     <button type="button" class="btn" id="read">Read aloud</button>
@@ -51,6 +53,7 @@
   <div class="center"><p class="huge" id="rIcon"></p><h2 id="rHead"></h2><p id="rPts"></p></div>
   <p class="note" id="rRight"></p>
   <div id="rHow"></div>
+  <div class="card" style="margin-top:12px"><h3>Leaderboard</h3><ol class="lb" id="rTop"></ol></div>
   <div class="scorebox"><div><span>Score</span><b id="rScore">0</b></div><div><span>Rank</span><b id="rRank">–</b></div><div><span>Streak</span><b id="rStreak">0</b></div></div>
   <p class="small center">Wait for the next question.</p>
 </section>
@@ -59,6 +62,7 @@
   <p class="huge" id="oIcon">🏁</p>
   <h2 id="oHead">Game over</h2>
   <p id="oText"></p>
+  <ol class="lb" id="oTop" style="text-align:left;margin:14px 0"></ol>
   <button type="button" class="btn" id="leave">Join another game</button>
 </section>
 
@@ -66,6 +70,7 @@
 <p class="status" id="status" hidden></p>
 
 <script src="../assets/vm.js?v=20261207b"></script>
+<script src="../assets/glossary.js?v=20261207d"></script>
 <script>
 (() => {
 const $ = id => document.getElementById(id);
@@ -114,6 +119,7 @@ function onMsg(m) {
     $('oIcon').textContent = m.rank === 1 ? '🏆' : m.rank <= 3 ? '🥈' : '🏁';
     $('oHead').textContent = m.rank <= 3 ? `You are #${m.rank}!` : 'Game over';
     $('oText').textContent = `Rank ${m.rank} of ${m.of} · ${m.score.toLocaleString()} points. Great work!`;
+    board($('oTop'), m.top);
     show('over');
   } else if (m.t === 'bye') {
     S.done = true;
@@ -128,7 +134,8 @@ function ask(q) {
   S.q = q;
   $('qinfo').textContent = `Question ${q.n}${q.total ? ' of ' + q.total : ''}`;
   $('qlv').textContent = LV[q.level] || ''; $('qlv').className = 'lvlbadge l' + q.level;
-  $('qtext').textContent = q.text;
+  $('qtext').innerHTML = tapWords(q.text, q.vocab || []);
+  $('tapnote').hidden = !$('qtext').querySelector('.tw'); $('wordpop').hidden = true;
   $('qfig').innerHTML = q.fig ? `<div class="qfig">${clean(q.fig)}</div>` : '';
   const hasWords = q.vocab && q.vocab.length;
   $('words').hidden = !hasWords;
@@ -148,17 +155,44 @@ $('answer').addEventListener('click', e => { const b = e.target.closest('.c'); i
 $('read').addEventListener('click', () => { const q = S.q; if (q) VM.say(q.text + (q.choices ? '. ' + q.choices.map((c, i) => 'ABCD'[i] + ': ' + c).join('. ') : '')); });
 $('words').addEventListener('click', e => { const open = $('wordlist').hidden; $('wordlist').hidden = !open; e.currentTarget.setAttribute('aria-expanded', open); });
 
+// vocabulary words in the question become tappable: tap → Spanish + simple meaning + listen
+function tapWords(text, vocab) {
+  S.words = vocab.concat(window.VM_GLOSSARY || []);
+  const seen = new Set(), list = [];
+  S.words.forEach((w, i) => w[0].replace(/\s*\(.*?\)\s*/g, ' ').split('/').map(k => k.trim()).forEach(key => {
+    if (key.length > 1 && !seen.has(key.toLowerCase())) { seen.add(key.toLowerCase()); list.push({ i, key }); }
+  }));
+  list.sort((a, b) => b.key.length - a.key.length);
+  const re = new RegExp(`\\b(${list.map(x => x.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(e?s)?\\b`, 'gi');
+  let out = '', last = 0, m;
+  while ((m = re.exec(text))) {
+    const hit = list.find(x => x.key.toLowerCase() === m[1].toLowerCase());
+    out += esc(text.slice(last, m.index)) + `<button type="button" class="tw" data-w="${hit.i}">${esc(m[0])}</button>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+$('qtext').addEventListener('click', e => {
+  const b = e.target.closest('.tw'); if (!b || !S.q) return;
+  const pop = $('wordpop'), same = !pop.hidden && pop.dataset.w === b.dataset.w;
+  document.querySelectorAll('#qtext .tw').forEach(x => x.classList.toggle('on', x === b && !same));
+  if (same) { pop.hidden = true; return; }
+  VM.vocab(pop, [S.words[+b.dataset.w]]); pop.dataset.w = b.dataset.w; pop.hidden = false;
+});
+const board = (el, top) => { el.innerHTML = (top || []).map((p, i) => `<li${p.name === S.name ? ' class="me"' : ''}>${i + 1}. ${esc(p.name)}<span class="s">${p.score.toLocaleString()}</span></li>`).join(''); };
+
 function result(m) {
   $('rIcon').textContent = !m.answered ? '⏰' : m.ok ? '✅' : '❌';
   $('rHead').textContent = !m.answered ? 'Time is up' : m.ok ? 'Correct!' : 'Not this time';
   $('rHead').className = m.ok ? 'ok' : 'no';
-  $('rPts').textContent = m.ok ? `+${m.pts.toLocaleString()} points${m.streak >= 2 ? ` · 🔥 ${m.streak} in a row` : ''}` : 'Keep going. Read the steps below.';
+  $('rPts').textContent = m.ok ? `+${m.pts.toLocaleString()} points${m.streak >= 2 ? ` · 🔥 ${m.streak} in a row` : ''}` : (m.steps && m.steps.length ? 'Keep going. Read the steps below.' : 'Keep going!');
   $('rRight').textContent = 'Correct answer: ' + m.right;
   $('rHow').innerHTML = (!m.ok && m.hint ? `<p><b>Hint:</b> ${esc(m.hint)}</p>` : '') +
     (m.steps && m.steps.length ? `<details${m.ok ? '' : ' open'}><summary><b>How to solve it</b></summary><ol class="steps">${m.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '');
   $('rScore').textContent = m.score.toLocaleString();
   $('rRank').textContent = m.rank ? `${m.rank}/${m.of}` : '–';
   $('rStreak').textContent = m.streak;
+  board($('rTop'), m.top);
   show('result');
 }
 

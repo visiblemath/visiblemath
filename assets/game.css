@@ -100,3 +100,6 @@ iframe.bank{position:absolute;left:-9999px;top:0;width:800px;height:600px;visibi
 @media print{.bar,.foot,.noprint{display:none!important}.gm{padding:0}}
 .ph [hidden]{display:none!important}
 .gm .qfig,.ph .qfig{padding-left:34px}.gm .qfig svg,.ph .qfig svg{overflow:visible}
+.tw{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:3px dotted var(--line);cursor:pointer}
+.tw.on{color:var(--line);border-bottom-style:solid}
+.lb li.me{outline:3px solid var(--mark)}

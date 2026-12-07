@@ -1,0 +1,31 @@
+// Common words in VisibleMath word problems: [english, español, simple meaning].
+// Used by /play so students can tap words in a question. Tool vocabulary (VM.vocab) always comes first.
+window.VM_GLOSSARY = [
+ ['how many','cuántos','Asks for a count.'],['how much','cuánto','Asks for an amount, like money or cups.'],['how far','qué tan lejos','Asks for a distance.'],
+ ['how long','cuánto mide / cuánto tiempo','Asks for a length or a time.'],
+ ['total','total','All of it added together.'],['each','cada','One at a time. For each one.'],['every','cada','All of them, one by one.'],['per','por','For each one. 3 miles per hour.'],
+ ['cost','costo / cuesta','The money you pay.'],['price','precio','How much one thing costs.'],['pay','pagar','Give money for something.'],['buy','comprar','Get something with money.'],
+ ['sell','vender','Give something for money.'],['dollar','dólar','Money. $1 is one dollar.'],['cent','centavo','Money. 100 cents = $1.'],['money','dinero',''],['fee','cargo','Money you pay one time.'],
+ ['mile','milla','A long distance. About 1.6 km.'],['feet','pies','More than one foot. 1 foot = 12 inches.'],['foot','pie','12 inches. About 30 cm.'],['inch','pulgada','A short length. About 2.5 cm.'],
+ ['yard','yarda','3 feet. About 0.9 m.'],['ounce','onza','A small weight or amount.'],['pound','libra','A weight. About 0.45 kg.'],['cup','taza','An amount for cooking.'],
+ ['gallon','galón','A big amount of liquid. About 3.8 liters.'],['quart','cuarto de galón',''],['hour','hora','60 minutes.'],['minute','minuto','60 seconds.'],
+ ['day','día',''],['week','semana','7 days.'],['year','año','12 months.'],
+ ['far','lejos','A long way.'],['apart','de distancia','Away from each other.'],['between','entre','In the middle of two things.'],['across','a través de','From one side to the other side.'],
+ ['diagonal','diagonal','A line from one corner to the opposite corner.'],['long','largo',''],['length','longitud','How long something is.'],['width','ancho','How wide something is.'],
+ ['wide','ancho',''],['height','altura','How tall something is.'],['tall','alto',''],['high','alto',''],['low','bajo',''],['deep','profundo','Far down.'],['depth','profundidad','How deep something is.'],
+ ['above','arriba de','Higher than.'],['below','debajo de','Lower than.'],['warmer','más cálido','Higher temperature.'],['colder','más frío','Lower temperature.'],
+ ['temperature','temperatura','How hot or cold it is.'],['degree','grado','A unit for temperature or angles.'],
+ ['more','más',''],['less','menos',''],['fewer','menos','A smaller number of things.'],['than','que','Used to compare: 5 is more than 3.'],['times','veces','Multiply. 3 times 4 = 12.'],
+ ['twice','el doble','2 times.'],['half','mitad','1 of 2 equal parts.'],['double','doble','2 times as much.'],['same','mismo / igual',''],['equal','igual','The same amount.'],
+ ['compare','comparar','Look at how things are the same or different.'],['greater','mayor','Bigger.'],['which','cuál',''],['true','verdadero','Correct.'],['false','falso','Not correct.'],
+ ['point','punto','A place on a graph or a line.'],['graph','gráfica','A picture that shows numbers.'],['table','tabla','Rows and columns of numbers.'],['row','fila','A line across a table.'],
+ ['line','línea / recta',''],['grid','cuadrícula','Lines that make squares.'],['side','lado',''],['corner','esquina','Where two sides meet.'],['triangle','triángulo','A shape with 3 sides.'],
+ ['area','área','The space inside a flat shape.'],['field','campo','A big open area of grass.'],['park','parque',''],['storm','tormenta',''],['monsoon','monzón','The summer rain season in Arizona.'],
+ ['rain','lluvia',''],['recipe','receta','Steps and amounts to make food.'],['batch','tanda','One amount you make at one time.'],['mix','mezcla',''],['water','agua',''],['juice','jugo',''],
+ ['watermelon','sandía',''],['stand','puesto','A small place that sells food.'],['store','tienda',''],['school','escuela',''],['trip','viaje',''],['walk','caminar',''],['drive','manejar',''],
+ ['ladder','escalera',''],['wall','pared',''],['ground','suelo',''],['floor','piso',''],['box','caja',''],['steady','constante','The same all the time.'],['speed','velocidad','How fast.'],
+ ['falls','cae',''],['rises','sube',''],['climbs','sube',''],['diver','buzo','A person who swims under water.'],['pelican','pelícano','A big sea bird.'],['sea','mar',''],['beach','playa',''],
+ ['mountain','montaña',''],['balance','saldo','Money in an account.'],['owe','deber','Need to pay back.'],['account','cuenta',''],['find','encuentra',''],['answer','respuesta',''],
+ ['number','número',''],['value','valor',''],['amount','cantidad','How much.'],['part','parte',''],['whole','entero','All of it.'],['group','grupo',''],['students','estudiantes',''],
+ ['class','clase',''],['team','equipo',''],['game','juego','']
+];
