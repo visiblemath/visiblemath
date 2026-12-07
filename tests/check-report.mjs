@@ -1,0 +1,113 @@
+// Plays one VisibleMath Live game end-to-end against a MOCK server (no Cloudflare needed), then checks the
+// class report and the downloaded report file. Usage:  npm i playwright   then   node tests/check-report.mjs
+// Optional: CHROME_PATH=/path/to/chrome · SHOTS=1 saves screenshots to tests/out/
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'tests/out'); fs.mkdirSync(OUT, { recursive: true });
+const { chromium } = await import('playwright');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
+const server = http.createServer((req, res) => {
+  let f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].split('#')[0]));
+  if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
+  if (f.endsWith('/')) f += 'index.html';
+  fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(d); });
+}).listen(0);
+const base = `http://localhost:${server.address().port}/`;
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+const errs = []; page.on('pageerror', e => errs.push(e.message));
+let fail = 0; const ok = (c, msg) => { console.log((c ? '✓ ' : '✗ ') + msg); if (!c) fail++; };
+
+// ---- mock server: 12 players; each answers right ~60% of the time, else the first wrong choice / first common mistake
+const NAMES = ['Qkhanh dốt', 'Labubu', 'Ana', 'Beto', 'Chè thái', 'Diego', 'Elena', 'Fer', 'Gabi', 'Hù', 'Iván', 'Juli'];
+const P = NAMES.map((name, i) => ({ pid: 'p' + i, name, score: 0, streak: 0, right: 0, done: 0 }));
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+await page.route('**/live/new', r => r.fulfill({ json: { pin: '123456', token: 't' } }));
+await page.routeWebSocket(/\/live\/ws\//, ws => {
+  const send = o => ws.send(JSON.stringify(o));
+  const list = () => P.slice().sort((a, b) => b.score - a.score).map(p => ({ ...p }));
+  setTimeout(() => send({ t: 'players', list: list() }), 100);
+  ws.onMessage(raw => {
+    const m = JSON.parse(raw);
+    if (m.t === 'q') {
+      const k = m.key; let n = 0;
+      P.forEach((p, i) => {
+        if (i === 11) return;                      // one student never answers
+        const good = rnd() < 0.6;
+        let v, raw2;
+        if (k.type === 'mc') { v = good ? k.ans : (k.ans + 1 + (i % 2)) % m.q.choices.length; raw2 = String(v); }
+        else { v = good ? k.a : k.wrong[i % 3]; raw2 = String(v); }
+        p.streak = good ? p.streak + 1 : 0; const pts = good ? 1000 + 100 * Math.min(p.streak, 5) : 0;
+        p.score += pts; p.done++; if (good) p.right++;
+        setTimeout(() => send({ t: 'ans', pid: p.pid, name: p.name, raw: raw2, v, ok: good, pts, n: ++n, of: P.length }), 20 + i * 5);
+      });
+    } else if (m.t === 'reveal') send({ t: 'scores', list: list() });
+    else if (m.t === 'end') send({ t: 'scores', list: list(), final: true });
+  });
+});
+
+await page.goto(base + 'game/?tool=grade-6/ratios/');
+await page.waitForSelector('.pick', { timeout: 15000 });
+for (const href of ['grade-6/ratios/', 'grade-7/unit-rate/', 'grade-8/pythagorean/']) {
+  const b = page.locator(`.pick[data-h^="${href}"]`);
+  if (await b.count() && (await b.first().getAttribute('aria-pressed')) !== 'true') await b.first().click();
+}
+await page.locator('#oN button[data-v="5"]').click().catch(() => {});
+await page.click('#open');
+await page.waitForSelector('#lobby:not(.hidden)', { timeout: 60000 });
+await page.waitForFunction(() => !document.getElementById('start').disabled);
+await page.click('#start');
+for (let i = 0; i < 12; i++) {
+  await page.waitForSelector('#play:not(.hidden)');
+  await page.waitForFunction(() => /^11 \//.test(document.getElementById('answered').textContent), null, { timeout: 5000 }).catch(() => {});
+  await page.click('#revealNow');
+  await page.waitForSelector('#reveal:not(.hidden)');
+  if (i === 0 && process.env.SHOTS) await page.screenshot({ path: path.join(OUT, 'report-reveal.png'), fullPage: true });
+  const label = await page.textContent('#next');
+  await page.click('#next');
+  if (/final/i.test(label)) break;
+}
+await page.waitForSelector('#reptab tbody tr', { timeout: 15000 });
+ok(await page.locator('.kpi').count() === 4, 'class report: 4 headline numbers');
+ok((await page.textContent('#reteach')).length > 10, 'class report: Re-teach box filled — ' + (await page.textContent('#reteach h3')));
+ok(await page.locator('#fbcards .fb-dist .fd').count() > 0, 'class report: "How the class answered" bars');
+ok(await page.locator('#fbcards .fb-card').count() === await page.locator('#repq .rq').count(), 'class report: one feedback card per question');
+const noSol = await page.$$eval('#fbcards .fb-card', cs => cs.filter(c => ![...c.querySelectorAll('h4')].some(h => /Step by step|Key step/.test(h.textContent))).length);
+ok(noSol === 0, 'every question card has worked steps or a key step');
+const cents = await page.$$eval('#fbcards, #repq', els => els.map(e => e.textContent).join(' ').match(/\$\d[\d,]*\.\d(?!\d)/g) || []);
+ok(!cents.length, 'money always shows cents' + (cents.length ? ': ' + cents.join(', ') : ''));
+const tapes = await page.$$eval('#end .ftape div', ds => ds.filter(d => { const n = d.children.length, cols = getComputedStyle(d).gridTemplateColumns.split(' ').length; return cols !== n; }).map(d => d.outerHTML.slice(0, 160) + ' cols=' + getComputedStyle(d).gridTemplateColumns).join(' // '));
+ok(!tapes, 'tape diagrams: no empty grid slots' + (tapes ? ': ' + tapes : ''));
+if (process.env.SHOTS) await page.screenshot({ path: path.join(OUT, 'report-screen.png'), fullPage: true });
+
+// Hide names: board + downloaded file
+await page.locator('#end .anonbtn').click();
+const visible = await page.$$eval('#reptab tbody td:first-child, #podium', els => els.map(e => e.innerText).join(' '));
+ok(!NAMES.some(n => visible.includes(n)) && /Student \d\d/.test(visible), 'Hide names: no real names on screen');
+const hidden = await download(); fs.writeFileSync(path.join(OUT, 'report-hidden.html'), hidden);
+{ const leak = NAMES.filter(n => new RegExp('[>"]' + n + '[<"]').test(hidden)); ok(!leak.length, 'Hide names: no real names anywhere in the downloaded file (incl. JSON)' + (leak.length ? ': ' + leak.join(', ') : '')); }
+await page.locator('#end .anonbtn').click();
+const shown = await download(true);
+ok(NAMES.some(n => shown.includes(n)) && /class="btn anonbtn"/.test(shown), 'names shown: file has names + its own Hide names button');
+const data = JSON.parse(shown.match(/<script type="application\/json" id="vm-report-data">([\s\S]*?)<\/script>/)[1]);
+ok(data.kind === 'class-report' && data.questions.length && data.students.length === NAMES.length, 'downloaded file: machine-readable JSON copy');
+ok(/data:font\/woff2;base64/.test(shown) && /data-theme="light"/.test(shown), 'downloaded file: fonts embedded, light paper theme');
+ok(/class="reteach/.test(shown) && /class="kpis"/.test(shown), 'downloaded file: Re-teach box + headline numbers');
+
+// open the file and print it: must not be blank
+const f = path.join(OUT, 'report-download.html'); fs.writeFileSync(f, shown);
+const p2 = await browser.newPage({ viewport: { width: 900, height: 1000 } });
+await p2.goto('file://' + f);
+await p2.emulateMedia({ media: 'print' });
+const vis = await p2.$$eval('.fb-card, .reteach, #reptab', els => els.filter(e => getComputedStyle(e).visibility === 'visible').length);
+ok(vis >= 3, 'downloaded file prints (not blank)');
+if (process.env.SHOTS) { await p2.pdf({ path: path.join(OUT, 'report-print.pdf'), format: 'Letter', printBackground: true }); await p2.emulateMedia({ media: 'screen' }); await p2.screenshot({ path: path.join(OUT, 'report-file.png'), fullPage: true }); }
+ok(!errs.length, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
+
+async function download(keep) {
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click('#fbDown')]);
+  return fs.readFileSync(await d.path(), 'utf8');
+}
+await browser.close(); server.close();
+console.log(fail ? `${fail} check(s) failed.` : 'Report checks pass.');
+process.exit(fail ? 1 : 0);

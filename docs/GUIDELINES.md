@@ -62,6 +62,21 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
 - After each question students see: correct answer, **why** their wrong answer happened, steps, smart ways.
 - After the game: students get "My feedback" (Save as PDF / Download .html); the teacher gets the class report +
   class feedback (CSV, print, Download .html). All of it comes from the fields in 1–2: missing `why`/`tips` = weak feedback.
+- **One source for the solution:** the board reveal, the class report, the downloaded report and the student feedback all
+  use `VMFB.solution(q)` (in `assets/feedback.js`) = the question's `steps`, or — for exit-ticket items without steps —
+  its `hint` as one "Key step". Never write a second copy of steps/why/tips in game code.
+- **Class report** (game/ end screen + `Download report (.html)`), principal-ready: headline numbers (students,
+  questions, % of answers correct, % of questions answered), a red **Re-teach first** box (every question under 60%,
+  weakest first, with its top mistake + why), question list, one feedback card per question with **How the class
+  answered** (a bar per answer, why under each wrong one), steps, smart ways, then the student table.
+- The downloaded report is ONE self-contained file: styles + Lexend embedded, light "paper" theme, prints cleanly
+  (Letter), and carries a machine-readable copy in `<script type="application/json" id="vm-report-data">` so Kevin
+  can hand the file to Claude in a later chat. Built by `downloadReport()` in `assets/game-engine.js`.
+- **Hide names** (end screen + reveal leaderboard; remembered on that computer): every name is printed as
+  `<span class="nm-r">real</span><span class="nm-a">Student 07</span>` (aliases numbered in join order, not by score).
+  When on, the CSV and the downloaded file contain no real names at all (JSON included); when off, the file has its own
+  Hide names button for a demo.
+- `node tests/check-report.mjs` plays a mock game (no server) and checks all of the above.
 - Student names: server filter in `live/src/index.js` + word list `live/src/names-data.js`
   (rebuild with `node live/tools/build-names.mjs <lists-dir>`; sources listed in that script). Add words Kevin reports to the lists in the script.
 
@@ -80,6 +95,10 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
 - Pythagorean: hypotenuse answers satisfy max(a, b) < c < a + b; a leg is shorter than the hypotenuse.
 - The last steps must reach the answer; every number in a smart way must come from this question (or simple facts: squares, ±1, ×10, small numbers).
 - No long decimals (0.30000000004) anywhere; options of one question share the same format.
+- Money always shows cents when it is not whole: `$24.50`, never `$24.5` — use `VM.money()` in steps, tips and why
+  (whole dollars like `$8` are fine in question text). Counts agree with their noun: `1 cup`, `2 cups` (use a helper).
+- Tape diagrams (`VM.fig.tape`): every box is one equal part in every row; a shorter row is drawn shorter, never as a
+  full-width row with an empty slot.
 - Exit-ticket answers land on A/B/C/D evenly (VM.quiz uses a fair shuffle).
 
 ## 8. Homepage thumbnail (animated) — every tool, Grades 6, 7 and 8
@@ -114,6 +133,8 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
   every tool: no console/404 errors, registered, `gen` 450× and `ticket` 600× (fields, why, tips, section 7 rules),
   ≥ 6 ticket types, answer-position spread, no sideways scroll at 360 px.
   Needs Playwright: `npm i playwright` (or set `CHROME_PATH`).
+- `node tests/check-report.mjs` — mock game end-to-end: class report, Re-teach box, steps on every card, money
+  with cents, tape boxes, Hide names (screen + file + JSON), downloaded file prints (not blank). `SHOTS=1` saves screenshots.
 - Layout changed? One screenshot at 360 px. Game changed? Play one game end-to-end (see the weekly review task).
 
 ## Change log
@@ -125,3 +146,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Spanish sentence frames with an EN | ES toggle on every tool (§6) (done: ratios, sea-level, unit-rate, pythagorean).
 - 2026-12-07 — Negative answers allowed for 8.F.B tools (falling rate of change), with a ± button on the practice input (§7).
 - 2026-12-07 — Lesson features from the Agua fresca pilot (docs/LESSON_GUIDELINES.md); "Present" is now "Projector" (Esc exits) on every tool (done: all 7 tools).
+- 2026-12-07 — Class report v2 (from the 41-student pilot report): Re-teach first box with top mistakes, headline numbers, "How the class answered" bars, one shared solution (`VMFB.solution`: steps or Key step) on board/report/files, Hide names (demo / principal mode), self-contained printable report file with JSON copy; fixed blank printing of downloaded files and dark-mode printing. Money with cents + noun agreement + tape-diagram rule (§7) (done: unit-rate money, ratios "1 cup", `VM.fig.tape`).

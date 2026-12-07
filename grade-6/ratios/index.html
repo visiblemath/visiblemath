@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agua Fresca Ratios</title>
 <meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3, 6.RP.A.2, 6.RP.A.1): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207o">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207s">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -205,7 +205,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207o"></script>
+<script src="../../assets/vm.js?v=20261207s"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -319,9 +319,9 @@ const SCALE=k=>`Scale up: the recipe is made ${k} times, so multiply BOTH amount
 function gen0(lv){
  lv=lv||1;
  if(lv===1){const a=R(2,4),b=R(1,4),k=R(2,5);if(a===b)return gen0(1);
-  if(Math.random()<.6)return{q:`An agua fresca recipe uses ${a} cups of watermelon juice for every ${b} cups of water. How many cups of water go with ${a*k} cups of watermelon juice?`,fig:VM.fig.tape([['Melon',a,'m'],['Water',b,'w']]),a:b*k,w:[b+a*k-a,a*k,k,b*k+b],ww:[W_ADD,'That is the melon. The question asks for water.','That is how many batches. Multiply it by the water in 1 batch.',`You made one batch too many: ${k} batches, not ${k+1}.`],unit:'cups',hint:`how many groups of ${a} are in ${a*k}?`,
+  if(Math.random()<.6)return{q:`An agua fresca recipe uses ${cups(a)} of watermelon juice for every ${cups(b)} of water. How many cups of water go with ${cups(a*k)} of watermelon juice?`,fig:VM.fig.tape([['Melon',a,'m'],['Water',b,'w']]),a:b*k,w:[b+a*k-a,a*k,k,b*k+b],ww:[W_ADD,'That is the melon. The question asks for water.','That is how many batches. Multiply it by the water in 1 batch.',`You made one batch too many: ${k} batches, not ${k+1}.`],unit:'cups',hint:`how many groups of ${a} are in ${a*k}?`,
     tips:[`Count the groups: ${a*k} ÷ ${a} = ${k} batches. Water: ${b} × ${k}.`,SCALE(k),`Check: the water must keep the same size compared to the melon. ${a} : ${b} = ${a*k} : ${b*k}.`],
-   steps:[`${a*k} ÷ ${a} = ${k}, so the recipe is made ${k} times.`,`Water: ${b} × ${k} = ${b*k} cups.`]};
+   steps:[`${a*k} ÷ ${a} = ${k}, so the recipe is made ${k} times.`,`Water: ${b} × ${k} = ${cups(b*k)}.`]};
   const s=R(2,6);return{q:`A saguaro grows about ${s} inches every 2 years. At that rate, about how many inches does it grow in ${2*k} years?`,a:s*k,w:[s+2*k-2,s*2*k,k,s*k+s],ww:['You added years to inches. Count 2-year groups instead.',`You multiplied by ${2*k} years. The rate is per 2 years, so use ${k} groups.`,'That is the number of 2-year groups. Multiply it by the inches.','You counted one group too many.'],unit:'inches',hint:`how many 2-year groups are in ${2*k} years?`,
     tips:[`Groups: ${2*k} years ÷ 2 = ${k} groups. Each group adds ${s} inches.`,`Make a quick table: 2 years → ${s} in, 4 years → ${2*s} in, … keep going to ${2*k} years.`],steps:[`${2*k} ÷ 2 = ${k} groups of 2 years.`,`${s} × ${k} = ${s*k} inches.`]};}
  if(lv===2){const t=R(0,2);
@@ -333,14 +333,14 @@ function gen0(lv){
    return{q:`A cyclist on The Loop bike path rides ${r*h} miles in ${h} hours at a steady speed. How many miles does she ride in 1 hour?`,a:r,w:[r*h*h,r*h-h,r*h,h],ww:['You multiplied by the hours. To find 1 hour, divide.','You subtracted the hours. Divide the miles by the hours.','That is the total distance, not 1 hour.','That is the number of hours.'],unit:'miles per hour',hint:'find the miles for 1 hour.',
      tips:[`Miles per hour = miles ÷ hours = ${r*h} ÷ ${h}.`,`Check: ${r} miles each hour × ${h} hours = ${r*h} miles.`],steps:[`${r*h} miles ÷ ${h} hours = ${r} miles per hour.`]}}
   const a=2,b=P([3,5]),m=P([5,7,9]);
-  return{q:`A recipe uses ${a} cups of watermelon juice for every ${b} cups of water. How many cups of water go with ${m} cups of watermelon juice?`,fig:VM.fig.dnl('Melon (c)',[0,a,2*a,'…',m],'Water (c)',[0,b,2*b,'…','?']),a:b*m/a,w:[a*m/b,m+b-a,b*m,m],ww:['You flipped the ratio. Use water ÷ melon.',W_ADD,`You forgot to divide by ${a}. That is the water for ${m} batches, not ${m} cups.`,'That is the melon, not the water.'],unit:'cups',hint:`find the water for 1 cup of melon first: ${b} ÷ ${a}.`,
+  return{q:`A recipe uses ${cups(a)} of watermelon juice for every ${cups(b)} of water. How many cups of water go with ${cups(m)} of watermelon juice?`,fig:VM.fig.dnl('Melon (c)',[0,a,2*a,'…',m],'Water (c)',[0,b,2*b,'…','?']),a:b*m/a,w:[a*m/b,m+b-a,b*m,m],ww:['You flipped the ratio. Use water ÷ melon.',W_ADD,`You forgot to divide by ${a}. That is the water for ${m} batches, not ${cups(m)}.`,'That is the melon, not the water.'],unit:'cups',hint:`find the water for 1 cup of melon first: ${b} ÷ ${a}.`,
     tips:[UNIT+` Water for 1 cup of melon: ${b} ÷ ${a} = ${num(b/a)}.`,`Or halve first: ${a} melon → ${b} water, so 1 melon → ${num(b/a)} water.`,`Check: there is more water than melon (${b} > ${a}), so the answer must be more than ${m}.`],
-   steps:[`Water for 1 cup of melon: ${b} ÷ ${a} = ${num(b/a)} cups.`,`${m} × ${num(b/a)} = ${num(b*m/a)} cups.`]}}
+   steps:[`Water for 1 cup of melon: ${b} ÷ ${a} = ${cups(b/a)}.`,`${m} × ${num(b/a)} = ${cups(b*m/a)}.`]}}
  const t=R(0,2);
  if(t===0){const a=P([1.5,2.5]),b=2,w=R(5,9);
-  return{q:`A big-batch recipe uses ${a} cups of watermelon juice for every ${b} cups of water. The cooler holds ${w} cups of water. How much watermelon juice is needed?`,a:a*w/b,w:[b*w/a,w+a-b,a*w,w],ww:['You flipped the ratio. Use melon ÷ water.',W_ADD,`You forgot to divide by ${b}.`,'That is the water, not the melon.'],unit:'cups',hint:`find the melon for 1 cup of water: ${a} ÷ ${b}.`,
+  return{q:`A big-batch recipe uses ${cups(a)} of watermelon juice for every ${cups(b)} of water. The cooler holds ${cups(w)} of water. How much watermelon juice is needed?`,a:a*w/b,w:[b*w/a,w+a-b,a*w,w],ww:['You flipped the ratio. Use melon ÷ water.',W_ADD,`You forgot to divide by ${b}.`,'That is the water, not the melon.'],unit:'cups',hint:`find the melon for 1 cup of water: ${a} ÷ ${b}.`,
    tips:[UNIT+` Melon for 1 cup of water: ${a} ÷ ${b} = ${num(a/b)}.`,(a<b?`Check: there is less melon than water (${a} < ${b}), so the answer must be less than ${w}.`:`Check: there is more melon than water (${a} > ${b}), so the answer must be more than ${w}.`)],
-   steps:[`Melon per cup of water: ${a} ÷ ${b} = ${num(a/b)}.`,`${w} × ${num(a/b)} = ${num(a*w/b)} cups.`]}}
+   steps:[`Melon per cup of water: ${a} ÷ ${b} = ${num(a/b)}.`,`${w} × ${num(a/b)} = ${cups(a*w/b)}.`]}}
  if(t===1){const p1=P([2,2.5]),p2=p1+P([0.25,0.5,0.75]),q1=R(3,6),q2=R(3,6);
   return{q:`Stand A sells ${q1} tacos for $${(p1*q1).toFixed(2)}. Stand B sells ${q2} tacos for $${(p2*q2).toFixed(2)}. How much more does Stand B charge for 1 taco?`,fig:'<div style="display:grid;gap:6px"><b style="font-size:14px">Stand A</b>'+VM.fig.icons(q1,'taco','$'+(p1*q1).toFixed(2))+'<b style="font-size:14px">Stand B</b>'+VM.fig.icons(q2,'taco','$'+(p2*q2).toFixed(2))+'</div>',a:p2-p1,w:[p2*q2-p1*q1,p2,p1,p2+p1],ww:['You compared the totals. Compare the price of 1 taco.','That is the price of 1 taco at Stand B. Subtract Stand A.','That is the price of 1 taco at Stand A.','You added. "How much more" means subtract.'],unit:'dollars',hint:'find the price of 1 taco at each stand, then subtract.',
    tips:['Never compare totals with different numbers of tacos. Find the price of 1 at each stand.','"How much more" → subtract the two unit prices.'],
@@ -395,7 +395,7 @@ const TYPES=[
    fig:two(F.icons(q1,'taco',money(pa*q1)),F.icons(q2,'taco',money(pb*q2))),opts,ans:0,hint:'find the price of 1 taco at each stand, then compare.',why:['','This stand costs more for 1 taco. Compare unit prices, not totals.','Find each price for 1 taco: they are different.'],tips:['Better buy = lower price for 1 item.','Totals can trick you when the stands sell different numbers of tacos.']}},
  // 6 ratio language: order matters, part-to-whole
  ()=>{const a=R(2,8),b=R(2,7);if(a===b)return null;const n=P(['prickly pear','lime','mango']);
-  return{q:`A ${n} drink uses ${a} cups of juice for every ${b} cups of water. What is the ratio of water to juice?`,fig:F.tape([['Juice',a,'m'],['Water',b,'w']]),
+  return{q:`A ${n} drink uses ${cups(a)} of juice for every ${cups(b)} of water. What is the ratio of water to juice?`,fig:F.tape([['Juice',a,'m'],['Water',b,'w']]),
    opts:[`${b} : ${a}`,`${a} : ${b}`,`${b} : ${a+b}`,`${a} : ${a+b}`],ans:0,hint:'say the amounts in the same order as the question: water first.',why:['','Order matters: the question says water to juice, so water comes first.','That compares water to the whole drink, not to the juice.','That compares juice to the whole drink.'],tips:['Read the words in order: "water to juice" → water : juice.']}},
  // 7 graph of a proportional relationship (Sun Link streetcar)
  ()=>{const k=P([1.5,2,2.5,3,4]),x0=R(2,3),n=R(4,6),ym=k*6;
@@ -403,8 +403,8 @@ const TYPES=[
    opts:[money(k*n),money(k*x0+n-x0),money(k*x0*n),money(k*(n-1))],ans:0,hint:`find the cost of 1 ride: ${money(k*x0)} ÷ ${x0}. Then multiply by ${n}.`,why:['','You added $1 for each extra ride. Each ride costs the unit price.',`You multiplied the ${x0}-ride cost by ${n}. Find 1 ride first.`,'You counted one ride too few.'],tips:['On a proportional graph, the point at x = 1 gives the price of 1 ride.','Find 1 ride, then multiply.']}},
  // 8 part-to-whole: share a total
  ()=>{const a=R(1,5),b=R(2,6),k=R(2,6);if(a===b)return null;const t=(a+b)*k;
-  return{q:`Trail mix for a hike at Sabino Canyon uses ${a} cups of nuts for every ${b} cups of raisins. You make ${t} cups in all. How many cups of nuts?`,fig:F.tape([['Nuts',a,'m'],['Raisins',b,'w']]),
-   opts:[String(a*k),String(b*k),String(t-a),String(k)],ans:0,hint:`one batch makes ${a} + ${b} = ${a+b} cups. How many batches make ${t} cups?`,why:['','That is the raisins, not the nuts.','You took away one batch of nuts. Find the number of batches.','That is the number of batches. Multiply by the nuts in 1 batch.'],tips:[`1 batch = ${a} + ${b} = ${a+b} cups. Batches = ${t} ÷ ${a+b}.`,'Check: nuts + raisins must add up to the total.']}},
+  return{q:`Trail mix for a hike at Sabino Canyon uses ${cups(a)} of nuts for every ${cups(b)} of raisins. You make ${cups(t)} in all. How many cups of nuts?`,fig:F.tape([['Nuts',a,'m'],['Raisins',b,'w']]),
+   opts:[String(a*k),String(b*k),String(t-a),String(k)],ans:0,hint:`one batch makes ${a} + ${b} = ${cups(a+b)}. How many batches make ${cups(t)}?`,steps:[`1 batch = ${a} + ${b} = ${cups(a+b)}.`,`Batches: ${t} ÷ ${a+b} = ${k}.`,`Nuts: ${a} × ${k} = ${cups(a*k)}.`],why:['','That is the raisins, not the nuts.','You took away one batch of nuts. Find the number of batches.','That is the number of batches. Multiply by the nuts in 1 batch.'],tips:[`1 batch = ${a} + ${b} = ${cups(a+b)}. Batches = ${t} ÷ ${a+b}.`,'Check: nuts + raisins must add up to the total.']}},
  // 9 measurement units as a ratio
  ()=>{const [big,small,c]=P([['yards','feet',3],['feet','inches',12],['quarts','cups',4],['pounds','ounces',16],['gallons','quarts',4]]),n=R(3,9);
   return{q:`There are ${c} ${small} in 1 ${big.replace(/s$/,'').replace('fee','foo')}. How many ${small} are in ${n} ${big}?`,fig:F.table([big[0].toUpperCase()+big.slice(1),small[0].toUpperCase()+small.slice(1)],[[1,c],[2,2*c],[n,'?']]),

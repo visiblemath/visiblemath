@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taco Money Stacks: Proportional or Not?</title>
 <meta name="description" content="Grade 7 proportional relationships (AZ 7.RP.A.2): table to y = kx, graph through the origin, and money stacks that turn into the graph. ELL supports, practice, worksheet and exit tickets.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207o">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207s">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -189,7 +189,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207o"></script>
+<script src="../../assets/vm.js?v=20261207s"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -248,7 +248,7 @@ function stacks(){
  const m=$('stkmsg');
  m.className='stkmsg '+(f?'no':'yes');
  m.textContent=f?`The $3 fee block is under every stack, even the stack for 0 tacos. The line starts at $3, not at 0. Not proportional.`
-  :`Every taco adds one $${num(kk)} block. The stack for 0 tacos is empty, so the line starts at 0. Proportional: y = ${num(kk)}x.`;
+  :`Every taco adds one ${money(kk)} block. The stack for 0 tacos is empty, so the line starts at 0. Proportional: y = ${num(kk)}x.`;
  $('feeb').textContent=f?'Take away the fee block':'Add the $3 fee block';
 }
 $('tog').addEventListener('click',e=>{const on=$('stk').classList.toggle('asg');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Back to money stacks':'Turn the stacks into a graph'});
@@ -304,9 +304,9 @@ const G={
    return{q:'The table shows a proportional relationship. What is the constant of proportionality, k?',fig:F.table(['x','y'],xs.map(x=>[x,k*x])),a:k,unit:'',
     wrong:[2*k,2*k-2,2/(2*k)],why:[W_Y,'You subtracted x from y. Divide instead.',W_FLIP],tips:[K1+` Row 1: ${2*k} ÷ 2.`,'Check: every row gives the same k.'],hint:'divide y by x in any row.',steps:[`Pick a row: ${2*k} ÷ 2 = ${k}.`,`Check another row: ${4*k} ÷ 4 = ${k}. So k = ${k}.`]}},
   ()=>{const k=R(2,5),x=R(3,9);
-   return{q:`The cost of x tacos is y = ${k}x dollars. How much do ${x} tacos cost?`,a:k*x,unit:'dollars',wrong:[k+x,k*(x+1),k],why:[W_ADDX,'You used one taco too many.','That is the price of 1 taco.'],tips:[KX,`Mental math: ${k} × ${x} — think ${k} added ${x} times.`],hint:'replace x with the number of tacos and multiply.',steps:[`y = ${k} × ${x}`,`y = $${k*x}`]}},
+   return{q:`The cost of x tacos is y = ${k}x dollars. How much do ${x} tacos cost?`,a:k*x,unit:'dollars',wrong:[k+x,k*(x+1),k],why:[W_ADDX,'You used one taco too many.','That is the price of 1 taco.'],tips:[KX,`Mental math: ${k} × ${x} — think ${k} added ${x} times.`],hint:'replace x with the number of tacos and multiply.',steps:[`y = ${k} × ${x}`,`y = ${money(k*x)}`]}},
   ()=>{const k=R(2,5),q=R(2,8),T=k*q;
-   return{q:`${q} tacos cost $${T}. What is the price of 1 taco?`,fig:F.icons(q,'taco','$'+T),a:k,unit:'dollars',wrong:[T-q,q/T,T],why:['You subtracted. Share the total equally: divide.','You divided tacos by dollars. Divide dollars by tacos.',W_TOT],tips:['Price of 1 = total ÷ number of tacos.',`Check: answer × ${q} = $${T}.`],hint:'divide the total cost by the number of tacos.',steps:[`Unit rate = total ÷ tacos.`,`$${T} ÷ ${q} = $${k} per taco.`]}}],
+   return{q:`${q} tacos cost $${T}. What is the price of 1 taco?`,fig:F.icons(q,'taco','$'+T),a:k,unit:'dollars',wrong:[T-q,q/T,T],why:['You subtracted. Share the total equally: divide.','You divided tacos by dollars. Divide dollars by tacos.',W_TOT],tips:['Price of 1 = total ÷ number of tacos.',`Check: answer × ${q} = $${T}.`],hint:'divide the total cost by the number of tacos.',steps:[`Unit rate = total ÷ tacos.`,`${money(T)} ÷ ${q} = ${money(k)} per taco.`]}}],
  2:[
   ()=>{const k=P([1.5,2.5,3.5,1.25,2.75]),xs=[2,4,6];
    return{q:'The table shows a proportional relationship. What is k?',fig:F.table(['x','y'],xs.map(x=>[x,num(k*x)])),a:k,unit:'',
@@ -324,13 +324,13 @@ const G={
     wrong:[T+(n-q),T*n,T+k],why:['You added $1 for each extra taco. Each taco costs k.',`You multiplied the ${q}-taco total by ${n}. Find 1 taco first.`,'You added only one more taco.'],tips:['Two steps: k = total ÷ tacos, then y = kx.',`Estimate: ${n} tacos is about ${num(r2(n/q))} times ${q} tacos, so the cost is about ${num(r2(n/q))} × $${T.toFixed(2)}.`],hint:'find k (the price of 1 taco), then use y = kx.',steps:[`k = $${T.toFixed(2)} ÷ ${q} = $${k.toFixed(2)}`,`y = ${k.toFixed(2)} × ${n} = $${(k*n).toFixed(2)}`]}},
   ()=>{const k=P([1.5,2.5,3.5]),x0=R(2,4),n=R(7,12),y0=k*x0;
    return{q:`The graph shows the cost of tacos. It is a straight line through (0, 0). How much do ${n} tacos cost?`,fig:F.graph({k,xmax:6,ymax:Math.ceil(k*6/5)*5,pts:[[x0,y0,`(${x0}, ${num(y0)})`]],ylab:'$'}),a:k*n,unit:'dollars',
-    wrong:[y0+(n-x0),y0*n,k+n],why:['You added $1 per extra taco. Each taco costs k.',`You multiplied the point's y-value by ${n}. Find k first.`,W_ADDX],tips:[K1+` Then y = k × ${n}.`,'The line goes through (0, 0), so it is proportional: y = kx works.'],hint:'find k from the marked point (y ÷ x), then multiply by the number of tacos.',steps:[`k = ${num(y0)} ÷ ${x0} = ${num(k)}`,`y = ${num(k)} × ${n} = $${num(k*n)}`]}},
+    wrong:[y0+(n-x0),y0*n,k+n],why:['You added $1 per extra taco. Each taco costs k.',`You multiplied the point's y-value by ${n}. Find k first.`,W_ADDX],tips:[K1+` Then y = k × ${n}.`,'Proportional means a constant rate: y ÷ x is the same for every point. A straight line through (0, 0) shows that, so y = kx works.'],hint:'find k from the marked point (y ÷ x), then multiply by the number of tacos.',steps:[`k = ${num(y0)} ÷ ${x0} = ${num(k)}`,`y = ${num(k)} × ${n} = ${money(k*n)}`]}},
   ()=>{const k=P([1.5,2,2.25,2.5,2.75]),x=R(4,9);
    return{q:`A delivery app charges $${k.toFixed(2)} per taco plus one $3 delivery fee. What is the total for ${x} tacos?`,a:k*x+3,unit:'dollars',
     wrong:[k*x,(k+3)*x,k+x+3],why:['You forgot the $3 fee.','You added the fee to every taco. The fee is paid one time.','You added x instead of multiplying.'],tips:['y = kx + fee: multiply first, add the fee ONE time.',CHECK0+' A fee breaks it: 0 tacos still cost $3.'],hint:'multiply the taco price by the number of tacos, then add the fee one time.',steps:[`Tacos: ${k.toFixed(2)} × ${x} = $${(k*x).toFixed(2)}`,`Add the fee once: ${(k*x).toFixed(2)} + 3 = $${(k*x+3).toFixed(2)}`,'This is y = kx + 3, so it is not proportional.']}},
   ()=>{const ka=P([2.25,2.5,2.75]),kb=ka+P([0.25,0.5]),q=R(4,6);
    return{q:`Stand A charges y = ${num(ka)}x for x tacos. Stand B sells ${q} tacos for $${(kb*q).toFixed(2)}. How much more does Stand B charge per taco?`,a:kb-ka,unit:'dollars',
-    wrong:[kb*q-ka,kb,kb*q-ka*q],why:['You used Stand B\'s total, not its price for 1 taco.','That is Stand B\'s price. Subtract Stand A\'s price.',`That is the difference for ${q} tacos. Divide by ${q}.`],tips:['Compare k with k: both must be "price for 1 taco".','In y = kx, k is the number in front of x.'],hint:'use Stand A\'s k from its equation. Find Stand B\'s k by dividing.',steps:[`Stand A: k = ${num(ka)}`,`Stand B: k = $${(kb*q).toFixed(2)} ÷ ${q} = ${num(kb)}`,`${num(kb)} − ${num(ka)} = ${num(r2(kb-ka))}`]}}]};
+    wrong:[kb*q-ka,kb,kb*q-ka*q],why:['You used Stand B\'s total, not its price for 1 taco.','That is Stand B\'s price. Subtract Stand A\'s price.',`That is the difference for ${q} tacos. Divide by ${q}.`],tips:['Compare k with k: both must be "price for 1 taco".','In y = kx, k is the number in front of x.'],hint:'use Stand A\'s k from its equation. Find Stand B\'s k by dividing.',steps:[`Stand A: k = ${money(ka)}`,`Stand B: k = $${(kb*q).toFixed(2)} ÷ ${q} = ${money(kb)}`,`${money(kb)} − ${money(ka)} = ${money(r2(kb-ka))}`]}}]};
 function gen(lv){lv=+lv||1;for(let t=0;t<60;t++){const it=ok(P(G[lv])());if(it)return it}return gen(lv)}
 VM.practice($('prac'),gen);
 const rebuild=VM.worksheet($('ws'),{title:'Proportional Relationships',std:'Grade 7 · AZ 7.RP.A.2',gen});
