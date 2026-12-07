@@ -15,7 +15,7 @@
 //   server -> player {t:'welcome', pid, name}  {t:'name', why}  {t:'q', q}  {t:'got'}  {t:'result', …}  {t:'end', …}  {t:'bye', why}
 
 import { BAD, NAMES } from './names-data.js';
-import { pickAvatar } from './avatar-ids.js';
+import { pickAvatar, sessionOrder } from './avatar-ids.js';
 
 const MAX_PLAYERS = 120;
 const ROOM_HOURS = 4;
@@ -105,11 +105,20 @@ export function parseNum(s) {
 }
 export const sameNum = (v, a) => Number.isFinite(v) && (Math.abs(v - a) < 1e-9 || Math.round(v * 100) === Math.round(a * 100));
 
-// accuracy + streak scoring (no speed points)
-export function points(ok, streak, level, typed) {
+// Scoring. Correct answer: 500–1,000 points, more the faster it comes (speed on), or a flat 1,000 (speed off);
+// × level (Mild/Medium 1, Spicy… see mult); + streak bonus (+100 per answer in a row, max +500); + 200 for a typed answer.
+// Wrong or no answer = 0. frac = share of the answer window still left (1 = instant, 0 = at the buzzer).
+export function points(ok, streak, level, typed, frac = 1, speed = true) {
   if (!ok) return 0;
   const mult = [1, 1, 1.25, 1.5][level] || 1;
-  return Math.round(1000 * mult) + Math.min(streak - 1, 5) * 100 + (typed ? 200 : 0);
+  const base = speed ? 500 + 500 * Math.min(1, Math.max(0, frac)) : 1000;
+  return Math.round(base * mult) + Math.min(streak - 1, 5) * 100 + (typed ? 200 : 0);
+}
+// Share of the window left when the server gets the answer. Server time only (phones cannot fake it); 0.5 s grace
+// for the network. No timer → the bonus fades over 30 s and then stays at the 500 floor.
+export function timeLeft(t0, now, limitSec) {
+  const win = (limitSec > 0 ? limitSec : 30) * 1000;
+  return Math.min(1, Math.max(0, 1 - Math.max(0, now - t0 - 500) / win));
 }
 
 export class Room {
@@ -119,6 +128,7 @@ export class Room {
   }
   reset() {
     this.token = null; this.host = null; this.players = new Map(); this.cur = null; this.qn = 0; this.over = false;
+    this.avOrder = sessionOrder(() => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296);   // new random animal order per game
   }
   async fetch(req) {
     const url = new URL(req.url);
@@ -161,7 +171,7 @@ export class Room {
   onHost(m) {
     if (m.t === 'q' && m.q && m.key) {
       this.qn++;
-      this.cur = { key: m.key, answers: new Map(), open: true, typed: m.key.type === 'num' };
+      this.cur = { key: m.key, answers: new Map(), open: true, typed: m.key.type === 'num', t0: Date.now(), limit: +(m.q && m.q.time) || 0, speed: !(m.q && m.q.speed === false) };
       const q = { ...m.q, n: this.qn };
       this.cur.q = q;
       for (const p of this.players.values()) send(p.ws, { t: 'q', q });
@@ -218,7 +228,7 @@ export class Room {
         const bad = nameProblem(name, [...this.players.values()].map(p => p.name));
         if (bad) return send(ws, { t: 'name', why: bad });
         pid = crypto.randomUUID().slice(0, 8);
-        const { av, avv } = pickAvatar([...this.players.values()]);   // Southwest animals first, no repeats until all 100 are used
+        const { av, avv } = pickAvatar([...this.players.values()], this.avOrder);   // Southwest animals first, no repeats until all 100 are used
         this.players.set(pid, { name, av, avv, ws, score: 0, streak: 0, right: 0, done: 0 });
         send(ws, { t: 'welcome', pid, name, av, avv, score: 0 });
         if (this.cur?.open) send(ws, { t: 'q', q: this.cur.q });
@@ -230,10 +240,11 @@ export class Room {
         if (k.type === 'num') { v = parseNum(m.v); ok = sameNum(v, k.a); }
         else { v = Number.isInteger(m.v) ? m.v : -1; ok = v === k.ans; }
         p.streak = ok ? p.streak + 1 : 0;
-        const pts = points(ok, p.streak, k.level, k.type === 'num');
+        const secs = Math.round((Date.now() - this.cur.t0) / 100) / 10;
+        const pts = points(ok, p.streak, k.level, k.type === 'num', timeLeft(this.cur.t0, Date.now(), this.cur.limit), this.cur.speed);
         p.score += pts; p.done++; if (ok) p.right++;
         const raw = String(m.v ?? '').slice(0, 24);
-        const rec = { pid, name: p.name, raw, v: Number.isFinite(v) ? v : null, ok, pts };
+        const rec = { pid, name: p.name, raw, v: Number.isFinite(v) ? v : null, ok, pts, secs };
         this.cur.answers.set(pid, rec);
         send(ws, { t: 'got' });
         send(this.host, { t: 'ans', ...rec, n: this.cur.answers.size, of: this.players.size });

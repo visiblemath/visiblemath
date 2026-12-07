@@ -87,14 +87,23 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   Never invent a reason that the number does not show.
 - **Animal avatars** (`assets/avatars.js`, `window.VMA`): 100 head portraits — 36 U.S. Southwest / Sonoran Desert
   first (Roadrunner, Gila Monster, Jackrabbit, Coyote, Javelina, Horned Lizard, Desert Bighorn Sheep, Bobcat, Burro,
-  Elf Owl, …), then 64 from the rest of the U.S. The server gives them out on join (`pickAvatar` in
-  `live/src/avatar-ids.js`): unused animals in list order, no repeats until all 100 are taken, then the least-used
-  animal again as variant 2, 3… (other badge colour + small number). A freed animal (student removed) is reused first.
+  Elf Owl, …), then 64 from the rest of the U.S. Every game gets its own random order (`sessionOrder`: the 36
+  Southwest animals shuffled with Fisher–Yates, then the 64 others shuffled, crypto random on the server). The server
+  gives them out on join (`pickAvatar(taken, order)` in `live/src/avatar-ids.js`): unused animals in that order,
+  no repeats until all 100 are taken, then the least-used animal again as variant 2, 3… (other badge colour + small
+  number). A freed animal (student removed) is reused first.
   The same `av`/`avv` shows on the phone, lobby, leaderboard, podium, report table, CSV and JSON (`avatar`).
-  Style lock: viewBox 0 0 64 64, round badge (gold ring = Southwest, blue = rest of U.S.), 2 px round outline in `--av-k`,
-  flat colours only from the `--av-*` palette (game.css), no gradients/shadows/opacity, markings without outline, same eyes.
+  Style lock: viewBox 0 0 64 64, round badge (gold ring = Southwest, blue = rest of U.S.) clipped INSIDE the SVG
+  (`<clipPath>` — iPhone Safari ignores CSS clip-path on inline SVG), 2 px round outline in `--av-k`, soft Bezier head
+  shapes (`softD`), shoulders on every animal, colours only from the `--av-*` palette (game.css). Depth is ONE rule for
+  all: `shaded()` = one shadow tone (lower right) + one highlight (upper left) clipped to the shape, light from the
+  top-left; same eyes (two catch-lights), same blush, same nose shine, fur tuft on furry heads. No gradients/filters.
   New animal → build it from the existing parts (`mammal`/`bird`/`reptile` + EARS/HORNS/MARK/SNOUT/BEAK/CREST), add it to
   the list AND to `live/src/avatar-ids.js` in the same place, run `node tests/check-avatars.mjs`.
+- **Scoring** (server, `points()` + `timeLeft()` in `live/src/index.js`): correct = 500–1,000 points, more the faster
+  the server receives it (1,000 instant → 500 at the buzzer; 0.5 s network grace; no timer → fades over 30 s), × level
+  (Medium 1.25, Spicy 1.5), + streak (+100 per answer in a row, max +500), + 200 for a typed answer; wrong/none = 0.
+  Setup option "Points: Accuracy only" = flat 1,000 (kinder to ELLs / extra-time accommodations). Report + JSON state the rule.
 - **Final results podium**: 2nd · 1st · 3rd with the animal (1st larger), medal, name (or "Student 07"), animal name,
   points and "x/y correct"; names wrap at spaces only; the rise animation is off with reduced motion.
 - `node tests/check-report.mjs` plays a mock game (no server) and checks all of the above (it serves stale CSS to
@@ -172,3 +181,4 @@ Every tool gets its own card picture in `PICS` in `index.html` (keyed by its hre
 - 2026-12-07 — Class report v2 (from the 41-student pilot report): Re-teach first box with top mistakes, headline numbers, "How the class answered" bars, one shared solution (`VMFB.solution`: steps or Key step) on board/report/files, Hide names (demo / principal mode), self-contained printable report file with JSON copy; fixed blank printing of downloaded files and dark-mode printing. Money with cents + noun agreement + tape-diagram rule (§7) (done: unit-rate money, ratios "1 cup", `VM.fig.tape`).
 - 2026-12-07 — Report fixes from the 68-student pilot: versioned CSS in downloads (stale-cache bug), Download for sharing, typed answers normalized in the table + JSON, "Likely…" reasons for unknown typed mistakes.
 - 2026-12-07 — Animal avatars (100, Southwest first, server-assigned, variants after 100) on phone, lobby, leaderboard, new Final results podium, report + CSV + JSON.
+- 2026-12-07 — Avatars v2 (shaded Bezier style, clip inside SVG), random animal order per game, speed points (Accuracy-only option).

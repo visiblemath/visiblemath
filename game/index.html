@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/game.css?v=20261207u">
+<link rel="stylesheet" href="../assets/game.css?v=20261207v">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
   <div>
     <div class="meta"><span class="tag">VisibleMath Live</span><span class="tag">Grades 6–8</span><span class="tag">No login</span></div>
     <h1>Live math game for your class</h1>
-    <p class="lead">Students join on a phone or Chromebook with a PIN. Every wrong choice is a real student mistake, so after each question you see <b>which</b> mistake the class made, with worked steps to re-teach it. Points come from correct answers and streaks, not speed.</p>
+    <p class="lead">Students join on a phone or Chromebook with a PIN. Every wrong choice is a real student mistake, so after each question you see <b>which</b> mistake the class made, with worked steps to re-teach it. Correct answers score 500–1,000 points (faster = more), plus streak bonuses. Wrong answers score 0.</p>
   </div>
   <div class="card">
     <h2>1. Choose tools</h2>
@@ -32,7 +32,8 @@
       <div class="opt"><span>Questions</span><div class="lvls" id="oN"><button type="button" class="lvl" data-v="5" aria-pressed="false">5</button><button type="button" class="lvl" data-v="10" aria-pressed="true">10</button><button type="button" class="lvl" data-v="15" aria-pressed="false">15</button><button type="button" class="lvl" data-v="20" aria-pressed="false">20</button></div></div>
       <div class="opt"><span>Answers</span><div class="lvls" id="oStyle"><button type="button" class="lvl" data-v="mix" aria-pressed="true">Mixed</button><button type="button" class="lvl" data-v="mc" aria-pressed="false">Choices</button><button type="button" class="lvl" data-v="type" aria-pressed="false">Type a number</button></div></div>
       <div class="opt"><span>Start level</span><div class="lvls" id="oLevel"><button type="button" class="lvl" data-v="1" aria-pressed="true">Mild</button><button type="button" class="lvl" data-v="2" aria-pressed="false">Medium</button><button type="button" class="lvl" data-v="3" aria-pressed="false">Spicy</button></div></div>
-      <div class="opt"><span>Time per question</span><div class="lvls" id="oTimer"><button type="button" class="lvl" data-v="0" aria-pressed="false">No timer</button><button type="button" class="lvl" data-v="30" aria-pressed="false">30 s</button><button type="button" class="lvl" data-v="60" aria-pressed="true">60 s</button><button type="button" class="lvl" data-v="90" aria-pressed="false">90 s</button></div><span class="small" style="font-weight:400">The timer never changes points.</span></div>
+      <div class="opt"><span>Time per question</span><div class="lvls" id="oTimer"><button type="button" class="lvl" data-v="0" aria-pressed="false">No timer</button><button type="button" class="lvl" data-v="30" aria-pressed="false">30 s</button><button type="button" class="lvl" data-v="60" aria-pressed="true">60 s</button><button type="button" class="lvl" data-v="90" aria-pressed="false">90 s</button></div></div>
+      <div class="opt"><span>Points</span><div class="lvls" id="oSpeed"><button type="button" class="lvl" data-v="1" aria-pressed="true">Faster = more</button><button type="button" class="lvl" data-v="0" aria-pressed="false">Accuracy only</button></div><span class="small" style="font-weight:400">Faster = more: a correct answer earns 500–1,000 points, depending on how fast it comes. Accuracy only: every correct answer earns 1,000 (kinder to ELLs and students with extra-time accommodations).</span></div>
       <div class="opt"><label class="chk"><input type="checkbox" id="oAdapt" checked> Adaptive level (≥ 80% correct → harder, &lt; 40% → easier)</label>
         <label class="chk"><input type="checkbox" id="oVocab" checked> ELL help on student devices (Spanish words)</label></div>
     </div>
@@ -121,7 +122,7 @@
 <script>VM.chrome('../', false);</script>
 <script src="../assets/qrcode.js?v=20261207e"></script>
 <script src="../assets/feedback.js?v=20261207t"></script>
-<script src="../assets/avatars.js?v=20261207u"></script>
-<script src="../assets/game-engine.js?v=20261207u"></script>
+<script src="../assets/avatars.js?v=20261207v"></script>
+<script src="../assets/game-engine.js?v=20261207v"></script>
 </body>
 </html>

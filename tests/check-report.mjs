@@ -5,7 +5,8 @@ import http from 'http'; import fs from 'fs'; import path from 'path'; import { 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'tests/out'); fs.mkdirSync(OUT, { recursive: true });
 const { chromium } = await import('playwright');
-const { pickAvatar } = await import(path.join(ROOT, 'live/src/avatar-ids.js'));
+const { pickAvatar, sessionOrder } = await import(path.join(ROOT, 'live/src/avatar-ids.js'));
+const ORDER = sessionOrder();
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
   // Simulate a stale browser/CDN cache: CSS asked for WITHOUT ?v= gets an old copy (the export must not use it)
@@ -23,7 +24,7 @@ let fail = 0; const ok = (c, msg) => { console.log((c ? '✓ ' : '✗ ') + msg);
 
 // ---- mock server: 12 players; each answers right ~60% of the time, else the first wrong choice / first common mistake
 const NAMES = ['Qkhanh dốt', 'Labubu', 'Ana', 'Beto', 'Chè thái', 'Diego', 'Elena', 'Fer', 'Gabi', 'Hù', 'Iván', 'Juli'];
-const P = []; NAMES.forEach((name, i) => P.push({ pid: 'p' + i, name, ...pickAvatar(P), score: 0, streak: 0, right: 0, done: 0 }));   // server rule: Southwest animals first
+const P = []; NAMES.forEach((name, i) => P.push({ pid: 'p' + i, name, ...pickAvatar(P, ORDER), score: 0, streak: 0, right: 0, done: 0 }));   // server rule: Southwest animals first
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 await page.route('**/live/new', r => r.fulfill({ json: { pin: '123456', token: 't' } }));
 await page.routeWebSocket(/\/live\/ws\//, ws => {
