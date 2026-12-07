@@ -45,6 +45,8 @@ body:not([data-g=all]) .trust{display:none}
 .hw-tabs button[aria-selected=true]{color:var(--c);box-shadow:inset 0 -4px 0 var(--c);background:color-mix(in srgb,var(--c) 9%,var(--paper))}
 .hw-tabs button:focus-visible{outline-offset:-4px}
 .hw-stage{position:relative;aspect-ratio:4/3;overflow:hidden}
+/* Grades 7 and 8 draw their own square unit grids, so the page's graph-paper background would show a second, misaligned grid */
+.hw[data-t="7"] .hw-stage,.hw[data-t="8"] .hw-stage{background-image:none}
 .hw-stage>div{position:absolute;inset:0}.hw-stage svg{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;cursor:pointer}
 .hw-dot,.hw-hit{touch-action:none}
 .hw-stage>div:not([hidden]){animation:hwIn .35s ease-out}
@@ -127,20 +129,21 @@ body:not([data-g=all]) .trust{display:none}
         </svg>
       </div>
       <div role="tabpanel" id="hwp7" aria-labelledby="hwt7" hidden>
-        <svg id="kx" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Graph of y = 2x. Drag the red dot along the line.">
-          <line x1="40" y1="260" x2="380" y2="260" stroke="var(--ink)" stroke-width="2"/><line x1="40" y1="260" x2="40" y2="20" stroke="var(--ink)" stroke-width="2"/>
-          <g font-size="13" fill="var(--mute)" text-anchor="middle"><text x="32" y="276" text-anchor="end">0</text><text x="104" y="278">1</text><text x="168" y="278">2</text><text x="232" y="278">3</text><text x="296" y="278">4</text><text x="360" y="278">5</text><text x="372" y="252" font-weight="800">x</text><text x="52" y="28" font-weight="800">y</text></g>
-          <g class="kguide" fill="none" stroke="var(--mark)" stroke-width="2" stroke-dasharray="5 5"><line id="kgx" x1="168" y1="180" x2="168" y2="260"/><line id="kgy" x1="168" y1="180" x2="40" y2="180"/></g>
-          <line x1="40" y1="260" x2="360" y2="60" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
-          <g fill="var(--line)" stroke="var(--paper)" stroke-width="2"><circle cx="104" cy="220" r="6"/><circle cx="168" cy="180" r="6"/><circle cx="232" cy="140" r="6"/><circle cx="296" cy="100" r="6"/><circle cx="360" cy="60" r="6"/></g>
-          <text x="66" y="54" font-size="28" font-weight="800" fill="var(--ink)">y = <tspan fill="var(--mark)">2</tspan>x</text>
-          <text x="66" y="80" font-size="16" font-weight="600" fill="var(--mute)">k = <tspan fill="var(--mark)" font-weight="800">2</tspan></text>
-          <text class="hw-hint" x="184" y="210" font-size="14" font-weight="600" fill="var(--mute)">Drag the red dot</text>
+        <svg id="kx" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Graph of y = 2x on a square grid. Drag the red dot along the line.">
+          <g id="kgrid"></g>
+          <g class="kguide" fill="none" stroke="var(--mark)" stroke-width="2.5" stroke-dasharray="5 4"><line id="kgx"/><line id="kgy"/></g>
+          <line id="kline" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+          <g id="kpts" fill="var(--line)" stroke="var(--paper)" stroke-width="2"></g>
+          <text x="214" y="86" font-size="30" font-weight="800" fill="var(--ink)">y = <tspan fill="var(--mark)">2</tspan>x</text>
+          <text x="214" y="114" font-size="16" font-weight="600" fill="var(--mute)">k = <tspan fill="var(--mark)" font-weight="800">2</tspan></text>
+          <text x="214" y="170" font-size="18" font-weight="800" fill="var(--line)">x = <tspan id="krx">2</tspan></text>
+          <text x="214" y="198" font-size="18" font-weight="800" fill="var(--mark)">y = 2 × <tspan id="kry">2 = 4</tspan></text>
+          <text class="hw-hint" x="214" y="244" font-size="14" font-weight="600" fill="var(--mute)">Drag the red dot</text>
           <g id="kdot" class="hw-dot" role="slider" tabindex="0" aria-label="Red dot on y = 2x, x value" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2">
-            <circle class="hw-pulse" cx="168" cy="180" r="10" fill="none" stroke="var(--mark)" stroke-width="2"/>
-            <circle class="hw-hit" cx="168" cy="180" r="26" fill="transparent"/>
-            <circle class="hw-kc" cx="168" cy="180" r="11" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/>
-            <text id="klab" x="154" y="170" text-anchor="end" font-size="16" font-weight="800" fill="var(--mark)" stroke="var(--paper)" stroke-width="4" paint-order="stroke">(2, 4)</text>
+            <circle class="hw-pulse" r="10" fill="none" stroke="var(--mark)" stroke-width="2"/>
+            <circle class="hw-hit" r="26" fill="transparent"/>
+            <circle class="hw-kc" r="10" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/>
+            <text id="klab" font-size="16" font-weight="800" fill="var(--mark)" stroke="var(--paper)" stroke-width="4" paint-order="stroke">(2, 4)</text>
           </g>
         </svg>
       </div>
@@ -509,16 +512,28 @@ render();fromHash();
   drag(svg,()=>dot,(h,p)=>set((p.x-edge(1))/ST+1));
   keys(dot,()=>ratioN,set);set(ratioN)}
 
- // Grade 7: y = 2x. 1 unit = 64 px across, 20 px up. The red dot slides along the line.
- {const svg=$h('kx'),dot=$h('kdot'),X=x=>40+64*x,Y=y=>260-20*y;
-  const set=x=>{x=Math.max(0,Math.min(5,Math.round(x*10)/10));kxX=x;const y=2*x,cx=X(x),cy=Y(y);
+ // Grade 7: y = 2x on a SQUARE grid: 1 unit = U px on both axes, so the line really is twice as steep as y = x.
+ // x 0–5, y 0–10. Grid line every unit; tick labels x 0–5, y 2, 4, … 10. The red dot moves in steps of 0.5 (y stays a whole number).
+ {const svg=$h('kx'),dot=$h('kdot'),U=23,OX=52,OY=270,X=x=>OX+U*x,Y=y=>OY-U*y,gr=$h('kgrid');
+  for(let i=0;i<=5;i++)el('line',{x1:X(i),y1:Y(0),x2:X(i),y2:Y(10),stroke:'var(--grid)','stroke-width':1},gr);
+  for(let j=0;j<=10;j++)el('line',{x1:X(0),y1:Y(j),x2:X(5),y2:Y(j),stroke:'var(--grid)','stroke-width':j%2?1:1.5},gr);
+  el('line',{x1:X(0),y1:Y(0),x2:X(5)+16,y2:Y(0),stroke:'var(--ink)','stroke-width':2},gr);el('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(10)-14,stroke:'var(--ink)','stroke-width':2},gr);
+  const tx=(x,y,t,a)=>{const n=el('text',Object.assign({x,y,'font-size':13,fill:'var(--mute)','text-anchor':'middle'},a),gr);n.textContent=t};
+  for(let i=0;i<=5;i++)tx(X(i),Y(0)+17,i);
+  for(let j=2;j<=10;j+=2)tx(X(0)-7,Y(j)+4.5,j,{'text-anchor':'end'});
+  tx(X(5)+24,Y(0)+4.5,'x',{'font-weight':800,fill:'var(--ink)'});tx(X(0),Y(10)-20,'y',{'font-weight':800,fill:'var(--ink)'});
+  const ln=$h('kline');ln.setAttribute('x1',X(0));ln.setAttribute('y1',Y(0));ln.setAttribute('x2',X(5));ln.setAttribute('y2',Y(10));
+  for(let i=1;i<=5;i++)el('circle',{cx:X(i),cy:Y(2*i),r:5},$h('kpts'));
+  const set=x=>{x=Math.max(0,Math.min(5,Math.round(x*2)/2));kxX=x;const y=2*x,cx=X(x),cy=Y(y);
    dot.querySelectorAll('circle').forEach(c=>{c.setAttribute('cx',cx);c.setAttribute('cy',cy)});
-   const l=$h('klab'),lo=x<1.2;l.setAttribute('x',lo?cx+16:cx-16);l.setAttribute('y',lo?cy+26:cy-12);l.setAttribute('text-anchor',lo?'start':'end');l.textContent=`(${f(x)}, ${f(y)})`;
-   $h('kgx').setAttribute('x1',cx);$h('kgx').setAttribute('x2',cx);$h('kgx').setAttribute('y1',cy);
-   $h('kgy').setAttribute('x1',cx);$h('kgy').setAttribute('y1',cy);$h('kgy').setAttribute('y2',cy);
+   const l=$h('klab'),hi=x>=3.5;l.setAttribute('x',hi?cx-14:cx+15);l.setAttribute('y',hi?cy-10:x<.5?cy-12:cy+6);l.setAttribute('text-anchor',hi?'end':'start');l.textContent=`(${f(x)}, ${f(y)})`;
+   $h('kgx').setAttribute('x1',cx);$h('kgx').setAttribute('x2',cx);$h('kgx').setAttribute('y1',cy);$h('kgx').setAttribute('y2',Y(0));
+   $h('kgy').setAttribute('x1',cx);$h('kgy').setAttribute('x2',X(0));$h('kgy').setAttribute('y1',cy);$h('kgy').setAttribute('y2',cy);
+   $h('krx').textContent=f(x);$h('kry').textContent=`${f(x)} = ${f(y)}`;
    dot.setAttribute('aria-valuenow',x);dot.setAttribute('aria-valuetext',`x = ${f(x)}, y = ${f(y)}`);
    if(tab==='7')talk()};
-  drag(svg,()=>dot,(h,p)=>set(((p.x-40)*320+(260-p.y)*200)/(320*320+200*200)*5));
+  // drag: project the pointer onto the line direction (1, 2) in grid units
+  drag(svg,()=>dot,(h,p)=>set(((p.x-OX)+2*(OY-p.y))/(5*U)));
   keys(dot,()=>kxX,set,.5);set(kxX)}
 
  // Grade 8: right angle at O = (110, 200); leg a goes up, leg b goes right; 1 unit = 20 px; legs 1–4.
