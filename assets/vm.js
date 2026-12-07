@@ -435,10 +435,12 @@ window.VM = (() => {
   // ---------- small pictures for questions (HTML/SVG strings, work on screen and in print) ----------
   // colours: 'm' = red accent, 'w' = blue line colour
   const fig = {
-    // tape([['Melon', 3, 'm'], ['Water', 2, 'w']], '?') -> rows of equal boxes, each labelled
+    // tape([['Melon', 3, 'm'], ['Water', 2, 'w']], '?') -> rows of equal boxes, each labelled.
+    // Every box is the same size in every row (one "part"); a shorter row is just shorter — no empty grid slots.
+    // Width = n/m of the longest row, corrected for the 3px gaps so the boxes line up exactly.
     tape(rows, label) {
       const m = Math.max(...rows.map(r => r[1]));
-      return `<div class="ftape">${rows.map(r => `<span>${esc(r[0])}</span><div style="grid-template-columns:repeat(${m},minmax(0,1fr))">${Array.from({ length: r[1] }, () => `<i class="${r[2]}">${esc(label == null ? '' : label)}</i>`).join('')}</div>`).join('')}</div>`;
+      return `<div class="ftape">${rows.map(r => `<span>${esc(r[0])}</span><div style="grid-template-columns:repeat(${r[1]},minmax(0,1fr));width:${r[1] === m ? '100%' : `calc((100% + 3px) * ${r[1]} / ${m} - 3px)`}">${Array.from({ length: r[1] }, () => `<i class="${r[2]}">${esc(label == null ? '' : label)}</i>`).join('')}</div>`).join('')}</div>`;
     },
     // dnl('Melon (c)', [0,3,6,9], 'Water (c)', [0,2,4,'?'])
     dnl(t1, top, t2, bot) {

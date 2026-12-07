@@ -19,8 +19,23 @@
     catalog: [], chosen: new Set(),
     o: { n: 10, style: 'mix', level: 1, adapt: true, timer: 60, vocab: true },
     banks: [], order: [], pin: '', token: '', ws: null, players: [],
-    level: 1, qi: 0, cur: null, log: [], timer: null, left: 0, ended: false, retry: 0
+    level: 1, qi: 0, cur: null, log: [], timer: null, left: 0, ended: false, retry: 0,
+    alias: new Map()   // pid → "Student 07" (numbered in join order, so the number says nothing about the score)
   };
+
+  // ---------- names: real or "Student 07" (Hide names = demo / principal mode) ----------
+  // Every name on the board is printed as both spans; body.vm-anon shows only the alias (CSS in game.css).
+  function alias(p) {
+    if (!S.alias.has(p.pid)) S.alias.set(p.pid, 'Student ' + String(S.alias.size + 1).padStart(2, '0'));
+    return S.alias.get(p.pid);
+  }
+  const nameHTML = p => `<span class="nm-r">${esc(p.name)}</span><span class="nm-a">${alias(p)}</span>`;
+  const anon = () => document.body.classList.contains('vm-anon');
+  function setAnon(on) {
+    document.body.classList.toggle('vm-anon', on);
+    document.querySelectorAll('.anonbtn').forEach(b => { b.setAttribute('aria-pressed', on); b.textContent = on ? 'Show names' : 'Hide names'; });
+    try { localStorage.setItem('vm-anon', on ? '1' : ''); } catch (e) {}
+  }
 
   // ---------- screens ----------
   const SCREENS = ['setup', 'lobby', 'play', 'reveal', 'end'];
@@ -153,7 +168,7 @@
   function status(t) { $('status').textContent = t; $('status').hidden = !t; }
 
   function onMsg(m) {
-    if (m.t === 'players') { S.players = m.list; renderPlayers(); }
+    if (m.t === 'players') { S.players = m.list; S.players.forEach(alias); renderPlayers(); }
     else if (m.t === 'ans' && S.cur && !S.cur.closed) {
       S.cur.answers.set(m.pid, m);
       $('answered').textContent = `${m.n} / ${m.of} answered`;
@@ -260,6 +275,9 @@
       groups = [...m.values()].sort((x, y) => y.ok - x.ok || y.n - x.n);
       groups.forEach(g => { g.known = !g.ok && g.v != null && q.wrongVals.some(w => sameNum(g.v, w)); });
     }
+    groups.forEach(g => {
+      g.why = g.ok ? '' : q.kind === 'mc' ? ((q.whyC || [])[g.i] || '') : g.v != null ? (q.why[q.wrongVals.findIndex(w => sameNum(g.v, w))] || '') : '';
+    });
     const wrongs = groups.filter(g => !g.ok && g.n).sort((x, y) => y.n - x.n);
     q.top = wrongs[0] || null;
     q.groups = groups;
@@ -280,12 +298,13 @@
     let miss = '';
     if (q.top) {
       const pct = Math.round(100 * q.top.n / tot);
-      const why = q.kind === 'mc' ? ((q.whyC || [])[q.top.i] || '') : (q.why[q.wrongVals.findIndex(w => sameNum(q.top.v, w))] || '');
+      const why = q.top.why;
       q.topWhy = why;
       miss = `<h3>Most common mistake: ${esc(q.top.label)}</h3><p style="margin:0">${q.top.n} student${q.top.n > 1 ? 's' : ''} (${pct}%) ${q.kind === 'mc' ? 'chose' : 'typed'} this.${why ? ' ' + esc(why) : ' Ask: “How did you get this?”'}</p>`;
     } else if (ans.length) miss = '<h3 style="color:var(--line)">No mistakes! Everyone who answered got it right.</h3>';
     else miss = '<h3>No answers this time.</h3>';
-    const steps = q.steps.length ? `<details${q.rate !== null && q.rate < 0.6 ? ' open' : ''}><summary><b>Re-teach: worked steps</b></summary><ol class="steps">${q.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '';
+    const sol = VMFB.solution(q);   // same steps (or "Key step") as the class report and downloads
+    const steps = sol ? `<details${q.rate !== null && q.rate < 0.6 ? ' open' : ''}><summary><b>Re-teach: ${sol.key ? 'key step' : 'worked steps'}</b></summary><ol class="steps">${sol.list.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '';
     const tips = q.tips && q.tips.length ? `<details><summary><b>💡 Smart ways</b></summary><ul class="steps">${q.tips.map(s => `<li>${esc(s)}</li>`).join('')}</ul></details>` : '';
     $('rmiss').innerHTML = miss + steps + tips;
 
@@ -302,7 +321,7 @@
   }
 
   function renderBoard(list) {
-    $('lb').innerHTML = list.slice(0, 5).map((p, i) => `<li>${i + 1}. ${esc(p.name)}${p.streak >= 3 ? ` <span title="streak">🔥${p.streak}</span>` : ''}<span class="s">${p.score.toLocaleString()}</span></li>`).join('') || '<li>No players.</li>';
+    $('lb').innerHTML = list.slice(0, 5).map((p, i) => `<li>${i + 1}. ${nameHTML(p)}${p.streak >= 3 ? ` <span title="streak">🔥${p.streak}</span>` : ''}<span class="s">${p.score.toLocaleString()}</span></li>`).join('') || '<li>No players.</li>';
   }
 
   // ---------- end + class report ----------
@@ -316,23 +335,68 @@
     if (!a) return { t: '–', c: '' };
     return a.ok ? { t: '✓', c: 'y' } : { t: q.kind === 'mc' ? q.choices[a.v] || '?' : a.raw || '?', c: 'x' };
   }
+  const pct = x => x == null || !isFinite(x) ? '—' : Math.round(100 * x) + '%';
+  function distOf(q) {   // correct answer first, then wrong answers by count (top 5 + "other")
+    const g = (q.groups || []).filter(x => x.n || x.ok).sort((a, b) => b.ok - a.ok || b.n - a.n);
+    const keep = g.slice(0, 6), rest = g.slice(6).reduce((t, x) => t + x.n, 0);
+    const out = keep.map(x => ({ label: x.label, n: x.n, ok: !!x.ok, why: x.why || '' }));
+    if (rest) out.push({ label: 'Other answers', n: rest, ok: false, why: '' });
+    return out;
+  }
   function renderEnd() {
-    const L = S.final, t = L.slice(0, 3);
-    $('podium').innerHTML = `<div class="p2">${t[1] ? '2<br>' + esc(t[1].name) : ''}</div><div class="p1">1<br>${t[0] ? esc(t[0].name) : '—'}</div><div class="p3">${t[2] ? '3<br>' + esc(t[2].name) : ''}</div>`;
-    const qs = S.log;
-    $('repq').innerHTML = qs.map(q => `<div class="rq${q.rate !== null && q.rate < 0.6 ? ' low' : ''}"><b>Q${q.n}</b><span>${esc(q.text)} <span class="small">(${LV[q.lv]} · ${esc(q.b.title)})</span></span><b>${q.rate === null ? '—' : Math.round(100 * q.rate) + '%'}</b><span class="small">${q.rate === null ? 'No answers' : q.top ? 'Top mistake: ' + esc(q.top.label) : ''}</span></div>`).join('');
-    const weak = qs.filter(q => q.rate !== null && q.rate < 0.6);
-    $('repmeta').textContent = `${new Date().toLocaleDateString(undefined, { dateStyle: 'long' })} · ${S.banks.map(b => b.title).join(' · ')} · ${L.length} student${L.length === 1 ? '' : 's'}`;
-    $('reteach').textContent = weak.length ? `Re-teach first: ${weak.map(q => 'Q' + q.n).join(', ')} (under 60% correct).` : 'Every question was 60% correct or better.';
+    const L = S.final, t = L.slice(0, 3), qs = S.log;
+    $('podium').innerHTML = `<div class="p2">${t[1] ? '2<br>' + nameHTML(t[1]) : ''}</div><div class="p1">1<br>${t[0] ? nameHTML(t[0]) : '—'}</div><div class="p3">${t[2] ? '3<br>' + nameHTML(t[2]) : ''}</div>`;
+    // headline numbers
+    const given = qs.reduce((n, q) => n + q.answers.size, 0), right = qs.reduce((n, q) => n + [...q.answers.values()].filter(a => a.ok).length, 0);
+    const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+    $('kpis').innerHTML = kpi(L.length, L.length === 1 ? 'student' : 'students') + kpi(qs.length, qs.length === 1 ? 'question' : 'questions')
+      + kpi(pct(given ? right / given : null), 'of answers correct') + kpi(pct(L.length && qs.length ? given / (L.length * qs.length) : null), 'of questions answered');
+    $('repq').innerHTML = qs.map(q => `<div class="rq${q.rate !== null && q.rate < 0.6 ? ' low' : ''}"><b><a href="#fbq${q.n}">Q${q.n}</a></b><span>${esc(q.text)} <span class="small">(${LV[q.lv]} · ${esc(q.b.title)})</span></span><b>${pct(q.rate)}</b><span class="small">${q.rate === null ? 'No answers' : q.top ? 'Top mistake: ' + esc(q.top.label) : 'No mistakes'}</span></div>`).join('');
+    // Re-teach first: every question under 60%, weakest first, with its top mistake and why
+    const weak = qs.filter(q => q.rate !== null && q.rate < 0.6).sort((a, b) => a.rate - b.rate);
+    $('reteach').innerHTML = weak.length
+      ? `<h3>Re-teach first</h3><ol>${weak.map(q => `<li><a href="#fbq${q.n}"><b>Q${q.n}</b></a> · <b>${pct(q.rate)} correct</b> · ${esc(q.b.title)}${q.top ? `<br><span class="rt-m">Top mistake: <b>${esc(q.top.label)}</b> (${q.top.n} student${q.top.n > 1 ? 's' : ''})${q.top.why ? ' — ' + esc(q.top.why) : ''}</span>` : ''}</li>`).join('')}</ol><p class="small">Under 60% correct. Use the worked steps below, then ask a new question of the same kind.</p>`
+      : '<h3>No re-teach needed</h3><p class="small" style="margin:0">Every question was 60% correct or better.</p>';
+    $('reteach').classList.toggle('ok', !weak.length);
+    $('repmeta').textContent = `${new Date().toLocaleDateString('en-US', { dateStyle: 'long' })} · ${S.banks.map(b => `${b.title} (Grade ${b.grade}${b.std && b.std.length ? ', AZ ' + b.std.join(', ') : ''})`).join(' · ')}`;
     $('fbcards').innerHTML = qs.map(q => VMFB.card({ n: q.n, text: q.text, fig: q.fig, level: LV[q.lv], tool: q.b.title, right: q.show, rightFig: q.showFig || '',
-      hint: q.hint, steps: q.steps, tips: q.tips, cls: { rate: q.rate, top: q.top ? q.top.label : '', topWhy: q.topWhy || '' } })).join('');
-    $('reptab').innerHTML = `<thead><tr><th>Student</th>${qs.map(q => `<th>Q${q.n}</th>`).join('')}<th>Correct</th><th>Score</th></tr></thead><tbody>${L.map(p => `<tr><td>${esc(p.name)}</td>${qs.map(q => { const c = cell(p, q); return `<td class="${c.c}">${esc(c.t)}</td>`; }).join('')}<td>${p.right}/${qs.length}</td><td>${p.score.toLocaleString()}</td></tr>`).join('')}</tbody>`;
+      hint: q.hint, steps: q.steps, tips: q.tips, cls: { rate: q.rate, top: q.top ? q.top.label : '', topN: q.top ? q.top.n : 0, topWhy: q.topWhy || '', dist: distOf(q) } })).join('');
+    $('reptab').innerHTML = `<thead><tr><th>Student</th>${qs.map(q => `<th>Q${q.n}</th>`).join('')}<th>Correct</th><th>Score</th></tr></thead><tbody>${L.map(p => `<tr><td>${nameHTML(p)}</td>${qs.map(q => { const c = cell(p, q); return `<td class="${c.c}">${esc(c.t)}</td>`; }).join('')}<td>${p.right}/${qs.length}</td><td>${p.score.toLocaleString('en-US')}</td></tr>`).join('')}</tbody>`;
+  }
+
+  // ---------- downloaded class report: one self-contained, printable file (also readable by Claude: JSON inside) ----------
+  function reportData(hide) {
+    const qs = S.log, L = S.final || [];
+    return {
+      app: 'VisibleMath Live', kind: 'class-report', version: 2, date: new Date().toISOString().slice(0, 10), namesHidden: hide,
+      tools: S.banks.map(b => ({ title: b.title, grade: b.grade, std: b.std || [] })),
+      summary: { students: L.length, questions: qs.length, reteach: qs.filter(q => q.rate !== null && q.rate < 0.6).map(q => 'Q' + q.n) },
+      questions: qs.map(q => ({ n: q.n, level: LV[q.lv], tool: q.b.title, type: q.kind === 'mc' ? 'multiple choice' : 'typed', text: q.text,
+        choices: q.kind === 'mc' ? q.choices : null, correct: q.show, answered: q.answers.size, pctCorrect: q.rate === null ? null : Math.round(100 * q.rate),
+        answers: distOf(q).map(d => ({ answer: d.label, n: d.n, correct: d.ok, why: d.why })), solution: (VMFB.solution(q) || { list: [] }).list, tips: q.tips || [] })),
+      students: L.map(p => ({ name: hide ? alias(p) : p.name, score: p.score, correct: p.right, answers: qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? c.t : null; }) }))
+    };
+  }
+  function downloadReport() {
+    const hide = anon();
+    const t = document.createElement('template');
+    t.innerHTML = `<header class="rp-head"><div><p class="rp-brand">Visible<span>Math</span> Live</p><h1>Class report</h1><p class="small">${esc($('repmeta').textContent)}</p></div>`
+      + `<div class="row noprint">${hide ? '' : '<button type="button" class="btn anonbtn" aria-pressed="false">Hide names</button>'}<button type="button" class="btn" data-print>Print / Save as PDF</button></div></header>`
+      + $('kpis').outerHTML + $('reteach').outerHTML
+      + `<h2>Questions</h2>${$('repq').outerHTML}<h2>Feedback: every question, step by step</h2><p class="small">Correct answer, how the class answered, the most common mistake and why it happens, worked steps and smart ways.</p>${$('fbcards').innerHTML}`
+      + `<h2 class="rp-students">Students</h2><p class="small">✓ correct · answer shown = the wrong answer chosen · – no answer. Score = accuracy + streak points (no speed points).${hide ? ' Names hidden: students are numbered in the order they joined.' : ''}</p><div class="rep">${$('reptab').outerHTML}</div>`;
+    if (hide) t.content.querySelectorAll('.nm-r').forEach(x => x.remove());   // real names never leave the tab
+    VMFB.download(`VisibleMath-class-report-${new Date().toISOString().slice(0, 10)}`, 'VisibleMath class report', t.innerHTML, ROOT, {
+      theme: 'light', bodyClass: 'rp-doc' + (hide ? ' vm-anon' : ''), data: reportData(hide),
+      foot: 'Made with VisibleMath Live · visiblemath.org · No accounts: students join with a nickname, and nothing is stored after the game.',
+      script: "document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>print());document.querySelectorAll('.anonbtn').forEach(b=>b.onclick=()=>{const on=document.body.classList.toggle('vm-anon');b.setAttribute('aria-pressed',on);b.textContent=on?'Show names':'Hide names'})"
+    });
   }
   function csv() {
     const qs = S.log, L = S.final || S.players;
     const e = v => `"${String(v).replace(/"/g, '""')}"`;
     const rows = [['Student', 'Score', 'Correct', ...qs.map(q => 'Q' + q.n)]];
-    L.forEach(p => rows.push([p.name, p.score, `${p.right}/${qs.length}`, ...qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? 'wrong: ' + c.t : 'no answer'; })]));
+    L.forEach(p => rows.push([anon() ? alias(p) : p.name, p.score, `${p.right}/${qs.length}`, ...qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? 'wrong: ' + c.t : 'no answer'; })]));
     rows.push([], ['Question', 'Level', 'Tool', '% correct', 'Correct answer', 'Most common mistake', 'Text']);
     qs.forEach(q => rows.push(['Q' + q.n, LV[q.lv], q.b.title, q.rate === null ? 'no answers' : Math.round(100 * q.rate) + '%', q.show, q.top ? `${q.top.label} (${q.top.n})` : '', q.text]));
     const blob = new Blob(['﻿' + rows.map(r => r.map(e).join(',')).join('\r\n')], { type: 'text/csv' });
@@ -379,7 +443,10 @@
     $('endNow').addEventListener('click', () => { if (S.log.length && confirm('End the game now and show results?')) finish(); });
     $('csv').addEventListener('click', csv);
     $('print').addEventListener('click', () => print());
-    $('fbDown').addEventListener('click', () => VMFB.download(`VisibleMath-class-feedback-${new Date().toISOString().slice(0, 10)}`, 'VisibleMath class feedback', `<h1>Class feedback</h1><p class="small">${esc($('repmeta').textContent)}</p>` + $('repq').outerHTML + $('fbcards').innerHTML + '<h2>Students</h2><div class="rep">' + $('reptab').outerHTML + '</div>', ROOT));
+    $('fbDown').addEventListener('click', downloadReport);
+    document.querySelectorAll('.anonbtn').forEach(b => b.addEventListener('click', () => setAnon(!anon())));
+    let saved = false; try { saved = localStorage.getItem('vm-anon') === '1'; } catch (e) {}
+    setAnon(saved);
     $('again').addEventListener('click', () => { send({ t: 'close' }); S.ended = true; S.final = []; location.reload(); });
     addEventListener('beforeunload', e => { if (S.pin && !S.ended) { e.preventDefault(); e.returnValue = ''; } });
   }

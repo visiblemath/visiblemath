@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pythagorean Squares: the Reid Park Shortcut</title>
 <meta name="description" content="Grade 8 Pythagorean Theorem and its converse (AZ 8.G.B.6, 8.G.B.7, 8.G.B.8): equation steps, a park map on a coordinate grid, and a water-pour proof, synced. ELL supports, practice, worksheet and exit ticket.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207o">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207s">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -215,7 +215,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207o"></script>
+<script src="../../assets/vm.js?v=20261207s"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -445,7 +445,7 @@ const TYPES=[
   return{q:'How long is the hypotenuse?',fig:F.tri(`${x*k} ft`,`${y*k} ft`,'?',x,y),opts:[`${z*k} ft`,`${(x+y)*k} ft`,`${(x*x+y*y)*k*k} ft`,`${r1(Math.sqrt(y*y-x*x)*k)} ft`],ans:0,hint:'square the legs, add, then take the square root.',why:['',W_ADD,W_ROOT,W_SUBH],tips:[k===10?`Shrink it: ${x}-${y}-? is the ${x}-${y}-${z} triple, so ${z} × 10.`:`Spot the triple ${x}-${y}-${z}.`,HYP]}},
  // 2 missing leg
  ()=>{const [x,y,z]=P(TR),k=P([1,2,10]);
-  return{q:'What is the missing leg?',fig:F.tri(`${x*k} ft`,'?',`${z*k} ft`,x,y),opts:[`${y*k} ft`,`${(z-x)*k} ft`,`${r1(Math.hypot(x,z)*k)} ft`,`${y*y*k*k} ft`],ans:0,hint:'for a leg, subtract: c² − a², then take the square root.',why:['',W_SUB,W_ADDL,W_ROOT],tips:[`Spot the triple ${x}-?-${z} → ${x}-${y}-${z}.`,LEG]}},
+  return{q:'What is the missing leg?',fig:F.tri(`${x*k} ft`,'?',`${z*k} ft`,x,y),opts:[`${y*k} ft`,`${(z-x)*k} ft`,`${r1(Math.hypot(x,z)*k)} ft`,`${y*y*k*k} ft`],ans:0,hint:'for a leg, subtract: c² − a², then take the square root.',steps:[`${z*k}² − ${x*k}² = ${z*z*k*k} − ${x*x*k*k} = ${y*y*k*k}`,`√${y*y*k*k} = ${y*k} ft`],why:['',W_SUB,W_ADDL,W_ROOT],tips:[`Spot the triple ${x}-?-${z} → ${x}-${y}-${z}.`,LEG]}},
  // 3 converse with side lengths
  ()=>{const right=Math.random()<.5,[x,y,z]=P(TR),k=R(1,3),s=right?[x*k,y*k,z*k]:P([[x*k,y*k,z*k+1],[x*k+1,y*k,z*k],[x*k,y*k+1,z*k]]);
   const e=`${s[0]*s[0]} + ${s[1]*s[1]}`,yes=`Yes, ${e} = ${s[2]*s[2]}`,no=`No, ${e} ≠ ${s[2]*s[2]}`;

@@ -78,6 +78,7 @@ for (const t of tools) {
     const nums = s => (String(s).replace(/(\d),(\d{3})/g, '$1$2').match(/\d+(\.\d+)?/g) || []).map(Number);
     const near = (x, y) => Math.abs(x - y) < 0.006;
     const junk = a => /NaN|undefined|Infinity|\[object|\d\.\d{4,}/.test(a.join(' '));
+    const cents = a => /\$\d[\d,]*\.\d(?!\d)/.test(a.join(' '));   // money must show cents: $24.50, never $24.5 (GUIDELINES §7)
     const signedOK = g.std.some(s => s.startsWith('6.NS.C') || s.startsWith('7.NS') || s.startsWith('8.F.B'));   // tools where negative answers are normal (8.F.B: falling rates of change)
     const pyth = g.std.includes('8.G.B.7');
     // numbers a smart way may use: everything in the question + simple derived numbers + small constants
@@ -104,6 +105,7 @@ for (const t of tools) {
       if (!it.steps || !it.steps.length) bad('gen steps', it.q);
       if (!it.hint || it.hint[0] !== it.hint[0].toLowerCase()) bad('gen hint lowercase', it.hint);
       if (junk([it.q, ...(it.steps || []), ...(it.why || []), ...(it.tips || []), it.hint || ''])) bad('gen NaN/undefined/long decimals', it.q);
+      if (cents([it.q, ...(it.steps || []), ...(it.why || []), ...(it.tips || []), it.hint || ''])) bad('gen money without cents ($x.5)', [it.q, ...(it.steps || []), ...(it.tips || [])].join(' | '));
       if ((it.steps || []).length && !nums(it.steps.join(' ')).some(n => near(n, Math.abs(it.a)))) bad('steps never reach the answer ' + it.a, it.q);
       if (it.tips) { const x = tipBad(it, it.tips); if (x.length) bad('tip uses numbers not from this question (' + x.join(', ') + ')', it.q); }
       if (!signedOK && (it.a <= 0 || (it.wrong || []).some(w => w <= 0))) bad('answer or wrong ≤ 0', it.q);
@@ -124,6 +126,7 @@ for (const t of tools) {
       if (!Array.isArray(q.tips) || !q.tips.length) bad('ticket tips', q.q);
       if (q.optFigs && q.optFigs.length !== q.opts.length) bad('ticket optFigs', q.q);
       if (junk([q.q, ...q.opts, ...(q.why || []), ...(q.tips || []), q.hint || ''])) bad('ticket NaN/undefined/long decimals', q.q);
+      if (cents([q.q, ...q.opts, ...(q.why || []), ...(q.tips || []), q.hint || ''])) bad('ticket money without cents ($x.5)', q.q);
       if (leak(q.opts, q.ans)) bad('right option format differs from the others', q.opts.join(' / '));
     }
     if (kinds.size < 6) bad('ticket types', kinds.size + ' kinds seen (need ≥ 6)');
