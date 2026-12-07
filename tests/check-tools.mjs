@@ -64,6 +64,51 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
   if (out.length) fail++;
 }
 
+// ---------- 2b. homepage hero graphs keep true proportions: 1 unit on x = 1 unit on y on screen ----------
+{
+  const out = [];
+  for (const width of [360, 430, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    page.on('pageerror', e => out.push(e.message));
+    await page.goto(base + 'index.html');
+    await page.click('#hwt7');
+    const k = await page.evaluate(() => {
+      const scr = (el, x, y) => new DOMPoint(x, y).matrixTransform(el.getScreenCTM());
+      const svg = document.getElementById('kx'), pts = [...svg.querySelectorAll('#kpts circle')].map(c => scr(c, +c.getAttribute('cx'), +c.getAttribute('cy')));
+      const o = scr(svg, +document.getElementById('kline').getAttribute('x1'), +document.getElementById('kline').getAttribute('y1'));
+      const box = document.getElementById('hw').getBoundingClientRect();
+      const ticks = [...svg.querySelectorAll('#kgrid text[text-anchor=end]')].map(t => ({ t: t.textContent, r: t.getBoundingClientRect() }));
+      const hl = [...svg.querySelectorAll('#kgrid line')].filter(l => l.getAttribute('y1') === l.getAttribute('y2')).map(l => scr(l, 0, +l.getAttribute('y1')).y);
+      const vl = [...svg.querySelectorAll('#kgrid line')].filter(l => l.getAttribute('x1') === l.getAttribute('x2')).map(l => scr(l, +l.getAttribute('x1'), 0).x);
+      const g = document.getElementById('kgy'), gs = scr(g, +g.getAttribute('x1'), +g.getAttribute('y1'));
+      return { pts: pts.map(p => [p.x - o.x, o.y - p.y]), ticks: ticks.map(t => ({ t: t.t, mid: (t.r.top + t.r.bottom) / 2, l: t.r.left, r: t.r.right })),
+        hl, vl, guide: [gs.x, gs.y], box: [box.left, box.right] };
+    });
+    const u = k.pts[0][0], near = (a, b) => Math.abs(a - b) < 0.6;
+    k.pts.forEach(([x, y], i) => { if (!near(x, (i + 1) * u) || !near(y, 2 * (i + 1) * u)) out.push(`${width}px: point (${i + 1}, ${2 * (i + 1)}) is at ${x.toFixed(1)}, ${y.toFixed(1)} px (unit ${u.toFixed(1)} px): axes not 1 : 1`); });
+    k.pts.forEach(([x, y], i) => { if (!k.vl.some(v => near(v - (k.vl[0]), x)) || !k.hl.some(h => near(k.hl[0] - h, y))) out.push(`${width}px: point ${i + 1} not on a grid crossing`); });
+    for (const n of [2, 4, 6, 8, 10]) {
+      const t = k.ticks.find(x => x.t === String(n));
+      if (!t) { out.push(`${width}px: y tick ${n} missing`); continue; }
+      if (!k.hl.some(h => Math.abs(h - t.mid) < 3)) out.push(`${width}px: y tick ${n} not on a grid line`);
+      if (t.l < k.box[0] || t.r > k.box[1]) out.push(`${width}px: y tick ${n} clipped`);
+    }
+    if (!k.hl.some(h => near(h, k.guide[1]))) out.push(`${width}px: dashed guide from (2, 4) misses the grid line`);
+    await page.click('#hwt8');
+    const p = await page.evaluate(() => {
+      const t = [...document.querySelectorAll('#pyg polygon')].find(q => q.getAttribute('fill') === 'var(--paper)');
+      const s = t.getAttribute('points').split(' ').map(x => x.split(',').map(Number)).map(([x, y]) => new DOMPoint(x, y).matrixTransform(t.getScreenCTM()));
+      return s.map(q => [q.x, q.y]);
+    });
+    const [O, P, Q] = p, a = [P[0] - O[0], P[1] - O[1]], b = [Q[0] - O[0], Q[1] - O[1]];
+    if (Math.abs(a[0] * b[0] + a[1] * b[1]) > 1) out.push(`${width}px: grade 8 right angle is not 90°`);
+    if (Math.abs(Math.hypot(...a) / Math.hypot(...b) - 3 / 4) > 0.01) out.push(`${width}px: grade 8 legs not in ratio 3 : 4`);
+    await page.close();
+  }
+  console.log((out.length ? '✗ ' : '✓ ') + 'homepage hero: y = 2x on a square grid with y ticks, true right triangle (360/430/1280 px)' + (out.length ? '\n   ' + out.join('\n   ') : ''));
+  if (out.length) fail++;
+}
+
 for (const t of tools) {
   const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
   const errs = [];
