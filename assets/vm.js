@@ -258,10 +258,15 @@ window.VM = (() => {
       sel.className = 'frsel'; sel.dataset.sel = bl.dataset.sel;
       sel.setAttribute('aria-label', 'Choose one');
       sel.innerHTML = bl.dataset.opts.split('|').map(o => `<option>${esc(o)}</option>`).join('');
-      bl.replaceWith(sel);
+      // A <select> never wraps its text, so a long choice was cut off on phones ("the same and the starts are the sa").
+      // The chosen text is shown in a span that wraps; the real select lies invisible on top of it, so a tap still opens it.
+      const pick = document.createElement('span'); pick.className = 'frpick';
+      const txt = document.createElement('span'); txt.className = 'frtxt'; txt.setAttribute('aria-hidden', 'true');
+      pick.append(txt, sel); bl.replaceWith(pick);
+      txt.textContent = sel.value;
       sel.addEventListener('change', () => {
         // English and Spanish dropdowns with the same data-sel stay on the same choice
-        el.querySelectorAll(`select.frsel[data-sel="${sel.dataset.sel}"]`).forEach(x => { x.selectedIndex = sel.selectedIndex; });
+        el.querySelectorAll(`select.frsel[data-sel="${sel.dataset.sel}"]`).forEach(x => { x.selectedIndex = sel.selectedIndex; x.previousElementSibling.textContent = x.value; });
         refresh();
       });
     });
@@ -272,7 +277,7 @@ window.VM = (() => {
       live.forEach(s => { const k = s.dataset.k; s.textContent = k in v ? v[k] : ''; s.className = 'blank fill ' + (cls[k] || '') + (s.hasAttribute('data-long') ? ' long' : ''); });
     }
     // keep a blank together with the punctuation right after it, so "2." never splits across lines
-    el.querySelectorAll('.blank').forEach(bl => {
+    el.querySelectorAll('.blank, .frpick').forEach(bl => {
       const t = bl.nextSibling;
       if (!bl.hasAttribute('data-long') && t && t.nodeType === 3 && /^[.,:;!?]/.test(t.textContent)) {
         const w = document.createElement('span'); w.className = 'nw';
@@ -296,6 +301,7 @@ window.VM = (() => {
           const v = x.dataset.k ? (hidden ? ', ... ' : x.textContent) : (x.dataset.eg || ', ... ');
           x.replaceWith(v);
         });
+        c.querySelectorAll('.frtxt').forEach(x => x.remove());
         c.querySelectorAll('select').forEach(x => x.replaceWith(ft.querySelector(`select[data-sel="${x.dataset.sel}"]`).value));
         let t = c.textContent.replace(/\s+/g, ' ').trim();
         if (es) say(speakableEs(t), 'es-US');
@@ -389,10 +395,34 @@ window.VM = (() => {
     const cs = getComputedStyle(t), avail = t.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     const need = t.querySelector('.tix-in').getBoundingClientRect().height;
     if (need > avail) { const z = Math.max(0.55, Math.floor(avail / need * 50) / 50); ins.forEach(x => { x.style.zoom = z; }); }
-    const done = () => { document.body.classList.remove('print-tix'); removeEventListener('afterprint', done); };
-    addEventListener('afterprint', done);
-    try { window.print(); } catch (e) {}
+    const done = () => document.body.classList.remove('print-tix');
+    printNow(done);
     setTimeout(() => { if (!matchMedia('print').matches) done(); }, 1000);
+  }
+
+  // ---------- print from a tap (worksheet, exit tickets) ----------
+  // Call it straight from the click handler, never after a timeout or await: Safari counts a late print() as
+  // "automatic printing" and blocks it. A second tap while the dialog opens is ignored (a double print is blocked too).
+  // Print CSS hides most of the page, so the browser scrolls to the top; afterwards we go back to the same spot.
+  let printing = false;
+  function printNow(after) {
+    if (printing) return;
+    printing = true;
+    const x = scrollX, y = scrollY, mq = matchMedia('print');
+    let fin = false;
+    const back = () => { if (!mq.matches) scrollTo(x, y); };
+    const end = () => {
+      if (fin) return; fin = true; printing = false;
+      removeEventListener('afterprint', end); mq.removeEventListener && mq.removeEventListener('change', onMq);
+      if (after) after();
+      back(); requestAnimationFrame(back); setTimeout(back, 300);
+    };
+    const onMq = e => { if (!e.matches) end(); };
+    addEventListener('afterprint', end);
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    try { window.print(); } catch (e) {}
+    // browsers that return from print() without an afterprint event: still unlock and restore
+    setTimeout(() => { if (!mq.matches && !fin) { printing = false; back(); } }, 1500);
   }
 
   // ---------- differentiation: "Need a hint?" (one step at a time) + "Challenge", with EN | ES ----------
@@ -697,5 +727,5 @@ window.VM = (() => {
     try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
     return t;
   }
-  return { search, esc, rowKeys, chrome, mini, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, supports, practice, worksheet, rnd, pick, num, money, register, tools };
+  return { search, esc, rowKeys, chrome, mini, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: printNow, supports, practice, worksheet, rnd, pick, num, money, register, tools };
 })();

@@ -78,7 +78,7 @@ window.VMFB = (() => {
     document.body.classList.add('po'); el.classList.add('printme');
     const done = () => { document.body.classList.remove('po'); el.classList.remove('printme'); removeEventListener('afterprint', done); };
     addEventListener('afterprint', done);
-    setTimeout(() => print(), 50);
+    print(); // right away, inside the tap: Safari blocks a delayed print() as "automatic printing"
   }
   return { card, solution, download, printOnly, esc };
 })();

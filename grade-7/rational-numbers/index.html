@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mount Lemmon Thermometer: Add and Subtract Rational Numbers</title>
 <meta name="description" content="Grade 7 adding and subtracting rational numbers (AZ 7.NS.A.1): number line jumps, warm and cold zero-pair chips, and a thermometer you drag. ELL supports, practice, worksheet and exit tickets.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208b">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208c">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -214,7 +214,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208a"></script>
+<script src="../../assets/vm.js?v=20261208c"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -428,7 +428,7 @@ const rebuild=VM.worksheet($('ws'),{title:'Adding and Subtracting Rational Numbe
 $('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
 $('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
 $('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
-$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+$('wsPrint').addEventListener('click',()=>VM.print());
 
 // ---------- exit ticket: 9 question types, 3 at random, new numbers every time ----------
 // number line picture for questions (svg only, prints): black start dot, jump arrow, red end dot

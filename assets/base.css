@@ -126,7 +126,11 @@ body[data-mode=student] .nostudent{display:none!important}
 .voices{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
 .voices select{font:inherit;font-size:15px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);max-width:100%}
 
-.frsel{font:inherit;font-weight:700;color:var(--ink);background:var(--soft);border:0;border-bottom:2px solid var(--line);border-radius:6px 6px 0 0;padding:2px 6px;min-height:36px;max-width:100%}
+/* sentence-frame choice: the chosen text wraps (a <select> cannot), the real select is invisible on top */
+.frpick{position:relative;display:inline-block;max-width:calc(100% - .5em);vertical-align:middle;font-weight:700;color:var(--ink);background:var(--soft);border-bottom:2px solid var(--line);border-radius:6px 6px 0 0;padding:4px 26px 4px 8px;min-height:36px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.frpick::after{content:"";position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--line);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.frsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;border:0;font:inherit;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.frpick:has(.frsel:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
 
 .blank.fill.long{display:inline;white-space:normal;text-align:left;border-bottom:0;padding:0;text-decoration:underline 2px;text-underline-offset:7px}
 .hidenums .blank.fill.long{color:inherit}
