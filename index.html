@@ -20,38 +20,11 @@ body{--acc:var(--line)}body[data-g="6"]{--acc:var(--g6)}body[data-g="7"]{--acc:v
 .hero p{font-size:18px;color:var(--mute);max-width:46ch}
 .hero h1 em{font-style:normal;color:var(--acc)}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.art{aspect-ratio:4/3;border-radius:18px}
-.hv,.art>svg{display:none}
+.hv{display:none}
 body[data-g=all] .hv-all,body[data-g="6"] .hv-6,body[data-g="7"] .hv-7,body[data-g="8"] .hv-8{display:block}
-body[data-g=all] .art .hv-all,body[data-g="6"] .art .hv-6,body[data-g="7"] .art .hv-7,body[data-g="8"] .art .hv-8{display:block}
 .kick{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
 .hv:not(.hv-all) .tag{color:var(--acc)}
 .count{font-size:15px!important;margin:12px 0 0!important}
-.art{border-color:color-mix(in srgb,var(--acc) 40%,var(--grid))}
-.art text{font-family:Lexend,sans-serif}
-/* Grade 6: sea level */
-.s6-wave{animation:s6wave 5s linear infinite}
-@keyframes s6wave{to{transform:translateX(-80px)}}
-.s6-up,.s6-dn{animation:s6up 6s ease-in-out infinite}.s6-dn{animation-name:s6dn}
-@keyframes s6up{0%,12%{transform:translateY(0)}45%,62%{transform:translateY(66px)}95%,100%{transform:translateY(0)}}
-@keyframes s6dn{0%,12%{transform:translateY(0)}45%,62%{transform:translateY(-66px)}95%,100%{transform:translateY(0)}}
-.s6-rope{transform-box:fill-box;animation:s6rope 6s ease-in-out infinite}
-.s6-rope.up{transform-origin:50% 100%}.s6-rope.dn{transform-origin:50% 0}
-@keyframes s6rope{0%,12%{transform:scaleY(1)}45%,62%{transform:scaleY(.25)}95%,100%{transform:scaleY(1)}}
-/* Grade 7: y = kx */
-.s7-dot{animation:s7dot 7s linear infinite}
-@keyframes s7dot{0%,10%{transform:translate(0,0);opacity:1}85%,92%{transform:translate(320px,-200px);opacity:1}100%{transform:translate(320px,-200px);opacity:0}}
-.s7-st{opacity:.18;animation:7s linear infinite}
-.s7-st:nth-of-type(1){animation-name:s7a}.s7-st:nth-of-type(2){animation-name:s7b}.s7-st:nth-of-type(3){animation-name:s7c}.s7-st:nth-of-type(4){animation-name:s7d}.s7-st:nth-of-type(5){animation-name:s7e}
-@keyframes s7a{0%,25%{opacity:.18}28%,94%{opacity:1}100%{opacity:.18}}
-@keyframes s7b{0%,40%{opacity:.18}43%,94%{opacity:1}100%{opacity:.18}}
-@keyframes s7c{0%,55%{opacity:.18}58%,94%{opacity:1}100%{opacity:.18}}
-@keyframes s7d{0%,70%{opacity:.18}73%,94%{opacity:1}100%{opacity:.18}}
-@keyframes s7e{0%,85%{opacity:.18}88%,94%{opacity:1}100%{opacity:.18}}
-/* Grade 8: a² + b² = c² water pour */
-.s8-small,.s8-big{transform-box:fill-box;transform-origin:50% 100%;animation:s8small 8s ease-in-out infinite}.s8-big{animation-name:s8big}
-@keyframes s8small{0%,15%{transform:scaleY(1)}60%,82%{transform:scaleY(0)}100%{transform:scaleY(1)}}
-@keyframes s8big{0%,15%{transform:scaleY(0)}60%,82%{transform:scaleY(1)}100%{transform:scaleY(0)}}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 /* Trust bar under the buttons: one line on wide screens, 2 × 2 when narrow (never 1 orphan) */
 .hero>div:first-child{container-type:inline-size}
@@ -60,12 +33,45 @@ body[data-g=all] .art .hv-all,body[data-g="6"] .art .hv-6,body[data-g="7"] .art 
 .trust svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @container (max-width:600px){.trust{display:grid;grid-template-columns:repeat(2,minmax(0,max-content))}.trust li{white-space:normal;line-height:1.3}}
 body:not([data-g=all]) .trust{display:none}
-/* Hero graph: drag the red dot along y = kx */
-#kdot{cursor:grab;outline:none}#kdot:active{cursor:grabbing}.khit{touch-action:none}
-#kdot:focus-visible .kc{stroke:var(--ink)}
-.kpulse{transform-box:fill-box;transform-origin:center;animation:kpulse 1.8s ease-out infinite}
-@keyframes kpulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.6);opacity:0}}
-#kx.used .kpulse,#kx.used #khint{display:none}
+/* Hero widget: one card, 3 grade tabs. See (picture) + Move (drag the red dot) + Talk about (live sentence frame, EN | ES). */
+.hw{padding:0;overflow:hidden;display:flex;flex-direction:column;--acc:var(--g6);border-color:color-mix(in srgb,var(--acc) 40%,var(--grid));transition:border-color .3s}
+.hw[data-t="7"]{--acc:var(--g7)}.hw[data-t="8"]{--acc:var(--g8)}
+.hw text{font-family:Lexend,sans-serif}
+.hw-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--grid)}
+.hw-tabs button{--c:var(--g6);border:0;background:transparent;color:var(--mute);padding:9px 4px 8px;min-height:56px;cursor:pointer;font-weight:800;font-size:16px;line-height:1.25;box-shadow:inset 0 -3px 0 transparent;transition:color .2s,box-shadow .2s,background-color .2s}
+.hw-tabs button[data-g="7"]{--c:var(--g7)}.hw-tabs button[data-g="8"]{--c:var(--g8)}
+.hw-tabs button small{display:block;font-weight:600;font-size:13px;white-space:nowrap}
+.hw-tabs button:hover{color:var(--c)}
+.hw-tabs button[aria-selected=true]{color:var(--c);box-shadow:inset 0 -4px 0 var(--c);background:color-mix(in srgb,var(--c) 9%,var(--paper))}
+.hw-tabs button:focus-visible{outline-offset:-4px}
+.hw-stage{position:relative;aspect-ratio:4/3;overflow:hidden}
+.hw-stage>div{position:absolute;inset:0}.hw-stage svg{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;cursor:pointer}
+.hw-dot,.hw-hit{touch-action:none}
+.hw-stage>div:not([hidden]){animation:hwIn .35s ease-out}
+@keyframes hwIn{from{opacity:0;transform:translateY(6px)}}
+.hw-dot{cursor:grab;outline:none}.hw-dot:active{cursor:grabbing}
+.hw-dot:focus-visible .hw-kc{stroke:var(--ink);stroke-width:4}
+.hw-pulse{transform-box:fill-box;transform-origin:center;animation:hwPulse 1.8s ease-out infinite}
+@keyframes hwPulse{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.6);opacity:0}}
+.used .hw-pulse,.used .hw-hint{display:none}
+/* Grade 6 batches: filled when in the mix, dashed ghost when not */
+.r6b rect{transition:fill-opacity .25s,stroke-opacity .25s}
+.r6b .sq{fill-opacity:0;stroke-dasharray:3 3}.r6b.on .sq{fill-opacity:1;stroke-dasharray:none}
+.r6b .box{fill:var(--acc);fill-opacity:0;stroke:var(--grid);stroke-dasharray:4 4}.r6b.on .box{fill-opacity:.07;stroke:color-mix(in srgb,var(--acc) 45%,var(--grid));stroke-dasharray:none}
+.r6b text{opacity:0;transition:opacity .25s}.r6b.on text{opacity:1}
+.r6b.cur .col{fill-opacity:.14}
+.r6b .col{fill:var(--acc);fill-opacity:0;transition:fill-opacity .25s}
+#r6dot,#pyA,#pyB{transition:transform .2s cubic-bezier(.3,.7,.4,1)}
+/* Talk about it */
+.hw-say{border-top:1px solid var(--grid);background:var(--soft);padding:12px 16px 12px}
+.hw-sayh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hw-sayb{display:flex;align-items:center;gap:10px}
+.hw-lab{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
+.hw-lang button{min-height:36px;min-width:44px;padding:4px 10px}
+.hw-ft{margin:8px 0 0;font-size:17px;line-height:1.85;min-height:3.7em}
+.hw-ft .blank.fill{min-width:1.2em}
+@media(max-width:1180px){.hw-ft{min-height:5.55em}}
+@media(max-width:480px){.hw-ft{font-size:16px}.hw-say{padding:10px 14px}}.blank.g{color:var(--gold)}
 </style>
 <section class="band"><div class="wrap hero">
   <div>
@@ -97,67 +103,67 @@ body:not([data-g=all]) .trust{display:none}
     <div class="btns" style="margin-top:18px"><a class="btn" href="game/" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--mark);border-color:var(--mark);color:#fff">Play a live class game</a><a class="btn" href="play/" style="text-decoration:none;display:inline-flex;align-items:center">Student: join a game</a></div>
     <ul class="trust" aria-label="Good to know"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>No login</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>No student data</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Works on Chromebooks</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-4 3v-3H4z"/><path d="M15 9h5v8h-1v3l-4-3h-4v-2"/></svg>English + Spanish cognates</li></ul>
   </div>
-  <div class="card graph art fig" style="min-height:0">
-    <svg class="hv-all" id="kx" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Graph of y = 2x. Drag the red dot along the line.">
-      <line x1="40" y1="260" x2="380" y2="260" stroke="var(--ink)" stroke-width="2"/><line x1="40" y1="260" x2="40" y2="20" stroke="var(--ink)" stroke-width="2"/>
-      <text x="32" y="276" text-anchor="end" font-size="14" fill="var(--mute)">0</text>
-      <polygon points="350,250 290,205 335,145 395,190" fill="var(--mark)" fill-opacity=".14" stroke="var(--mark)" stroke-width="2"/>
-      <polygon points="290,250 350,250 290,205" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <polyline points="300,250 300,240 290,240" fill="none" stroke="var(--ink)" stroke-width="2"/>
-      <text x="342" y="205" text-anchor="middle" font-size="20" font-weight="800" fill="var(--mark)">c²</text>
-      <g class="kguide" fill="none" stroke="var(--mark)" stroke-width="2" stroke-dasharray="5 5"><line id="kgx" x1="104" y1="220" x2="104" y2="260"/><line id="kgy" x1="104" y1="220" x2="40" y2="220"/></g>
-      <line x1="40" y1="260" x2="360" y2="60" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
-      <g fill="var(--line)" stroke="var(--paper)" stroke-width="2"><circle cx="104" cy="220" r="6"/><circle cx="168" cy="180" r="6"/><circle cx="232" cy="140" r="6"/><circle cx="296" cy="100" r="6"/></g>
-      <text x="62" y="48" font-size="26" font-weight="800" fill="var(--ink)">y = <tspan fill="var(--mark)">k</tspan>x</text>
-      <text id="kread" x="62" y="74" font-size="16" fill="var(--mute)">k = y ÷ x = 2 ÷ 1 = <tspan fill="var(--mark)" font-weight="800">2</tspan></text>
-      <text id="khint" x="118" y="246" font-size="14" font-weight="600" fill="var(--mute)">Drag the red dot</text>
-      <g id="kdot" role="slider" tabindex="0" aria-label="Red dot on y = 2x, x value" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" aria-valuetext="x = 1, y = 2">
-        <circle class="kpulse" cx="104" cy="220" r="9" fill="none" stroke="var(--mark)" stroke-width="2"/>
-        <circle class="khit" cx="104" cy="220" r="24" fill="transparent"/>
-        <circle class="kc" cx="104" cy="220" r="10" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/>
-        <text id="klab" x="90" y="210" text-anchor="end" font-size="15" font-weight="800" fill="var(--mark)" stroke="var(--paper)" stroke-width="4" paint-order="stroke">(1, 2)</text>
-      </g>
-    </svg>
-    <svg class="hv-6" aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
-      <rect x="0" y="152" width="400" height="148" fill="var(--g6)" fill-opacity=".13"/>
-      <g class="s6-wave"><path d="M-80 150 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="var(--g6)" stroke-width="3"/></g>
-      <line x1="130" y1="30" x2="130" y2="272" stroke="var(--ink)" stroke-width="2"/>
-      <g stroke="var(--ink)" stroke-width="2"><line x1="122" y1="62" x2="138" y2="62"/><line x1="124" y1="84" x2="136" y2="84"/><line x1="124" y1="106" x2="136" y2="106"/><line x1="124" y1="128" x2="136" y2="128"/><line x1="118" y1="150" x2="142" y2="150" stroke-width="3"/><line x1="124" y1="172" x2="136" y2="172"/><line x1="124" y1="194" x2="136" y2="194"/><line x1="124" y1="216" x2="136" y2="216"/><line x1="122" y1="238" x2="138" y2="238"/></g>
-      <g font-size="14" fill="var(--mute)" text-anchor="end"><text x="114" y="67">4</text><text x="114" y="89">3</text><text x="114" y="111">2</text><text x="114" y="133">1</text><text x="114" y="155" fill="var(--ink)" font-weight="800" stroke="var(--paper)" stroke-width="4" paint-order="stroke">0</text><text x="114" y="177">−1</text><text x="114" y="199">−2</text><text x="114" y="221">−3</text><text x="114" y="243">−4</text></g>
-      <line class="s6-rope up" x1="130" y1="62" x2="130" y2="150" stroke="var(--mark)" stroke-width="6" stroke-linecap="round"/>
-      <line class="s6-rope dn" x1="130" y1="150" x2="130" y2="238" stroke="var(--mark)" stroke-width="6" stroke-linecap="round"/>
-      <g class="s6-up"><circle cx="130" cy="62" r="10" fill="var(--g6)" stroke="var(--paper)" stroke-width="3"/><text x="150" y="68" font-size="20" font-weight="800" fill="var(--ink)">a</text></g>
-      <g class="s6-dn"><circle cx="130" cy="238" r="10" fill="var(--g6)" stroke="var(--paper)" stroke-width="3"/><text x="150" y="244" font-size="20" font-weight="800" fill="var(--ink)">−a</text></g>
-      <text x="372" y="140" text-anchor="end" font-size="15" font-weight="600" fill="var(--g6)">sea level = 0</text>
-      <text x="372" y="52" text-anchor="end" font-size="24" font-weight="800" fill="var(--ink)">|a| = |<tspan fill="var(--g6)">−a</tspan>|</text>
-      <text x="372" y="268" text-anchor="end" font-size="15" fill="var(--mute)">same distance from 0</text>
-    </svg>
-    <svg class="hv-7" aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
-      <line x1="40" y1="260" x2="380" y2="260" stroke="var(--ink)" stroke-width="2"/><line x1="40" y1="260" x2="40" y2="20" stroke="var(--ink)" stroke-width="2"/>
-      <text x="32" y="276" text-anchor="end" font-size="14" fill="var(--mute)">0</text>
-      <g fill="none" stroke="var(--g7)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-        <polyline class="s7-st" points="40,260 104,260 104,220"/><polyline class="s7-st" points="104,220 168,220 168,180"/><polyline class="s7-st" points="168,180 232,180 232,140"/><polyline class="s7-st" points="232,140 296,140 296,100"/><polyline class="s7-st" points="296,100 360,100 360,60"/>
-      </g>
-      <line x1="40" y1="260" x2="360" y2="60" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
-      <g fill="var(--line)" stroke="var(--paper)" stroke-width="2"><circle cx="104" cy="220" r="6"/><circle cx="168" cy="180" r="6"/><circle cx="232" cy="140" r="6"/><circle cx="296" cy="100" r="6"/><circle cx="360" cy="60" r="6"/></g>
-      <text x="72" y="282" text-anchor="middle" font-size="15" font-weight="800" fill="var(--g7)">+1</text>
-      <text x="112" y="246" font-size="15" font-weight="800" fill="var(--g7)">+k</text>
-      <g class="s7-dot"><circle cx="40" cy="260" r="10" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/></g>
-      <text x="62" y="48" font-size="28" font-weight="800" fill="var(--ink)">y = <tspan fill="var(--g7)">k</tspan>x</text>
-      <text x="62" y="72" font-size="15" fill="var(--mute)">starts at 0, same step every time</text>
-    </svg>
-    <svg class="hv-8" aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
-      <defs><clipPath id="s8c"><polygon points="160,140 240,200 300,120 220,60"/></clipPath></defs>
-      <rect class="s8-small" x="100" y="140" width="60" height="60" fill="var(--g8)" fill-opacity=".35"/>
-      <rect class="s8-small" x="160" y="200" width="80" height="80" fill="var(--g8)" fill-opacity=".35"/>
-      <g clip-path="url(#s8c)"><rect class="s8-big" x="160" y="60" width="140" height="140" fill="var(--g8)" fill-opacity=".35"/></g>
-      <g fill="none" stroke="var(--g8)" stroke-width="2.5" stroke-linejoin="round"><rect x="100" y="140" width="60" height="60"/><rect x="160" y="200" width="80" height="80"/><polygon points="160,140 240,200 300,120 220,60" stroke="var(--mark)"/></g>
-      <polygon points="160,140 160,200 240,200" fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <polyline points="160,190 170,190 170,200" fill="none" stroke="var(--ink)" stroke-width="2"/>
-      <g font-size="20" font-weight="800" text-anchor="middle"><text x="130" y="177" fill="var(--g8)">a²</text><text x="200" y="247" fill="var(--g8)">b²</text><text x="230" y="137" fill="var(--mark)">c²</text></g>
-      <text x="24" y="44" font-size="26" font-weight="800" fill="var(--ink)"><tspan fill="var(--g8)">a² + b²</tspan> = <tspan fill="var(--mark)">c²</tspan></text>
-      <text x="24" y="68" font-size="15" fill="var(--mute)">only when the angle is 90°</text>
-    </svg>
+  <div class="card hw" id="hw" data-t="6">
+    <div class="hw-tabs" role="tablist" aria-label="Try a grade">
+      <button type="button" role="tab" id="hwt6" data-g="6" aria-controls="hwp6" aria-selected="true">Grade 6<small>Ratios</small></button>
+      <button type="button" role="tab" id="hwt7" data-g="7" aria-controls="hwp7" aria-selected="false" tabindex="-1">Grade 7<small>y = kx</small></button>
+      <button type="button" role="tab" id="hwt8" data-g="8" aria-controls="hwp8" aria-selected="false" tabindex="-1">Grade 8<small>a² + b² = c²</small></button>
+    </div>
+    <div class="hw-stage graph">
+      <div role="tabpanel" id="hwp6" aria-labelledby="hwt6">
+        <svg id="r6" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Agua fresca: 2 cups of watermelon for every 3 cups of water. Drag the red dot to add batches.">
+          <text x="20" y="46" font-size="28" font-weight="800" fill="var(--ink)"><tspan fill="var(--mark)">2</tspan> : <tspan fill="var(--line)">3</tspan><tspan id="r6eq"></tspan></text>
+          <g id="r6pill"><rect x="318" y="22" width="62" height="30" rx="15" fill="var(--acc)"/><text id="r6x" x="349" y="43" text-anchor="middle" font-size="17" font-weight="800" fill="var(--paper)">× 2</text></g>
+          <text class="hw-hint" x="20" y="74" font-size="14" font-weight="600" fill="var(--mute)">Drag the red dot</text>
+          <path d="M26 141a14 14 0 0 1 28 0z" fill="var(--mark)" stroke="var(--g6)" stroke-width="3" stroke-linejoin="round"/><g fill="var(--ink)"><circle cx="35" cy="135" r="1.6"/><circle cx="45" cy="135" r="1.6"/><circle cx="40" cy="130" r="1.6"/></g>
+          <path d="M40 166q10 13 10 19a10 10 0 0 1-20 0q0-6 10-19z" fill="var(--line)"/>
+          <g id="r6g"></g>
+          <g id="r6dot" class="hw-dot" role="slider" tabindex="0" aria-label="Batches of agua fresca" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2">
+            <circle class="hw-pulse" cx="0" cy="155" r="10" fill="none" stroke="var(--mark)" stroke-width="2"/>
+            <circle class="hw-hit" cx="0" cy="155" r="26" fill="transparent"/>
+            <circle class="hw-kc" cx="0" cy="155" r="11" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/>
+            <path class="hw-arr" d="M-5 151l-4 4 4 4M5 151l4 4-4 4" fill="none" stroke="var(--paper)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div role="tabpanel" id="hwp7" aria-labelledby="hwt7" hidden>
+        <svg id="kx" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Graph of y = 2x. Drag the red dot along the line.">
+          <line x1="40" y1="260" x2="380" y2="260" stroke="var(--ink)" stroke-width="2"/><line x1="40" y1="260" x2="40" y2="20" stroke="var(--ink)" stroke-width="2"/>
+          <g font-size="13" fill="var(--mute)" text-anchor="middle"><text x="32" y="276" text-anchor="end">0</text><text x="104" y="278">1</text><text x="168" y="278">2</text><text x="232" y="278">3</text><text x="296" y="278">4</text><text x="360" y="278">5</text><text x="372" y="252" font-weight="800">x</text><text x="52" y="28" font-weight="800">y</text></g>
+          <g class="kguide" fill="none" stroke="var(--mark)" stroke-width="2" stroke-dasharray="5 5"><line id="kgx" x1="168" y1="180" x2="168" y2="260"/><line id="kgy" x1="168" y1="180" x2="40" y2="180"/></g>
+          <line x1="40" y1="260" x2="360" y2="60" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/>
+          <g fill="var(--line)" stroke="var(--paper)" stroke-width="2"><circle cx="104" cy="220" r="6"/><circle cx="168" cy="180" r="6"/><circle cx="232" cy="140" r="6"/><circle cx="296" cy="100" r="6"/><circle cx="360" cy="60" r="6"/></g>
+          <text x="66" y="54" font-size="28" font-weight="800" fill="var(--ink)">y = <tspan fill="var(--mark)">2</tspan>x</text>
+          <text x="66" y="80" font-size="16" font-weight="600" fill="var(--mute)">k = <tspan fill="var(--mark)" font-weight="800">2</tspan></text>
+          <text class="hw-hint" x="184" y="210" font-size="14" font-weight="600" fill="var(--mute)">Drag the red dot</text>
+          <g id="kdot" class="hw-dot" role="slider" tabindex="0" aria-label="Red dot on y = 2x, x value" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2">
+            <circle class="hw-pulse" cx="168" cy="180" r="10" fill="none" stroke="var(--mark)" stroke-width="2"/>
+            <circle class="hw-hit" cx="168" cy="180" r="26" fill="transparent"/>
+            <circle class="hw-kc" cx="168" cy="180" r="11" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/>
+            <text id="klab" x="154" y="170" text-anchor="end" font-size="16" font-weight="800" fill="var(--mark)" stroke="var(--paper)" stroke-width="4" paint-order="stroke">(2, 4)</text>
+          </g>
+        </svg>
+      </div>
+      <div role="tabpanel" id="hwp8" aria-labelledby="hwt8" hidden>
+        <svg id="py" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Right triangle with a square on each side. Drag the red dots to change the legs a and b.">
+          <text x="16" y="38" font-size="24" font-weight="800" fill="var(--ink)"><tspan fill="var(--line)">a²</tspan> + <tspan fill="var(--gold)">b²</tspan> = <tspan fill="var(--mark)">c²</tspan></text>
+          <text class="hw-hint" x="16" y="62" font-size="14" font-weight="600" fill="var(--mute)">Drag the red dots</text>
+          <g id="pyg"></g>
+          <g font-size="18" font-weight="800" fill="var(--ink)" id="pyr"></g>
+          <g id="pyA" class="hw-dot" role="slider" tabindex="0" aria-label="Leg a" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3"><circle class="hw-pulse" r="10" fill="none" stroke="var(--mark)" stroke-width="2"/><circle class="hw-hit" r="24" fill="transparent"/><circle class="hw-kc" r="10" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/></g>
+          <g id="pyB" class="hw-dot" role="slider" tabindex="0" aria-label="Leg b" aria-valuemin="1" aria-valuemax="4" aria-valuenow="4"><circle class="hw-pulse" r="10" fill="none" stroke="var(--mark)" stroke-width="2"/><circle class="hw-hit" r="24" fill="transparent"/><circle class="hw-kc" r="10" fill="var(--mark)" stroke="var(--paper)" stroke-width="3"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="hw-say">
+      <div class="hw-sayh">
+        <span class="hw-lab" id="hwlab">Talk about it</span>
+        <span class="hw-sayb"><button type="button" class="spk" id="hwspk" data-say="" data-lang="en-US" aria-label="Listen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <span class="modes hw-lang" role="group" aria-label="Sentence language"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="es" aria-pressed="false" aria-label="Español">ES</button></span></span>
+      </div>
+      <p class="hw-ft" id="hwft" lang="en"></p>
+      <p class="sr" id="hwsr" aria-live="polite"></p>
+    </div>
   </div>
 </div></section>
 
@@ -325,7 +331,7 @@ const PICS={
  none:SC(6,`<text class="k-pop" ${S(.2)} x="160" y="76" text-anchor="middle" font-size="26" font-weight="800" fill="var(--acc)">VisibleMath</text>`)};
 let gsel='all';
 const setChips=()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===gsel));
- document.body.dataset.g=gsel;
+ document.body.dataset.g=gsel;if(gsel!=='all'&&window.vmHeroTab)vmHeroTab(gsel);
  document.querySelectorAll('.bar nav a').forEach(a=>{if(a.hash===`#grade-${gsel}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title=gsel==='all'?'VisibleMath':`Grade ${gsel} · VisibleMath`};
 // Card pictures play only while on screen (saves battery on Chromebooks), and replay every data-t seconds.
@@ -352,26 +358,128 @@ addEventListener('hashchange',fromHash);
 document.querySelectorAll('.count').forEach(p=>{const n=grades.find(G=>String(G.g)===p.dataset.count)?.tools.length||0;p.textContent=`${n} of 8 tools ready · new tools every week`});
 render();fromHash();
 
-// Hero graph: drag (or tap, or arrow keys) the red dot along y = 2x. 1 unit = 64 px across, 20 px up.
-{const svg=document.getElementById('kx'),dot=document.getElementById('kdot'),$k=id=>document.getElementById(id);
- const X=x=>40+64*x,Y=y=>260-20*y,f=n=>String(+n.toFixed(1));
- let cur=1;
- const set=x=>{x=Math.max(0,Math.min(5,Math.round(x*10)/10));cur=x;const y=2*x,cx=X(x),cy=Y(y);
-  dot.querySelectorAll('circle').forEach(c=>{c.setAttribute('cx',cx);c.setAttribute('cy',cy)});
-  const l=$k('klab'),lo=x<1;l.setAttribute('x',lo?cx+14:cx-14);l.setAttribute('y',lo?cy+24:cy-10);l.setAttribute('text-anchor',lo?'start':'end');l.textContent=`(${f(x)}, ${f(y)})`;
-  $k('kgx').setAttribute('x1',cx);$k('kgx').setAttribute('x2',cx);$k('kgx').setAttribute('y1',cy);
-  $k('kgy').setAttribute('x1',cx);$k('kgy').setAttribute('y1',cy);$k('kgy').setAttribute('y2',cy);
-  $k('kread').innerHTML=x?`k = y ÷ x = ${f(y)} ÷ ${f(x)} = <tspan fill="var(--mark)" font-weight="800">2</tspan>`:'At 0, the line starts at (0, 0).';
-  dot.setAttribute('aria-valuenow',x);dot.setAttribute('aria-valuetext',`x = ${f(x)}, y = ${f(y)}`)};
- const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
-  return ((p.x-40)*320+(260-p.y)*200)/(320*320+200*200)*5};
- let drag=false;
- svg.addEventListener('pointerdown',e=>{svg.classList.add('used');set(at(e));if(e.target.closest('#kdot')){drag=true;svg.setPointerCapture(e.pointerId);e.preventDefault()}});
- svg.addEventListener('pointermove',e=>{if(drag)set(at(e))});
- svg.addEventListener('pointerup',()=>drag=false);svg.addEventListener('pointercancel',()=>drag=false);
- dot.addEventListener('keydown',e=>{const d={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5}[e.key];
-  if(d!=null||e.key==='Home'||e.key==='End'){e.preventDefault();svg.classList.add('used');set(e.key==='Home'?0:e.key==='End'?5:cur+d)}});
-}
+// Hero widget: 3 grade tabs, each one picture you can drag (pointer, tap, or arrow keys),
+// and one sentence frame under it that follows every move, in English or Spanish.
+{const $h=id=>document.getElementById(id),hw=$h('hw'),NS='http://www.w3.org/2000/svg';
+ const f=n=>String(+(+n).toFixed(2));
+ let tab='6',lang='en',ratioN=2,kxX=2,legA=3,legB=4;
+ // a frame = list of plain strings and [value, colour class] blanks
+ const B=(v,c)=>[String(v),c];
+ const FR={
+  6:()=>{const m=2*ratioN,w=3*ratioN;return ratioN===1?{
+    en:['I use ',B(2,'m'),' cups of watermelon and ',B(3,'w'),' cups of water. The ratio is ',B(2,'m'),' : ',B(3,'w'),'.'],
+    es:['Uso ',B(2,'m'),' tazas de sandía y ',B(3,'w'),' tazas de agua. La razón es ',B(2,'m'),' : ',B(3,'w'),'.']}:{
+    en:['I use ',B(m,'m'),' cups of watermelon and ',B(w,'w'),' cups of water. ',B(m,'m'),' : ',B(w,'w'),' is the same ratio as 2 : 3.'],
+    es:['Uso ',B(m,'m'),' tazas de sandía y ',B(w,'w'),' tazas de agua. ',B(m,'m'),' : ',B(w,'w'),' es la misma razón que 2 : 3.']}},
+  7:()=>{const x=f(kxX),y=f(2*kxX);return kxX===0?{
+    en:['When x = ',B(0,'w'),', y = ',B(0,'m'),'. The line goes through the origin (0, 0).'],
+    es:['Cuando x = ',B(0,'w'),', y = ',B(0,'m'),'. La recta pasa por el origen (0, 0).']}:{
+    en:['When x = ',B(x,'w'),', y = ',B(y,'m'),', so k = ',B(y,'m'),' ÷ ',B(x,'w'),' = ',B(2,'k'),'.'],
+    es:['Cuando x = ',B(x,'w'),', y = ',B(y,'m'),', así que k = ',B(y,'m'),' ÷ ',B(x,'w'),' = ',B(2,'k'),'.']}},
+  8:()=>{const a=legA,b=legB,s=a*a+b*b,r=Math.sqrt(s),ok=Number.isInteger(r),c=ok?[' = ',B(r,'m')]:[' ≈ ',B(f(r),'m')];
+   const sum=[B(a+'²','w'),' + ',B(b+'²','g'),' = ',B(a*a,'w'),' + ',B(b*b,'g'),' = ',B(s,'k')];return{
+    en:['The legs are ',B(a,'w'),' and ',B(b,'g'),'. ',...sum,', so the hypotenuse c = √',B(s,'k'),...c,'.'],
+    es:['Los catetos miden ',B(a,'w'),' y ',B(b,'g'),'. ',...sum,', así que la hipotenusa c = √',B(s,'k'),...c,'.']}}};
+ const plain=p=>p.map(x=>typeof x==='string'?x:x[0]).join('');
+ // Spanish voices read math symbols badly: say them in words
+ const esSay=t=>t.replace(/(\d)\s*:\s*(\d)/g,'$1 a $2').replace(/√\s*([\d.]+)/g,'la raíz cuadrada de $1').replace(/([\w)])²/g,'$1 al cuadrado')
+  .replace(/\s\+\s/g,' más ').replace(/÷/g,' entre ').replace(/≈/g,' es aproximadamente ').replace(/\s=\s/g,' es igual a ').replace(/\((\d+), (\d+)\)/g,'$1, $2');
+ const LAB={en:'Talk about it',es:'Hablemos'};
+ const talk=(final)=>{const p=FR[tab]()[lang],t=plain(p);
+  $h('hwft').innerHTML=p.map(x=>typeof x==='string'?VM.esc(x):`<span class="blank fill ${x[1]}">${VM.esc(x[0])}</span>`).join('').replace(/ (:|÷|=|≈|\+) /g,'\u00a0$1\u00a0');
+  $h('hwft').lang=lang;$h('hwlab').textContent=LAB[lang];
+  const sp=$h('hwspk');sp.dataset.say=lang==='es'?esSay(t):t;sp.dataset.lang=lang==='es'?'es-US':'en-US';sp.setAttribute('aria-label',lang==='es'?'Escuchar en español':'Listen in English');
+  if(final)$h('hwsr').textContent=t};
+ // tabs
+ const tabs=[...hw.querySelectorAll('[role=tab]')];
+ const show=(g,focus)=>{tab=g;hw.dataset.t=g;tabs.forEach(b=>{const on=b.dataset.g===g;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$h(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()});talk()};
+ hw.querySelector('.hw-tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)show(b.dataset.g)});
+ hw.querySelector('.hw-tabs').addEventListener('keydown',e=>{const i=tabs.findIndex(b=>b.dataset.g===tab),d={ArrowRight:1,ArrowLeft:-1}[e.key];
+  const j=d!=null?(i+d+3)%3:e.key==='Home'?0:e.key==='End'?2:-1;if(j<0)return;e.preventDefault();show(tabs[j].dataset.g,true)});
+ hw.querySelector('.hw-lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;
+  hw.querySelectorAll('.hw-lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));talk(true)});
+ window.vmHeroTab=g=>show(g);
+ // drag helper: drag a red dot (pointer), or tap the picture to move the nearest dot there; arrow keys step it.
+ // Only the dots block touch scrolling, so a phone can still scroll past the card.
+ const pt=(svg,e)=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+ const drag=(svg,pick,move)=>{let h=null;
+  svg.addEventListener('pointerdown',e=>{const d=e.target.closest('.hw-dot');if(!d||e.button)return;h=d;svg.classList.add('used');svg.setPointerCapture(e.pointerId);e.preventDefault()});
+  svg.addEventListener('pointermove',e=>{if(h)move(h,pt(svg,e))});
+  const end=()=>{if(h){h=null;talk(true)}};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  svg.addEventListener('click',e=>{if(e.target.closest('.hw-dot'))return;const p=pt(svg,e);svg.classList.add('used');move(pick(p),p);talk(true)})};
+ const keys=(el,get,set,step=1)=>el.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
+  const min=+el.getAttribute('aria-valuemin'),max=+el.getAttribute('aria-valuemax');
+  if(d==null&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();el.ownerSVGElement.classList.add('used');
+  set(e.key==='Home'?min:e.key==='End'?max:get()+d*step);talk(true)});
+ const el=(tag,a,parent)=>{const n=document.createElementNS(NS,tag);for(const k in a)n.setAttribute(k,a[k]);parent&&parent.appendChild(n);return n};
+
+ // Grade 6: 2 cups watermelon : 3 cups water per batch, 1–4 batches. Batch i box: x = 70 + 82(i−1), 66 wide.
+ {const svg=$h('r6'),g=$h('r6g'),dot=$h('r6dot'),X0=70,ST=82,edge=n=>X0+(n-1)*ST+71;
+  for(let i=1;i<=4;i++){const x=X0+(i-1)*ST,b=el('g',{class:'r6b','data-i':i},g);
+   el('rect',{class:'col',x:x-5,y:224,width:76,height:66,rx:10},b);
+   el('rect',{class:'box',x:x-5,y:110,width:76,height:90,rx:10},b);
+   for(let j=0;j<2;j++)el('rect',{class:'sq',x:x+j*23,y:116,width:20,height:20,rx:4,fill:'var(--mark)',stroke:'var(--mark)','stroke-width':1.5},b);
+   for(let j=0;j<3;j++)el('rect',{class:'sq',x:x+j*23,y:172,width:20,height:20,rx:4,fill:'var(--line)',stroke:'var(--line)','stroke-width':1.5},b);
+   const t1=el('text',{x:x+33,y:250,'text-anchor':'middle','font-size':19,'font-weight':800,fill:'var(--mark)'},b);t1.textContent=2*i;
+   const t2=el('text',{x:x+33,y:278,'text-anchor':'middle','font-size':19,'font-weight':800,fill:'var(--line)'},b);t2.textContent=3*i}
+  el('line',{x1:20,y1:214,x2:388,y2:214,stroke:'var(--grid)','stroke-width':2},g);
+  const set=n=>{n=Math.max(1,Math.min(4,Math.round(n)));ratioN=n;
+   g.querySelectorAll('.r6b').forEach(b=>{b.classList.toggle('on',+b.dataset.i<=n);b.classList.toggle('cur',+b.dataset.i===n)});
+   dot.style.transform=`translate(${edge(n)}px,0)`;
+   $h('r6eq').innerHTML=n>1?` = <tspan fill="var(--mark)">${2*n}</tspan> : <tspan fill="var(--line)">${3*n}</tspan>`:'';
+   $h('r6x').textContent='× '+n;
+   dot.setAttribute('aria-valuenow',n);dot.setAttribute('aria-valuetext',`${n} batch${n>1?'es':''}: ${2*n} cups of watermelon, ${3*n} cups of water`);
+   if(tab==='6')talk()};
+  drag(svg,()=>dot,(h,p)=>set((p.x-edge(1))/ST+1));
+  keys(dot,()=>ratioN,set);set(ratioN)}
+
+ // Grade 7: y = 2x. 1 unit = 64 px across, 20 px up. The red dot slides along the line.
+ {const svg=$h('kx'),dot=$h('kdot'),X=x=>40+64*x,Y=y=>260-20*y;
+  const set=x=>{x=Math.max(0,Math.min(5,Math.round(x*10)/10));kxX=x;const y=2*x,cx=X(x),cy=Y(y);
+   dot.querySelectorAll('circle').forEach(c=>{c.setAttribute('cx',cx);c.setAttribute('cy',cy)});
+   const l=$h('klab'),lo=x<1.2;l.setAttribute('x',lo?cx+16:cx-16);l.setAttribute('y',lo?cy+26:cy-12);l.setAttribute('text-anchor',lo?'start':'end');l.textContent=`(${f(x)}, ${f(y)})`;
+   $h('kgx').setAttribute('x1',cx);$h('kgx').setAttribute('x2',cx);$h('kgx').setAttribute('y1',cy);
+   $h('kgy').setAttribute('x1',cx);$h('kgy').setAttribute('y1',cy);$h('kgy').setAttribute('y2',cy);
+   dot.setAttribute('aria-valuenow',x);dot.setAttribute('aria-valuetext',`x = ${f(x)}, y = ${f(y)}`);
+   if(tab==='7')talk()};
+  drag(svg,()=>dot,(h,p)=>set(((p.x-40)*320+(260-p.y)*200)/(320*320+200*200)*5));
+  keys(dot,()=>kxX,set,.5);set(kxX)}
+
+ // Grade 8: right angle at O = (110, 200); leg a goes up, leg b goes right; 1 unit = 20 px; legs 1–4.
+ {const svg=$h('py'),g=$h('pyg'),r=$h('pyr'),A=$h('pyA'),Bd=$h('pyB'),U=20,OX=110,OY=200;
+  const poly=(pts,a)=>el('polygon',Object.assign({points:pts.map(p=>p.join(',')).join(' ')},a),g);
+  const ln=(p,q,c)=>el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c,'stroke-opacity':.35,'stroke-width':1},g);
+  const lab=(x,y,t,c,s)=>{const n=el('text',{x,y:y+s*.36,'text-anchor':'middle','font-size':s,'font-weight':800,fill:c},g);n.textContent=t};
+  const draw=()=>{const a=legA,b=legB,s=a*a+b*b,c=Math.sqrt(s),P=[OX,OY-a*U],Q=[OX+b*U,OY],nv=[a*U,-b*U];
+   g.textContent='';
+   const sq=(x,y,n,col)=>{el('rect',{x,y,width:n*U,height:n*U,fill:col,'fill-opacity':.22},g);
+    for(let i=1;i<n;i++){ln([x+i*U,y],[x+i*U,y+n*U],col);ln([x,y+i*U],[x+n*U,y+i*U],col)}
+    el('rect',{x,y,width:n*U,height:n*U,fill:'none',stroke:col,'stroke-width':2.5},g)};
+   sq(OX-a*U,OY-a*U,a,'var(--line)');sq(OX,OY,b,'var(--gold)');
+   const add=(p,q,k=1)=>[p[0]+q[0]*k,p[1]+q[1]*k],C=[P,Q,add(Q,nv),add(P,nv)];
+   poly(C,{fill:'var(--mark)','fill-opacity':.16});
+   for(let i=1;i<c-1e-6;i++){ln(add(P,nv,i/c),add(Q,nv,i/c),'var(--mark)');const d=[(Q[0]-P[0])*i/c,(Q[1]-P[1])*i/c];ln(add(P,d),add(add(P,d),nv),'var(--mark)')}
+   poly(C,{fill:'none',stroke:'var(--mark)','stroke-width':2.5,'stroke-linejoin':'round'});
+   poly([[OX,OY],P,Q],{fill:'var(--paper)',stroke:'var(--ink)','stroke-width':3,'stroke-linejoin':'round'});
+   el('polyline',{points:`${OX},${OY-10} ${OX+10},${OY-10} ${OX+10},${OY}`,fill:'none',stroke:'var(--ink)','stroke-width':2},g);
+   lab(OX-a*U/2,OY-a*U/2,a*a,'var(--line)',Math.min(18,9+a*3));lab(OX+b*U/2,OY+b*U/2,b*b,'var(--gold)',Math.min(18,9+b*3));
+   const m=add([(P[0]+Q[0])/2,(P[1]+Q[1])/2],nv,.5);lab(m[0],m[1],s,'var(--mark)',Math.min(22,10+c*3));
+   // side labels a, b, c
+   lab(OX+9,OY-a*U/2,'a','var(--line)',a>1?15:0);lab(OX+b*U/2,OY-9,'b','var(--gold)',b>1?15:0);
+   const ok=Number.isInteger(c);
+   r.innerHTML=`<text x="296" y="70" fill="var(--line)">a = ${a}</text><text x="296" y="96" fill="var(--gold)">b = ${b}</text>
+    <text x="296" y="136">a² + b²</text><text x="296" y="160">= ${a*a} + ${b*b}</text><text x="296" y="184">= ${s}</text>
+    <text x="296" y="224" fill="var(--mark)">c = √${s}</text><text x="296" y="248" fill="var(--mark)" font-size="22">${ok?'=':'≈'} ${f(c)}</text>`;
+   A.style.transform=`translate(${P[0]}px,${P[1]}px)`;Bd.style.transform=`translate(${Q[0]}px,${Q[1]}px)`;
+   A.setAttribute('aria-valuenow',a);A.setAttribute('aria-valuetext',`a = ${a}`);Bd.setAttribute('aria-valuenow',b);Bd.setAttribute('aria-valuetext',`b = ${b}`);
+   if(tab==='8')talk()};
+  const cl=v=>Math.max(1,Math.min(4,Math.round(v)));
+  drag(svg,p=>Math.hypot(p.x-OX,p.y-OY+legA*U)<Math.hypot(p.x-OX-legB*U,p.y-OY)?A:Bd,
+   (h,p)=>{const a=h===A?cl((OY-p.y)/U):legA,b=h===Bd?cl((p.x-OX)/U):legB;if(a!==legA||b!==legB){legA=a;legB=b;draw()}});
+  keys(A,()=>legA,v=>{legA=cl(v);draw()});keys(Bd,()=>legB,v=>{legB=cl(v);draw()});draw()}
+ show('6');talk(true)}
+
+if(/^[678]$/.test(document.body.dataset.g))vmHeroTab(document.body.dataset.g);
 
 }
 </script>
