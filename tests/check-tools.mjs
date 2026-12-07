@@ -347,6 +347,17 @@ for (const t of tools) {
       return Math.abs(scrollY - y) > 2 ? `after Print the page is at ${Math.round(scrollY)}px, not back at ${Math.round(y)}px` : '';
     });
     if (pr) errs.push('print: ' + pr);
+    // picture choices (optFigs) and question figures are on the printed 4-per-page tickets, like on screen
+    const pf = await pg.evaluate(() => {
+      const t = VM.tools[0]; let it = null;
+      for (let i = 0; i < 300 && !it; i++) it = t.ticket().find(q => q.optFigs);
+      if (!it) return '';
+      window.print = () => {}; VM.printTickets([it], 'T-1', { title: 'x' });
+      const want = it.optFigs.filter(Boolean).length + (it.fig ? 1 : 0), got = document.querySelectorAll('#vmtix .tix:first-child .qfig svg, #vmtix .tix:first-child .qfig table').length;
+      document.body.classList.remove('print-tix');
+      return got < want ? `ticket picture choices not printed (${got} of ${want} figures)` : '';
+    });
+    if (pf) errs.push('print: ' + pf);
     await pg.close();
   }
   if (/window\.print\(|[^.\w]print\(\)/.test(fs.readFileSync(path.join(ROOT, t.endsWith('/') ? t + 'index.html' : t), 'utf8')))
