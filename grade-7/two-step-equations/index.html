@@ -47,6 +47,14 @@
 .trail .sg{transition:opacity .3s}
 .tstat{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:700;margin-top:8px}
 .tstat.ok{color:var(--line)}.tstat.bad{color:var(--mark)}
+.tlog{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:tl}
+.tlog li{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.45;border-left:6px solid var(--grid);font-variant-numeric:tabular-nums}
+.tlog li small{display:block;font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.tlog li.up{border-left-color:var(--g7)}.tlog li.dn{border-left-color:var(--line)}.tlog li.bad{border-left-color:var(--mark)}
+.tlog li.now{outline:2px solid var(--ink);outline-offset:-2px}
+.tlog .op{font-weight:800}.tlog .up .op{color:var(--g7)}.tlog .dn .op{color:var(--line)}.tlog .bad .op{color:var(--mark)}
+.tlog b.m{color:var(--mark)}
+.tnext{font-weight:800}
 @media(prefers-reduced-motion:reduce){.trail .hk,.trail .sg,.area .row{transition:none}}
 @media(max-width:420px){.cmp{grid-template-columns:1fr}}
 </style>
@@ -116,13 +124,15 @@
       </section>
     </div>
     <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Rewind the trail <span class="wayk wow">WOW!</span></h2>
-      <p class="small proj-hide" style="margin:0">On the way up, x passes two signs. To find x, walk back down and undo each sign: the last sign first.</p>
+      <p class="small proj-hide" style="margin:0">Each sign on the trail does one thing to the number. <b>Hike up</b> to see how x becomes the total. <b>Rewind</b> to walk back down: at each sign, do the opposite. Press <b>Next step</b> to go one sign at a time.</p>
       <div class="trail"><svg id="tsvg" viewBox="0 0 400 250" role="img" aria-label="Trail from x up to the total r"></svg></div>
       <div class="btns">
-        <button class="btn" type="button" id="up">Hike up</button>
-        <button class="btn" type="button" id="rw">Rewind</button>
+        <button class="btn" type="button" id="up">1. Hike up</button>
+        <button class="btn" type="button" id="rw">2. Rewind</button>
         <button class="btn" type="button" id="wr">Mistake: wrong order</button>
       </div>
+      <ol class="tlog" id="tlog" aria-live="polite"></ol>
+      <div class="btns"><button class="btn tnext" type="button" id="nx" hidden>Next step ▸</button></div>
       <p class="tstat" id="tstat" aria-live="polite"></p>
     </section>
   </div>
@@ -306,59 +316,108 @@ function way2(s,pl){
 $('pa').addEventListener('click',()=>{path='A';$('pa').setAttribute('aria-pressed',true);$('pb').setAttribute('aria-pressed',false);update()});
 $('pb').addEventListener('click',()=>{path='B';$('pb').setAttribute('aria-pressed',true);$('pa').setAttribute('aria-pressed',false);update()});
 
-// ---------- Way 3: rewind the trail ----------
-const NODES=[[44,214],[196,150],[340,60]];   // trailhead (x) → middle → summit (r)
-const SIGNS=[[128,172],[272,100]];
-let tmode='idle',tstep=2,timer=0;            // tstep = node the hiker stands on
+// ---------- Way 3: rewind the trail (one step per click) ----------
+// Sign 1 (near the trailhead) and sign 2 (near the top) are the two things done to x, in order.
+// Hike up: apply sign 1, then sign 2.  Rewind: undo sign 2 first (it was last), then sign 1.
+// Mistake mode: undo sign 1 first, to show why the order matters.
+const NODES=[[44,214],[196,150],[340,60]];   // trailhead (x) → middle → top (r)
+const SIGNS=[[134,176],[272,104]];
+let tmode='idle',tk=0;                         // tk = how many steps are shown (0, 1, 2)
+const OPP={'×':'÷','÷':'×','+':'−','−':'+'};
+const inv=op=>OPP[op[0]]+op.slice(1);
+const opName=op=>({'×':'multiply by','÷':'divide by','+':'add','−':'subtract'})[op[0]]+' '+op.slice(2);
 function forwardOps(s){const {p,q}=s,aq=Math.abs(q),add=q<0?`− ${aq}`:`+ ${aq}`;return F==='a'?[`× ${p}`,add]:[add,`× ${p}`]}
-function backOps(s,wrong){const pl=plan(s);return wrong?[pl.op2,pl.op1]:[pl.op1,pl.op2]}   // in walking order (from the summit)
+const doOp=(v,op)=>{const n=+op.slice(2);return r2(op[0]==='×'?v*n:op[0]==='÷'?v/n:op[0]==='+'?v+n:v-n)};
+// values at the 3 stops [trailhead, middle, top] for the current mode
 function trailVals(s,wrong){
- const {p,q,x,r}=s;
- if(!wrong)return[x,F==='a'?r2(p*x):r2(x+q),r];
- // wrong order from the summit: apply the two inverse steps the other way round
- if(F==='a'){const v1=r/p;return[v1-q,v1,r]}
- const v1=r-q;return[v1/p,v1,r];
+ const fo=forwardOps(s),{x,r}=s;
+ if(!wrong)return[x,doOp(x,fo[0]),r];
+ const m=doOp(r,inv(fo[0]));return[doOp(m,inv(fo[1])),m,r];   // undid sign 1 first: wrong
 }
+function hikerNode(){return tmode==='up'?tk:tmode==='idle'?2:2-tk}
 function way3(s){
- const fo=forwardOps(s),down=tmode==='rw'||tmode==='wr',wrong=tmode==='wr',bo=backOps(s,wrong);
- const v=trailVals(s,wrong);
- const known=i=>!s.hide||i===2||(down&&i>=tstep);
- let g=`<path d="M0 250 L120 150 L190 182 L330 30 L400 120 L400 250Z" fill="var(--g7)" fill-opacity=".12"/>`;
- g+=`<g fill="var(--g6)" fill-opacity=".7"><rect x="368" y="160" width="10" height="70" rx="5"/><rect x="356" y="176" width="8" height="26" rx="4"/><rect x="356" y="196" width="18" height="8" rx="4"/><rect x="382" y="170" width="8" height="24" rx="4"/><rect x="372" y="188" width="18" height="8" rx="4"/></g>`;
+ const fo=forwardOps(s),down=tmode==='rw'||tmode==='wr',wrong=tmode==='wr',v=trailVals(s,wrong),{p,q,x,r,hide}=s;
+ const exprMid=F==='a'?`${p}x`:`x${sg(q)}`;
+ // which stops show a value
+ const shown=i=>tmode==='idle'?i===2:tmode==='up'?i<=tk:i>=2-tk;
+ const label=i=>{
+  if(i===2)return num(r);
+  if(tmode==='up'&&hide)return i===0?'x':exprMid;
+  if(tmode==='idle'||(hide&&!down))return i===0?'x = ?':'?';
+  const a=AP(v[i]);return i===0?(a[0]==='≈'?`x ${a}`:`x = ${a}`):a;
+ };
+ // ground follows the trail, so the hiker walks on the mountain
+ let g=`<path d="M0 250 L0 222 L${NODES[0][0]} ${NODES[0][1]} Q120 200 ${NODES[1][0]} ${NODES[1][1]} T${NODES[2][0]} ${NODES[2][1]} L400 140 L400 250Z" fill="var(--g7)" fill-opacity=".12"/>`;
+ g+=`<g fill="var(--g6)" fill-opacity=".7"><rect x="368" y="170" width="10" height="64" rx="5"/><rect x="356" y="184" width="8" height="24" rx="4"/><rect x="356" y="202" width="18" height="8" rx="4"/><rect x="382" y="178" width="8" height="22" rx="4"/><rect x="372" y="194" width="18" height="8" rx="4"/></g>`;
  g+=`<path d="M${NODES[0][0]} ${NODES[0][1]} Q120 200 ${NODES[1][0]} ${NODES[1][1]} T${NODES[2][0]} ${NODES[2][1]}" fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>`;
- // signs: forward ops on the way up; when rewinding they show the inverse (walking down, the summit-side sign comes first)
+ // direction arrow
+ if(tmode!=='idle')g+=`<text x="12" y="24" font-size="14" font-weight="800" fill="${tmode==='up'?'var(--g7)':wrong?'var(--mark)':'var(--line)'}">${tmode==='up'?'▲ going up: do each sign':wrong?'▼ going down: WRONG order':'▼ going down: do the opposite'}</text>`;
+ // signs: always show what the sign does on the way up; once undone, add the opposite under it
  SIGNS.forEach(([sx,sy],i)=>{
-  const t=down?bo[1-i]:fo[i],col=down?(wrong?'var(--mark)':'var(--line)'):'var(--g7)';
-  g+=`<g class="sg"><line x1="${sx}" y1="${sy+4}" x2="${sx}" y2="${sy+30}" stroke="var(--ink)" stroke-width="3"/><rect x="${sx-30}" y="${sy-20}" width="60" height="28" rx="6" fill="var(--paper)" stroke="${col}" stroke-width="3"/><text x="${sx}" y="${sy}" text-anchor="middle" font-size="17" font-weight="800" fill="${col}">${t}</text></g>`;
+  const upDone=tmode==='up'&&tk>i, upNow=tmode==='up'&&tk===i+1;
+  const undoStep=wrong?i+1:2-i;                // step number that undoes this sign
+  const unDone=down&&tk>=undoStep, unNow=down&&tk===undoStep;
+  const col=unDone?(wrong?'var(--mark)':'var(--line)'):'var(--g7)',now=upNow||unNow;
+  const h=unDone?50:30;
+  g+=`<g class="sg"><line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy+26}" stroke="var(--ink)" stroke-width="3"/>`;
+  g+=`<rect x="${sx-42}" y="${sy-h}" width="84" height="${h}" rx="7" fill="var(--paper)" stroke="${now?'var(--ink)':col}" stroke-width="${now?4:2.5}"/>`;
+  g+=`<text x="${sx}" y="${sy-h+21}" text-anchor="middle" font-size="18" font-weight="800" fill="var(--g7)"${unDone?' opacity=".55"':''}>${fo[i]}</text>`;
+  if(unDone)g+=`<text x="${sx}" y="${sy-8}" text-anchor="middle" font-size="15" font-weight="800" fill="${col}">undo: ${inv(fo[i])}</text>`;
+  g+=`<text x="${sx}" y="${sy+42}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mute)">sign ${i+1}</text></g>`;
  });
  // value bubbles at the three stops
  NODES.forEach(([nx,ny],i)=>{
-  const val=known(i)?AP(v[i]):'?',txt=i===0?(val[0]==='≈'?`x ${val}`:`x = ${val}`):val,w=Math.max(46,txt.length*10+16),yy=i===2?ny-40:ny-44,bx=Math.max(nx,w/2+2);
-  g+=`<circle cx="${nx}" cy="${ny}" r="7" fill="var(--ink)"/><rect x="${bx-w/2}" y="${yy-20}" width="${w}" height="26" rx="13" fill="var(--soft)" stroke="${i===0?'var(--mark)':'var(--grid)'}" stroke-width="2"/><text x="${bx}" y="${yy-2}" text-anchor="middle" font-size="16" font-weight="800" fill="${i===0?'var(--mark)':'var(--ink)'}">${txt}</text>`;
+  g+=`<circle cx="${nx}" cy="${ny}" r="7" fill="var(--ink)"/>`;
+  if(!shown(i))return;
+  const txt=label(i),w=Math.max(46,txt.length*10+16),yy=i===2?ny-40:ny-44,bx=Math.max(nx,w/2+2);
+  g+=`<rect x="${bx-w/2}" y="${yy-20}" width="${w}" height="26" rx="13" fill="var(--soft)" stroke="${i===0?'var(--mark)':'var(--grid)'}" stroke-width="2"/><text x="${bx}" y="${yy-2}" text-anchor="middle" font-size="16" font-weight="800" fill="${i===0?'var(--mark)':'var(--ink)'}">${txt}</text>`;
  });
- g+=`<text x="${NODES[0][0]-6}" y="${NODES[0][1]+28}" font-size="13" font-weight="700" fill="var(--mute)">trailhead</text><text x="${NODES[2][0]-20}" y="${NODES[2][1]+26}" font-size="13" font-weight="700" fill="var(--mute)">total</text>`;
- const [hx,hy]=NODES[tstep],svg=$('tsvg');
+ g+=`<text x="${NODES[0][0]-6}" y="${NODES[0][1]+28}" font-size="13" font-weight="700" fill="var(--mute)">trailhead: x</text><text x="${NODES[2][0]-18}" y="${NODES[2][1]+26}" font-size="13" font-weight="700" fill="var(--mute)">top: total</text>`;
+ const [hx,hy]=NODES[hikerNode()],svg=$('tsvg');
  if(!svg.querySelector('.hk'))svg.innerHTML=`<g id="tbg"></g><g class="hk"><circle cx="0" cy="-30" r="7" fill="var(--mark)"/><path d="M0 -23 V-8 M0 -18 L-8 -11 M0 -18 L8 -12 M0 -8 L-6 3 M0 -8 L6 3" stroke="var(--mark)" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M8 -12 L12 4" stroke="var(--ink)" stroke-width="2"/></g>`;
  svg.querySelector('#tbg').innerHTML=g;svg.querySelector('.hk').style.transform=`translate(${hx}px,${hy}px)`;
- // status line
- const t=$('tstat'),{p,q,x,r}=s;
+ trailLog(s,fo,v);
+}
+// the written steps under the picture: one line per step, all numbers shown
+function trailLog(s,fo,v){
+ const {p,q,x,r,hide,eq}=s,L=$('tlog'),T=$('tstat'),nx=$('nx');
+ const xs=hide?'?':N(x),wrong=tmode==='wr';
  const chk=v0=>F==='a'?`${p} × ${N(r2(v0))}${sg(q)} = ${num(r2(p*v0+q))}`:`${p} × (${N(r2(v0))}${sg(q)}) = ${num(r2(p*(v0+q)))}`;
- if(tmode==='up')t.textContent=tstep<2?'Hiking up…':`Up: ${s.hide?'x':N(x)} → ${fo[0]} → ${fo[1]} → ${num(r)}. To find x, rewind.`,t.className='tstat';
- else if(tmode==='rw')t.textContent=tstep>0?'Rewinding: undo the last sign first…':`Back at the trailhead: x = ${N(x)}. Check: ${chk(x)} ✓`,t.className=tstep>0?'tstat':'tstat ok';
- else if(tmode==='wr')t.textContent=tstep>0?`Wrong order: ${bo[0]} first…`:`Wrong order gives x ${AP(v[0]).startsWith('≈')?'':'= '}${AP(v[0])}. Check: ${chk(v[0])}, not ${num(r)} ✗. Undo the LAST sign first.`,t.className=tstep>0?'tstat':'tstat bad';
- else t.textContent=`The hiker is at the total, ${num(r)}. Press Rewind to walk back down to x.`,t.className='tstat';
+ const li=(c,lab,t)=>`<li class="${c}"><small>${lab}</small>${t}</li>`;
+ const calc=(a,op,b)=>`${AP(a)} <span class="op">${op}</span> = <b>${AP(b)}</b>`;
+ let rows=[];
+ if(tmode==='idle'){L.innerHTML='';nx.hidden=true;
+  T.textContent=`The hiker is at the top. The total is ${num(r)}. Press "1. Hike up" to see how x became ${num(r)}, or "2. Rewind" to find x.`;T.className='tstat';return}
+ if(tmode==='up'){
+  const mid=F==='a'?`${p}x`:`(x${sg(q)})`,top=F==='a'?`${p}x${sg(q)}`:`${p}(x${sg(q)})`;
+  rows.push(li('up','Start',`Start at the trailhead with x${hide?'':' = '+N(x)}.`));
+  rows.push(li('up',`Step 1 · sign 1: ${opName(fo[0])}`,hide?`x <span class="op">${fo[0]}</span> → <b>${F==='a'?p+'x':'x'+sg(q)}</b>`:`${calc(x,fo[0],v[1])}`));
+  rows.push(li('up',`Step 2 · sign 2: ${opName(fo[1])}`,hide?`${mid} <span class="op">${fo[1]}</span> → <b>${top}</b> = ${num(r)}`:`${calc(v[1],fo[1],r)}`));
+  rows=rows.slice(0,tk+1);
+  T.textContent=tk<2?'Press Next step to pass the next sign.':`So the trail is the equation ${eq}. The LAST sign was ${fo[1]}. Now press "2. Rewind" to find x.`;
+  T.className='tstat';
+ }else{
+  const a=wrong?0:1,b=wrong?1:0;              // which sign is undone in step 1, step 2
+  rows.push(li('dn','Start',`Start at the top with the total: <b>${num(r)}</b>. Walk down and undo the signs.`));
+  rows.push(li(wrong?'bad':'dn',`Step 1 · undo sign ${a+1} (${fo[a]})`,
+   (wrong?`Mistake: we undo sign 1 first, but sign 2 (${fo[1]}) was done LAST. `:`Sign 2 (${fo[1]}) was the LAST step going up, so undo it FIRST. The opposite of ${fo[1]} is ${inv(fo[1])}. `)
+   +`<br>${calc(r,inv(fo[a]),v[1])}`));
+  rows.push(li(wrong?'bad':'dn',`Step 2 · undo sign ${b+1} (${fo[b]})`,
+   `The opposite of ${fo[b]} is ${inv(fo[b])}.<br>${tk>=2&&hide&&!wrong?`${AP(v[1])} <span class="op">${inv(fo[b])}</span> = <b class="m">${AP(v[0])}</b>`:calc(v[1],inv(fo[b]),v[0])}`));
+  rows=rows.slice(0,tk+1);
+  if(tk<2){T.textContent=wrong?'Press Next step to see where this goes wrong.':'Press Next step to undo the next sign.';T.className='tstat'}
+  else if(!wrong){T.textContent=`Back at the trailhead: x = ${N(x)}. Check: ${chk(x)} ✓`;T.className='tstat ok'}
+  else{T.textContent=`Wrong order gives x ${AP(v[0]).startsWith('≈')?'':'= '}${AP(v[0])}. Check: ${chk(v[0])}, not ${num(r)} ✗. Undo the LAST sign first (${inv(fo[1])}), then ${inv(fo[0])}.`;T.className='tstat bad'}
+ }
+ L.innerHTML=rows.join('');
+ const last=L.lastElementChild;if(last&&tk>0)last.classList.add('now');
+ nx.hidden=tk>=2;
 }
-function walk(mode){
- clearTimeout(timer);tmode=mode;const s=st();
- const seq=mode==='up'?[0,1,2]:[2,1,0];
- if(reduce){tstep=seq[2];way3(s);return}
- tstep=seq[0];way3(s);
- let i=1;const go=()=>{tstep=seq[i];way3(st());i++;if(i<3)timer=setTimeout(go,1000)};
- timer=setTimeout(go,mode==='up'?300:500);
-}
+function walk(mode){tmode=mode;tk=0;way3(st());$('nx').hidden||$('nx').focus({preventScroll:true})}
 $('up').addEventListener('click',()=>walk('up'));
 $('rw').addEventListener('click',()=>walk('rw'));
 $('wr').addEventListener('click',()=>walk('wr'));
+$('nx').addEventListener('click',()=>{if(tk<2){tk++;way3(st())}});
 
 // ---------- update everything ----------
 function setForm(f){F=f;$('fa').setAttribute('aria-pressed',f==='a');$('fb').setAttribute('aria-pressed',f==='b')}
@@ -368,14 +427,12 @@ function update(){
  $('story').textContent=story(s);
  $('big').innerHTML=`${s.eq} <span class="eqs">→</span> <span class="m">x = ${s.hide?'?':num(s.x)}</span>`;
  way1(s,pl);way2(s,pl);
- if(tmode!=='idle'&&tstep!==(tmode==='up'?2:0))clearTimeout(timer);
- if(tmode!=='idle')tstep=tmode==='up'?2:0;
  way3(s);frRefresh();supRefresh();talkRefresh();
 }
-[P_,Q_,X_].forEach(e=>e.addEventListener('input',()=>{tmode='idle';tstep=2;update()}));
+[P_,Q_,X_].forEach(e=>e.addEventListener('input',()=>{tmode='idle';tk=0;update()}));
 HIDE.addEventListener('change',update);
-$('fa').addEventListener('click',()=>{setForm('a');tmode='idle';tstep=2;update()});
-$('fb').addEventListener('click',()=>{setForm('b');tmode='idle';tstep=2;update()});
+$('fa').addEventListener('click',()=>{setForm('a');tmode='idle';tk=0;update()});
+$('fb').addEventListener('click',()=>{setForm('b');tmode='idle';tk=0;update()});
 update();
 
 // shared values for hint, frames and the talk card
@@ -384,7 +441,7 @@ const vals=()=>{const s=st(),pl=plan(s),xs=s.hide?'?':N(s.x);
  return{eq:s.eq,r:num(s.r),xs,chk,last:pl.last,lastEs:pl.lastEs,s1:pl.s1,s1Es:pl.s1Es,s2:pl.s2,s2Es:pl.s2Es,after1:pl.after1}};
 supRefresh=VM.supports($('diff'),vals);
 talkRefresh=VM.frames($('talk'),vals,{xs:'m',last:'k',lastEs:'k'});
-function show(f,p,q,x,id){setForm(f);P_.value=p;Q_.value=q;X_.value=x;HIDE.checked=false;tmode='idle';tstep=2;update();
+function show(f,p,q,x,id){setForm(f);P_.value=p;Q_.value=q;X_.value=x;HIDE.checked=false;tmode='idle';tk=0;update();
  $(id).scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
 $('ch1').addEventListener('click',()=>{path='A';show('b',4,3,8.5,'asvg')});
 $('ch2').addEventListener('click',()=>{show('a',3,6,7,'tsvg');walk('wr')});
