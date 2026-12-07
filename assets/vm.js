@@ -345,8 +345,11 @@ window.VM = (() => {
     // tri('3 ft', '4 ft', '?') -> right triangle; legs a (bottom) and b (side); w,h set the shape
     tri(a, b, c, w, h) {
       w = w || 4; h = h || 3;
-      const sc = Math.min(200 / w, 120 / h), x0 = 50, y0 = 150, x1 = x0 + w * sc, y1 = y0 - h * sc;
-      return `<svg viewBox="0 0 ${Math.max(300, x1 + 60)} 180" class="ftri" role="img" aria-label="Right triangle">
+      // leave room for the labels: ~11px per character at 16px bold, so no label is cut off at the edges
+      const tw = t => String(t).length * 11, sc = Math.min(200 / w, 120 / h), y0 = 150;
+      const x0 = Math.max(50, tw(b) + 16), x1 = x0 + w * sc, y1 = y0 - h * sc;
+      const vw = Math.max(300, x1 + 20, (x0 + x1) / 2 + 14 + tw(c) + 8, (x0 + x1) / 2 + tw(a) / 2 + 8);
+      return `<svg viewBox="0 0 ${vw} 180" class="ftri" role="img" aria-label="Right triangle">
         <polygon points="${x0},${y0} ${x1},${y0} ${x0},${y1}"/><polyline class="ra" points="${x0 + 12},${y0} ${x0 + 12},${y0 - 12} ${x0},${y0 - 12}"/>
         <text x="${(x0 + x1) / 2}" y="${y0 + 22}" text-anchor="middle" class="la">${esc(a)}</text>
         <text x="${x0 - 8}" y="${(y0 + y1) / 2 + 5}" text-anchor="end" class="lb">${esc(b)}</text>
