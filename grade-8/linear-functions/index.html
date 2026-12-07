@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Monsoon Rain Tank: Rate of Change and Initial Value</title>
 <meta name="description" content="Grade 8 linear functions (AZ 8.F.B.4, 8.EE.B.6): find the rate of change and initial value of a Tucson rain tank in a table, a tank picture and a graph with slope triangles you can drag. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261207n">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207o">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 </head>
-<body>
+<body class="vm-proj">
 
 <header class="band top"><div class="wrap">
   <div class="meta"><span class="tag">Grade 8</span><span class="tag">AZ 8.F.B.4</span><span class="tag">AZ 8.EE.B.6</span><span class="tag">Traditional · Creative · WOW</span></div>
@@ -63,11 +63,45 @@
     </div>
   </div>
 
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Find the initial value: the water at 0 minutes is <b data-k="b"></b> gallons. It is where the line meets the y-axis.</span><span lang="es">Busca el valor inicial: el agua a los 0 minutos es <b data-k="b"></b> galones. Es donde la recta toca el eje y.</span></li>
+        <li><span lang="en">Find the rate of change: each minute the water changes by <b data-k="m"></b> gallons. On the graph it is rise ÷ run, for any two points.</span><span lang="es">Busca la tasa de cambio: cada minuto el agua cambia <b data-k="m"></b> galones. En la gráfica es la elevación ÷ el avance, con cualquier par de puntos.</span></li>
+        <li><span lang="en">Write y = mx + b: <b data-k="eq"></b>. Check it with one row of the table: put in x = <b data-k="t"></b>.</span><span lang="es">Escribe y = mx + b: <b data-k="eq"></b>. Compruébala con una fila de la tabla: pon x = <b data-k="t"></b>.</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">After <b>2 minutes</b> of a storm, a rain tank holds <b>16 gallons</b>. After <b>5 minutes</b> it holds <b>25 gallons</b>. How much water was in the tank before the storm? Explain how you know.</p>
+        <p lang="es">Después de <b>2 minutos</b> de tormenta, un tanque de lluvia tiene <b>16 galones</b>. Después de <b>5 minutos</b> tiene <b>25 galones</b>. ¿Cuánta agua había en el tanque antes de la tormenta? Explica cómo lo sabes.</p>
+        <button class="btn nostudent" type="button" id="chW"><span lang="en">Check it with the sliders</span><span lang="es">Compruébalo con los controles</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>10 gallons. Rate = (25 − 16) ÷ (5 − 2) = 9 ÷ 3 = 3 gallons each minute. Go back 2 minutes from 16: 16 − 2 × 3 = 10. So y = 3x + 10.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">A student says: "The tank has 22 gallons after 4 minutes, so the rate is 22 ÷ 4 = 5.5 gallons each minute." The tank started with 10 gallons. What went wrong? What is the real rate?</p>
+        <p lang="es">Un estudiante dice: "El tanque tiene 22 galones después de 4 minutos, así que la tasa es 22 ÷ 4 = 5.5 galones por minuto". El tanque empezó con 10 galones. ¿Qué salió mal? ¿Cuál es la tasa real?</p>
+        <button class="btn" type="button" id="chF"><span lang="en">Show it in the tank</span><span lang="es">Muéstralo en el tanque</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>y ÷ x only gives the rate when the line goes through (0, 0). The storm added 22 − 10 = 12 gallons in 4 minutes, so the rate is 12 ÷ 4 = 3 gallons each minute.</p></details>
+      </div>
+    </section>
+  </div>
+
   <div class="ways">
     <div class="stack2">
-      <section class="card way" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Table to equation <span class="wayk">Traditional</span></h2>
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Table to equation <span class="wayk">Traditional</span></h2>
         <table class="lt"><thead><tr><th>Minutes (x)</th><th>Gallons (y)</th><th>Change</th></tr></thead><tbody id="tb"></tbody></table>
-        <p class="small" style="margin:4px 0 0">Tap a row to jump to that time.</p>
+        <p class="small proj-hide" style="margin:4px 0 0">Tap a row to jump to that time.</p>
         <ol class="calc" id="calc"></ol>
       </section>
       <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Tank story <span class="wayk">Creative</span></h2>
@@ -78,8 +112,8 @@
         <div class="btns" style="margin-top:10px"><button class="btn" type="button" id="play">Play the storm</button></div>
       </section>
     </div>
-    <section class="card way lf" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Slope triangles <span class="wayk wow">WOW!</span></h2>
-      <p class="small" style="margin:0">Drag the red points P and Q along the line (or use the arrow keys). The triangle grows and shrinks, but rise ÷ run never changes.</p>
+    <section class="card way lf proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Slope triangles <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">Drag the red points P and Q along the line (or use the arrow keys). The triangle grows and shrinks, but rise ÷ run never changes.</p>
       <svg id="gr" viewBox="0 0 340 300" role="group" aria-label="Graph of the gallons in the tank over time, with a slope triangle"></svg>
       <div class="ratio" id="ratio" aria-live="polite"></div>
       <div class="btns">
@@ -89,6 +123,18 @@
       </div>
     </section>
   </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">Where do you see the start and the rate of change?</p>
+      <p lang="es" class="talkq">¿Dónde ves el inicio y la tasa de cambio?</p>
+      <ul>
+        <li data-ex="The tank starts with {b} gallons and changes by {m} gallons each minute, so the equation is {eq}.">The tank starts with <span class="blank" data-k="b"></span> gallons and changes by <span class="blank" data-k="m"></span> gallons each minute, so the equation is <span class="blank" data-k="eq"></span>.</li>
+        <li lang="es">El tanque empieza con <span class="blank" data-k="b"></span> galones y cambia <span class="blank" data-k="m"></span> galones cada minuto, así que la ecuación es <span class="blank" data-k="eq"></span>.</li>
+      </ul>
+    </div></div>
+  </section>
 </div></main>
 
 <section class="band ell" aria-labelledby="ellh"><div class="wrap">
@@ -114,7 +160,7 @@
   </div>
 </div></section>
 
-<section class="band extra" aria-labelledby="prh"><div class="wrap two">
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
   <div class="card">
     <h2 id="prh">Practice</h2>
     <p class="small" style="margin-top:0">Choose a level. Mild: use the start and the rate, read a table. Medium: rate and initial value from two points or a graph. Spicy: negative rates, when a tank is empty, and temperature on Mount Lemmon. Use the ± button for a negative answer. Two wrong tries show the steps.</p>
@@ -141,19 +187,34 @@
       <li><b>Launch (5 min):</b> "A rain tank has 10 gallons. A storm adds 3 gallons every minute. How much water after 4 minutes?" Students guess, then check with the sliders.</li>
       <li><b>Explore (10 min):</b> Way 1 (traditional) reads the rate as change in y ÷ change in x and the initial value at x = 0. Way 2 (creative) shows the start as one blue block and each minute as one red layer of the same size. Way 3 (WOW) lets students drag a slope triangle: any two points give the same rise ÷ run, because the triangles are similar.</li>
       <li><b>Discuss:</b> "Where do you see the 3 and the 10 in each way?" In the table, 10 is the row for 0 minutes and 3 is each change for 1 minute. In the tank, 10 is the blue block and 3 is each layer. On the graph, 10 is where the line meets the y-axis and 3 is rise ÷ run. Set the change to a negative number: "What does −2 mean for the tank?"</li>
-      <li><b>Misconceptions:</b> dividing y by x at one point (that only works when the line goes through the origin); forgetting the initial value; using the change over several minutes as the rate; run ÷ rise instead of rise ÷ run (press "Mistake: run ÷ rise"); losing the minus sign when the tank drains.</li>
+      <li><b>Need a hint? / Challenge:</b> the hint goes from the initial value to the rate of change to y = mx + b with a table check, one step at a time with the numbers on the sliders. The challenge asks students to work backward from two points to the start (16 gal at 2 min, 25 gal at 5 min) or fix "rate = y ÷ x". Answers are hidden in student links.</li>
       <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 9 question types with new numbers and pictures. Wrong choices are the common mistakes above.</li>
-      <li><b>Projector Mode</b> (Esc to exit) hides everything but the tool for the projector. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the table, the slope triangles and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
     </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Dividing y by x at one point</h4>
+        <dl><dt>What students do</dt><dd>See (4, 22) and say the rate is 22 ÷ 4 = 5.5 gallons each minute, forgetting the 10 gallons at the start.</dd>
+        <dt>I would ask</dt><dd>"How much water was in the tank at 0 minutes? How much did the storm add in 4 minutes? Play the storm and count the red layers."</dd></dl>
+        <button class="btn" type="button" id="mc1">Show 10 gallons + 3 each minute</button>
+      </div>
+      <div class="mc">
+        <h4>2. Run ÷ rise instead of rise ÷ run</h4>
+        <dl><dt>What students do</dt><dd>Divide the minutes by the gallons (2 ÷ 6) and get 1/3 gallon each minute instead of 3.</dd>
+        <dt>I would ask</dt><dd>"Does 1/3 gallon each minute match the table? Which number goes up by 3 in each row, the minutes or the gallons?"</dd></dl>
+        <button class="btn" type="button" id="mc2">Show "Mistake: run ÷ rise"</button>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261207n"></script>
+<script src="../../assets/vm.js?v=20261207o"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 VM.chrome('../../',true);
-const BI=$('b'),MI=$('m'),TI=$('t'),num=VM.num,money=VM.money;let frRefresh=()=>{};
+const BI=$('b'),MI=$('m'),TI=$('t'),num=VM.num,money=VM.money;let frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
 const CAP=80;                                      // the tank holds 80 gallons
 const sg=v=>(v<0?'−':'')+num(Math.abs(v));          // print a true minus sign
 const r2=v=>Math.round(v*100)/100;
@@ -275,7 +336,7 @@ function update(){
  $('bv').textContent=gal(b);$('mv').textContent=(m>0?'+':m<0?'−':'')+num(Math.abs(m))+' gal';$('tv').textContent=`${t} min`;
  $('big').innerHTML=eqs(m,b,true);
  $('after').innerHTML=`After <b>${t}</b> min: <b>${y<0?'0 gallons (empty)':y>CAP?CAP+' gallons (full)':gal(r2(y))}</b>`;
- table(m,b,t);tank(m,b,t);graph(m,b,t);frRefresh();
+ table(m,b,t);tank(m,b,t);graph(m,b,t);frRefresh();supRefresh();talkRefresh();
 }
 [BI,MI,TI].forEach(x=>x.addEventListener('input',()=>{if(x!==TI)clearInterval(playing);update()}));
 $('tb').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){TI.value=r.dataset.x;update()}});
@@ -459,7 +520,17 @@ function ticket(){const order=TYPES.map((_,i)=>i),out=[];
  for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
  for(const i of order){let q=null;for(let t=0;t<30&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
  return out}
-VM.quiz($('quiz'),$('score'),ticket);
+{
+const go=el=>el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+const setL=(b,m,t)=>{clearInterval(playing);BI.value=b;MI.value=m;TI.value=t;update()};
+supRefresh=VM.supports($('diff'),()=>{const b=+BI.value,m=+MI.value;return{b:num(b),m:sg(m),eq:eqs(m,b,false),t:+TI.value}});
+talkRefresh=VM.frames($('talk'),()=>{const b=+BI.value,m=+MI.value;return{b:num(b),m:sg(m),eq:eqs(m,b,false)}},{b:'w',m:'m',eq:'k'});
+$('chW').addEventListener('click',()=>{setL(10,3,5);go($('tb'))});
+const tankDemo=()=>{setL(10,3,4);go($('tank'))};
+$('chF').addEventListener('click',tankDemo);$('mc1').addEventListener('click',tankDemo);
+$('mc2').addEventListener('click',()=>{setL(10,3,4);if(!flip)$('flip').click();go($('gr'))});
+}
+VM.quiz($('quiz'),$('score'),ticket,{code:'RT',title:'Monsoon rain tank',std:'Grade 8 · AZ 8.F.B.4, 8.EE.B.6'});
 VM.register({id:'8.F.B.4-rate-of-change',grade:8,std:['8.F.B.4','8.EE.B.6'],title:'Monsoon rain tank: rate of change and initial value',gen,ticket});
 }
 </script>
