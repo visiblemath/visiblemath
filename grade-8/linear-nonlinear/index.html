@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desert Courtyard Tiles: Linear or Nonlinear?</title>
+<meta name="description" content="Grade 8 linear and nonlinear functions (AZ 8.F.A.3): change-in-y tables, a ruler test on the graph, and a growing courtyard patio vs its border. ELL supports, practice and worksheet.">
+<link rel="stylesheet" href="../../assets/base.css?v=20261207y">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body class="vm-proj">
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 8</span><span class="tag">AZ 8.F.A.3</span><span class="tag">Essential</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Desert courtyard tiles: does the patio grow in a straight line?</h1>
+  <p>A Tucson family builds a square courtyard patio with a border of edging around it. Pick a rule and a side length. All three ways change together.</p>
+</div></header>
+
+<style>
+.big{font-size:clamp(24px,4.4vw,38px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.25}
+.big .vd{display:block;font-size:clamp(16px,2.6vw,21px);font-weight:700;color:var(--mute)}
+.m{color:var(--mark)}.w{color:var(--line)}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.rules button{font:inherit;font-weight:700;font-size:15px;padding:6px 12px;border-radius:99px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);cursor:pointer}
+.rules button[aria-pressed="true"]{border-color:var(--mark);background:var(--soft);color:var(--mark)}
+.rules button small{font-weight:600;color:var(--mute)}
+.walk{margin:6px 0 0;padding-left:22px}.walk li{margin:6px 0;line-height:1.45}
+.walk li.new{background:var(--soft);border-radius:8px;padding:4px 8px;margin-left:-8px}
+.dt td,.dt th{text-align:center;font-variant-numeric:tabular-nums}
+.dt tr.hi td{background:var(--soft);font-weight:800}
+.dy{display:inline-block;min-width:44px;padding:2px 8px;border-radius:99px;font-weight:800;font-size:14px;background:var(--soft);color:var(--line)}
+.dy.odd{color:var(--mark)}
+.gbox svg,.patio svg,.grow svg{width:100%;height:auto;display:block;margin:0 auto}
+.gbox svg{max-width:420px}.patio svg{max-width:260px}.grow svg{max-width:420px}
+.race{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:center}
+@media(max-width:560px){.race{grid-template-columns:1fr}}
+.meter{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:15px}
+.meter .mbar{height:16px;border-radius:99px;background:var(--soft);overflow:hidden}
+.meter .mbar i{display:block;height:100%;border-radius:99px;transition:width .3s ease}
+.meter .mbar i.t{background:var(--mark)}.meter .mbar i.b{background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 11px)}
+@media(prefers-reduced-motion:reduce){.meter .mbar i{transition:none}}
+.rnote{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:16px}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="rules" id="rules" role="group" aria-label="Choose a rule"></div>
+    <div class="ctlrow">
+      <div><label class="ctl" for="x">x (side s in feet): <b id="xv"></b></label><input id="x" type="range" min="1" max="6" step="1" value="3"></div>
+      <div><label class="ctl" for="m">m, for y = mx + b: <b id="mv"></b></label><input id="m" type="range" min="-3" max="4" step="1" value="2"></div>
+      <div><label class="ctl" for="b">b, for y = mx + b and y = x² + b: <b id="bv"></b></label><input id="b" type="range" min="-4" max="6" step="1" value="1"></div>
+    </div>
+    <div class="big" id="big" aria-live="polite" style="margin-top:10px"></div>
+  </div>
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Find y for x = 1, 2 and 3 with the rule <b data-k="rule"></b>: <b data-k="y1"></b>, <b data-k="y2"></b>, <b data-k="y3"></b>.</span><span lang="es">Calcula y para x = 1, 2 y 3 con la regla <b data-k="rule"></b>: <b data-k="y1"></b>, <b data-k="y2"></b>, <b data-k="y3"></b>.</span></li>
+        <li><span lang="en">Find the change in y each time x goes up by 1: <b data-k="d1"></b>, then <b data-k="d2"></b>.</span><span lang="es">Calcula el cambio en y cada vez que x sube 1: <b data-k="d1"></b> y luego <b data-k="d2"></b>.</span></li>
+        <li><span lang="en">The same change every time → linear (a straight line). Different changes → nonlinear. Check it with the ruler in Way 2.</span><span lang="es">Si el cambio es siempre igual → lineal (una línea recta). Si cambia → no lineal. Compruébalo con la regla en la forma 2.</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">A table is <b>linear</b>. x = 1, 2, 3, 4 and y = <b>7, ?, ?, 19</b>. Fill in the two missing values. Then write the rule y = mx + b.</p>
+        <p lang="es">Una tabla es <b>lineal</b>. x = 1, 2, 3, 4 y y = <b>7, ?, ?, 19</b>. Completa los dos valores que faltan. Luego escribe la regla y = mx + b.</p>
+        <button class="btn nostudent" type="button" id="ch1"><span lang="en">Check it in the tool</span><span lang="es">Compruébalo en la herramienta</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>From x = 1 to x = 4, y goes up 19 − 7 = 12 in 3 equal steps, so Δy = 12 ÷ 3 = 4 each step. The table is 7, 11, 15, 19. Rule: m = 4 and b = 7 − 4 = 3, so y = 4x + 3. Check x = 4: 4 × 4 + 3 = 19 ✓.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">Mia says <b>y = x²</b> is linear because the points (1, 1) and (2, 4) are on a straight line. What is wrong? Which point shows she is wrong?</p>
+        <p lang="es">Mia dice que <b>y = x²</b> es lineal porque los puntos (1, 1) y (2, 4) están en una línea recta. ¿Qué está mal? ¿Qué punto muestra que se equivoca?</p>
+        <button class="btn" type="button" id="ch2"><span lang="en">Test y = x² with the ruler</span><span lang="es">Prueba y = x² con la regla</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>Any two points make a straight line, so two points prove nothing. The line through (1, 1) and (2, 4) goes up 3 each step, so at x = 3 it gives 4 + 3 = 7. But y = 3² = 9, not 7. The point (3, 9) is off the line by 2, so y = x² is nonlinear.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Change-in-y table <span class="wayk">Traditional</span></h2>
+        <table class="dt"><thead><tr><th>x</th><th>y</th><th>Δy (x + 1)</th></tr></thead><tbody id="tb"></tbody></table>
+        <ol class="walk" id="w1list" aria-live="polite"></ol>
+        <div class="btns"><button class="btn" type="button" id="w1next">Next step ▸</button><button class="btn" type="button" id="w1reset">Start over</button><button class="btn nostudent" type="button" id="w1all">Show all</button></div>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Ruler test <span class="wayk">Creative</span></h2>
+        <p class="small proj-hide" style="margin:0">Lay a ruler through the first two points. Do the other points stay on it?</p>
+        <div class="gbox" id="gbox"></div>
+        <ol class="walk" id="w2list" aria-live="polite"></ol>
+        <div class="btns"><button class="btn" type="button" id="w2next">Next step ▸</button><button class="btn" type="button" id="w2reset">Start over</button></div>
+      </section>
+    </div>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Patio vs border race <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">Grow the square patio 1 foot at a time. The border (P = 4s) gets the same 4 new pieces every time. Count the new tiles (A = s²).</p>
+      <div class="race">
+        <div class="patio" id="patio"></div>
+        <div>
+          <div class="meter" id="meters"></div>
+          <div class="grow" id="grow" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <p class="rnote" id="rnote" aria-live="polite"></p>
+      <div class="btns"><button class="btn" type="button" id="gshrink">◂ Shrink 1 ft</button><button class="btn" type="button" id="ggrow">Grow 1 ft ▸</button><button class="btn" type="button" id="gtiles">Tiles in Ways 1 and 2</button><button class="btn" type="button" id="gborder">Border in Ways 1 and 2</button></div>
+    </section>
+  </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">Why does the border grow in a straight line, but the patio does not?</p>
+      <p lang="es" class="talkq">¿Por qué el borde crece en línea recta, pero el patio no?</p>
+      <ul>
+        <li data-ex="Each time the side grows by 1 foot, the border gets 4 new pieces, but the patio gets {add} new tiles. So the border is linear and the patio is nonlinear.">Each time the side grows by 1 foot, the border gets 4 new pieces, but the patio gets <span class="blank" data-k="add"></span> new tiles. So the border is linear and the patio is nonlinear.</li>
+        <li lang="es">Cada vez que el lado crece 1 pie, el borde recibe 4 piezas nuevas, pero el patio recibe <span class="blank" data-k="add"></span> losetas nuevas. Por eso el borde es lineal y el patio es no lineal.</li>
+      </ul>
+    </div></div>
+  </section>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Say it (one frame per step)</h3><ul>
+      <li data-ex="When x goes from 1 to 2, y goes from {y1} to {y2}. The change is {d1}.">When x goes from 1 to 2, y goes from <span class="blank" data-k="y1"></span> to <span class="blank" data-k="y2"></span>. The change is <span class="blank" data-k="d1"></span>.</li>
+      <li lang="es">Cuando x va de 1 a 2, y va de <span class="blank" data-k="y1"></span> a <span class="blank" data-k="y2"></span>. El cambio es <span class="blank" data-k="d1"></span>.</li>
+      <li data-ex="When x goes from 2 to 3, y goes from {y2} to {y3}. The change is {d2}.">When x goes from 2 to 3, y goes from <span class="blank" data-k="y2"></span> to <span class="blank" data-k="y3"></span>. The change is <span class="blank" data-k="d2"></span>.</li>
+      <li lang="es">Cuando x va de 2 a 3, y va de <span class="blank" data-k="y2"></span> a <span class="blank" data-k="y3"></span>. El cambio es <span class="blank" data-k="d2"></span>.</li>
+      <li data-ex="The changes are {same}, so the function is {kind}.">The changes are <span class="blank" data-k="same"></span>, so the function is <span class="blank" data-k="kind"></span>.</li>
+      <li lang="es">Los cambios <span class="blank" data-k="sameEs"></span>, así que la función es <span class="blank" data-k="kindEs"></span>.</li>
+      <li data-ex="Check: a straight line through the first two points gives {pred} at x = 3. The rule gives {y3}, so the point is {onoff}.">Check: a straight line through the first two points gives <span class="blank" data-k="pred"></span> at x = 3. The rule gives <span class="blank" data-k="y3"></span>, so the point is <span class="blank" data-k="onoff"></span>.</li>
+      <li lang="es">Compruebo: una línea recta por los dos primeros puntos da <span class="blank" data-k="pred"></span> en x = 3. La regla da <span class="blank" data-k="y3"></span>, así que el punto está <span class="blank" data-k="onoffEs"></span>.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li data-ex="I used the change-in-y table because it shows if y changes by the same amount every time.">I used the <span class="blank" data-sel="way" data-opts="change-in-y table|ruler test|patio race"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Usé <span class="blank" data-sel="way" data-opts="la tabla de cambios en y|la prueba de la regla|la carrera del patio"></span> porque muestra <span class="blank" data-k="whyEs" data-long></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: linear tables and square areas. Medium: nonlinear tables and the straight-line test. Spicy: two tables, negative inputs and courtyard costs. Use ± for a negative answer. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <ol class="notes">
+      <li><b>Standard:</b> AZ 8.F.A.3 — <q>Interpret the equation y = mx + b as defining a linear function whose graph is a straight line; give examples of functions that are not linear. For example, the function A = s² giving the area of a square as a function of its side length in not linear because its graph contains the points (1,1), (2,4), and (3,9) which are not on a straight line.</q></li>
+      <li><b>Launch (5 min):</b> "A 1 ft patio needs 1 tile. A 2 ft patio needs 4 tiles. How many for a 3 ft patio? Will the tiles go up by the same amount each time?" Students guess, then press Grow in the patio race.</li>
+      <li><b>Explore (10 min):</b> Way 1 (traditional) finds Δy for each step of 1 in x, one click at a time. Way 2 (creative) lays a ruler through the first two points and tests the rest. Way 3 (WOW) shows WHY A = s² bends: each new L-shaped strip has 2 more tiles than the last, but the border always gets 4.</li>
+      <li><b>Discuss:</b> "Which rules gave the same Δy every time? What do their equations look like?" (y = mx + b.) "Why is y = 24 ÷ x nonlinear even though y goes DOWN?"</li>
+      <li><b>Need a hint? / Challenge:</b> the hint shows one step at a time with the rule on the sliders. The challenge asks students to work backward (fill a linear table) or fix a mistake (two points always make a line). Answers are hidden in student links.</li>
+      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 8 question types with new numbers and graphs. Wrong choices are the common mistakes (two points only, "one y for each x means linear").</li>
+      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the table, the patio race and "Talk about it" in big text. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
+    </ol>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. "A simple formula is linear"</h4>
+        <dl><dt>What students do</dt><dd>Say A = s² is linear because the rule is short, or because every s has only one A. (Every function has one output for each input. That does not make it linear.)</dd>
+        <dt>I would ask</dt><dd>"Grow the patio from 2 ft to 3 ft, then from 3 ft to 4 ft. Do you add the same number of tiles each time? What does the border add?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show A = s² in the patio race</button>
+      </div>
+      <div class="mc">
+        <h4>2. Checking only two points</h4>
+        <dl><dt>What students do</dt><dd>Plot (1, 1) and (2, 4), see a straight line between them, and decide y = x² is linear.</dd>
+        <dt>I would ask</dt><dd>"Can you find two points that are NOT on a straight line? Lay the ruler through (1, 1) and (2, 4). Where is the point for x = 3?"</dd></dl>
+        <button class="btn" type="button" id="mc2">Test 3 points with the ruler</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js?v=20261207z"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const num=VM.num,R=VM.rnd,P=VM.pick;
+let frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
+const r2=v=>Math.round(v*100)/100;
+const tidy=v=>Number.isFinite(v)&&Math.abs(v*100-Math.round(v*100))<1e-7;
+const N=v=>(v=r2(v))<0?'−'+num(-v):num(v);
+const PN=v=>v<0?'('+N(v)+')':N(v);
+const SG=v=>(v=r2(v))<0?'−'+num(-v):'+'+num(v);   // a change: +4, −2
+const xt=c=>c===1?'x':c===-1?'−x':`${N(c)}x`;
+function ex(c,k){if(c===0)return N(k);if(k===0)return xt(c);return `${xt(c)} ${k<0?'−':'+'} ${num(Math.abs(k))}`}
+const MI=x=>typeof x==='string'?x.replace(/(^|[^\w.])-(?=\d)/g,'$1−'):x;
+const MIx=it=>{['q','hint'].forEach(k=>it[k]=MI(it[k]));['steps','tips','why','opts'].forEach(k=>{if(Array.isArray(it[k]))it[k]=it[k].map(MI)});return it};
+
+// ---------- rules ----------
+const X=$('x'),M=$('m'),B=$('b');
+const RULES={
+ P:{name:'P = 4s',lin:1,f:()=>x=>4*x,lab:()=>'P = 4s',calc:x=>`4 × ${x}`,xn:'s'},
+ L:{name:'y = mx + b',lin:1,f:()=>{const m=+M.value,b=+B.value;return x=>m*x+b},lab:()=>`y = ${ex(+M.value,+B.value)}`,calc:x=>`${N(+M.value)} × ${x} ${+B.value<0?'−':'+'} ${Math.abs(+B.value)}`},
+ A:{name:'A = s²',lin:0,f:()=>x=>x*x,lab:()=>'A = s²',calc:x=>`${x} × ${x}`,xn:'s'},
+ Q:{name:'y = x² + b',lin:0,f:()=>{const b=+B.value;return x=>x*x+b},lab:()=>+B.value?`y = x² ${+B.value<0?'−':'+'} ${Math.abs(+B.value)}`:'y = x²',calc:x=>`${x} × ${x} ${+B.value<0?'−':'+'} ${Math.abs(+B.value)}`},
+ C:{name:'y = x³',lin:0,f:()=>x=>x**3,lab:()=>'y = x³',calc:x=>`${x} × ${x} × ${x}`},
+ K:{name:'y = 24 ÷ x',lin:0,f:()=>x=>24/x,lab:()=>'y = 24 ÷ x',calc:x=>`24 ÷ ${x}`}};
+let rule='A';
+$('rules').innerHTML=Object.entries(RULES).map(([k,r])=>`<button type="button" data-r="${k}" aria-pressed="false">${r.name}</button>`).join('');
+$('rules').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rule=b.dataset.r;update()}});
+function st(){const R0=RULES[rule],f=R0.f(),x=+X.value,ys=[1,2,3,4,5,6].map(v=>r2(f(v))),ds=ys.slice(1).map((y,i)=>r2(y-ys[i]));
+ const lin=ds.every(d=>Math.abs(d-ds[0])<1e-9);return{key:rule,R:R0,f,x,ys,ds,lin,lab:R0.lab(),y:r2(f(x))}}
+
+// ---------- shared graph: square cells (1 cell = 1 across = ystep up), svg only ----------
+let clipN=0;
+function plot(o){const sm=o.small,x0=0,x1=6,pts=o.pts||[];
+ let ys=pts.map(p=>p[1]);if(o.fn)for(let x=o.cmin||0;x<=x1+1e-9;x+=.25)ys.push(o.fn(x));if(o.extra)ys.push(...o.extra);
+ let lo=Math.min(0,...ys),hi=Math.max(0,...ys);const span=Math.max(hi-lo,1),stp=[1,2,4,5,10,20,25,50,100,200].find(s=>span/s<=(sm?6:8));
+ lo=Math.floor(lo/stp-1e-9)*stp;hi=Math.ceil(hi/stp-1e-9)*stp;if(hi<=lo)hi=lo+stp;
+ const cols=x1-x0,rows=Math.round((hi-lo)/stp),W=sm?150:300,H=sm?120:250,cs=Math.min(W/cols,H/rows),L=sm?26:36,T=10,fs=sm?10:12;
+ const PX=x=>L+(x-x0)*cs,PY=y=>T+(hi-y)/stp*cs,w=L+cols*cs+12,h=T+rows*cs+(sm?16:22),id='cl'+(++clipN)+Math.random().toString(36).slice(2,6);
+ let s=`<defs><clipPath id="${id}"><rect x="${L}" y="${T}" width="${cols*cs}" height="${rows*cs}"/></clipPath></defs>`;
+ for(let i=0;i<=cols;i++)s+=`<line x1="${PX(i)}" y1="${T}" x2="${PX(i)}" y2="${T+rows*cs}" stroke="var(--grid)" stroke-width="${i===0?2:1}"/>`;
+ for(let j=0;j<=rows;j++){const v=lo+j*stp;s+=`<line x1="${L}" y1="${PY(v)}" x2="${L+cols*cs}" y2="${PY(v)}" stroke="${v===0?'var(--ink)':'var(--grid)'}" stroke-width="${v===0?1.6:1}"/>`;
+  if(!sm||j%2===0||rows<=4)s+=`<text x="${L-4}" y="${PY(v)+4}" text-anchor="end" font-size="${fs}" fill="var(--mute)">${N(v)}</text>`}
+ for(let i=0;i<=cols;i++)s+=`<text x="${PX(i)}" y="${T+rows*cs+(sm?12:16)}" text-anchor="middle" font-size="${fs}" fill="var(--mute)">${i}</text>`;
+ s+=`<g clip-path="url(#${id})">`;
+ if(o.fn&&o.curve){let d='';for(let x=o.cmin||0;x<=x1+1e-9;x+=.1)d+=(d?'L':'M')+PX(x).toFixed(1)+' '+PY(o.fn(x)).toFixed(1);s+=`<path d="${d}" fill="none" stroke="var(--mark)" stroke-width="${sm?2.5:2}" opacity="${o.faint?.45:1}"/>`}
+ if(o.ruler){const [a,c]=o.ruler;s+=`<line x1="${PX(0)}" y1="${PY(c)}" x2="${PX(6)}" y2="${PY(a*6+c)}" stroke="var(--line)" stroke-width="3" stroke-dasharray="8 5"/>`}
+ (o.marks||[]).forEach(k=>{if(!k.ok)s+=`<line x1="${PX(k.x)}" y1="${PY(k.y)}" x2="${PX(k.x)}" y2="${PY(k.pred)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/>`});
+ s+='</g>';
+ pts.forEach(([x,y],i)=>{const big=o.hl===x;s+=`<circle cx="${PX(x)}" cy="${PY(y)}" r="${sm?3.5:big?7:5}" fill="var(--mark)" stroke="var(--paper)" stroke-width="2"/>`});
+ (o.marks||[]).forEach(k=>{if(k.ok){s+=`<text x="${PX(k.x)}" y="${Math.max(PY(k.y)-10,T+12)}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--line)">✓</text>`;return}
+  const my=Math.min(Math.max((PY(k.y)+PY(k.pred))/2+4,T+12),T+rows*cs-4);
+  s+=`<text x="${PX(k.x)-7}" y="${my}" text-anchor="end" font-size="12" font-weight="800" fill="var(--ink)" stroke="var(--paper)" stroke-width="3" paint-order="stroke">✗ ${N(Math.abs(k.y-k.pred))}</text>`});
+ return `<svg viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="${o.aria||'Graph'}">${s}</svg>`}
+
+// ---------- Way 1: Δy one step per click (GUIDELINES §9) ----------
+let w1i=0,w1L=[];
+function w1Lines(S){const {ys,ds,lin,lab}=S,L=[];
+ L.push(`Rule: ${lab}. The table shows y for x = 1 to 6. Each row adds 1 to x (Δx = 1).`);
+ ds.forEach((d,i)=>L.push(`From x = ${i+1} to x = ${i+2}: y goes from ${N(ys[i])} to ${N(ys[i+1])}, so Δy = ${N(ys[i+1])} − ${PN(ys[i])} = ${SG(d)}.`));
+ L.push(lin?`Every Δy is ${SG(ds[0])} for the same Δx = 1. The rate of change is constant, so the function is <b>LINEAR</b>: its graph is a straight line.`
+  :`The Δy values are ${ds.map(SG).join(', ')}. They change, so the rate of change is not constant. The function is <b>NONLINEAR</b>: its graph is not a straight line.`);
+ L.push(`Check one row with the rule: x = ${S.x}: ${S.R.calc(S.x)} = ${N(S.y)} ✓ (row ${S.x}).`);
+ return L}
+function w1draw(){const S=st(),n=Math.min(w1i+1,w1L.length),shown=Math.min(Math.max(w1i,0),5);
+ $('tb').innerHTML=S.ys.map((y,i)=>`<tr class="${i+1===S.x?'hi':''}"><td>${i+1}</td><td>${N(y)}</td><td>${i<5&&i<shown?`<span class="dy ${S.lin?'':'odd'}">${SG(S.ds[i])}</span>`:i<5?'…':''}</td></tr>`).join('');
+ $('w1list').innerHTML=w1L.slice(0,n).map((s,i)=>`<li class="${i===n-1&&n>1?'new':''}">${s}</li>`).join('');
+ $('w1next').disabled=n>=w1L.length}
+$('w1next').addEventListener('click',()=>{w1i++;w1draw()});
+$('w1reset').addEventListener('click',()=>{w1i=0;w1draw()});
+$('w1all').addEventListener('click',()=>{w1i=w1L.length;w1draw()});
+
+// ---------- Way 2: ruler test, one point per click ----------
+let w2i=0;
+function w2Lines(S){const {ys}=S,d1=r2(ys[1]-ys[0]),L=[];
+ L.push(`Plot the points: ${ys.slice(0,3).map((y,i)=>`(${i+1}, ${N(y)})`).join(', ')} … up to (6, ${N(ys[5])}).`);
+ L.push(`Lay a ruler through the first two points, (1, ${N(ys[0])}) and (2, ${N(ys[1])}). Any two points fit a straight line. The ruler goes ${SG(d1)} for each 1 in x.`);
+ for(let x=3;x<=6;x++){const pred=r2(ys[1]+(x-2)*d1),y=ys[x-1],ok=Math.abs(pred-y)<1e-9;
+  L.push(`x = ${x}: the ruler gives ${N(ys[1])} ${d1<0?'−':'+'} ${x-2} × ${num(Math.abs(d1))} = ${N(pred)}. The rule gives ${N(y)}. ${ok?'ON the line ✓':`OFF the line by ${N(Math.abs(y-pred))} ✗`}`)}
+ L.push(S.lin?'All 6 points sit on the ruler: one straight line. <b>Linear.</b>':'Some points are off the ruler, so the points do not make one straight line. <b>Nonlinear.</b> The third point is the real test.');
+ return L}
+function w2draw(){const S=st(),lines=w2Lines(S),n=Math.min(w2i+1,lines.length),d1=S.ys[1]-S.ys[0];
+ const tested=Math.max(0,Math.min(4,w2i-1)),marks=[];
+ for(let x=3;x<3+tested;x++){const pred=S.ys[1]+(x-2)*d1;marks.push({x,y:S.ys[x-1],pred,ok:Math.abs(pred-S.ys[x-1])<1e-9})}
+ $('gbox').innerHTML=plot({pts:S.ys.map((y,i)=>[i+1,y]),fn:S.f,curve:w2i>=6&&!S.lin,faint:1,cmin:rule==='K'?1:0,ruler:w2i>=1?[d1,S.ys[0]-d1]:null,marks,hl:S.x,extra:[S.ys[0]-d1,S.ys[0]+5*d1],aria:`Points of ${S.lab} with a ruler line`});
+ $('w2list').innerHTML=lines.slice(0,n).map((s,i)=>`<li class="${i===n-1&&n>1?'new':''}">${s}</li>`).join('');
+ $('w2next').disabled=n>=lines.length}
+$('w2next').addEventListener('click',()=>{w2i++;w2draw()});
+$('w2reset').addEventListener('click',()=>{w2i=0;w2draw()});
+
+// ---------- Way 3 WOW: patio (A = s²) vs border (P = 4s) race ----------
+function wowDraw(){const s=+X.value,c=36,O=8,size=s*c;
+ let g='';for(let i=0;i<s;i++)for(let j=0;j<s;j++){const nw=i===s-1||j===s-1;
+  g+=`<rect x="${O+j*c+2}" y="${O+(s-1-i)*c+2}" width="${c-4}" height="${c-4}" rx="4" fill="${nw&&s>1?'var(--mark)':'var(--soft)'}" fill-opacity="${nw&&s>1?.45:1}" stroke="${nw&&s>1?'var(--mark)':'var(--grid)'}" stroke-width="1.5"/>`}
+ // border: 4s pieces, 1 per foot, dashed so it never relies on colour alone
+ let bd='';for(let k=0;k<s;k++){const a=O+k*c;bd+=`<line x1="${a+3}" y1="${O-3}" x2="${a+c-3}" y2="${O-3}"/><line x1="${a+3}" y1="${O+size+3}" x2="${a+c-3}" y2="${O+size+3}"/><line x1="${O-3}" y1="${a+3}" x2="${O-3}" y2="${a+c-3}"/><line x1="${O+size+3}" y1="${a+3}" x2="${O+size+3}" y2="${a+c-3}"/>`}
+ const V=O*2+6*c;
+ $('patio').innerHTML=`<svg viewBox="0 0 ${V} ${V+24}" role="img" aria-label="Square patio ${s} by ${s} feet: ${s*s} tiles and ${4*s} border pieces">${g}<g stroke="var(--line)" stroke-width="5" stroke-linecap="round">${bd}</g><text x="${O+size/2}" y="${O+size+22}" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">s = ${s} ft</text></svg>`;
+ $('meters').innerHTML=`<b class="m">Tiles A = s² = ${s*s}</b><span class="mbar"><i class="t" style="width:${s*s/36*100}%"></i></span><b class="w">Border P = 4s = ${4*s}</b><span class="mbar"><i class="b" style="width:${4*s/36*100}%"></i></span>`;
+ // growth chart: new tiles vs new border pieces at each step
+ const bw=22,gap=10,HH=110,base=HH-18,sc=7;let gs='';
+ for(let k=1;k<=6;k++){const x0=8+(k-1)*(2*bw+gap+8),on=k<=s,t=2*k-1;
+  gs+=`<g opacity="${on?1:.25}"><rect x="${x0}" y="${base-t*sc}" width="${bw}" height="${t*sc}" rx="3" fill="var(--mark)" fill-opacity=".6"/><rect x="${x0+bw+3}" y="${base-4*sc}" width="${bw}" height="${4*sc}" rx="3" fill="none" stroke="var(--line)" stroke-width="2.5" stroke-dasharray="4 3"/>`+
+   `<text x="${x0+bw/2}" y="${base-t*sc-4}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--mark)">+${t}</text><text x="${x0+bw*1.5+3}" y="${base-4*sc-4}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--line)">+4</text>`+
+   `<text x="${x0+bw+1}" y="${HH-4}" text-anchor="middle" font-size="11" fill="var(--mute)">s=${k}</text></g>`}
+ const GW=8+6*(2*bw+gap+8);
+ $('grow').innerHTML=`<svg viewBox="0 0 ${GW} ${HH}" role="img" aria-label="New pieces at each step: tiles 1, 3, 5, 7, 9, 11; border 4 every time"><line x1="4" y1="${base}" x2="${GW-4}" y2="${base}" stroke="var(--ink)" stroke-width="1.5"/>${gs}</svg><p class="small" style="margin:2px 0 0;text-align:center">New at each step: <b class="m">tiles (solid)</b> vs <b class="w">border (dashed)</b></p>`;
+ $('rnote').innerHTML=s===1?'Start: a 1 ft patio has 1 tile and 4 border pieces. Press Grow.':
+  `From s = ${s-1} to s = ${s}: the new L-shaped strip has ${s-1} + ${s-1} + 1 = <b class="m">${2*s-1} tiles</b>, but the border gets <b class="w">4 pieces</b>, like every step. Border: +4, +4, +4… → <b>linear</b>. Tiles: ${Array.from({length:s-1},(_,i)=>'+'+(2*i+3)).join(', ')}… → <b>nonlinear</b>.`;
+ $('gshrink').disabled=s<=1;$('ggrow').disabled=s>=6}
+$('ggrow').addEventListener('click',()=>{X.value=Math.min(6,+X.value+1);update(true)});
+$('gshrink').addEventListener('click',()=>{X.value=Math.max(1,+X.value-1);update(true)});
+$('gtiles').addEventListener('click',()=>{rule='A';update()});
+$('gborder').addEventListener('click',()=>{rule='P';update()});
+
+// ---------- update ----------
+let lastKey='';
+function update(keep){const S=st(),key=[rule,M.value,B.value].join();
+ $('xv').textContent=S.x;$('mv').textContent=N(+M.value);$('bv').textContent=N(+B.value);
+ [...$('rules').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rule));
+ $('big').innerHTML=`<span class="m">${S.lab}</span>: x = ${S.x} → ${N(S.y)}<span class="vd">${S.lin?'Linear: the same Δy every step':'Nonlinear: Δy changes'}</span>`;
+ if(key!==lastKey||keep!==true){if(key!==lastKey){w1i=0;w2i=0}lastKey=key}
+ w1L=w1Lines(S);w1draw();w2draw();wowDraw();frRefresh();supRefresh();talkRefresh()}
+[X,M,B].forEach(e=>e.addEventListener('input',()=>update(true)));
+update();
+
+supRefresh=VM.supports($('diff'),()=>{const S=st();return{rule:S.lab,y1:N(S.ys[0]),y2:N(S.ys[1]),y3:N(S.ys[2]),d1:SG(S.ds[0]),d2:SG(S.ds[1])}});
+function fv(){const S=st(),pred=r2(2*S.ys[1]-S.ys[0]),on=Math.abs(pred-S.ys[2])<1e-9,s=+X.value;
+ return{y1:N(S.ys[0]),y2:N(S.ys[1]),y3:N(S.ys[2]),d1:SG(S.ds[0]),d2:SG(S.ds[1]),same:S.lin?'the same every time':'not the same',sameEs:S.lin?'son iguales cada vez':'no son iguales',
+  kind:S.lin?'linear':'nonlinear',kindEs:S.lin?'lineal':'no lineal',pred:N(pred),onoff:on?'on the line':'off the line',onoffEs:on?'en la línea':'fuera de la línea',add:s>1?2*s-1:3}}
+talkRefresh=VM.frames($('talk'),fv,{add:'m'});
+const go=(r,x,el,w2)=>{rule=r;X.value=x;update();if(w2!=null){w2i=w2;w2draw()}$(el).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('mc1').addEventListener('click',()=>go('A',4,'w3'));
+$('mc2').addEventListener('click',()=>go('A',3,'w2',2));
+$('ch2').addEventListener('click',()=>{B.value=0;go('Q',3,'w2',2)});
+$('ch1').addEventListener('click',()=>{M.value=4;B.value=3;go('L',4,'w1')});
+
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['function','función','A rule that gives exactly one output for each input.'],
+ ['linear function','función lineal','A function whose graph is a straight line: y = mx + b.'],
+ ['nonlinear','no lineal','Not a straight line. The change in y is not the same each time.'],
+ ['rate of change','tasa de cambio','How much y changes when x goes up by 1.'],
+ ['constant','constante','Always the same. It does not change.'],
+ ['straight line','línea recta','A line that does not bend.'],
+ ['curve','curva','A line that bends.'],
+ ['input','entrada','The number you put into the rule (x or s).'],
+ ['output','salida','The number the rule gives back (y, A or P).'],
+ ['area','área','The space inside a shape, in square units. A square with side 3 ft has area 9 sq ft.'],
+ ['perimeter','perímetro','The distance around a shape. A square with side 3 ft has perimeter 12 ft.']]);
+const WHY={'change-in-y table':'if y changes by the same amount every time','ruler test':'if all the points stay on one straight line','patio race':'why the new tiles grow but the new border stays at 4'};
+const WHY_ES={'change-in-y table':'si y cambia lo mismo cada vez','ruler test':'si todos los puntos quedan en una línea recta','patio race':'por qué las losetas nuevas crecen pero el borde nuevo sigue en 4'};
+frRefresh=VM.frames($('frames'),(c={})=>({...fv(),why:WHY[c.way]||WHY['change-in-y table'],whyEs:WHY_ES[c.way]||WHY_ES['change-in-y table']}),{y1:'m',y2:'m',y3:'m',d1:'w',d2:'w',pred:'w',kind:'k',kindEs:'k',same:'k',sameEs:'k',onoff:'k',onoffEs:'k',why:'k',whyEs:'k'});
+
+// ---------- practice generator: 9 templates (3 per level), never the same template twice in a row ----------
+const T=VM.fig.table;
+function gen0(lv,tt){
+ if(lv===1){
+  if(tt===0){const m=R(2,7),b=R(1,9),y=x=>m*x+b;
+   return{q:`The table shows a linear function. What is y when x = 6?`,fig:T(['x','y'],[[1,y(1)],[2,y(2)],[3,y(3)],[4,y(4)],[6,'?']]),a:y(6),unit:'',
+    w:[y(5),m*6,y(4)+2,y(4)+6],ww:[`That is y at x = 5. From x = 4 to x = 6 is 2 steps, so add ${m} two times.`,`You forgot the start value ${b}. y = ${m}x + ${b}.`,`You added the change in x (2). Add the change in y: ${m} for each 1 in x.`,`You added 6 to the last y. Add ${m} for each 1 in x.`],
+    hint:`find the change in y for each 1 in x. From x = 4 to x = 6 is 2 steps.`,
+    steps:[`Δy for each 1 in x: ${y(2)} − ${y(1)} = ${m} (the same in every row, so the function is linear).`,`From x = 4 to x = 6 is 2 steps: 2 × ${m} = ${2*m}.`,`y = ${y(4)} + ${2*m} = ${y(6)}.`,`Check with the rule y = ${m}x + ${b}: ${m} × 6 + ${b} = ${y(6)} ✓`],
+    tips:[`Find the rule: m = ${m}, b = ${y(1)} − ${m} = ${b}. Then y = ${m} × 6 + ${b}.`,`Watch the jump: x goes 4 → 6, not 4 → 5.`]}}
+  if(tt===1){const s=R(3,12);
+   if(Math.random()<.5)return{pos:1,q:`A square courtyard patio has side s = ${s} feet. Its area is A = s². How many square feet of tiles does it need?`,fig:'',a:s*s,unit:'square feet',
+    w:[4*s,2*s,s+2],ww:[`That is the border, P = 4s. Area is s × s.`,`s² means s × s, not s × 2.`,`The small 2 in s² means "times itself", not "+ 2".`],
+    hint:`s² means s × s.`,steps:[`A = s² = ${s} × ${s}.`,`A = ${s*s} square feet.`],tips:[`s² = s × s: ${s} × ${s} = ${s*s}.`,`Check: area grows fast. ${s*s} is much more than the border ${4*s}.`]};
+   return{pos:1,q:`A square courtyard patio needs ${s*s} square feet of tiles. Its area is A = s². What is the side s, in feet?`,fig:'',a:s,unit:'feet',
+    w:[s*s/2,s*s/4,s+1],ww:[`You divided by 2. Find the number that times itself gives ${s*s}.`,`You divided by 4. That works for the border P = 4s, not for area.`,`Check: ${s+1} × ${s+1} = ${(s+1)*(s+1)}, too big.`],
+    hint:`find a number that times itself gives ${s*s}.`,steps:[`A = s², so s × s = ${s*s}.`,`${s} × ${s} = ${s*s}, so s = ${s} feet.`],tips:[`Think of square numbers: ${s} × ${s} = ${s*s}.`,`Check: ${s+1} × ${s+1} = ${(s+1)*(s+1)} is too big.`]}}
+  const m=R(2,6),b=R(0,8),y=x=>m*x+b;
+  return{q:'The table shows a linear function. x goes up by 2 in each row. What is the rate of change (the change in y for each 1 in x)?',fig:T(['x','y'],[[0,y(0)],[2,y(2)],[4,y(4)],[6,y(6)]]),a:m,unit:'',
+   w:[2*m,y(6)/6,b+m],ww:[`That is the change for 2 in x. Divide by 2.`,`You divided the last y by the last x, but the start y is not 0.`,`You added the start value. The rate is only the change in y for 1 in x.`],
+   hint:`find Δy between two rows, then divide by Δx = 2.`,steps:[`Δy = ${y(2)} − ${y(0)} = ${2*m} when Δx = 2.`,`Rate = ${2*m} ÷ 2 = ${m} for each 1 in x.`,`Check: ${y(4)} − ${y(2)} = ${2*m} too ✓`],
+   tips:[`Rate = Δy ÷ Δx = ${2*m} ÷ 2 = ${m}.`,`Every row adds ${2*m}, so the table is linear.`]}}
+ if(lv===2){
+  if(tt===0){const c=R(0,6),y=x=>x*x+c;
+   return{q:`The table shows y = x² + ${c}. It is nonlinear. What is y when x = 4?`,fig:T(['x','y'],[[1,y(1)],[2,y(2)],[3,y(3)],[4,'?'],[5,y(5)]]),a:y(4),unit:'',
+    w:[2*y(3)-y(2),(y(3)+y(5))/2,8+c],ww:[`You kept the last change (${y(3)-y(2)}). In a nonlinear table the change grows.`,`You took the middle of ${y(3)} and ${y(5)}. That only works for a straight line.`,`4² means 4 × 4, not 4 × 2.`],
+    hint:`use the rule: 4² = 4 × 4. Then add ${c}.`,steps:[`x² for x = 4: 4 × 4 = 16.`,`y = 16 + ${c} = ${y(4)}.`,`Check the changes: ${y(2)-y(1)}, ${y(3)-y(2)}, ${y(4)-y(3)}, ${y(5)-y(4)}. They grow by 2 each time ✓`],
+    tips:[`The changes go +3, +5, +7, +9: the next change after +5 is +7, so ${y(3)} + 7 = ${y(4)}.`,`Check: ${y(4)} + 9 = ${y(5)} ✓`]}}
+  if(tt===1){const k=P(['A','Q','C']),c=R(1,5),f=k==='C'?(x=>x**3):k==='Q'?(x=>x*x+c):(x=>x*x),nm=k==='C'?'y = x³':k==='Q'?`y = x² + ${c}`:'A = s²';
+   const y1=f(1),y2=f(2),d=y2-y1,pred=y2+d;
+   return{q:`The rule ${nm} gives the points (1, ${y1}) and (2, ${y2}). A straight line goes through these two points. What y does the straight line give at x = 3?`,fig:'',a:pred,unit:'',
+    w:[f(3),y1+y2,y2+1],ww:[`That is the rule's real value at x = 3. The question asks where the straight line lands. The gap shows the rule is not linear.`,`You added the two y-values. A straight line adds the same step: ${y2} + ${d}.`,`The step is not 1. The line goes up ${d} for each 1 in x.`],
+    hint:`the line goes up ${d} from x = 1 to x = 2. It goes up ${d} again to x = 3.`,steps:[`Step of the line: ${y2} − ${y1} = ${d} for each 1 in x.`,`At x = 3: ${y2} + ${d} = ${pred}.`,`The rule gives ${f(3)} at x = 3, not ${pred}. Off the line by ${f(3)-pred}, so ${nm} is nonlinear.`],
+    tips:['Two points always fit a straight line. The third point is the real test.',`Line: ${y2} + ${d} = ${pred}. Rule: ${f(3)}. Different, so not linear.`]}}
+  if(Math.random()<.5){const k=P([12,24,36,48]),n=P([2,3,4,6].filter(v=>k%v===0&&v<k));
+   return{pos:1,q:`A family rents a courtyard canopy for $${k}. They split the cost equally: each person pays y = ${k} ÷ x dollars, where x is the number of people. How much does each person pay when x = ${n}?`,fig:'',a:k/n,unit:'dollars',
+    w:[k*n,k-n,k/(n+1)],ww:[`You multiplied. Splitting a cost means dividing.`,`You subtracted. Split ${k} into ${n} equal parts.`,`You used ${n+1} people. There are ${n}.`],
+    hint:`divide the cost by the number of people.`,steps:[`y = ${k} ÷ ${n}.`,`y = ${k/n} dollars each.`,`Check: ${n} × ${k/n} = ${k} ✓`],
+    tips:[`More people → each pays less, but not by the same amount each time. That is why y = ${k} ÷ x is nonlinear.`,`Check: ${n} × ${k/n} = ${k}.`]}}
+  const s=R(2,5);
+  return{pos:1,q:`A cube planter for the courtyard has side s = ${s} feet. Its volume is V = s³. What is its volume in cubic feet?`,fig:'',a:s**3,unit:'cubic feet',
+   w:[3*s,s*s,s+3],ww:[`s³ means s × s × s, not 3 × s.`,`That is s², only two factors. s³ has three.`,`The small 3 means "times itself 3 times", not "+ 3".`],
+   hint:`s³ = s × s × s.`,steps:[`V = ${s} × ${s} × ${s}.`,`${s} × ${s} = ${s*s}, then ${s*s} × ${s} = ${s**3} cubic feet.`],tips:[`Two steps: ${s} × ${s} = ${s*s}, then × ${s} again.`]}}
+ // ----- Spicy -----
+ if(tt===0){const m=R(2,6),b=R(1,7),c=R(0,4),linA=Math.random()<.5,lin=x=>m*x+b,non=x=>x*x+c;
+  const tL=T(['x','y'],[[1,lin(1)],[2,lin(2)],[3,lin(3)],[5,'?']]),tN=T(['x','y'],[[1,non(1)],[2,non(2)],[3,non(3)],[5,non(5)]]);
+  const fig=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><b style="font-size:14px">Table A</b>${linA?tL:tN}</div><div><b style="font-size:14px">Table B</b>${linA?tN:tL}</div></div>`;
+  return{q:`One table is linear and one is nonlinear. The linear table has a missing value at x = 5. What is it?`,fig,a:lin(5),unit:'',
+   w:[non(5),lin(3)+m,lin(5)+m],ww:[`That is the nonlinear table. Look for the table with the same Δy each row.`,`From x = 3 to x = 5 is 2 steps, not 1. Add ${m} two times.`,`One step too many: from x = 3 to x = 5 is 2 steps.`],
+   hint:`find the table where y goes up by the same amount each row. Then count the steps from x = 3 to x = 5.`,
+   steps:[`Table ${linA?'A':'B'}: ${lin(2)} − ${lin(1)} = ${m} and ${lin(3)} − ${lin(2)} = ${m}. Same change: linear.`,`Table ${linA?'B':'A'}: ${non(2)-non(1)}, then ${non(3)-non(2)}. Different: nonlinear.`,`From x = 3 to x = 5 is 2 steps: ${lin(3)} + 2 × ${m} = ${lin(5)}.`],
+   tips:[`Linear table: Δy = ${m} every step, so y = ${m}x + ${b}. ${m} × 5 + ${b} = ${lin(5)}.`]}}
+ if(tt===1){const n=R(2,6),c=R(1,9),sg=P([1,-1]),f=x=>x*x+sg*c;
+  return{q:`For y = x² ${sg<0?'−':'+'} ${c}, find y when x = −${n}.`,fig:'',a:f(-n),unit:'',
+   w:[-n*n+sg*c,-2*n+sg*c,n*n-sg*c],ww:[`(−${n})² = (−${n}) × (−${n}) = +${n*n}. Negative times negative is positive.`,`x² means x × x, not x × 2.`,`Sign mistake with the ${c}: the rule says ${sg<0?'−':'+'} ${c}.`],
+   hint:`(−${n})² = (−${n}) × (−${n}). Negative times negative is positive.`,steps:[`x² = (−${n}) × (−${n}) = ${n*n}.`,`y = ${n*n} ${sg<0?'−':'+'} ${c} = ${N(f(-n))}.`],
+   tips:[`x = −${n} and x = ${n} give the same y, because both square to ${n*n}. A straight line (unless flat) never does that.`]}}
+ const s=R(6,10),t=P([3,4,5]),e=P([2,3]),A=s*s,Pm=4*s,cost=t*A-e*Pm;
+ return{pos:1,q:`A square courtyard has side ${s} feet. Tiles cost $${t} per square foot (A = s²). Border edging costs $${e} per foot (P = 4s). How much more do the tiles cost than the border?`,fig:'',a:cost,unit:'dollars',
+  w:[t*Pm-e*Pm,t*A+e*Pm,t*2*s-e*Pm],ww:[`You used the perimeter for the tiles. Tiles cover the area: ${s} × ${s}.`,`You added. "How much more" means subtract.`,`s² is ${s} × ${s}, not ${s} × 2.`],
+  hint:`find the area (s × s) and the perimeter (4 × s) first.`,steps:[`Area: ${s} × ${s} = ${A} sq ft. Tiles: ${A} × $${t} = $${t*A}.`,`Perimeter: 4 × ${s} = ${Pm} ft. Border: ${Pm} × $${e} = $${e*Pm}.`,`$${t*A} − $${e*Pm} = $${cost}.`],
+  tips:[`Area grows like s × s, but the border grows like 4 × s, so for a big patio the tiles cost much more.`,`Check: $${e*Pm} + $${cost} = $${t*A}.`]}}
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));
+const lastT={};
+function gen(lv){lv=lv||1;let tt;do{tt=R(0,2)}while(tt===lastT[lv]);lastT[lv]=tt;
+ for(let i=0;i<300;i++){const it=gen0(lv,tt);if(!it||!tidy(it.a))continue;const a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+  it.w.forEach((v,j)=>{if(wrong.length>=3||!tidy(v))return;const x=r2(v)||0;if(it.pos&&x<=0)return;if(seen.has(x))return;seen.add(x);wrong.push(x);why.push(it.ww[j])});
+  if(wrong.length===3&&fair(a,wrong)){delete it.w;delete it.ww;return MIx(Object.assign(it,{a,wrong,why}))}}}
+VM.practice($('prac'),gen);
+{const pin=$('pin'),pm=document.createElement('button');pm.type='button';pm.className='btn';pm.textContent='±';pm.setAttribute('aria-label','Make the answer negative or positive');
+ pm.addEventListener('click',()=>{const v=pin.value.trim().replace(/^[−–]/,'-');pin.value=v.startsWith('-')?v.slice(1):'-'+v;pin.focus()});
+ pin.addEventListener('input',()=>{const v=pin.value.replace(/[−–]/g,'-');if(v!==pin.value)pin.value=v});pin.after(pm);}
+const rebuild=VM.worksheet($('ws'),{title:'Linear and Nonlinear Functions',std:'Grade 8 · AZ 8.F.A.3',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>{try{window.print()}catch(e){}});
+
+// ---------- exit ticket: 8 types, 3 drawn at random, new numbers every time ----------
+const uniq=o=>new Set(o).size===o.length;
+const linEq=()=>{const m=P([2,3,4,-2,-3,0.5]),b=R(-6,7);return{t:`y = ${ex(m,b)}`,lin:1}};
+const nonEq=()=>P([{t:`y = x² ${P(['+','−'])} ${R(1,6)}`},{t:'A = s²'},{t:`y = ${P([6,12,24])} ÷ x`},{t:'y = x³'},{t:`y = ${R(2,4)}x²`}]);
+const ONE='Every function has one y for each x. That does not tell you if it is linear.';
+const TK=[
+ // 1 classify an equation
+ ()=>{const lin=Math.random()<.5,e=lin?linEq():nonEq();
+  const opts=lin?['Linear: it has the form y = mx + b','Nonlinear: x is multiplied by a number','Nonlinear: the y-values change']:['Nonlinear: the input is squared, cubed, or divides a number','Linear: every x has only one y','Linear: the rule has an equal sign'];
+  return{q:`Is ${e.t} linear or nonlinear?`,fig:'',opts,ans:0,hint:'linear rules look like y = mx + b: x is only multiplied by a number, then a number is added.',
+   why:lin?['','mx is allowed in a linear rule: y = mx + b.','y changes in every function. The question is whether it changes by the same amount.']:['',ONE,'Every equation has an equal sign. Look at what happens to x.'],tips:['y = mx + b → straight line. x², x³ or a number ÷ x → not a straight line.']}},
+ // 2 table: linear or not
+ ()=>{const lin=Math.random()<.5,m=R(2,5),b=R(0,6),c=R(0,5),f=lin?(x=>m*x+b):(x=>x*x+c),ys=[1,2,3,4].map(f),ds=ys.slice(1).map((y,i)=>y-ys[i]);
+  const opts=lin?[`Linear: y goes up ${m} every time`,'Nonlinear: the y-values are not all even',`Nonlinear: y does not start at 0`]:[`Nonlinear: the changes are ${ds.map(d=>'+'+d).join(', ')}`,`Linear: y goes up every time`,`Linear: x goes up by 1 every time`];
+  return{q:'Is the function in the table linear or nonlinear?',fig:T(['x','y'],[1,2,3,4].map((x,i)=>[x,ys[i]])),opts,ans:0,hint:'find how much y changes each time x goes up by 1.',
+   why:lin?['','Even or odd does not matter. Look at the change in y.','A linear function can start anywhere: y = mx + b.']:['','Going up is not enough. It must go up by the SAME amount.','x goes up by 1, but y does not change by the same amount.'],tips:['Same change in y for each 1 in x → linear.']}},
+ // 3 which graph (optFigs)
+ ()=>{const wantNon=Math.random()<.5,lines=[[1,1],[2,0],[0.5,2],[-1,6],[3,-2]].sort(()=>Math.random()-.5).slice(0,3),curves=[x=>x*x/4,x=>12/x,x=>x**3/20,x=>6-x*x/6].sort(()=>Math.random()-.5).slice(0,3);
+  const one=wantNon?curves[0]:lines[0],others=wantNon?lines:curves;
+  const fig=f=>typeof f==='function'?plot({fn:f,curve:1,small:1,cmin:f(0.1)>50?1:0}):plot({fn:x=>f[0]*x+f[1],curve:1,small:1});
+  return{q:`Which graph shows a ${wantNon?'NONLINEAR':'LINEAR'} function?`,fig:'',opts:['Graph A','Graph B','Graph C','Graph D'],ans:0,optFigs:[fig(one),...others.map(fig)],hint:wantNon?'a nonlinear graph bends.':'a linear graph is one straight line.',
+   why:wantNon?['','This graph is a straight line, so it is linear.','This graph is a straight line, so it is linear.','This graph is a straight line, so it is linear.']:['','This graph bends, so it is nonlinear.','This graph bends, so it is nonlinear.','This graph bends, so it is nonlinear.'],tips:['Lay a ruler on the graph: if it bends away from the ruler, it is nonlinear.']}},
+ // 4 three points on one line?
+ ()=>{const lin=Math.random()<.5,a=R(1,4);let p;
+  if(lin){const m=R(2,5),b=R(-2,4);p=[1,2,3].map(x=>[x+a-1,m*(x+a-1)+b])}else{const c=R(0,3);p=[1,2,3].map(x=>[x+a-1,(x+a-1)**2+c])}
+  const d1=p[1][1]-p[0][1],d2=p[2][1]-p[1][1],pt=p.map(q=>`(${q[0]}, ${N(q[1])})`).join(', ');
+  const opts=lin?[`Yes: y goes up ${d1} each time`,'No: the y-values are different','No: you need 4 points to tell']:[`No: y goes up ${d1}, then ${d2}`,'Yes: any points of a rule are on a line','Yes: the x-values go up by 1'];
+  return{q:`Are the points ${pt} on one straight line?`,fig:'',opts,ans:0,hint:'compare the change in y between the points.',
+   why:lin?['','y-values always differ on a line that is not flat. Check the change in y.','3 points are enough: the change in y is the same.']:['',`Only a linear rule gives points on one line. Here the changes ${d1} and ${d2} differ.`,'Equal x steps are fine, but the y steps are not equal.'],tips:[`Line through the first two: next y would be ${N(p[1][1])} + ${d1} = ${N(p[1][1]+d1)}.`]}},
+ // 5 spot the misconception
+ ()=>{const k=R(0,2);const claims=[['y = x² is linear because every x has only one y.',ONE],['y = x² is linear because the points (1, 1) and (2, 4) are on a straight line.','Any two points are on a straight line. Test a third point: (3, 9).'],['y = x² is linear because it has an equal sign.','Every equation has an equal sign. That does not make it linear.']][k];
+  const opts=['Leo is wrong: y = x² changes by +3, +5, +7…, not the same amount','Leo is right','Leo is right, but y = x² is a straight line only for big x'];
+  return{q:`Leo says: "${claims[0]}" What is the best answer?`,fig:'',opts,ans:0,hint:'find the change in y for x = 1, 2, 3, 4.',why:['',claims[1],'y = x² bends more and more for big x. It is never a straight line.'],tips:['Linear means the SAME change in y every time, not just "one y for each x".']}},
+ // 6 Tucson stories
+ ()=>{const lin=Math.random()<.5,k=R(2,6),s=lin?P([`A courtyard border needs ${k} pieces of edging for each 1 ft of side (pieces = ${k}s).`,`A water jug for the courtyard plants fills ${k} gallons each minute.`,`A Tucson garden store charges $${k} for each paving stone.`]):P(['The number of tiles for a square patio with side s (tiles = s²).',`A $${k*12} canopy rental is split equally among x friends (y = ${k*12} ÷ x).`,'The volume of a cube planter with side s (V = s³).']);
+  const opts=lin?['Linear: the same amount is added each time','Nonlinear: the amounts get bigger','Nonlinear: it is a real-world story']:['Nonlinear: the change is not the same each time','Linear: it has one output for each input','Linear: the numbers go in one direction'];
+  return{q:`Is this function linear or nonlinear? ${s}`,fig:'',opts,ans:0,hint:'does the output change by the same amount for each 1 more input?',
+   why:lin?['','The totals get bigger, but the change each time stays the same.','Stories can be linear or nonlinear. Look at the change.']:['',ONE,'Going up (or down) every time is not enough. The change must be the same.'],tips:['Same change for each 1 more input → linear.']}},
+ // 7 which rule is linear
+ ()=>{const m=P([2,3,4,5]),b=R(1,9),opts=[`y = ${m}x + ${b}`,`y = x² + ${b}`,`y = ${P([12,24])} ÷ x`,`y = x³ + ${m}`];
+  return{q:'Which rule makes a straight-line graph?',fig:'',opts,ans:0,hint:'look for y = mx + b, with x only multiplied by a number.',why:['','x² makes the graph bend: the change in y grows.','A number ÷ x makes a curve: the change in y shrinks.','x³ makes the graph bend.'],tips:['Straight line ↔ y = mx + b ↔ constant rate of change.']}},
+ // 8 which point proves it is not linear
+ ()=>{const c=R(0,5),cube=Math.random()<.5,f=cube?(x=>x**3+c):(x=>x*x+c),nm=cube?`y = x³${c?' + '+c:''}`:`y = x²${c?' + '+c:''}`;
+  const y0=f(0),y1=f(1),d=y1-y0,fake=y1+d;
+  const opts=[`(2, ${f(2)})`,`(0, ${y0})`,`(1, ${y1})`,`(2, ${fake})`];
+  return{q:`Mia draws a straight line through (0, ${y0}) and (1, ${y1}) for ${nm}. Which point of the rule proves the rule is NOT linear?`,fig:'',opts,ans:0,hint:'the line goes up '+d+' each step. Find a point of the rule that misses the line.',
+   why:['','Mia used this point to draw the line. It is on the line.','Mia used this point to draw the line. It is on the line.',`(2, ${fake}) is on Mia's line, but it is not a point of the rule: ${cube?'2³':'2²'}${c?' + '+c:''} = ${f(2)}.`],tips:[`The line gives ${fake} at x = 2, but the rule gives ${f(2)}.`]}}];
+function ticket(){const order=TK.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let t=0;t<40&&!(q&&uniq(q.opts));t++)q=TK[i]();if(q&&uniq(q.opts))out.push(MIx(q));if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket,{code:'DC',title:'Desert courtyard: linear or nonlinear',std:'Grade 8 · AZ 8.F.A.3'});
+VM.register({id:'8.F.A.3-linear-nonlinear',grade:8,std:['8.F.A.3'],title:'Desert courtyard tiles: linear or nonlinear?',gen,ticket});
+}
+</script>
+</body>
+</html>
