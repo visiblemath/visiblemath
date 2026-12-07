@@ -467,7 +467,7 @@ function gen0(lv){
  if(x+q===0)return gen0(3);
  return{q:`Solve the equation ${N(p)}(x${sg(q)}) = ${N(r)}.`,fig:'',a:x,unit:'',
   w:[r/-p-q,r/p+q,(r-q)/p],ww:[`You divided by ${-p} instead of ${N(p)}. Keep the negative sign.`,`You ${q<0?'subtracted':'added'} ${Math.abs(q)}. Undo it with the inverse operation.`,`You undid the ${N(q)} first, as if it were outside the parentheses. Divide by ${N(p)} first.`],
-  hint:`divide both sides by ${N(p)} first. A negative divided by a negative is positive.`,
+  hint:`divide both sides by ${N(p)} first. ${r<0?'A negative divided by a negative is positive.':'A positive divided by a negative is negative.'}`,
   steps:[`Divide by ${N(p)}: x${sg(q)} = ${N(r2(r/p))}`,`${q<0?'Add':'Subtract'} ${num(Math.abs(q))}: x = ${N(x)}`,`Check: ${N(p)} × (${N(x)}${sg(q)}) = ${N(r)}`],
   tips:[`Signs: ${N(r)} ÷ ${N(p)} = ${N(r2(r/p))}.`,`Check: ${N(x)}${sg(q)} = ${N(r2(r/p))}, and ${N(p)} × ${N(r2(r/p))} = ${N(r)}.`]};
 }
