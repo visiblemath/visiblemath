@@ -189,6 +189,55 @@ body:not([data-g=all]) .trust{display:none}
 .t .tbody{padding:16px 18px 14px;display:flex;flex-direction:column;flex:1}
 .t .go{margin-top:auto;padding-top:12px;align-self:flex-end;font-weight:700;font-size:15px;color:var(--acc)}
 .t .go i{font-style:normal;display:inline-block;transition:transform .18s}.t:hover .go i{transform:translateX(4px)}
+/* Animated card pictures (docs/GUIDELINES.md §8). No .run = the finished, still picture (reduced motion, no JS).
+   Only transform + opacity move (cheap on Chromebooks); JS plays them only while the card is on screen. */
+.pic svg .k-pop{transform-box:fill-box;transform-origin:center}
+.pic svg :is(.k-rise,.k-rd){transform-box:fill-box;transform-origin:50% 100%}
+.pic svg .k-down{transform-box:fill-box;transform-origin:50% 0}
+.pic svg .k-gx{transform-box:fill-box;transform-origin:0 50%}
+.pic svg .k-gxr{transform-box:fill-box;transform-origin:100% 50%}
+.pic svg :is(.k-flip,.k-glint,.k-to){opacity:0}
+.pic svg .k-flip{transform-origin:0 66px}
+.pic svg :is(.k-sway,.k-flap,.k-kick,.k-ping,.k-bub){transform-box:fill-box}
+.pic svg .k-sway{transform-origin:50% 100%}.pic svg .k-flap{transform-origin:20% 100%}.pic svg .k-kick{transform-origin:100% 50%}.pic svg .k-ping{transform-origin:center}
+.run .k-sc{animation:kOut var(--T) both}
+.run .k-pop{animation:kPop .5s var(--d) both}
+.run .k-in{animation:kIn .5s var(--d) both ease-out}
+.run :is(.k-rise,.k-down){animation:kRiseY var(--t) var(--d) both cubic-bezier(.45,0,.25,1)}
+.run .k-rd{animation:kRiseY var(--t) var(--d) both cubic-bezier(.45,0,.25,1),kDrain var(--t2) var(--d2) forwards ease-in-out}
+.run :is(.k-gx,.k-gxr){animation:kGrowX var(--t) var(--d) both linear}
+.run .k-gxr{animation-timing-function:cubic-bezier(.45,0,.25,1)}
+.run .k-drop{animation:kDrop .55s var(--d) both}
+.run .k-draw{animation:kDraw var(--t) var(--d) both ease-in-out}
+.run .k-fly{animation:kFly var(--t) var(--d) both cubic-bezier(.2,.8,.3,1)}
+.run .k-flip{animation:kFlip var(--t) var(--d) forwards ease-in-out}
+.run .k-glint{animation:kGlint var(--t) var(--d) forwards ease-in-out}
+.run .k-to{animation:kTo var(--t) var(--d) var(--n,1) forwards ease-in-out}
+.on .k-wave{animation:kWave 2.4s linear infinite}.on .k-slow{animation-duration:4s;animation-direction:reverse}
+.on .k-bob{animation:kBob 2.6s ease-in-out infinite}.on .k-late{animation-delay:-1.3s}
+.on .k-flap{animation:kFlap .9s ease-in-out infinite}.on .k-kick{animation:kKick .7s ease-in-out infinite}
+.on .k-bub{animation:kBub 2.4s var(--d) ease-out infinite backwards}
+.on .k-sway{animation:kSway 3.2s var(--d) ease-in-out infinite}
+.on .k-ping{animation:kPing 1.8s ease-out infinite}
+@keyframes kOut{0%,93%{opacity:1}100%{opacity:0}}
+@keyframes kPop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+@keyframes kIn{from{opacity:0;transform:translateY(7px)}}
+@keyframes kRiseY{from{transform:scaleY(0)}}
+@keyframes kDrain{to{transform:scaleY(0)}}
+@keyframes kGrowX{from{transform:scaleX(0)}}
+@keyframes kDrop{0%{opacity:0;transform:translateY(-28px)}60%{opacity:1;transform:translateY(2px)}80%{transform:translateY(-2px)}100%{transform:none}}
+@keyframes kDraw{from{stroke-dashoffset:1}}
+@keyframes kFly{from{opacity:0;transform:translate(-80px,-8px)}}
+@keyframes kFlip{0%{opacity:.9;transform:scaleY(1)}80%{opacity:.9}100%{opacity:0;transform:scaleY(-1)}}
+@keyframes kGlint{0%{opacity:0;transform:none}20%,70%{opacity:.9}100%{opacity:0;transform:translateX(250px)}}
+@keyframes kTo{0%{opacity:0;transform:none}15%,85%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@keyframes kWave{to{transform:translateX(-40px)}}
+@keyframes kBob{50%{transform:translateY(-3px)}}
+@keyframes kFlap{50%{transform:scaleY(.55)}}
+@keyframes kKick{50%{transform:rotate(14deg)}}
+@keyframes kBub{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+@keyframes kSway{50%{transform:rotate(3deg)}}
+@keyframes kPing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
 @media(min-width:760px){
  .tools>.t:only-child{flex-direction:row}
  .tools>.t:only-child .pic{height:auto;flex:0 0 42%;border-bottom:0;border-right:1px solid color-mix(in srgb,var(--acc) 22%,var(--grid));padding:18px}
@@ -214,45 +263,77 @@ const grades=[
   {href:'grade-7/unit-rate/index.html',title:'Taco money stacks: proportional or not?',std:['7.RP.A.2'],kw:'proportional constant of proportionality unit rate y=kx graph table equation origin fee money stacks',desc:'Every taco adds the same block of money, so the stacks climb in a straight line from 0. Add a $3 fee and watch proportional break.',ways:'Table to y = kx · Graph · <b>Money stacks</b>'}]},
  {g:8,topic:'Functions, linear equations, geometry',tools:[
   {href:'grade-8/pythagorean/index.html',title:'The Reid Park shortcut: Pythagorean squares',std:['8.G.B.6','8.G.B.7','8.G.B.8'],kw:'pythagorean theorem converse hypotenuse leg right triangle distance coordinate grid square root shortcut water pour proof 3d box',desc:'Grow a square on each side of a right triangle and pour the water: the two small squares fill the big one only at 90°. Find shortcuts and distances on a grid.',ways:'Equation steps · Park map · <b>Water-pour proof</b>'}]}];
-// Card pictures (decorative, 320 × 130). New tool → add one here keyed by its href (else PICS.none is used).
+// Card pictures (decorative, 320 × 130, animated: docs/GUIDELINES.md §8). New tool → add one here keyed by its href (else PICS.none is used).
+// The SVG markup without animation = the finished picture (shown with reduced motion). Classes k-* play a short story
+// when the card is on screen (.run on the svg, replayed every data-t seconds); --d = start delay, --t = duration.
+const S=(d,t,more='')=>`style="--d:${d}s${t?`;--t:${t}s`:''}${more}"`;
+const SC=(T,body)=>`<svg viewBox="0 0 320 130" data-t="${T}" style="--T:${T}s"><g class="k-sc">${body}</g></svg>`;
+const BLK=(x,y,c,d)=>`<rect class="k-pop" ${S(d)} x="${x}" y="${y}" width="11" height="11" rx="2.5" fill="var(--${c})"/>`;
+const SPARK=(x,y,r,d)=>`<path class="k-pop" ${S(d)} d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="var(--gold)"/>`;
+const PITCHER=(x,lh,d,t)=>`<g class="k-rise" ${S(d,t)}><rect x="${x+4}" y="${110-lh}" width="40" height="${lh}" rx="5" fill="var(--mark)" fill-opacity=".38"/><rect x="${x+4}" y="${110-lh}" width="40" height="4" rx="2" fill="var(--mark)" fill-opacity=".35"/></g>
+  <g fill="var(--paper)" fill-opacity=".9">${[0,1,2].map(i=>`<circle class="k-bub" style="--d:${(i*.9).toFixed(1)}s" cx="${x+12+i*11}" cy="106" r="${1.6+i%2}"/>`).join('')}</g>
+  <g stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" fill="none"><polygon points="${x},42 ${x-12},30 ${x+8},36" fill="var(--paper)"/><path d="M${x+48} 50c16 0 16 34 0 34"/><rect x="${x}" y="34" width="48" height="80" rx="8"/></g>
+  <path d="M${x+7} 44v26" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
 const PICS={
- 'grade-6/ratios/index.html':`<svg viewBox="0 0 320 130"><g stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round">
-  <polygon points="26,42 14,30 34,36" fill="var(--paper)"/><path d="M74 50c16 0 16 34 0 34" fill="none"/><rect x="26" y="34" width="48" height="80" rx="8" fill="var(--paper)"/>
-  <polygon points="182,42 170,30 190,36" fill="var(--paper)"/><path d="M230 50c16 0 16 34 0 34" fill="none"/><rect x="182" y="34" width="48" height="80" rx="8" fill="var(--paper)"/></g>
-  <rect x="30" y="64" width="40" height="46" rx="5" fill="var(--mark)" fill-opacity=".38"/><rect x="186" y="58" width="40" height="52" rx="5" fill="var(--mark)" fill-opacity=".38"/>
-  <g fill="var(--mark)"><rect x="96" y="44" width="13" height="13" rx="2"/><rect x="112" y="44" width="13" height="13" rx="2"/><rect x="252" y="44" width="13" height="13" rx="2"/><rect x="268" y="44" width="13" height="13" rx="2"/><rect x="284" y="44" width="13" height="13" rx="2"/><rect x="300" y="44" width="13" height="13" rx="2"/></g>
-  <g fill="var(--line)"><rect x="96" y="62" width="13" height="13" rx="2"/><rect x="112" y="62" width="13" height="13" rx="2"/><rect x="128" y="62" width="13" height="13" rx="2"/><rect x="252" y="62" width="13" height="13" rx="2"/><rect x="268" y="62" width="13" height="13" rx="2"/><rect x="284" y="62" width="13" height="13" rx="2"/><rect x="300" y="62" width="13" height="13" rx="2"/><rect x="252" y="80" width="13" height="13" rx="2"/><rect x="268" y="80" width="13" height="13" rx="2"/></g>
-  <g font-size="17" font-weight="800"><text x="96" y="110" fill="var(--mark)">2 <tspan fill="var(--ink)">:</tspan> <tspan fill="var(--line)">3</tspan></text><text x="252" y="114" fill="var(--mark)">4 <tspan fill="var(--ink)">:</tspan> <tspan fill="var(--line)">6</tspan></text></g>
-  <text x="160" y="86" text-anchor="middle" font-size="30" font-weight="800" fill="var(--acc)">=</text></svg>`,
- 'grade-6/sea-level/index.html':`<svg viewBox="0 0 320 130"><rect x="-400" y="66" width="1120" height="64" fill="var(--g6)" fill-opacity=".16"/>
-  <path d="M-400 66q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="var(--g6)" stroke-width="2.5"/>
+ 'grade-6/ratios/index.html':SC(9.5,`${PITCHER(18,38,.2,1.4)}${PITCHER(174,72,3,2.2)}
+  ${BLK(80,40,'mark',.3)}${BLK(94,40,'mark',.5)}${BLK(80,54,'line',.7)}${BLK(94,54,'line',.9)}${BLK(108,54,'line',1.1)}
+  ${[[236,3.1],[236,4.2]].map(([x,d],g)=>{const y=40+g*34;return BLK(x,y,'mark',d)+BLK(x+14,y,'mark',d+.2)+BLK(x,y+14,'line',d+.4)+BLK(x+14,y+14,'line',d+.6)+BLK(x+28,y+14,'line',d+.8)}).join('')}
+  <g font-size="17" font-weight="800"><text class="k-in" ${S(1.5)} x="80" y="122" fill="var(--mark)">2 <tspan fill="var(--ink)">:</tspan> <tspan fill="var(--line)">3</tspan></text><text class="k-in" ${S(5.4)} x="236" y="122" fill="var(--mark)">4 <tspan fill="var(--ink)">:</tspan> <tspan fill="var(--line)">6</tspan></text></g>
+  <path class="k-draw" ${S(2.4,.8)} pathLength="1" stroke-dasharray="1" d="M102 34Q186 -14 250 34" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round"/>
+  <g class="k-pop" ${S(2.9)}><rect x="166" y="2" width="30" height="18" rx="9" fill="var(--acc)"/><text x="181" y="15.5" text-anchor="middle" font-size="12" font-weight="800" fill="var(--paper)">× 2</text></g>
+  <text class="k-pop" ${S(2.1)} x="148" y="86" text-anchor="middle" font-size="30" font-weight="800" fill="var(--acc)">=</text>
+  <g class="k-in" ${S(6)} font-size="10" font-weight="700" fill="var(--acc)" text-anchor="middle"><text x="148" y="106">same</text><text x="148" y="118">taste!</text></g>
+  ${SPARK(148,52,7,6)}${SPARK(72,30,5,6.2)}${SPARK(228,30,5,6.4)}`),
+ 'grade-6/sea-level/index.html':SC(9.5,`<rect x="-400" y="66" width="1120" height="64" fill="var(--g6)" fill-opacity=".16"/>
+  <path class="k-wave" d="M-400 66${'q10-5 20 0t20 0'.repeat(28)}" fill="none" stroke="var(--g6)" stroke-width="2.5"/>
+  <path class="k-wave k-slow" d="M-400 84${'q10-3 20 0t20 0'.repeat(28)}" fill="none" stroke="var(--g6)" stroke-width="1.5" opacity=".3"/>
+  <rect class="k-glint" ${S(1.3,1.2)} x="40" y="64" width="40" height="4" rx="2" fill="var(--gold)"/>
   <line x1="56" y1="10" x2="56" y2="122" stroke="var(--ink)" stroke-width="2"/>
   <g stroke="var(--ink)" stroke-width="2"><line x1="50" y1="24" x2="62" y2="24"/><line x1="52" y1="38" x2="60" y2="38"/><line x1="52" y1="52" x2="60" y2="52"/><line x1="46" y1="66" x2="66" y2="66" stroke-width="3"/><line x1="52" y1="80" x2="60" y2="80"/><line x1="52" y1="94" x2="60" y2="94"/><line x1="50" y1="108" x2="62" y2="108"/></g>
   <g font-size="12" fill="var(--mute)" text-anchor="end"><text x="42" y="28">3</text><text x="42" y="70" fill="var(--ink)" font-weight="800">0</text><text x="42" y="112">−3</text></g>
-  <line x1="56" y1="26" x2="56" y2="106" stroke="var(--mark)" stroke-width="5" stroke-linecap="round"/>
-  <g stroke-linecap="round" stroke-linejoin="round"><path d="M92 26q10-12 26-4" fill="none" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="104" cy="28" rx="15" ry="7" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><circle cx="121" cy="20" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path d="M125 19l17 5-16 3" fill="var(--gold)" stroke="var(--gold)" stroke-width="1.5"/><line x1="66" y1="24" x2="86" y2="26" stroke="var(--mark)" stroke-width="2" stroke-dasharray="3 3"/></g>
-  <g stroke-linecap="round"><ellipse cx="106" cy="108" rx="16" ry="5.5" fill="var(--ink)"/><circle cx="125" cy="106" r="5" fill="var(--ink)"/><rect x="124" y="102" width="6" height="4" rx="1.5" fill="var(--g6)"/><path d="M90 108l-10-6v12z" fill="var(--ink)"/><g fill="none" stroke="var(--g6)" stroke-width="1.5"><circle cx="133" cy="94" r="2.5"/><circle cx="137" cy="84" r="3"/><circle cx="133" cy="75" r="2"/></g><line x1="66" y1="108" x2="80" y2="108" stroke="var(--mark)" stroke-width="2" stroke-dasharray="3 3"/></g>
-  <text x="304" y="40" text-anchor="end" font-size="20" font-weight="800" fill="var(--ink)">|3| = |<tspan fill="var(--g6)">−3</tspan>|</text>
-  <text x="304" y="60" text-anchor="end" font-size="12" font-weight="600" fill="var(--g6)">sea level = 0</text></svg>`,
- 'grade-7/unit-rate/index.html':`<svg viewBox="0 0 320 130"><line x1="14" y1="108" x2="310" y2="108" stroke="var(--ink)" stroke-width="2"/>
-  ${[1,2,3,4,5].map(i=>{const x=52*i;let b='';for(let j=0;j<i;j++)b+=`<rect x="${x}" y="${92-18*j}" width="34" height="15" rx="3" fill="var(--g7)" fill-opacity=".22" stroke="var(--g7)" stroke-width="1.5"/><text x="${x+17}" y="${104-18*j}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--g7)">$</text>`;
-   return b+`<path d="M${x+6} 126a11 9 0 0 1 22 0z" fill="var(--gold)"/><g fill="var(--mark)"><circle cx="${x+13}" cy="121" r="1.6"/><circle cx="${x+20}" cy="120" r="1.6"/></g>`}).join('')}
-  <line x1="17" y1="108" x2="300" y2="10" stroke="var(--line)" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/><circle cx="17" cy="108" r="5" fill="var(--mark)" stroke="var(--paper)" stroke-width="2"/>
-  <text x="22" y="30" font-size="20" font-weight="800" fill="var(--ink)">y = <tspan fill="var(--g7)">k</tspan>x</text></svg>`,
- 'grade-8/pythagorean/index.html':`<svg viewBox="0 0 320 130"><rect x="87" y="51" width="33" height="33" fill="var(--g8)" fill-opacity=".35"/><rect x="120" y="84" width="44" height="44" fill="var(--g8)" fill-opacity=".35"/>
-  <polygon points="120,51 164,84 197,40 153,7" fill="var(--g8)" fill-opacity=".22"/>
-  <g fill="none" stroke="var(--g8)" stroke-width="2" stroke-linejoin="round"><rect x="87" y="51" width="33" height="33"/><rect x="120" y="84" width="44" height="44"/><polygon points="120,51 164,84 197,40 153,7" stroke="var(--mark)"/></g>
-  <polygon points="120,51 120,84 164,84" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><polyline points="120,77 127,77 127,84" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+  <line class="k-rise" ${S(2.9,.7)} x1="56" y1="26" x2="56" y2="66" stroke="var(--mark)" stroke-width="5" stroke-linecap="round"/>
+  <line class="k-down" ${S(2.9,.7)} x1="56" y1="66" x2="56" y2="106" stroke="var(--mark)" stroke-width="5" stroke-linecap="round"/>
+  <g class="k-in" ${S(3.6)} stroke="var(--mark)" stroke-width="2" stroke-dasharray="3 3"><line x1="66" y1="24" x2="86" y2="26"/><line x1="66" y1="108" x2="80" y2="108"/></g>
+  <g class="k-fly" ${S(.2,1)}><g class="k-bob" stroke-linecap="round" stroke-linejoin="round"><path d="M90 26l-7-4v8z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><ellipse cx="104" cy="27" rx="15" ry="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><path class="k-flap" d="M94 25q8-14 20-3z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><circle cx="120" cy="19" r="5.5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><circle cx="121.5" cy="18" r="1.2" fill="var(--ink)"/><path d="M125 18l19 4-17 4z" fill="var(--gold)"/><path d="M127 25q8 5 16-2" fill="none" stroke="var(--gold)" stroke-width="2"/></g></g>
+  <g class="k-flip" ${S(1.4,1.1)} fill="none" stroke="var(--g6)" stroke-width="2" stroke-dasharray="3 3"><ellipse cx="104" cy="27" rx="15" ry="8"/><circle cx="120" cy="19" r="5.5"/><path d="M125 18l19 4-17 4z"/></g>
+  <g class="k-in" ${S(2.2)}><g class="k-bob k-late"><path class="k-kick" d="M90 108l-11-6v12z" fill="var(--ink)"/><rect x="96" y="99" width="15" height="5" rx="2.5" fill="var(--gold)"/><ellipse cx="105" cy="108" rx="16" ry="5.5" fill="var(--ink)"/><circle cx="123" cy="106" r="5.5" fill="var(--ink)"/><rect x="122" y="102" width="7" height="4.5" rx="1.5" fill="var(--g6)"/></g>
+   <g fill="none" stroke="var(--g6)" stroke-width="1.5">${[0,1,2].map(i=>`<circle class="k-bub" style="--d:${(i*.8).toFixed(1)}s" cx="${131+i%2*4}" cy="96" r="${2+i%2}"/>`).join('')}</g></g>
+  <g font-size="20" font-weight="800" fill="var(--ink)"><text class="k-in" ${S(4.2)} x="190" y="40">|3|</text><text class="k-in" ${S(4.7)} x="222" y="40">= |<tspan fill="var(--g6)">−3</tspan>|</text><text class="k-in" ${S(5.2)} x="284" y="40" fill="var(--mark)">= 3</text></g>
+  <text class="k-in" ${S(1.6)} x="304" y="60" text-anchor="end" font-size="12" font-weight="600" fill="var(--g6)">sea level = 0 is a mirror</text>`),
+ 'grade-7/unit-rate/index.html':SC(10,`<clipPath id="kxclip"><rect class="k-gx" ${S(.3,4.9)} x="10" y="0" width="300" height="130"/></clipPath>
+  <line x1="14" y1="108" x2="310" y2="108" stroke="var(--ink)" stroke-width="2"/>
+  ${[1,2,3,4,5].map(i=>{const x=52*i,d=.3+.9*(i-1);let b='';for(let j=0;j<i;j++)b+=`<g class="k-drop" ${S((d+.2+.13*j).toFixed(2))}><rect x="${x}" y="${92-18*j}" width="34" height="15" rx="3" fill="var(--g7)" fill-opacity=".22" stroke="var(--g7)" stroke-width="1.5"/><text x="${x+17}" y="${104-18*j}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--g7)">$</text></g>`;
+   return b+`<g class="k-pop" ${S(d)}><path d="M${x+6} 126a11 9 0 0 1 22 0z" fill="var(--gold)"/><path d="M${x+8} 124a9 7 0 0 1 18 0" fill="none" stroke="var(--g6)" stroke-width="2"/><g fill="var(--mark)"><circle cx="${x+13}" cy="121" r="1.6"/><circle cx="${x+20}" cy="120" r="1.6"/></g></g>`}).join('')}
+  <line clip-path="url(#kxclip)" x1="17" y1="108" x2="300" y2="10" stroke="var(--line)" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <circle class="k-ping" cx="17" cy="108" r="5" fill="none" stroke="var(--mark)" stroke-width="2"/><circle cx="17" cy="108" r="5" fill="var(--mark)" stroke="var(--paper)" stroke-width="2"/>
+  <circle class="k-to" ${S(6,1.6,';--dx:283px;--dy:-98px')} cx="17" cy="108" r="6" fill="var(--mark)" stroke="var(--paper)" stroke-width="2"/>
+  <text class="k-in" ${S(5.4)} x="22" y="30" font-size="20" font-weight="800" fill="var(--ink)">y = <tspan fill="var(--g7)">k</tspan>x</text>
+  <text class="k-in" ${S(5.8)} x="22" y="48" font-size="11" font-weight="700" fill="var(--g7)">+1 block each taco</text>`),
+ 'grade-8/pythagorean/index.html':SC(10.5,`${[[262,30,13,43,54],[284,40,10,50,58],[36,104,11,115,124]].map(([x,y,r,y1,y2],i)=>`<g class="k-sway" style="--d:${-i*1.3}s"><line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="var(--ink)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r}" fill="var(--g6)" fill-opacity=".55"/></g>`).join('')}
   <g fill="var(--g8)"><path d="M100 30q4 6 0 9q-4-3 0-9z"/><path d="M108 18q4 6 0 9q-4-3 0-9z"/><path d="M212 64q4 6 0 9q-4-3 0-9z"/></g>
-  <g font-size="15" font-weight="800" text-anchor="middle"><text x="103" y="73" fill="var(--g8)">a²</text><text x="142" y="112" fill="var(--g8)">b²</text><text x="160" y="50" fill="var(--mark)">c²</text></g>
-  <g fill="var(--g6)" fill-opacity=".55"><circle cx="262" cy="30" r="13"/><circle cx="284" cy="40" r="10"/><circle cx="36" cy="104" r="11"/></g><g stroke="var(--ink)" stroke-width="2"><line x1="262" y1="43" x2="262" y2="54"/><line x1="284" y1="50" x2="284" y2="58"/><line x1="36" y1="115" x2="36" y2="124"/></g>
-  <text x="306" y="104" text-anchor="end" font-size="17" font-weight="800" fill="var(--ink)"><tspan fill="var(--g8)">a² + b²</tspan> = <tspan fill="var(--mark)">c²</tspan></text></svg>`,
- none:`<svg viewBox="0 0 320 130"><text x="160" y="76" text-anchor="middle" font-size="26" font-weight="800" fill="var(--acc)">VisibleMath</text></svg>`};
+  <g class="k-gxr" ${S(.9,.5)}><rect x="87" y="51" width="33" height="33" fill="var(--g8)" fill-opacity=".1"/><rect class="k-rd" ${S(1.9,1,';--d2:5s;--t2:1.6s')} x="87" y="51" width="33" height="33" fill="var(--line)" fill-opacity=".45"/>
+   <path d="M98 51v33M109 51v33M87 62h33M87 73h33" stroke="var(--g8)" stroke-opacity=".4"/><rect x="87" y="51" width="33" height="33" fill="none" stroke="var(--g8)" stroke-width="2"/></g>
+  <g class="k-down" ${S(1.1,.5)}><rect x="120" y="84" width="44" height="44" fill="var(--g8)" fill-opacity=".1"/><rect class="k-rd" ${S(3,1.2,';--d2:5s;--t2:1.6s')} x="120" y="84" width="44" height="44" fill="var(--line)" fill-opacity=".45"/>
+   <path d="M131 84v44M142 84v44M153 84v44M120 95h44M120 106h44M120 117h44" stroke="var(--g8)" stroke-opacity=".4"/><rect x="120" y="84" width="44" height="44" fill="none" stroke="var(--g8)" stroke-width="2"/></g>
+  <g transform="translate(120 51) rotate(36.87)"><g class="k-rise" ${S(1.3,.5)}><rect x="0" y="-55" width="55" height="55" fill="var(--g8)" fill-opacity=".08"/><rect class="k-rise" ${S(5,1.8)} x="0" y="-55" width="55" height="55" fill="var(--line)" fill-opacity=".45"/>
+   <path d="M11 -55v55M22 -55v55M33 -55v55M44 -55v55M0 -11h55M0 -22h55M0 -33h55M0 -44h55" stroke="var(--g8)" stroke-opacity=".35"/><rect x="0" y="-55" width="55" height="55" fill="none" stroke="var(--mark)" stroke-width="2"/></g></g>
+  ${[[103,64,47,-20,5],[142,100,24,-46,5.2]].map(([x,y,dx,dy,d])=>`<circle class="k-to" ${S(d,.55,`;--dx:${dx}px;--dy:${dy}px;--n:3`)} cx="${x}" cy="${y}" r="3" fill="var(--line)"/>`).join('')}
+  <polygon class="k-draw" ${S(.1,.9)} pathLength="1" stroke-dasharray="1" points="120,51 120,84 164,84" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><polyline points="120,77 127,77 127,84" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+  <g font-size="15" font-weight="800" text-anchor="middle"><text class="k-pop" ${S(2.9)} x="103.5" y="73" fill="var(--g8)">9</text><text class="k-pop" ${S(4.2)} x="142" y="112" fill="var(--g8)">16</text><text class="k-pop" ${S(6.8)} x="158.5" y="51" fill="var(--mark)">25</text></g>
+  <text x="306" y="100" text-anchor="end" font-size="17" font-weight="800" fill="var(--ink)"><tspan fill="var(--g8)">a² + b²</tspan> = <tspan fill="var(--mark)">c²</tspan></text>
+  <text class="k-in" ${S(7.2)} x="306" y="122" text-anchor="end" font-size="15" font-weight="800" fill="var(--ink)"><tspan fill="var(--g8)">9 + 16</tspan> = <tspan fill="var(--mark)">25</tspan></text>`),
+ none:SC(6,`<text class="k-pop" ${S(.2)} x="160" y="76" text-anchor="middle" font-size="26" font-weight="800" fill="var(--acc)">VisibleMath</text>`)};
 let gsel='all';
 const setChips=()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===gsel));
  document.body.dataset.g=gsel;
  document.querySelectorAll('.bar nav a').forEach(a=>{if(a.hash===`#grade-${gsel}`)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title=gsel==='all'?'VisibleMath':`Grade ${gsel} · VisibleMath`};
+// Card pictures play only while on screen (saves battery on Chromebooks), and replay every data-t seconds.
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+const play=p=>{if(!p.isConnected)return clearInterval(p._t);const v=p.firstElementChild;v.classList.remove('run');void v.getBoundingClientRect();v.classList.add('run')};
+const picIO='IntersectionObserver' in window&&new IntersectionObserver(es=>es.forEach(e=>{const p=e.target;clearInterval(p._t);
+ p.classList.toggle('on',e.isIntersecting&&!still.matches);
+ if(e.isIntersecting&&!still.matches){play(p);p._t=setInterval(()=>play(p),(+p.firstElementChild.dataset.t||9)*1000)}else p.firstElementChild.classList.remove('run')}),{threshold:.35});
 function render(){
  const q=document.getElementById('q').value.trim().toLowerCase().replace(/^az\s*/,'');
  const match=t=>!q||[t.title,t.desc,t.kw,...t.std].join(' ').toLowerCase().includes(q);
@@ -262,6 +343,7 @@ function render(){
  </div></section>`:''}).join('');
  document.getElementById('list').innerHTML=html;
  document.getElementById('empty').hidden=!!html;
+ if(picIO){picIO.disconnect();document.querySelectorAll('.pic').forEach(p=>picIO.observe(p))}
 }
 document.getElementById('q').addEventListener('input',render);
 document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gsel=b.dataset.g;setChips();render();history.replaceState(null,'',gsel==='all'?location.pathname:`#grade-${gsel}`)});
