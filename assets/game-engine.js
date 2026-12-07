@@ -13,6 +13,25 @@
   const LETTERS = 'ABCD';
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const sameNum = (v, a) => Number.isFinite(v) && (Math.abs(v - a) < 1e-9 || Math.round(v * 100) === Math.round(a * 100));
+  const clip = s => { s = String(s); return s.length > 14 ? s.slice(0, 13) + '…' : s; };
+  // A typed wrong answer that is not one of the tool's 3 known mistakes: name the pattern only when it is clear.
+  // Prefixed "Likely" because it is a guess from the number alone; '' = no clear pattern (the card then says "Ask…").
+  function guessWhy(v, a, unit) {
+    if (!Number.isFinite(v) || !Number.isFinite(a) || a === 0) return '';
+    const u = unit === 'dollars' ? '$' : '', d = Math.abs(v - a);
+    if (sameNum(v, -a)) return 'Likely a sign slip: the size is right, the sign is not.';
+    if ([10, 100, 0.1, 0.01].some(f => sameNum(v, a * f))) return 'Likely a decimal-point slip: the digits are right, the place value is not.';
+    if (sameNum(v, a * 2) || sameNum(v, a / 2)) return 'Likely doubled or halved by mistake: check if you multiplied or divided by 2.';
+    if (sameNum(d, 1) || sameNum(d, 10) || sameNum(d, 100)) return `Likely an adding or carrying slip: off by exactly ${u}${VM.num(d)}.`;
+    if (d / Math.abs(a) <= 0.05) return 'Very close: likely a small arithmetic or rounding slip. Redo the last step.';
+    const dig = x => String(Math.abs(x)).replace('.', '').split('').sort().join('');
+    if (Number.isInteger(v) && Number.isInteger(a) && Math.abs(v) >= 10 && dig(v) === dig(a)) return 'Likely swapped digits: same digits, wrong order.';
+    return '';
+  }
+  // answers students TYPED: same format as the answer key; absurd sizes shown compact (−1T) so they never stretch the report
+  const fmtAns = (v, unit) => Math.abs(v) >= 1e6
+    ? new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(v).replace(/^-/, '−') + (unit && unit !== 'dollars' ? ' ' + unit : '')
+    : fmt(v, unit);
   const fmt = (v, unit) => unit === 'dollars' ? (v < 0 ? '−' : '') + VM.money(Math.abs(v)) : VM.num(v).replace(/^-/, '−') + (unit ? ' ' + unit : '');
 
   const S = {
@@ -269,14 +288,14 @@
       const m = new Map();
       ans.forEach(a => {
         const k = a.v == null ? 'x:' + a.raw.trim().toLowerCase() : 'n:' + Math.round(a.v * 100);
-        if (!m.has(k)) m.set(k, { label: a.v == null ? `"${a.raw}"` : fmt(a.v, q.unit), v: a.v, n: 0, ok: a.ok });
+        if (!m.has(k)) m.set(k, { label: a.v == null ? `"${clip(a.raw)}"` : fmtAns(a.v, q.unit), v: a.v, n: 0, ok: a.ok });
         m.get(k).n++;
       });
       groups = [...m.values()].sort((x, y) => y.ok - x.ok || y.n - x.n);
       groups.forEach(g => { g.known = !g.ok && g.v != null && q.wrongVals.some(w => sameNum(g.v, w)); });
     }
     groups.forEach(g => {
-      g.why = g.ok ? '' : q.kind === 'mc' ? ((q.whyC || [])[g.i] || '') : g.v != null ? (q.why[q.wrongVals.findIndex(w => sameNum(g.v, w))] || '') : '';
+      g.why = g.ok ? '' : q.kind === 'mc' ? ((q.whyC || [])[g.i] || '') : g.v != null ? (q.why[q.wrongVals.findIndex(w => sameNum(g.v, w))] || guessWhy(g.v, q.a, q.unit)) : 'Not a number. Ask what they meant.';
     });
     const wrongs = groups.filter(g => !g.ok && g.n).sort((x, y) => y.n - x.n);
     q.top = wrongs[0] || null;
@@ -330,10 +349,14 @@
     $('podium').innerHTML = '<div class="p2"></div><div class="p1">Scoring…</div><div class="p3"></div>';
     show('end');
   }
+  // student table cell: typed answers shown in the answer key's format ("13,25" → $13.25, "4" → 4 ft); raw typing kept as a tooltip
   function cell(p, q) {
     const a = q.answers.get(p.pid);
     if (!a) return { t: '–', c: '' };
-    return a.ok ? { t: '✓', c: 'y' } : { t: q.kind === 'mc' ? q.choices[a.v] || '?' : a.raw || '?', c: 'x' };
+    if (a.ok) return { t: '✓', c: 'y' };
+    if (q.kind === 'mc') { const t = q.choices[a.v] || '?'; return { t, c: 'x', tip: t.length > 14 ? t : '' }; }   // long choice text: full text in the tooltip
+    const t = Number.isFinite(a.v) && a.v != null ? fmtAns(a.v, q.unit) : `"${clip(a.raw || '?')}"`;
+    return { t, c: 'x', raw: a.raw && a.raw !== t ? a.raw : '', tip: a.raw && a.raw !== t ? 'Typed: ' + a.raw : '' };
   }
   const pct = x => x == null || !isFinite(x) ? '—' : Math.round(100 * x) + '%';
   function distOf(q) {   // correct answer first, then wrong answers by count (top 5 + "other")
@@ -361,7 +384,7 @@
     $('repmeta').textContent = `${new Date().toLocaleDateString('en-US', { dateStyle: 'long' })} · ${S.banks.map(b => `${b.title} (Grade ${b.grade}${b.std && b.std.length ? ', AZ ' + b.std.join(', ') : ''})`).join(' · ')}`;
     $('fbcards').innerHTML = qs.map(q => VMFB.card({ n: q.n, text: q.text, fig: q.fig, level: LV[q.lv], tool: q.b.title, right: q.show, rightFig: q.showFig || '',
       hint: q.hint, steps: q.steps, tips: q.tips, cls: { rate: q.rate, top: q.top ? q.top.label : '', topN: q.top ? q.top.n : 0, topWhy: q.topWhy || '', dist: distOf(q) } })).join('');
-    $('reptab').innerHTML = `<thead><tr><th>Student</th>${qs.map(q => `<th>Q${q.n}</th>`).join('')}<th>Correct</th><th>Score</th></tr></thead><tbody>${L.map(p => `<tr><td>${nameHTML(p)}</td>${qs.map(q => { const c = cell(p, q); return `<td class="${c.c}">${esc(c.t)}</td>`; }).join('')}<td>${p.right}/${qs.length}</td><td>${p.score.toLocaleString('en-US')}</td></tr>`).join('')}</tbody>`;
+    $('reptab').innerHTML = `<thead><tr><th>Student</th>${qs.map(q => `<th>Q${q.n}</th>`).join('')}<th>Correct</th><th>Score</th></tr></thead><tbody>${L.map(p => `<tr><td>${nameHTML(p)}</td>${qs.map(q => { const c = cell(p, q); return `<td class="${c.c}"${c.tip ? ` title="${esc(c.tip)}"` : ''}>${esc(c.t)}</td>`; }).join('')}<td>${p.right}/${qs.length}</td><td>${p.score.toLocaleString('en-US')}</td></tr>`).join('')}</tbody>`;
   }
 
   // ---------- downloaded class report: one self-contained, printable file (also readable by Claude: JSON inside) ----------
@@ -374,11 +397,11 @@
       questions: qs.map(q => ({ n: q.n, level: LV[q.lv], tool: q.b.title, type: q.kind === 'mc' ? 'multiple choice' : 'typed', text: q.text,
         choices: q.kind === 'mc' ? q.choices : null, correct: q.show, answered: q.answers.size, pctCorrect: q.rate === null ? null : Math.round(100 * q.rate),
         answers: distOf(q).map(d => ({ answer: d.label, n: d.n, correct: d.ok, why: d.why })), solution: (VMFB.solution(q) || { list: [] }).list, tips: q.tips || [] })),
-      students: L.map(p => ({ name: hide ? alias(p) : p.name, score: p.score, correct: p.right, answers: qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? c.t : null; }) }))
+      students: L.map(p => ({ name: hide ? alias(p) : p.name, score: p.score, correct: p.right, answers: qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? (c.raw ? { answer: c.t, typed: c.raw } : c.t) : null; }) }))
     };
   }
-  function downloadReport() {
-    const hide = anon();
+  function downloadReport(forceHide) {
+    const hide = forceHide === true || anon();
     const t = document.createElement('template');
     t.innerHTML = `<header class="rp-head"><div><p class="rp-brand">Visible<span>Math</span> Live</p><h1>Class report</h1><p class="small">${esc($('repmeta').textContent)}</p></div>`
       + `<div class="row noprint">${hide ? '' : '<button type="button" class="btn anonbtn" aria-pressed="false">Hide names</button>'}<button type="button" class="btn" data-print>Print / Save as PDF</button></div></header>`
@@ -443,7 +466,8 @@
     $('endNow').addEventListener('click', () => { if (S.log.length && confirm('End the game now and show results?')) finish(); });
     $('csv').addEventListener('click', csv);
     $('print').addEventListener('click', () => print());
-    $('fbDown').addEventListener('click', downloadReport);
+    $('fbDown').addEventListener('click', () => downloadReport());
+    $('fbShare').addEventListener('click', () => downloadReport(true));
     document.querySelectorAll('.anonbtn').forEach(b => b.addEventListener('click', () => setAnon(!anon())));
     let saved = false; try { saved = localStorage.getItem('vm-anon') === '1'; } catch (e) {}
     setAnon(saved);

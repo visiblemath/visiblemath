@@ -7,6 +7,8 @@ const OUT = path.join(ROOT, 'tests/out'); fs.mkdirSync(OUT, { recursive: true })
 const { chromium } = await import('playwright');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
+  // Simulate a stale browser/CDN cache: CSS asked for WITHOUT ?v= gets an old copy (the export must not use it)
+  if (/assets\/(base|game)\.css$/.test(req.url)) { res.writeHead(200, { 'content-type': 'text/css' }); return res.end('/* STALE CSS */'); }
   let f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0].split('#')[0]));
   if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
   if (f.endsWith('/')) f += 'index.html';
@@ -33,10 +35,15 @@ await page.routeWebSocket(/\/live\/ws\//, ws => {
       const k = m.key; let n = 0;
       P.forEach((p, i) => {
         if (i === 11) return;                      // one student never answers
-        const good = rnd() < 0.6;
+        const good = k.type !== 'mc' && i === 7 ? false : rnd() < 0.6;   // player 7 always misses typed questions (off by one)
         let v, raw2;
         if (k.type === 'mc') { v = good ? k.ans : (k.ans + 1 + (i % 2)) % m.q.choices.length; raw2 = String(v); }
-        else { v = good ? k.a : k.wrong[i % 3]; raw2 = String(v); }
+        else {
+          v = good ? k.a : k.wrong[i % 3]; raw2 = String(v);
+          if (!good && i === 3) raw2 = String(v).replace('.', ',');            // Vietnamese/Spanish decimal comma
+          if (!good && i === 5) { v = -1e12; raw2 = '-1000000000000'; }       // keyboard mash
+          if (!good && i === 7) { v = k.a + 1; raw2 = String(v); }            // off by one: not a known mistake
+        }
         p.streak = good ? p.streak + 1 : 0; const pts = good ? 1000 + 100 * Math.min(p.streak, 5) : 0;
         p.score += pts; p.done++; if (good) p.right++;
         setTimeout(() => send({ t: 'ans', pid: p.pid, name: p.name, raw: raw2, v, ok: good, pts, n: ++n, of: P.length }), 20 + i * 5);
@@ -94,6 +101,16 @@ ok(data.kind === 'class-report' && data.questions.length && data.students.length
 ok(/data:font\/woff2;base64/.test(shown) && /data-theme="light"/.test(shown), 'downloaded file: fonts embedded, light paper theme');
 ok(/class="reteach/.test(shown) && /class="kpis"/.test(shown), 'downloaded file: Re-teach box + headline numbers');
 
+ok(/\.nm-a\{display:none\}/.test(shown) && /\.kpi\{/.test(shown) && !/STALE CSS/.test(shown), 'downloaded file: current report CSS inlined (not a stale cached copy)');
+const tableTxt = await page.$$eval('#reptab td:not(:first-child)', t => t.map(x => x.textContent));
+{ const bad = tableTxt.filter(t => /\d,\d{1,2}$/.test(t) || /\d{10}/.test(t)); ok(!bad.length, 'student table: typed answers normalized (no 13,25, no 13-digit numbers)' + (bad.length ? ': ' + bad.join(' | ') : '')); }
+const share = await download(false, '#fbShare');
+const sd = JSON.parse(share.match(/id="vm-report-data">([\s\S]*?)<\/script>/)[1]);
+ok(!NAMES.some(n => new RegExp('[>"]' + n + '[<"]').test(share)) && sd.namesHidden === true && /class="[^"]*vm-anon/.test(share), '"Download for sharing": no names anywhere, namesHidden: true');
+const typedCount = await page.$$eval('#fbcards .fb-card .fb-dist', ds => ds.filter(d => [...d.querySelectorAll('.fd b')].some(b => /^\$?−?\d/.test(b.textContent)) && d.querySelectorAll('.fd').length > 3).length);
+const likely = await page.$$eval('#fbcards .fd small', s => s.filter(x => /^Likely/.test(x.textContent)).length);
+const typedQs = (await page.$$eval('#fbcards .fb-card', cs => cs.length)) - await page.$$eval('#fbcards .fb-card', cs => cs.filter(c => /multiple choice/.test(c.textContent)).length);
+if (typedCount) ok(likely > 0, `typed answers outside the 3 known mistakes get a "Likely …" reason (${likely} found)`);
 // open the file and print it: must not be blank
 const f = path.join(OUT, 'report-download.html'); fs.writeFileSync(f, shown);
 const p2 = await browser.newPage({ viewport: { width: 900, height: 1000 } });
@@ -104,8 +121,8 @@ ok(vis >= 3, 'downloaded file prints (not blank)');
 if (process.env.SHOTS) { await p2.pdf({ path: path.join(OUT, 'report-print.pdf'), format: 'Letter', printBackground: true }); await p2.emulateMedia({ media: 'screen' }); await p2.screenshot({ path: path.join(OUT, 'report-file.png'), fullPage: true }); }
 ok(!errs.length, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
 
-async function download(keep) {
-  const [d] = await Promise.all([page.waitForEvent('download'), page.click('#fbDown')]);
+async function download(keep, sel = '#fbDown') {
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click(sel)]);
   return fs.readFileSync(await d.path(), 'utf8');
 }
 await browser.close(); server.close();
