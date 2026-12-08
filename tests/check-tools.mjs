@@ -270,8 +270,16 @@ for (const t of tools) {
     } else bad('exit ticket', 'no #quiz with a "New exit ticket" button');
     // lesson features (docs/LESSON_GUIDELINES.md, from the Agua fresca pilot)
     const mcs = document.querySelectorAll('.card.teacher .miscon .mc');
-    if (mcs.length !== 2) bad('Common Misconceptions', `${mcs.length} items (need exactly 2)`);
+    if (mcs.length < 2 || mcs.length > 3) bad('Common Misconceptions', `${mcs.length} items (need 2 or 3)`);
     mcs.forEach((m, i) => { const b = m.querySelector('button'); if (!b) bad('Common Misconceptions', `item ${i + 1} has no "Show it in the tool" demo button`); else b.click(); });
+    const flow = document.getElementById('flow');
+    if (flow) {
+      const fb = [...flow.querySelectorAll(':scope > li')];
+      if (fb.some(l => !l.querySelector('label.chk input[type=checkbox]'))) bad('Teacher notes', 'every Lesson flow step needs a checkbox (label.chk)');
+      const rs = document.getElementById('flowReset');
+      if (!rs || !flow.closest('.card.teacher')) bad('Teacher notes', 'Lesson flow needs a "Reset checks" button and must sit inside .card.teacher');
+      else { fb.forEach(l => l.querySelector('input').click()); rs.click(); if (fb.some(l => l.querySelector('input').checked)) bad('Teacher notes', '"Reset checks" did not clear every step'); }
+    }
     const hs = document.querySelectorAll('#hintp .hsteps > li');
     if (hs.length !== 3) bad('Need a hint?', `${hs.length} steps (need 3)`);
     hs.forEach((l, i) => { if (!l.querySelector('[lang="en"]') || !l.querySelector('[lang="es"]')) bad('Need a hint?', `step ${i + 1} needs an English and a Spanish twin`); });

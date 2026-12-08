@@ -20,9 +20,19 @@ Inside the `.card.teacher` Teacher notes, after `<ol class="notes">`:
   </div>
 </div>
 ```
-- Exactly 2 items, the two most common mistakes for the standard. "I would ask" points students back to the WOW way.
+- 2 items (3 allowed when a third mistake is very common, e.g. Tumamoc Hill: rate vs. start), the most common mistakes for the standard. "I would ask" points students back to the WOW way.
 - **Each item has a demo button** that sets the tool to that mistake (pilot: `demo()` pours 2 : 3 → 4 : 5, and the
   swapped 3 : 2). `tests/check-tools.mjs` checks 2 items, 2 buttons, and clicks them (no errors).
+
+### Teacher notes layout v2 (pilot: Tumamoc Hill hikers, `grade-8/systems-of-equations/`)
+Instead of one flat `<ol class="notes">`, three `<details class="tn">` groups (1 and 2 open, 3 closed):
+1. **Standards & learning goal** — official standard text, a student-facing **Learning target** ("I can…", EN + ES), **Key vocabulary** chips.
+2. **Lesson flow · 45 min** — a pacing strip, then `<ol class="flow" id="flow">`: one step per `<li>` (Launch, Explore, Discuss,
+   **Check for understanding** = one question linking the answer across all 3 ways, Practice · Hint & Challenge, Exit ticket),
+   each with a `<label class="chk"><input type="checkbox">` (44 px tap row). A checked step folds its text away. **Reset checks**
+   (`#flowReset`) clears them between classes. Checks are saved in `localStorage` on that device only (key `vm-flow-<code>`).
+3. **Tools & print workflow** — New exit ticket, Projector Mode, Print (4-per-page) + Form Code, `#student` links.
+Then the Common Misconceptions block as above. `tests/check-tools.mjs` checks that every flow step has a checkbox and Reset clears them.
 
 ## 2. Differentiation → Need a hint? + Challenge (EN | ES)
 Place right after the controls card, before `.ways`. Call `VM.supports(el, vals)`; it returns `refresh()` — call it in
@@ -87,7 +97,7 @@ the tool's `update()`.
   boxes print with an outline and forced colour. Test: print preview shows exactly 2 pages.
 
 ## 5. Checked by `tests/check-tools.mjs` (so tools cannot drift from the pilot)
-2 misconceptions, each with a demo button · hint = 3 steps, each EN + ES · challenge = 2 prompts, each EN + ES + a
+2–3 misconceptions, each with a demo button · hint = 3 steps, each EN + ES · challenge = 2 prompts, each EN + ES + a
 teacher answer · `body.vm-proj` + Talk about it card with a Spanish frame · Form Code beside Print on one line at
 360 and 430 px · tool code unique and in the §4 table · vocab speakers aligned right · every `steps` has ≥ 2 lines ·
 true minus signs (−3, never -3) and no `1x` · Practice never shows the same template twice in a row (`VM.practice`).
