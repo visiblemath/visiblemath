@@ -26,7 +26,7 @@ const shown = () => page.$$eval('#picks .pick:not([hidden])', b => b.map(x => x.
 const search = async q => { await page.fill('#fq', q); return shown(); };
 
 // search by standard code (exact, cluster, prefix) and by concept word
-let r = await search('6.RP.A.3'); ok(r.join() === 'ratios', 'standard code 6.RP.A.3 → ' + r);
+let r = await search('6.RP.A.3'); ok(r.sort().join() === 'percents,ratios', 'standard code 6.RP.A.3 → ' + r);
 r = await search('7.NS'); ok(r.join() === 'rational-numbers', 'cluster 7.NS → ' + r);
 r = await search('8.g.b'); ok(r.join() === 'pythagorean', 'lower-case 8.g.b → ' + r);
 r = await search('slope'); ok(r.join() === 'linear-functions', 'keyword slope → ' + r);
@@ -37,10 +37,10 @@ r = await search('equation grade 6'); ok(r.join() === 'equations', 'two words AN
 r = await search('Agua'); ok(r.join() === 'ratios', 'title word Agua → ' + r);
 
 // substring standard codes: a domain finds every grade, with or without "AZ"
-const NS = ['rational-numbers', 'sea-level'];
+const NS = ['fraction-division', 'rational-numbers', 'sea-level'];
 for (const q of ['ns', 'NS', 'AZ NS', 'ns.c', '.ns']) { r = await search(q); ok(r.sort().join() === (q === 'ns.c' ? 'sea-level' : NS.join()), `"${q}" → ` + r); }
-r = await search('rp'); ok(r.sort().join() === 'ratios,unit-rate', 'rp → 6.RP + 7.RP: ' + r);
-r = await search('6 ns'); ok(r.join() === 'sea-level', 'two tokens "6 ns" → ' + r);
+r = await search('rp'); ok(r.sort().join() === 'percents,ratios,unit-rate', 'rp → 6.RP + 7.RP: ' + r);
+r = await search('6 ns'); ok(r.sort().join() === 'fraction-division,sea-level', 'two tokens "6 ns" → ' + r);
 r = await search('7 ns'); ok(r.join() === 'rational-numbers', 'two tokens "7 ns" → ' + r);
 r = await search('7.EE'); ok(r.includes('two-step-equations') && !r.includes('equations'), 'standard 7.EE → ' + r);
 r = await search('equation'); ok(r.includes('two-step-equations') && r.includes('equations'), 'keyword equation → ' + r);
@@ -77,20 +77,20 @@ ok((await shown()).length === total && await page.getAttribute('#fdom [data-v="N
 // Select shown / Clear shown keep tools chosen from other searches
 await search('slope'); await page.click('.pick[data-h^="grade-8/linear-functions"]');
 await search('ns');
-ok(await page.isVisible('#fselall') && /Select shown \(2\)/.test(await page.innerText('#fselall')), 'Select shown (2) appears while filtered');
+ok(await page.isVisible('#fselall') && /Select shown \(3\)/.test(await page.innerText('#fselall')), 'Select shown (3) appears while filtered');
 await page.click('#fselall');
 let ch = await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]).sort().join());
-ok(ch === 'linear-functions,rational-numbers,sea-level' && /3 tools chosen/.test(await page.innerText('#chosenN')), 'Select shown adds both NS units, keeps slope: ' + ch);
+ok(ch === 'fraction-division,linear-functions,rational-numbers,sea-level' && /4 tools chosen/.test(await page.innerText('#chosenN')), 'Select shown adds every NS unit, keeps slope: ' + ch);
 ok(await page.isDisabled('#fselall'), 'Select shown disabled when all shown are chosen');
 await page.click('#fclrall');
 ch = await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]).join());
 ok(ch === 'linear-functions', 'Clear shown removes only the shown ones: ' + ch);
 await page.click('#fclear'); await page.click('#fdom [data-v="RP"]'); await page.click('#fselall'); await page.click('#freset2');
 ch = await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]).sort().join());
-ok((await shown()).length === total && ch === 'linear-functions,ratios,unit-rate' && !(await page.isVisible('#fbulk')), 'Reset filters (bar) → full list, selection kept, helpers hide: ' + ch);
+ok((await shown()).length === total && ch === 'linear-functions,percents,ratios,unit-rate' && !(await page.isVisible('#fbulk')), 'Reset filters (bar) → full list, selection kept, helpers hide: ' + ch);
 await page.click('#fdom [data-v="RP"]'); await page.fill('#fq', 'xyz'); await page.click('#freset');
 ch = await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]).sort().join());
-ok(ch === 'linear-functions,ratios,unit-rate' && await page.getAttribute('#fdom [data-v="RP"]', 'aria-pressed') === 'false', 'Reset filters (empty state) clears chip + search, keeps selection: ' + ch);
+ok(ch === 'linear-functions,percents,ratios,unit-rate' && await page.getAttribute('#fdom [data-v="RP"]', 'aria-pressed') === 'false', 'Reset filters (empty state) clears chip + search, keeps selection: ' + ch);
 for (const b of await page.$$('.pick[aria-pressed="true"]')) await b.click();
 
 // selection kept while filtering + live summary

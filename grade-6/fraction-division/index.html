@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prickly Pear Syrup: Divide Fractions by Fractions</title>
+<meta name="description" content="Grade 6 dividing fractions by fractions (AZ 6.NS.A.1): keep, change, flip; a common-denominator bar; and scoop and pour prickly pear syrup into glasses. ELL supports, practice and worksheet.">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208k">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body class="vm-proj">
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.NS.A.1 ★ Essential</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Prickly pear syrup: how many glasses?</h1>
+  <p>A lemonade stand at the Tucson Botanical Gardens mixes prickly pear syrup into each glass. Change the syrup in the jar and the syrup for one glass. All three ways change together.</p>
+</div></header>
+
+<style>
+.big{font-size:clamp(26px,4.4vw,40px);font-weight:800;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.big .m{color:var(--mark)}.big .w{color:var(--line)}.big small{font-size:.45em;font-weight:600;color:var(--mute)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.08;font-size:.82em}
+.fr i{font-style:normal;padding:0 .12em}.fr i:first-child{border-bottom:.09em solid currentColor}
+.fwh{margin-right:.15em}
+.prev{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.prev>span{background:var(--soft);border-radius:10px;padding:6px 12px;font-size:15px}
+.prev .m{color:var(--mark);font-weight:700}.prev .w{color:var(--line);font-weight:700}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.slist{margin:6px 0 0;padding-left:1.3em;display:grid;gap:6px;font-size:17px}
+.slist li{line-height:1.45}.slist .m{color:var(--mark);font-weight:700}.slist .w{color:var(--line);font-weight:700}
+.slist li.new{background:var(--soft);border-radius:8px;padding:2px 6px}
+.mist{margin-top:10px;border:2px dashed var(--mark);border-radius:12px;padding:8px 12px}
+.mist h3{margin:0 0 4px;font-size:16px;color:var(--mark)}
+.barbox svg,.wowbox svg{width:100%;height:auto;display:block}
+.liq{transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s ease}
+.wstat{font-weight:700;margin:6px 0 0}
+@media(prefers-reduced-motion:reduce){.liq{transition:none}}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="ctlrow">
+      <div><label class="ctl" for="sn">Syrup in the jar, top number: <span id="snv"></span></label><input id="sn" type="range" min="1" max="24" step="1" value="2"></div>
+      <div><label class="ctl" for="sd">Syrup in the jar, bottom number: <span id="sdv"></span></label><input id="sd" type="range" min="0" max="4" step="1" value="1"></div>
+      <div><label class="ctl" for="gn">Syrup for 1 glass, top number: <span id="gnv"></span></label><input id="gn" type="range" min="1" max="8" step="1" value="3"></div>
+      <div><label class="ctl" for="gd">Syrup for 1 glass, bottom number: <span id="gdv"></span></label><input id="gd" type="range" min="0" max="4" step="1" value="2"></div>
+    </div>
+    <div class="prev" id="prev"></div>
+    <div class="big" id="big" aria-live="polite" style="margin-top:10px"></div>
+  </div>
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en">Say the question in words: how many glasses of <b data-k="Y"></b> cup fit in <b data-k="X"></b> cup of syrup?</span><span lang="es">Di la pregunta con palabras: ¿cuántos vasos de <b data-k="Y"></b> de taza caben en <b data-k="X"></b> de taza de jarabe?</span></li>
+        <li><span lang="en">Keep <b data-k="X"></b>, change ÷ to ×, and flip <b data-k="Y"></b> to <b data-k="Yr"></b>.</span><span lang="es">Deja <b data-k="X"></b>, cambia ÷ por × y voltea <b data-k="Y"></b> a <b data-k="Yr"></b>.</span></li>
+        <li><span lang="en">Multiply: <b data-k="mulx"></b>. Check it in way 3: pour the scoops one at a time.</span><span lang="es">Multiplica: <b data-k="mulx"></b>. Compruébalo en la forma 3: vierte las cucharadas una por una.</span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">The stand filled <b>2 1/2 glasses</b>. Each glass got <b>3/4 cup</b> of syrup, and the jar is now empty. How much syrup was in the jar? Use multiplication to explain.</p>
+        <p lang="es">El puesto llenó <b>2 1/2 vasos</b>. Cada vaso llevó <b>3/4 de taza</b> de jarabe, y el frasco quedó vacío. ¿Cuánto jarabe había en el frasco? Usa la multiplicación para explicarlo.</p>
+        <button class="btn nostudent" type="button" id="ch1"><span lang="en">Check it in the tool</span><span lang="es">Compruébalo en la herramienta</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>1 7/8 cups (15/8). Syrup = glasses × syrup per glass: 2 1/2 × 3/4 = 5/2 × 3/4 = 15/8 = 1 7/8. Check: 15/8 ÷ 3/4 = 15/8 × 4/3 = 60/24 = 2 1/2 ✓</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">Leo says <b>1/2 ÷ 1/4 = 1/8</b>, because "dividing makes the answer smaller." Is he right? Use the scoops to explain.</p>
+        <p lang="es">Leo dice que <b>1/2 ÷ 1/4 = 1/8</b>, porque "dividir hace más pequeña la respuesta". ¿Tiene razón? Usa las cucharadas para explicarlo.</p>
+        <button class="btn" type="button" id="ch2"><span lang="en">Set 1/2 ÷ 1/4 in the tool</span><span lang="es">Pon 1/2 ÷ 1/4 en la herramienta</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>No. The question is how many 1/4-cup scoops fit in 1/2 cup. Two scoops fit: 1/2 ÷ 1/4 = 1/2 × 4/1 = 4/2 = 2. Check: 1/4 × 2 = 1/2 ✓. Dividing by a number less than 1 gives an answer bigger than the first number. Leo multiplied: 1/2 × 1/4 = 1/8.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Keep, change, flip <span class="wayk">Traditional</span></h2>
+        <ol class="slist" id="kcf"></ol>
+        <div class="mist" id="mist" hidden aria-live="polite"><h3 id="misth">Mistake demo</h3><ol class="slist" id="mistl"></ol></div>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>Same-size pieces <span class="wayk">Creative</span></h2>
+        <p class="small proj-hide" style="margin:0">Cut every cup into the same small pieces. Then count how many glass-size groups fit in the syrup.</p>
+        <div class="barbox" id="bar"></div>
+        <ol class="slist" id="cd"></ol>
+      </section>
+    </div>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>Scoop and pour <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0">Fill the glass-size scoop from the jar and pour it into a glass. Press <b>Next scoop</b> one at a time. The last scoop may be only part full: that is part of a glass.</p>
+      <div class="wowbox"><svg id="pour" viewBox="0 0 320 200" role="img" aria-label="Jar of syrup and glasses"></svg></div>
+      <div class="btns"><button class="btn" type="button" id="nx">Next scoop ▸</button><button class="btn" type="button" id="pa">Pour all</button><button class="btn" type="button" id="rs">Start over</button></div>
+      <p class="wstat" id="wstat" aria-live="polite"></p>
+      <ol class="slist" id="pl"></ol>
+    </section>
+  </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">How many glasses can you fill? Is the answer more or less than 1? Why?</p>
+      <p lang="es" class="talkq">¿Cuántos vasos puedes llenar? ¿La respuesta es más o menos que 1? ¿Por qué?</p>
+      <ul>
+        <li data-ex="I can fill {Q} glasses. That is {c1}, because {X} cup is {c2} one glass of {Y} cup.">I can fill <span class="blank" data-k="Q"></span> glasses. That is <span class="blank" data-k="c1"></span>, because <span class="blank" data-k="X"></span> cup is <span class="blank" data-k="c2"></span> one glass of <span class="blank" data-k="Y"></span> cup.</li>
+        <li lang="es">Puedo llenar <span class="blank" data-k="Q"></span> vasos. Eso es <span class="blank" data-k="c1Es"></span>, porque <span class="blank" data-k="X"></span> de taza es <span class="blank" data-k="c2Es"></span> un vaso de <span class="blank" data-k="Y"></span> de taza.</li>
+      </ul>
+    </div></div>
+  </section>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Say it (speaking frames)</h3><ul>
+      <li data-ex="{X} ÷ {Y} means: how many {Y}-cup glasses fit in {X} cup?"><span class="blank" data-k="X"></span> ÷ <span class="blank" data-k="Y"></span> means: how many <span class="blank" data-k="Y"></span>-cup glasses fit in <span class="blank" data-k="X"></span> cup?</li>
+      <li lang="es"><span class="blank" data-k="X"></span> ÷ <span class="blank" data-k="Y"></span> quiere decir: ¿cuántos vasos de <span class="blank" data-k="Y"></span> de taza caben en <span class="blank" data-k="X"></span> de taza?</li>
+      <li data-ex="The quotient is {Q}. I can fill {Q} glasses.">The quotient is <span class="blank" data-k="Q"></span>. I can fill <span class="blank" data-k="Q"></span> glasses.</li>
+      <li lang="es">El cociente es <span class="blank" data-k="Q"></span>. Puedo llenar <span class="blank" data-k="Q"></span> vasos.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (step by step)</h3><ul>
+      <li data-ex="Step 1: I keep the first fraction, {X}.">Step 1: I keep the first fraction, <span class="blank" data-k="Xi"></span>.</li>
+      <li lang="es">Paso 1: Dejo igual la primera fracción, <span class="blank" data-k="Xi"></span>.</li>
+      <li data-ex="Step 2: I change divide to times.">Step 2: I change ÷ to ×.</li>
+      <li lang="es">Paso 2: Cambio ÷ por ×.</li>
+      <li data-ex="Step 3: I flip {Y} to {Yr}. This is the reciprocal.">Step 3: I flip <span class="blank" data-k="Y"></span> to <span class="blank" data-k="Yr"></span>. This is the reciprocal.</li>
+      <li lang="es">Paso 3: Volteo <span class="blank" data-k="Y"></span> a <span class="blank" data-k="Yr"></span>. Este es el recíproco.</li>
+      <li data-ex="Step 4: I multiply: {mulx}.">Step 4: I multiply: <span class="blank" data-k="mulx" data-long></span>.</li>
+      <li lang="es">Paso 4: Multiplico: <span class="blank" data-k="mulx" data-long></span>.</li>
+      <li data-ex="Check: {Y} times {Q} is {X}, so my answer is right.">Check: <span class="blank" data-k="Y"></span> × <span class="blank" data-k="Q"></span> = <span class="blank" data-k="X"></span>, so my answer is right.</li>
+      <li lang="es">Comprobación: <span class="blank" data-k="Y"></span> × <span class="blank" data-k="Q"></span> = <span class="blank" data-k="X"></span>, así que mi respuesta es correcta.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: whole-number answers. Medium: answers less than 1 or with a part. Spicy: mixed numbers, the whole jar, and area. Type a fraction (3/2), a mixed number (1 1/2) or a decimal (1.5). Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print worksheet</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standard (Essential):</b> AZ 6.NS.A.1 — <q>Interpret and compute quotients of fractions to solve mathematical problems and problems in real-world context involving division of fractions by fractions using visual fraction models and equations to represent the problem. For example, create a story context for 2/3 ÷ 3/4 and use a visual fraction model to show the quotient; use the relationship between multiplication and division to explain that 2/3 ÷ 3/4 = 8/9 because 3/4 of 8/9 is 2/3. In general, a/b ÷ c/d = ad/bc.</q></p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can divide a fraction by a fraction with a model and with keep, change, flip, and check my answer with multiplication.</p>
+        <p lang="es">Puedo dividir una fracción entre otra fracción con un modelo y con dejar, cambiar y voltear, y comprobar mi respuesta con una multiplicación.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>quotient</li><li>dividend</li><li>divisor</li><li>reciprocal</li><li>common denominator</li><li>mixed number</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Discuss 8</span><span>Check 4</span><span>Practice 13</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>"The jar has 2/3 cup of prickly pear syrup. Each glass needs 3/4 cup. Can we fill one glass?" Students guess "yes / no / almost" before anyone computes. This is the AZ example 2/3 ÷ 3/4.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 3 (WOW) first: press <b>Next scoop</b>. The only scoop is part full: 8 of 9 pieces, so 8/9 of a glass. Then Way 2 shows why (8 twelfths ÷ 9 twelfths) and Way 1 gives the fast method. Try 3/4 ÷ 1/8 next: the answer is bigger than 3/4.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="discuss"><span>Discuss · 8 min</span></label>
+          <p>"Why do we flip only the second fraction?" Link the flip to counting: dividing by 1/8 asks how many eighths fit, and there are 8 in every cup. "When is the answer less than 1?" (when the syrup is less than one glass).</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"2/3 ÷ 3/4 = 8/9. Show me 8/9 in all three ways."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · keep, change, flip:</b> 2/3 × 4/3 = 8/9, and the check 3/4 × 8/9 = 2/3.</li>
+            <li><b>Way 2 · same-size pieces:</b> syrup = 8/12, one glass = 9/12, so 8 of the 9 pieces: 8/9.</li>
+            <li><b>Way 3 · scoop and pour:</b> the only glass is filled 8/9 of the way.</li>
+          </ul>
+          <p>Listen for "how many groups of 3/4 fit in 2/3" and "3/4 of 8/9 is 2/3", not just "flip it".</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 13 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> shows one step at a time with the numbers on the sliders. <b>Challenge</b> asks students to work backward (2 1/2 glasses of 3/4 cup) or fix a mistake (1/2 ÷ 1/4 = 1/8). Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click draws 3 of 9 question types with new fractions. Wrong choices are the common mistakes (multiplying without flipping, flipping the first fraction, flipping both, writing the leftover in cups).</li>
+        <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice, small print and these notes, and shows keep-change-flip, the scoops and "Talk about it" in big text for the back of the room.</li>
+        <li><b>Predict first</b> (top of the controls card): <b>Surprise me</b> picks new random fractions and hides the answers. Students predict, then <b>Show next</b> reveals one part at a time, or tap a blurred part. <b>Hide answers</b> / <b>Show all</b> works with any numbers. In Projector Mode: R = Surprise me, N = Show next, H = hide / show all.</li>
+        <li><b>Share challenge</b> (Teacher view, beside Surprise me): set the fractions, type a question if you want, then <b>Copy challenge link</b> or <b>Share to Classroom</b>. Students open the same numbers with the answers hidden and your question on top. The numbers live in the link, so nothing is saved.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
+      </ul>
+    </details>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. Multiplying without flipping (or flipping the wrong fraction)</h4>
+        <dl><dt>What students do</dt><dd>Write 3/4 ÷ 1/2 = 3/8 (multiply straight across), or flip 3/4 instead of 1/2.</dd>
+        <dt>I would ask</dt><dd>"How many 1/2-cup scoops fit in 3/4 cup? Pour them in way 3. Is it about 3/8 of a glass?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show 3/4 ÷ 1/2 = 3/8 (mistake)</button>
+      </div>
+      <div class="mc">
+        <h4>2. "Dividing always makes it smaller"</h4>
+        <dl><dt>What students do</dt><dd>Expect 3/4 ÷ 1/8 to be less than 3/4, so they reject the answer 6.</dd>
+        <dt>I would ask</dt><dd>"How many tiny 1/8-cup scoops come out of 3/4 cup? Count the glasses in way 3."</dd></dl>
+        <button class="btn" type="button" id="mc2">Show 3/4 ÷ 1/8 in the scoops</button>
+      </div>
+      <div class="mc">
+        <h4>3. Writing the leftover in cups, not in glasses</h4>
+        <dl><dt>What students do</dt><dd>For 1 3/4 ÷ 1/2 they see 3 full glasses and 1/4 cup left, and answer 3 1/4.</dd>
+        <dt>I would ask</dt><dd>"The last glass got 1/4 cup. How full is a 1/2-cup glass with 1/4 cup in it?"</dd></dl>
+        <button class="btn" type="button" id="mc3">Show 1 3/4 ÷ 1/2 = 3 1/4 (mistake)</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js?v=20261208k"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const SN=$('sn'),SD=$('sd'),GN=$('gn'),GD=$('gd'),num=VM.num,R=VM.rnd,P=VM.pick;
+const DEN=[2,3,4,6,8];
+let frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
+
+// ---------- fractions ----------
+const gcd=(x,y)=>y?gcd(y,x%y):x,lcm=(x,y)=>x/gcd(x,y)*y;
+const Fr=(n,d)=>{const g=gcd(n,d);return{n:n/g,d:d/g}};
+const val=f=>f.n/f.d;
+const fdiv=(x,y)=>Fr(x.n*y.d,x.d*y.n),fmul=(x,y)=>Fr(x.n*y.n,x.d*y.d),fsub=(x,y)=>Fr(x.n*y.d-y.n*x.d,x.d*y.d),fadd=(x,y)=>Fr(x.n*y.d+y.n*x.d,x.d*y.d);
+const t=f=>{if(f.d===1)return String(f.n);const w=Math.floor(f.n/f.d),r=f.n%f.d;return w?`${w} ${r}/${f.d}`:`${r}/${f.d}`};   // 1 1/2
+const im=f=>f.d===1?String(f.n):`${f.n}/${f.d}`;                                                                             // 3/2
+const rec=f=>`${f.d}/${f.n}`;                                                                                                 // flip (8/1 stays 8/1)
+const fh=f=>{if(f.d===1)return`<span>${f.n}</span>`;const w=Math.floor(f.n/f.d),r=f.n%f.d;return(w?`<span class="fwh">${w}</span>`:'')+`<span class="fr"><i>${w?r:f.n}</i><i>${f.d}</i></span>`};
+const fhi=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;                                                           // improper, not simplified
+const tidy=v=>Math.abs(v*100-Math.round(v*100))<1e-6,r2=v=>Math.round(v*100)/100;
+const glass=v=>v<=1+1e-9?'glass':'glasses';   // 8/9 glass, 1 glass, 1 1/2 glasses
+
+// ---------- state ----------
+function st(){
+ const b=DEN[+SD.value],d=DEN[+GD.value];
+ if(+SN.value>3*b)SN.value=3*b;          // the jar holds at most 3 cups
+ if(+GN.value>d)GN.value=d;              // one glass gets at most 1 cup
+ const X=Fr(+SN.value,b),Y=Fr(+GN.value,d),Q=fdiv(X,Y),L=lcm(X.d,Y.d),A=X.n*L/X.d,C=Y.n*L/Y.d,n=Math.floor(A/C),Rm=A-n*C;
+ return{a:+SN.value,b,c:+GN.value,d,X,Y,Q,L,A,C,n,Rm,G:n+(Rm?1:0)};
+}
+
+// ---------- way 2 + figures: a bar of cups cut into 1/L pieces, syrup shaded, glass-size groups bracketed ----------
+function bar(A,C,L,o={}){
+ const n=Math.floor(A/C),Rm=A-n*C,cups=Math.max(1,Math.ceil(Math.max(A,(n+(Rm?1:0))*C)/L)),tot=cups*L,x0=10,x1=310,cw=(x1-x0)/tot,y=22,h=28;
+ let s=`<svg viewBox="0 0 320 ${o.short?86:96}" role="img" aria-label="Bar of ${cups} ${cups===1?'cup':'cups'} cut into 1/${L} pieces, ${A} pieces of syrup, groups of ${C} pieces">`;
+ s+=`<text x="${x0}" y="14" font-size="12" font-weight="700" fill="var(--mark)">syrup: ${A} of the 1/${L} pieces</text>`;
+ s+=`<rect x="${x0}" y="${y}" width="${A*cw}" height="${h}" fill="var(--mark)" fill-opacity=".38"/>`;
+ if(cw>=3.5)for(let i=1;i<tot;i++)if(i%L)s+=`<line x1="${x0+i*cw}" y1="${y}" x2="${x0+i*cw}" y2="${y+h}" stroke="var(--mute)" stroke-width=".8"/>`;
+ for(let k=0;k<=cups;k++){const x=x0+k*L*cw;s+=`<line x1="${x}" y1="${y-4}" x2="${x}" y2="${y+h+4}" stroke="var(--ink)" stroke-width="2.5"/>`+(k&&x>x0+(`syrup: ${A} of the 1/${L} pieces`.length*6.6+22)?`<text x="${x}" y="${y-6}" text-anchor="${k===cups?'end':'middle'}" font-size="11" fill="var(--ink)">${k} ${k===1?'cup':'cups'}</text>`:'')}
+ s+=`<rect x="${x0}" y="${y}" width="${x1-x0}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+ const gy=y+h+8,lab=(x,w,txt,dash)=>`<path d="M${x+1.5} ${gy}v6h${w-3}v-6" fill="none" stroke="var(--line)" stroke-width="2.2"${dash?' stroke-dasharray="4 3"':''}/>`+(w>=13||dash?`<text x="${x+w/2}" y="${gy+20}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--line)">${txt}</text>`:'');
+ for(let i=0;i<n;i++)s+=lab(x0+i*C*cw,C*cw,i+1);
+ if(Rm)s+=lab(x0+n*C*cw,C*cw,`${Rm}/${C}`,1);
+ if(!o.short)s+=`<text x="${x1}" y="${gy+36}" text-anchor="end" font-size="11" fill="var(--line)">1 glass = ${C} ${C===1?'piece':'pieces'}</text>`;
+ return s+'</svg>';
+}
+
+// ---------- way 3: scoop and pour (student-paced: one scoop per click, no timers) ----------
+let tk=0;
+function pourDraw(s){
+ const svg=$('pour'),jx=10,jw=64,jt=46,jb=190,cap=3,lvl=val(fsub(s.X,fmul(s.Y,Fr(Math.min(tk,s.n),1))))-(tk>s.n&&s.Rm?s.Rm/s.L:0);
+ let g=`<defs><clipPath id="jarc"><path d="M${jx} ${jt-8}H${jx+jw}V${jb-8}Q${jx+jw} ${jb} ${jx+jw-8} ${jb}H${jx+8}Q${jx} ${jb} ${jx} ${jb-8}Z"/></clipPath></defs>`;
+ g+=`<text x="${jx+jw/2}" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mark)">jar: ${t(s.X)} c</text>`;
+ g+=`<g clip-path="url(#jarc)"><rect class="liq" x="${jx}" y="${jt}" width="${jw}" height="${jb-jt}" fill="var(--mark)" fill-opacity=".45" style="transform:scaleY(${Math.max(0,lvl)/cap})"/></g>`;
+ g+=`<path d="M${jx} ${jt-8}H${jx+jw}V${jb-8}Q${jx+jw} ${jb} ${jx+jw-8} ${jb}H${jx+8}Q${jx} ${jb} ${jx} ${jb-8}Z" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="${jx-3}" y="${jt-18}" width="${jw+6}" height="8" rx="3" fill="var(--ink)"/>`;
+ for(let k=1;k<=cap;k++){const yy=jb-(jb-jt)*k/cap;g+=`<line x1="${jx+jw-14}" y1="${yy}" x2="${jx+jw}" y2="${yy}" stroke="var(--ink)" stroke-width="1.5"/><text x="${jx+jw-17}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--mute)">${k} c</text>`}
+ // glasses
+ const G=Math.max(1,s.G),cols=G<=5?G:G<=12?6:8,rows=Math.ceil(G/cols),ax=92,aw=224,cwid=aw/cols,gw=Math.min(34,cwid-8),top=34,rh=(196-top)/rows,gh=Math.min(64,rh-18);
+ g+=`<text x="${ax+aw/2}" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="var(--line)">1 glass = ${t(s.Y)} c of syrup</text>`;
+ for(let i=0;i<G;i++){
+  const cx=ax+(i%cols)*cwid+cwid/2,yb=top+Math.floor(i/cols)*rh+gh,x=cx-gw/2,yt=yb-gh,full=i<s.n,f=i<Math.min(tk,G)?(full?1:s.Rm/s.C):0,now=i===tk-1&&tk<=G;
+  g+=`<rect class="liq" x="${x+2}" y="${yt+2}" width="${gw-4}" height="${gh-4}" rx="3" fill="var(--line)" fill-opacity=".45" style="transform:scaleY(${f})"/>`;
+  g+=`<path d="M${x} ${yt}V${yb-4}Q${x} ${yb} ${x+4} ${yb}H${x+gw-4}Q${x+gw} ${yb} ${x+gw} ${yb-4}V${yt}" fill="none" stroke="${now?'var(--mark)':'var(--ink)'}" stroke-width="${now?3:2}"${i<tk?'':' stroke-dasharray="4 3"'}/>`;
+  if(!full&&s.Rm&&s.C<=12)for(let j=1;j<s.C;j++){const yy=yb-gh*j/s.C;g+=`<line x1="${x+gw-7}" y1="${yy}" x2="${x+gw}" y2="${yy}" stroke="var(--ink)" stroke-width="1"/>`}
+  if(G<=16||i<tk)g+=`<text x="${cx}" y="${yb+13}" text-anchor="middle" font-size="${G>12?9:11}" font-weight="700" fill="${full||!s.Rm?'var(--ink)':'var(--mark)'}">${full?i+1:(i<tk?s.Rm+'/'+s.C:'?')}</text>`;
+ }
+ svg.innerHTML=g;
+}
+function pourLines(s){
+ const out=[],G=s.G;
+ for(let i=1;i<=Math.min(tk,G);i++){
+  if(i<=s.n){const left=Fr(s.A-i*s.C,s.L);out.push(`Scoop ${i}: fill the <b class="w">${t(s.Y)}</b>-cup scoop and pour it. Glass ${i} is full. Syrup left: <b class="m">${t(left)}</b> cup.`)}
+  else out.push(`Scoop ${i}: only <b class="m">${t(Fr(s.Rm,s.L))}</b> cup is left, but a glass needs <b class="w">${t(s.Y)}</b> cup. In 1/${s.L} pieces that is ${s.Rm} of ${s.C} pieces, so glass ${i} is <b class="m">${s.Rm}/${s.C}${gcd(s.Rm,s.C)>1?' = '+t(Fr(s.Rm,s.C)):''}</b> full.`);
+ }
+ if(tk>G)out.push(s.n?`All the syrup is used: ${s.n} full ${s.n===1?'glass':'glasses'}${s.Rm?` + ${t(Fr(s.Rm,s.C))} of a glass`:''} = <b class="m">${t(s.Q)}</b> ${glass(val(s.Q))}.`:`All the syrup is used. Not even 1 glass is full: the answer is <b class="m">${t(s.Q)}</b> of a glass, less than 1.`);
+ if(tk>G+1)out.push(`Check: ${t(s.Y)} × ${t(s.Q)} = ${t(s.X)} cup ✓ (the glasses hold all the syrup).`);
+ return out;
+}
+function way3(s){
+ pourDraw(s);
+ $('pl').innerHTML=pourLines(s).map((l,i,a)=>`<li${i===a.length-1&&tk?' class="new"':''}>${l}</li>`).join('');
+ const nx=$('nx');nx.hidden=tk>s.G+1;nx.textContent=tk<s.G?'Next scoop ▸':'Next step ▸';$('pa').hidden=nx.hidden;
+ $('wstat').textContent=tk===0?`The jar has ${t(s.X)} cup. Press Next scoop.`:tk<s.G?`${tk} ${tk===1?'scoop':'scoops'} poured.`:tk===s.G?'The jar is empty. Press Next step.':tk===s.G+1?'Press Next step to check.':'Done!';
+}
+$('nx').addEventListener('click',()=>{tk++;way3(st())});
+$('pa').addEventListener('click',()=>{tk=st().G+2;way3(st())});
+$('rs').addEventListener('click',()=>{tk=0;way3(st());$('nx').focus()});
+
+// ---------- update ----------
+function update(keepMist){
+ const s=st(),{X,Y,Q,L,A,C}=s;
+ $('snv').textContent=s.a;$('sdv').textContent=s.b;$('gnv').textContent=s.c;$('gdv').textContent=s.d;
+ $('prev').innerHTML=`<span>Syrup in the jar: <span class="m">${t(X)}</span> cup${val(X)>1?'s':''}</span><span>Syrup for 1 glass: <span class="w">${t(Y)}</span> cup</span><span class="small">The jar holds up to 3 cups.</span>`;
+ $('big').innerHTML=`<span class="m">${fh(X)}</span><span>÷</span><span class="w">${fh(Y)}</span><span>=</span><span class="ans"><span class="m">${fh(Q)}</span> <small>${glass(val(Q))}</small></span>`;
+ // way 1: keep, change, flip — one step per line + Check
+ const pn=X.n*Y.d,pd=X.d*Y.n,sim=gcd(pn,pd)>1,mixd=Q.d>1&&Q.n>Q.d,xm=X.d>1&&X.n>X.d;
+ const k=[];
+ if(xm)k.push(`Write the mixed number as a fraction: ${t(X)} = <b class="m">${im(X)}</b>.`);
+ k.push(`Keep the first fraction: <b class="m">${im(X)}</b>.`);
+ k.push('Change ÷ to ×.');
+ k.push(`Flip the second fraction: <b class="w">${im(Y)}</b> becomes <b class="w">${rec(Y)}</b> (the reciprocal).`);
+ k.push(`Multiply: ${im(X)} × ${rec(Y)} = (${X.n} × ${Y.d}) / (${X.d} × ${Y.n}) = <b>${pn}/${pd}</b>.`);
+ if(sim)k.push(`Simplify: ${pn}/${pd} = <b>${im(Q)}</b> (divide top and bottom by ${gcd(pn,pd)}).`);
+ if(mixd)k.push(`As a mixed number: ${im(Q)} = <b class="m">${t(Q)}</b>.`);
+ k.push(`Check: ${t(Y)} × ${t(Q)} = ${t(X)} ✓`);
+ $('kcf').innerHTML=k.map(x=>`<li>${x}</li>`).join('');
+ // way 2: same-size pieces
+ $('bar').innerHTML=bar(A,C,L);
+ const c2=[];
+ c2.push(`Cut every cup into ${L} equal pieces (${L} works for ${X.d} and ${Y.d}).`);
+ c2.push(A===X.n?`Syrup: <b class="m">${A}/${L}</b>, so ${A} pieces.`:`Syrup: ${im(X)} = <b class="m">${A}/${L}</b>, so ${A} pieces.`);
+ c2.push(C===Y.n?`One glass: <b class="w">${C}/${L}</b>, so ${C} pieces.`:`One glass: ${im(Y)} = <b class="w">${C}/${L}</b>, so ${C} pieces.`);
+ c2.push(`How many groups of ${C} are in ${A}? ${A} ÷ ${C} = <b class="m">${A}/${C}${gcd(A,C)>1||A>C?' = '+t(Q):''}</b>.`);
+ c2.push(`Check: ${t(Q)} groups × ${C} pieces = ${A} pieces ✓`);
+ $('cd').innerHTML=c2.map(x=>`<li>${x}</li>`).join('');
+ if(!keepMist)$('mist').hidden=true;
+ tk=0;way3(s);frRefresh();supRefresh();talkRefresh();
+}
+[SN,SD,GN,GD].forEach(x=>x.addEventListener('input',()=>update()));
+update();
+
+// ---------- demos (misconceptions + challenge) ----------
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function set(a,b,c,d){SD.value=DEN.indexOf(b);GD.value=DEN.indexOf(d);SN.value=a;GN.value=c;update(true)}
+function mist(title,lines){$('misth').textContent=title;$('mistl').innerHTML=lines.map(x=>`<li>${x}</li>`).join('');$('mist').hidden=false}
+function pourAll(){tk=st().G+2;way3(st())}
+const go=el=>el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+$('mc1').addEventListener('click',()=>{set(3,4,1,2);pourAll();
+ mist('Mistake: multiply without flipping',['Mistake: 3/4 × 1/2 = 3/8 (the 1/2 was not flipped).','Check: 1/2 × 3/8 = 3/16. That is not 3/4 ✗','Right way: keep 3/4, change ÷ to ×, flip 1/2 to 2/1.','3/4 × 2/1 = 6/4 = 1 1/2. Check: 1/2 × 1 1/2 = 3/4 ✓ The scoops agree: 1 1/2 glasses.']);go($('mist'))});
+$('mc2').addEventListener('click',()=>{set(3,4,1,8);pourAll();
+ mist('Idea: "dividing makes it smaller"',['Idea: 3/4 ÷ 1/8 should be less than 3/4.','But the scoop is only 1/8 cup. Count the scoops in way 3: 6 glasses.','Keep, change, flip: 3/4 × 8/1 = 24/4 = 6.','Check: 1/8 × 6 = 6/8 = 3/4 ✓ Dividing by a number less than 1 gives a bigger answer.']);go($('mist'))});
+$('mc3').addEventListener('click',()=>{set(7,4,1,2);pourAll();
+ mist('Mistake: the leftover in cups',['Mistake: 3 full glasses and 1/4 cup left, so 3 1/4 glasses.','Check: 1/2 × 3 1/4 = 1 5/8. That is not 1 3/4 ✗','The last glass got 1/4 cup. 1/4 ÷ 1/2 = 1/4 × 2/1 = 1/2, so it is half full.','3 + 1/2 = 3 1/2 glasses. Check: 1/2 × 3 1/2 = 1 3/4 ✓']);go($('pour'))});
+$('ch1').addEventListener('click',()=>{set(15,8,3,4);pourAll();go($('pour'))});
+$('ch2').addEventListener('click',()=>{set(1,2,1,4);go($('pour'))});
+
+// ---------- language ----------
+function words(){const s=st(),{X,Y,Q}=s,v=val(X)-val(Y);
+ return{X:t(X),Xi:im(X),Y:t(Y),Yr:rec(Y),Q:t(Q),mulx:`${im(X)} × ${rec(Y)} = ${X.n*Y.d}/${X.d*Y.n}${gcd(X.n*Y.d,X.d*Y.n)>1||Q.n>Q.d?' = '+t(Q):''}`,
+  c1:v>0?'more than 1':v<0?'less than 1':'exactly 1',c2:v>0?'more than':v<0?'less than':'the same as',c1Es:v>0?'más que 1':v<0?'menos que 1':'exactamente 1',c2Es:v>0?'más que':v<0?'menos que':'lo mismo que'}}
+supRefresh=VM.supports($('diff'),words);
+talkRefresh=VM.frames($('talk'),words,{X:'m',Q:'m',Y:'w',c1:'k',c2:'k',c1Es:'k',c2Es:'k'});
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['quotient','cociente','The answer to a division. In 2/3 ÷ 3/4 = 8/9, the quotient is 8/9.'],
+ ['dividend','dividendo','The number you divide. In 2/3 ÷ 3/4, the dividend is 2/3.'],
+ ['divisor','divisor','The number you divide by. In 2/3 ÷ 3/4, the divisor is 3/4.'],
+ ['reciprocal','recíproco','A fraction flipped over. The reciprocal of 3/4 is 4/3.'],
+ ['common denominator','denominador común','The same bottom number for two fractions, so the pieces are the same size.'],
+ ['mixed number','número mixto','A whole number and a fraction: 1 1/2.'],
+ ['syrup','jarabe','A sweet, thick liquid. Prickly pear syrup is pink.'],
+ ['scoop','cucharón','A small cup you use to take out an amount.']]);
+frRefresh=VM.frames($('frames'),words,{X:'m',Xi:'m',Q:'m',Y:'w',Yr:'w',mulx:'k'});
+
+// ---------- question bank (game socket) ----------
+const DS=[2,3,4,5,6,8,10];
+const rf=(max,ds)=>{const d=P(ds);return Fr(R(1,max*d-1),d)};      // a fraction below max (may simplify to a whole number)
+const KIND={
+ glass:{q:(X,Y)=>`A lemonade stand at the Tucson Botanical Gardens has ${t(X)} ${val(X)>1?'cups':'cup'} of prickly pear syrup. Each glass of lemonade gets ${t(Y)} cup. How many glasses can they make? A part of a glass counts.`,unit:'glasses',one:'glass',stuff:'syrup',u:'cup'},
+ trail:{q:(X,Y)=>`A part of the Rillito River Park path is ${t(X)} ${val(X)>1?'miles':'mile'} long. There is a water stop every ${t(Y)} mile. How many ${t(Y)}-mile sections is that?`,unit:'sections',one:'section',stuff:'path',u:'mile'},
+ pecan:{q:(X,Y)=>`A farm in Green Valley has ${t(X)} ${val(X)>1?'pounds':'pound'} of pecans. Each bag holds ${t(Y)} pound. How many bags can they fill?`,unit:'bags',one:'bag',stuff:'pecans',u:'pound'}};
+function gen0(lv){
+ let X,Y,kind;
+ const pick=()=>P(['glass','glass','trail','pecan']);
+ if(lv===1){kind=pick();Y=Fr(1,P([2,3,4,6,8]));X=rf(2,[2,3,4,6,8]);}
+ else if(lv===2){kind=pick();Y=rf(1,DS);X=rf(1,DS);}
+ else{kind=P(['glass','trail','pecan','jar','area']);
+  if(kind==='jar'){Y=rf(1,[3,4,5,6,8]);X=rf(2,DS)}
+  else if(kind==='area'){Y=rf(2,[2,3,4]);X=rf(4,[2,3,4,6,8])}
+  else{Y=rf(1,DS);X=fadd(Fr(R(1,3),1),Fr(R(1,9),P(DS)))}}
+ if(X.d===1||Y.d===1&&kind!=='area')return null;
+ const Q=fdiv(X,Y),q=val(Q);
+ if(!tidy(q)||q>24)return null;
+ if(lv===1&&(Q.d!==1||q<2))return null;
+ if(lv===2&&Q.d===1)return null;
+ if(q<1&&(kind==='trail'||kind==='pecan'))return null;    // "0.8 bags" reads oddly: parts of a group only in the glass and jar stories
+ if(lv===3&&(Q.d===1||(kind!=='jar'&&kind!=='area'&&q<1)))return null;
+ if(Y.n===1&&lv===2&&Math.random()<.5)return null;      // mostly non-unit glass sizes at Medium
+ const mulV=val(fmul(X,Y)),flipV=val(fdiv(Y,X)),bothV=1/val(fmul(X,Y)),w=[],ww=[];
+ let q0,unit,hint,tips;
+ const chk=`Check by multiplying: ${t(Y)} × ${t(Q)} = ${t(X)}.`;
+ if(kind==='jar'){
+  q0=`${t(Y)} of a jar at the stand is filled with ${t(X)} ${val(X)>1?'cups':'cup'} of prickly pear syrup. How many cups of syrup fill the whole jar?`;unit='cups';
+  hint=`the whole jar = the amount ÷ the part: ${t(X)} ÷ ${t(Y)}.`;
+  w.push(mulV,flipV,bothV);ww.push(`You multiplied. ${t(X)} cup is only ${t(Y)} of the jar, so the whole jar holds MORE. Divide ${t(X)} ÷ ${t(Y)}.`,`You divided the other way (${t(Y)} ÷ ${t(X)}). Divide the amount by the part.`,'You flipped both fractions. Keep the first one; flip only the second.');
+  tips=[`Estimate: ${t(X)} cup fills only part of the jar, so the whole jar holds more than ${t(X)} cup.`,chk];
+ }else if(kind==='area'){
+  q0=`A garden bed at Tohono Chul is a rectangle. Its area is ${t(X)} ${val(X)>1?'square yards':'square yard'}. Its width is ${t(Y)} ${val(Y)>1?'yards':'yard'}. How long is it?`;unit='yards';
+  hint=`length = area ÷ width: ${t(X)} ÷ ${t(Y)}.`;
+  w.push(mulV,flipV,bothV);ww.push('You multiplied area × width. Length = area ÷ width.',`You divided the width by the area (${t(Y)} ÷ ${t(X)}). Divide the area by the width.`,'You flipped both fractions. Keep the area; flip only the width.');
+  tips=[`Check: width × length = area, so ${t(Y)} × ${t(Q)} must be ${t(X)}.`,`Keep ${im(X)}, flip ${im(Y)} to ${rec(Y)}, then multiply.`];
+ }else{
+  const K=KIND[kind],n=Math.floor(q+1e-9),rem=fsub(X,fmul(Y,Fr(n,1)));
+  q0=K.q(X,Y);unit=K.unit;hint=`how many ${t(Y)}-${K.u} ${K.one==='glass'?'glasses':K.one+'s'} fit in ${t(X)}? Keep, change ÷ to ×, flip ${im(Y)}.`;
+  w.push(mulV);ww.push(`You multiplied ${t(X)} × ${t(Y)}. Division asks how many ${t(Y)}s fit in ${t(X)}: flip ${im(Y)} first.`);
+  if(n>=1&&rem.n>0){w.push(n+val(rem));ww.push(`You wrote the leftover ${K.stuff} in ${K.u}s (${t(rem)} ${K.u}). Write it as part of one ${K.one}: ${t(rem)} ÷ ${t(Y)}.`);
+   w.push(n);ww.push(`You counted only the full ${K.unit}. Add the part of the last ${K.one}.`)}
+  w.push(flipV,bothV);ww.push(`You divided the other way (${t(Y)} ÷ ${t(X)}). Keep the first number; flip only the second.`,'You flipped both fractions. Keep the first one; flip only the second.');
+  w.push(X.n*Y.d,1/val(Y));ww.push(`You multiplied ${X.n} × ${Y.d} but forgot the bottom numbers: divide by ${X.d} × ${Y.n} too.`,`That is how many ${t(Y)}s fit in 1 whole ${K.u}, not in ${t(X)}.`);
+  tips=[`Estimate first: ${t(Y)} is ${val(Y)<val(X)?'less':'more'} than ${t(X)}, so the answer is ${q>1?'more':'less'} than 1.`,chk];
+ }
+ const pn=X.n*Y.d,pd=X.d*Y.n,steps=[];
+ if(X.n>X.d)steps.push(`Write ${t(X)} as ${im(X)}. Keep ${im(X)}, change ÷ to ×, flip ${im(Y)} to ${rec(Y)}.`);
+ else steps.push(`Keep ${im(X)}, change ÷ to ×, flip ${im(Y)} to ${rec(Y)}.`);
+ steps.push(`Multiply: ${X.n} × ${Y.d} = ${pn} and ${X.d} × ${Y.n} = ${pd}, so ${pn}/${pd}${gcd(pn,pd)>1||Q.n>Q.d?' = '+t(Q):''}${Q.d>1?' = '+num(q):''} ${unit}.`);
+ steps.push(`Check: ${t(Y)} × ${t(Q)} = ${t(X)} ✓`);
+ const it={q:q0,fig:'',a:q,unit,w,ww,hint,steps,tips};
+ if(lv===1&&kind==='glass'){const L=lcm(X.d,Y.d);if(val(X)*L<=36)it.fig=bar(X.n*L/X.d,Y.n*L/Y.d,L,{short:1})}
+ return it;
+}
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));
+function gen(lv){lv=+lv||1;for(let k=0;k<600;k++){const it=gen0(lv);if(!it)continue;const a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+  it.w.forEach((v,i)=>{if(wrong.length<3&&v>0&&tidy(v)){const x=r2(v);if(!seen.has(x)){seen.add(x);wrong.push(x);why.push(it.ww[i])}}});
+  delete it.w;delete it.ww;if(wrong.length===3&&fair(a,wrong))return Object.assign(it,{a,wrong,why})}}
+VM.practice($('prac'),gen);
+// practice: accept fractions and mixed numbers (3/2, 1 1/2); the shared checker reads decimals, so convert while it checks
+{const pin=$('pin');pin.setAttribute('inputmode','text');pin.placeholder='3/2, 1 1/2 or 1.5';let raw=null;
+ const pf=s=>{s=s.trim().replace(',','.').replace(/[a-z]+$/i,'').trim();let m=s.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/);if(m&&+m[3])return +m[1]+m[2]/m[3];m=s.match(/^(\d+)\s*\/\s*(\d+)$/);if(m&&+m[2])return m[1]/m[2];return null};
+ $('prac').addEventListener('submit',()=>{const v=pf(pin.value);raw=null;if(v!=null){raw=pin.value;pin.value=String(Math.round(v*10000)/10000)}},true);
+ $('prac').addEventListener('submit',()=>{if(raw!=null){pin.value=raw;raw=null}});}
+const rebuild=VM.worksheet($('ws'),{title:'Dividing Fractions by Fractions',std:'Grade 6 · AZ 6.NS.A.1',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>VM.print());
+
+// ---------- exit ticket: 9 question types, 3 drawn at random, new fractions every time ----------
+const shape=s=>String(s).replace(/\d+(\.\d+)?/g,m=>m.includes('.')?'D':'N');
+const leak=(o,a)=>{if(o.length<3||!o.every(x=>/\d/.test(x)))return false;const sh=o.map(shape),ot=sh.filter((_,i)=>i!==a);return ot.every(x=>x===ot[0])&&sh[a]!==ot[0]};
+const good=q=>q&&new Set(q.opts).size===q.opts.length&&!leak(q.opts,q.ans);
+const pair=(pr)=>{for(let k=0;k<60;k++){const X=rf(1,[2,3,4,5,6,8,9,10]),Y=rf(1,[2,3,4,5,6,8,9,10]);if(X.d>1&&Y.d>1&&val(X)!==val(Y)&&(!pr||pr(X,Y,fdiv(X,Y))))return[X,Y,fdiv(X,Y)]}return null};
+const W_MUL='You multiplied without flipping. Keep the first fraction, change ÷ to ×, flip the second.',W_FF='You flipped the first fraction (or divided the other way). Flip only the second one.',W_FB='You flipped both fractions. Keep the first one as it is.';
+const TIP_KCF=(X,Y)=>`Keep ${im(X)}, change ÷ to ×, flip ${im(Y)} to ${rec(Y)}.`,TIP_CHK=(X,Y,Q)=>`Check: ${t(Y)} × ${t(Q)} should be ${t(X)}.`;
+const TYPES=[
+ // 1 compute
+ ()=>{const p=pair();if(!p)return null;const[X,Y,Q]=p;
+  return{q:`What is ${im(X)} ÷ ${im(Y)}?`,fig:'',opts:[t(Q),t(fmul(X,Y)),t(fdiv(Y,X)),t(Fr(X.d*Y.d,X.n*Y.n))],ans:0,hint:'keep the first fraction, change ÷ to ×, flip the second.',why:['',W_MUL,W_FF,W_FB],tips:[TIP_KCF(X,Y),TIP_CHK(X,Y,Q)]}},
+ // 2 which expression fits the story
+ ()=>{const p=pair();if(!p)return null;const[X,Y]=p;
+  return{q:`The jar has ${t(X)} cup of prickly pear syrup. Each glass gets ${t(Y)} cup. Which expression tells how many glasses you can fill?`,fig:'',opts:[`${t(X)} ÷ ${t(Y)}`,`${t(Y)} ÷ ${t(X)}`,`${t(X)} × ${t(Y)}`,`${t(X)} − ${t(Y)}`],ans:0,hint:'ask: how many groups of the glass size fit in the syrup?',why:['','That asks how many jars fit in one glass. Start with the syrup you have.','Multiplying gives part of the syrup, not how many glasses.','Subtracting takes away only one glass.'],tips:[`"How many ${t(Y)}s fit in ${t(X)}?" is always ${t(X)} ÷ ${t(Y)}.`,'The amount you start with comes first.']}},
+ // 3 multiplication check
+ ()=>{const p=pair((X,Y,Q)=>Q.d>1&&Q.n<Q.d);if(!p)return null;const[X,Y,Q]=p;
+  return{q:`Mia says ${im(X)} ÷ ${im(Y)} = ${im(Q)}. Which multiplication checks her answer?`,fig:'',opts:[`${im(Y)} × ${im(Q)} = ${im(X)}`,`${im(X)} × ${im(Y)} = ${im(Q)}`,`${im(X)} × ${im(Q)} = ${im(Y)}`,`${im(Q)} ÷ ${im(Y)} = ${im(X)}`],ans:0,hint:'divisor × quotient = dividend.',why:['','That multiplies the two numbers in the division. Multiply the divisor by the answer.','The answer times the divisor gives the first number, not the second.','That is another division. A check uses multiplication.'],tips:[`${im(X)} ÷ ${im(Y)} = ? means ${im(Y)} × ? = ${im(X)}.`,'Like 12 ÷ 3 = 4 because 3 × 4 = 12.']}},
+ // 4 read the bar model
+ ()=>{const p=pair((X,Y,Q)=>{const L=lcm(X.d,Y.d);return L<=12&&Q.d>1&&val(X)<=1&&X.n*L/X.d>1&&Y.n*L/Y.d>1});if(!p)return null;const[X,Y,Q]=p,L=lcm(X.d,Y.d),A=X.n*L/X.d,C=Y.n*L/Y.d;
+  return{q:`The bar shows ${t(X)} cup of syrup cut into 1/${L}-cup pieces. One glass needs ${t(Y)} cup (${C} pieces). How many glasses does the syrup fill?`,fig:bar(A,C,L,{short:1}),opts:[t(Q),t(Fr(C,A)),t(fmul(X,Y)),t(Fr(X.d*Y.d,X.n*Y.n))],ans:0,hint:`count the pieces: ${A} pieces of syrup, ${C} pieces in one glass.`,why:['',`You divided ${C} ÷ ${A}. Divide the syrup pieces by the glass pieces.`,W_MUL,W_FB],tips:[`${A} pieces ÷ ${C} pieces per glass = ${A}/${C}.`,TIP_CHK(X,Y,Q)]}},
+ // 5 more or less than 1
+ ()=>{const p=pair();if(!p)return null;const[X,Y]=p,more=val(X)>val(Y);
+  const o=more?[`More than 1, because ${t(X)} > ${t(Y)}`,`Less than 1, because ${t(X)} > ${t(Y)}`,`Exactly 1, because ${t(X)} > ${t(Y)}`]:[`Less than 1, because ${t(X)} < ${t(Y)}`,`More than 1, because ${t(X)} < ${t(Y)}`,`Exactly 1, because ${t(X)} < ${t(Y)}`];
+  return{q:`Without solving: is ${t(X)} ÷ ${t(Y)} more than 1 or less than 1?`,fig:'',opts:o,ans:0,hint:`can one whole ${t(Y)} fit inside ${t(X)}?`,why:['',more?'A bigger number divided by a smaller one gives more than 1.':'Dividing a smaller number by a bigger one gives less than 1. Division does not always make it bigger.','The answer is exactly 1 only when the two fractions are equal.'],tips:[`Compare the two numbers: ${more?`${t(Y)} fits in ${t(X)} at least once`:`${t(Y)} does not fit even once in ${t(X)}`}.`]}},
+ // 6 the whole jar (how much in 1 group)
+ ()=>{const p=pair((X,Y,Q)=>Y.n>1||Y.d<=4);if(!p)return null;const[X,Y,Q]=p;
+  return{q:`${t(Y)} of a jar holds ${t(X)} cup of syrup. How much syrup fills the whole jar?`,fig:'',opts:[Q,fmul(X,Y),fdiv(Y,X),Fr(X.d*Y.d,X.n*Y.n)].map(f=>t(f)+(val(f)>1?' cups':' cup')),ans:0,hint:`whole = amount ÷ part: ${t(X)} ÷ ${t(Y)}.`,why:['',`You multiplied. ${t(X)} cup is only part of the jar, so divide by ${t(Y)}.`,'You divided the part by the amount. Divide the amount by the part.',W_FB],tips:[`If ${t(Y)} of the jar is ${t(X)} cup, then the whole jar = ${t(X)} ÷ ${t(Y)}.`,TIP_CHK(X,Y,Q)]}},
+ // 7 the leftover is part of a glass
+ ()=>{for(let k=0;k<40;k++){const Y=Fr(1,P([2,3,4])),X=fadd(Fr(R(1,3),1),Fr(1,P([4,6,8,3]))),Q=fdiv(X,Y),n=Math.floor(val(Q)),rem=fsub(X,fmul(Y,Fr(n,1)));
+   if(Q.d===1||rem.n===0||val(fdiv(rem,Y))===val(rem))continue;
+   return{q:`The jar has ${t(X)} cups of syrup. Each glass gets ${t(Y)} cup. How many glasses can you fill?`,fig:'',opts:[t(Q)+' glasses',t(fadd(Fr(n,1),rem))+' glasses',`${n} glasses`,t(fmul(X,Y))+' glasses'],ans:0,hint:`after ${n} full glasses, ${t(rem)} cup is left. What part of a ${t(Y)}-cup glass is that?`,why:['',`You wrote the leftover syrup in cups (${t(rem)} cup). As part of a glass it is ${t(rem)} ÷ ${t(Y)} = ${t(fdiv(rem,Y))}.`,'You dropped the last glass. It is only part full, but it counts.',W_MUL],tips:[`Leftover: ${t(rem)} ÷ ${t(Y)} = ${t(fdiv(rem,Y))} of a glass.`,TIP_CHK(X,Y,Q)]}}return null},
+ // 8 area of a rectangle
+ ()=>{const p=pair();if(!p)return null;const[X,Y,Q]=p;
+  return{q:`A rectangle has an area of ${t(X)} square yard. Its width is ${t(Y)} yard. How long is it?`,fig:'',opts:[t(Q)+' yd',t(fmul(X,Y))+' yd',t(fdiv(Y,X))+' yd',t(Fr(X.d*Y.d,X.n*Y.n))+' yd'],ans:0,hint:'length = area ÷ width.',why:['','You multiplied area × width. Divide the area by the width.','You divided the width by the area.',W_FB],tips:[TIP_KCF(X,Y),`Check: ${t(Y)} × ${t(Q)} = ${t(X)} (width × length = area).`]}},
+ // 9 find the mistake
+ ()=>{const p=pair((X,Y,Q)=>val(fmul(X,Y))!==val(Q));if(!p)return null;const[X,Y,Q]=p,M=fmul(X,Y);
+  return{q:`Ana wrote ${im(X)} ÷ ${im(Y)} = ${im(M)}. What did she do wrong?`,fig:'',opts:[`She did not flip ${im(Y)}. The answer is ${t(Q)}.`,`She flipped ${im(X)}. The answer is ${t(fdiv(Y,X))}.`,'Nothing. Her answer is right.',`She should add. The answer is ${t(fadd(X,Y))}.`],ans:0,hint:`check her answer: is ${im(Y)} × ${im(M)} equal to ${im(X)}?`,why:['',`She did not flip ${im(X)}; she multiplied straight across.`,`Check: ${im(Y)} × ${im(M)} is not ${im(X)}, so the answer is wrong.`,'Division is not addition.'],tips:[`Ana multiplied ${im(X)} × ${im(Y)}. Flip ${im(Y)} to ${rec(Y)} first.`,TIP_CHK(X,Y,Q)]}}];
+function ticket(){const order=TYPES.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let k=0;k<40&&!good(q);k++)q=TYPES[i]();if(good(q))out.push(q);if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket,{code:'PP',title:'Prickly pear syrup: dividing fractions',std:'Grade 6 · AZ 6.NS.A.1'});
+VM.register({id:'6.NS.A.1-fraction-division',grade:6,std:['6.NS.A.1'],title:'Prickly pear syrup: divide fractions by fractions',gen,ticket});
+}
+</script>
+</body>
+</html>

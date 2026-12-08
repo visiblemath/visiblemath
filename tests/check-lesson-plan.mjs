@@ -170,9 +170,9 @@ for (const t of tools) await group(`prefill from ${t}: target, vocab, misconcept
 });
 
 // 6. a standard with no tool, and an unknown ?tool
-await group('prefill from a standard (?std=6.NS.A.1) and a bad ?tool', async (pg, out) => {
-  const s = STD.find(x => x.code === '6.NS.A.1');
-  await pg.goto(LP + '?std=6.NS.A.1'); await ready(pg);
+await group('prefill from a standard (?std=6.NS.B.3) and a bad ?tool (a standard with no tool yet)', async (pg, out) => {
+  const s = STD.find(x => x.code === '6.NS.B.3');
+  await pg.goto(LP + '?std=6.NS.B.3'); await ready(pg);
   const p = await plan(pg);
   if (!/Arizona standard · Grade 6/.test(p.kind)) out.push(`kind "${p.kind}"`);
   if (!(await pg.textContent('#lpstd')).includes(s.text.slice(0, 60))) out.push('official text from standards/az-math-6-8.json not shown');
