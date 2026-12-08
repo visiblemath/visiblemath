@@ -873,7 +873,10 @@ const SOLVE = {
     if (!tot || !rate || !fix) return null;
     const ans = (tot.v - fix.v) / rate.v, ph = P.target ? P.target.phrase : 'number';
     const R = q => q.money ? qv(q) : fmt(q.v);
-    return {auto: 'eq', answer: ans, unit: ph,
+    const short = [L2(`Let x = the number of ${ph}: ${fmt(rate.v)}x + ${fmt(fix.v)} = ${fmt(tot.v)}.`, `Sea x = el número de ${ph}: ${fmt(rate.v)}x + ${fmt(fix.v)} = ${fmt(tot.v)}.`),
+      L2(`Solve: ${fmt(rate.v)}x = ${fmt(tot.v - fix.v)} → x = ${fmt(ans)}.`, `Resuelve: ${fmt(rate.v)}x = ${fmt(tot.v - fix.v)} → x = ${fmt(ans)}.`),
+      L2(`Check: ${fmt(rate.v)} × ${fmt(ans)} + ${fmt(fix.v)} = ${fmt(rate.v * ans + fix.v)} ✓. Answer: ${fmt(ans)} ${ph}.`, `Comprueba: ${fmt(rate.v)} × ${fmt(ans)} + ${fmt(fix.v)} = ${fmt(rate.v * ans + fix.v)} ✓. Respuesta: ${fmt(ans)} ${ph}.`)];
+    return {auto: 'eq', answer: ans, unit: ph, short,
       relate: L2(`Total = (amount for each) × (how many) + (one-time amount). Here: ${R(rate)} for each, plus ${R(fix)} one time, makes ${R(tot)} in all.`, `Total = (cantidad por cada uno) × (cuántos) + (cantidad de una sola vez). Aquí: ${R(rate)} por cada uno, más ${R(fix)} una vez, da ${R(tot)} en total.`),
       setup: `${fmt(rate.v)}x + ${fmt(fix.v)} = ${fmt(tot.v)}`,
       eq: {L: [T(rate, 'each'), O('×'), X(ph), O('+'), T(fix, 'one time')], R: [T(tot, 'total')]},
@@ -979,7 +982,7 @@ const SOLVE = {
     let ans = target === 'start' ? S0 : target === 'removed' ? amts.reduce((a, b, i) => a + (ops[i].kind === 'remove' ? b : 0), 0) : target === 'op' ? amts[opT] : F;
     ans = +ans.toFixed(9); S0 = +S0.toFixed(9);
     if (target === 'removed') steps.push(L2(`In all: ${amts.filter((_, i) => ops[i].kind === 'remove').map(fmt).join(' + ')} = ${M(ans)}.`, `En total: ${amts.filter((_, i) => ops[i].kind === 'remove').map(fmt).join(' + ')} = ${M(ans)}.`));
-    steps.push(L2(`Answer: ${M(ans)}. Check: go through the story again with ${M(S0)} at the start.`, `Respuesta: ${M(ans)}. Comprueba: repasa la historia con ${M(S0)} al inicio.`));
+    steps.push(L2(`Answer: ${M(ans)}.`, `Respuesta: ${M(ans)}.`));
     // setup: 120 × (1 − 1/3) × (1 − 1/4) = x
     let ex = start ? (money ? '$' : '') + fmt(S0) : 'x';
     ops.forEach(o => { const sg = o.kind === 'remove' ? '−' : '+';
@@ -1077,12 +1080,17 @@ const SOLVE = {
     if (k !== 1) steps.push(L2(`Divide by ${fmt(k)}: x = ${fmt(c)} ÷ ${fmt(k)} = ${fmt(x)}`, `Divide entre ${fmt(k)}: x = ${fmt(c)} ÷ ${fmt(k)} = ${fmt(x)}`));
     steps.push(L2(`Find y: y = ${e2.replace(/(\d*\.?\d*)x/, (m0, n) => (n ? n + ' × ' : '') + fmt(x))} = ${fmt(y)}. Check: ${e1.replace(/(\d*\.?\d*)x/, (m0, n) => (n ? n + ' × ' : '') + fmt(x))} = ${fmt(a + r * x)} ✓`, `Encuentra y: y = ${e2.replace(/(\d*\.?\d*)x/, (m0, n) => (n ? n + ' × ' : '') + fmt(x))} = ${fmt(y)}. Comprueba: ${e1.replace(/(\d*\.?\d*)x/, (m0, n) => (n ? n + ' × ' : '') + fmt(x))} = ${fmt(a + r * x)} ✓`));
     steps.push(L2(`Answer: after ${fmt(x)} ${per}, both are ${M(y)}.`, `Respuesta: después de ${fmt(x)} ${esW(per)}, los dos son ${M(y)}.`));
+    const chain = [`${e1} = ${e2}`]; if (lo !== 0) chain.push(`${L1} = ${R1}`); if (cst) chain.push(xOnLeft ? `${ex(0, k)} = ${fmt(c)}` : `${fmt(c)} = ${ex(0, k)}`); chain.push(`x = ${fmt(x)}`);
+    const yCalc = e2.replace(/(\d*\.?\d*)x/, (m0, n) => (n ? n + ' × ' : '') + fmt(x));
+    const short = [L2(`Write an equation for each: y = ${e1} and y = ${e2}.`, `Escribe una ecuación para cada uno: y = ${e1} y y = ${e2}.`),
+      L2(`Set them equal and solve: ${chain.join(' → ')}.`, `Iguálalas y resuelve: ${chain.join(' → ')}.`),
+      L2(`Find y: y = ${yCalc} = ${fmt(y)}. After ${fmt(x)} ${per}, both are ${M(y)}.`, `Encuentra y: y = ${yCalc} = ${fmt(y)}. Después de ${fmt(x)} ${esW(per)}, los dos son ${M(y)}.`)];
     const term = (c0, k0, nm) => c0 ? [V(c0, nm + ' start', {money: mon}), O(k0 < 0 ? '−' : '+'), V(Math.abs(k0), 'per ' + p1.per, {money: mon}), O('×'), X(per)] : [V(Math.abs(k0), 'per ' + p1.per, {money: mon}), O('×'), X(per)];
     return {auto: 'eq', answer: x, unit: per, alt: {v: y, label: M(y)},
       relate: L2(`Write one equation for each: y = start + (rate) × x. ${p1.name}: y = ${e1}. ${p2.name}: y = ${e2}. The totals are the same, so set the right sides equal and solve for x, then find y.`,
         `Escribe una ecuación para cada uno: y = inicio + (tasa) × x. ${p1.name}: y = ${e1}. ${p2.name}: y = ${e2}. Los totales son iguales: iguala los lados derechos, resuelve x y luego encuentra y.`),
       setup: `y = ${e1}  and  y = ${e2}  →  ${e1} = ${e2}`,
-      eq: {L: term(a, r, p1.name), R: term(b, s, p2.name), sys: {rows: [[p1.name, e1], [p2.name, e2]], eqn: `${e1} = ${e2}`}}, steps,
+      short, eq: {L: term(a, r, p1.name), R: term(b, s, p2.name), sys: {rows: [[p1.name, e1], [p2.name, e2]], eqn: `${e1} = ${e2}`}}, steps,
       bridge: L2(`Write y = … for each one first: y = ${e1} and y = ${e2}. Then set them equal.`, `Primero escribe y = … para cada uno: y = ${e1} y y = ${e2}. Luego iguálalas.`),
       strat: L2('two equations y = …, because both totals are the same at one point', 'dos ecuaciones y = …, porque los dos totales son iguales en un punto'),
       first: L2('x (when the totals are equal)', 'x (cuando los totales son iguales)'), then: L2('put x back in to find y', 'sustituir x para encontrar y'),
@@ -1466,9 +1474,23 @@ function solSteps() {
   const h2 = sol && sol.bridge ? sol.bridge : L2(`Bridge step: before the final answer, find ${fi.en}.`, `Paso puente: antes de la respuesta final, encuentra ${fi.es}.`);
   const h3 = sol && sol.setup ? L2(`Set up the math: ${sol.setup}`, `Plantea la operación: ${sol.setup}`) : L2('Set up the math: write one equation with x for the unknown.', 'Plantea la operación: escribe una ecuación con x para la incógnita.');
   const tag = (o, en, es) => ({en: o.en, es: o.es, hen: en, hes: es});
-  const work = (sol && sol.steps) ? sol.steps : solStepsGeneric();
+  const work = sol && sol.short ? sol.short : sol && sol.steps ? compact(sol.steps) : solStepsGeneric();
   return [tag(h1, 'Hint 1 · Trap & unit check', 'Pista 1 · Trampas y unidades'), tag(h2, 'Hint 2 · Bridge step', 'Pista 2 · Paso puente'), tag(h3, 'Hint 3 · Set up the math', 'Pista 3 · Plantea la operación'),
     ...work.map((w, i) => tag(w, 'Worked step ' + (i + 1), 'Paso resuelto ' + (i + 1)))];
+}
+// at most 3 worked steps: the first step, the middle math chained with →, and the answer
+function compact(st) {
+  if (st.length <= 3) return st;
+  const isAns = x => /^(Answer|In all)/.test(x.en), last = st[st.length - 1], hasAns = isAns(last);
+  const mid = st.slice(1, hasAns ? -1 : st.length);
+  const tail = hasAns ? mid.pop() : null;
+  const math = (t, en) => { const m = t.match(/^[^:]{0,60}:\s*(.+)$/); return (m ? m[1] : t).replace(/\.\s*$/, ''); };
+  const join = lang => mid.map(x => math(x[lang])).join(' → ');
+  const out = [st[0]];
+  if (mid.length === 1) out.push(mid[0]); else if (mid.length) out.push(L2(`Work it out: ${join('en')}.`, `Resuélvelo: ${join('es')}.`));
+  const fin = [tail, hasAns ? last : null].filter(Boolean);
+  if (fin.length) out.push(L2(fin.map(x => x.en).join(' '), fin.map(x => x.es).join(' ')));
+  return out;
 }
 function solStepsGeneric() {
   return [L2('Reread the question. Say what x stands for.', 'Vuelve a leer la pregunta. Di qué representa x.'), L2('Decide: join (+), separate (−), equal groups (×), or share (÷)?', 'Decide: ¿juntar (+), separar (−), grupos iguales (×) o repartir (÷)?'),
@@ -1789,7 +1811,7 @@ else { // first visit: show how it works right away with a tricky sample (stays 
   $('doneNote').innerHTML = BL('Sample loaded so you can see how it works. Paste your own problem to replace it, or tap Try a Random Problem.', 'Ejemplo cargado para ver cómo funciona. Pega tu propio problema o toca «Probar un problema al azar».'); }
 
 // test hook (tests/check-word-lab.mjs)
-window.WPL = {parse, solve: P => SOLVE[P.type] ? SOLVE[P.type](P) : null, SAMPLES, chainOps, clauses};
+window.WPL = {parse, solve: P => SOLVE[P.type] ? SOLVE[P.type](P) : null, SAMPLES, chainOps, clauses, compact};
 })();
 </script>
 </body>
