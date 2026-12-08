@@ -114,6 +114,7 @@ the tool's `update()`.
 | TM | Taco money stacks (7.RP.A.2) | RT | Monsoon rain tank (8.F.B) |
 | ML | Mount Lemmon thermometer (7.NS.A.1) | DC | Desert courtyard: linear or nonlinear (8.F.A.3) |
 | GS | Tucson Gem Show (8.EE.C.7) | TH | Tumamoc Hill hikers: systems (8.EE.C.8) |
+| ST | Sun Tran survey and sale tags (6.RP.A.3c) | | |
 
 - `#vmtix` is laid out in inches and shrunk with `zoom` until one ticket fits a quarter of a Letter page; tape
   boxes print with an outline and forced colour. Test: print preview shows exactly 2 pages.

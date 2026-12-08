@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sun Tran Survey and Sale Tags: Percents</title>
+<meta name="description" content="Grade 6 percents (AZ 6.RP.A.3c): find a percent of a quantity as a rate per 100, and solve percent problems with the unknown in all positions. Percent equation, 10% benchmark blocks and a price tag that splits. ELL supports, practice and worksheet.">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208k">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+</head>
+<body class="vm-proj">
+
+<header class="band top"><div class="wrap">
+  <div class="meta"><span class="tag">Grade 6</span><span class="tag">AZ 6.RP.A.3c ★ Essential</span><span class="tag">Traditional · Creative · WOW</span></div>
+  <h1>Sun Tran survey and sale tags: percent of a whole</h1>
+  <p>Percent means “per 100”. Find the part, the percent or the whole for a Tucson school survey or a store sale. All three ways change together.</p>
+</div></header>
+
+<style>
+.big{font-size:clamp(26px,4.4vw,40px);font-weight:800;font-variant-numeric:tabular-nums}
+.big .m{color:var(--mark)}.big .w{color:var(--line)}.big .eqs{color:var(--mute);font-weight:400}
+.wayk{font-size:12px;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.wayk.wow{background:var(--mark);color:#fff}
+.prob{margin:10px 0 0;font-size:17px;line-height:1.45}
+.prob b.m{color:var(--mark)}.prob b.w{color:var(--line)}
+.segs{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px}
+.segs .lvls{margin:0}.segs .sl{font-size:13px;font-weight:700;color:var(--mute);align-self:center;margin-right:2px}
+.eqn{font-size:clamp(18px,2.6vw,22px);font-weight:800;margin:0 0 8px}
+.eqn .m{color:var(--mark)}.eqn .w{color:var(--line)}
+ol.st{margin:0;padding-left:22px;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+ol.st li.ck{font-weight:700}
+.figw{position:relative}.figw>svg{display:block;width:100%}
+.pc{transition:transform .4s ease}
+@media(prefers-reduced-motion:reduce){.pc{transition:none}}
+.tsteps li.new{background:var(--soft);border-radius:8px}
+.tagbtns{margin-top:8px}
+</style>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <div class="card">
+    <div class="segs">
+      <div class="lvls" role="group" aria-label="Story"><span class="sl">Story</span><button type="button" class="lvl ctx" data-c="survey" aria-pressed="true">Bus survey</button><button type="button" class="lvl ctx" data-c="sale" aria-pressed="false">Store sale</button></div>
+      <div class="lvls" role="group" aria-label="Find the unknown"><span class="sl">Find</span><button type="button" class="lvl fnd" data-f="part" aria-pressed="true">Part</button><button type="button" class="lvl fnd" data-f="pct" aria-pressed="false">Percent</button><button type="button" class="lvl fnd" data-f="whole" aria-pressed="false">Whole</button></div>
+    </div>
+    <div class="ctlrow">
+      <div><label class="ctl" for="p">Percent: <span id="pv"></span></label><input id="p" type="range" min="5" max="95" step="5" value="30"></div>
+      <div><label class="ctl" for="w"><span id="wl">Students in the school</span>: <span id="wv"></span></label><input id="w" type="range" min="20" max="400" step="20" value="240"></div>
+    </div>
+    <p class="prob" id="prob" aria-live="polite"></p>
+    <div class="big" id="big" style="margin-top:6px"></div>
+  </div>
+
+  <div class="diff vmlang" id="diff">
+    <div class="diffbar">
+      <button class="btn" type="button" data-panel="hintp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Need a hint?</span><span lang="es">¿Necesitas una pista?</span></button>
+      <button class="btn" type="button" data-panel="chalp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10V3l5 2-5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span lang="en">Challenge</span><span lang="es">Reto</span></button>
+    </div>
+    <section class="card dpanel" id="hintp" hidden aria-labelledby="hinth">
+      <h3 id="hinth"><span lang="en">Hint, one step at a time</span><span lang="es">Pista, un paso a la vez</span> · <span class="hcount"></span></h3>
+      <ol class="hsteps" aria-live="polite">
+        <li><span lang="en" data-k="h1"></span><span lang="es" data-k="e1"></span></li>
+        <li><span lang="en" data-k="h2"></span><span lang="es" data-k="e2"></span></li>
+        <li><span lang="en" data-k="h3"></span><span lang="es" data-k="e3"></span></li>
+      </ol>
+      <div class="btns"><button class="btn hnext" type="button"><span lang="en">Next step</span><span lang="es">Siguiente paso</span></button><button class="btn hreset" type="button"><span lang="en">Start over</span><span lang="es">Empezar de nuevo</span></button></div>
+    </section>
+    <section class="card dpanel chal" id="chalp" hidden aria-labelledby="chalh">
+      <h3 id="chalh"><span lang="en">Challenge: think backward</span><span lang="es">Reto: piensa al revés</span></h3>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">1 · Work backward</span><span lang="es">1 · Trabaja al revés</span></span>
+        <p lang="en">A jacket is <b>25% off</b>. After the sale you pay <b>$90</b>. What was the original price? Explain how you know.</p>
+        <p lang="es">Una chamarra tiene <b>25% de descuento</b>. Después del descuento pagas <b>$90</b>. ¿Cuál era el precio original? Explica cómo lo sabes.</p>
+        <button class="btn nostudent" type="button" id="ch1"><span lang="en">Check it on the tag</span><span lang="es">Compruébalo en la etiqueta</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>$120. You pay 100% − 25% = 75% of the price. 75% is $90, so 25% is $90 ÷ 3 = $30. 100% = 4 × $30 = $120. Check: 25% of $120 = $30, and $120 − $30 = $90.</p></details>
+      </div>
+      <div class="chq">
+        <span class="chk-k"><span lang="en">2 · Fix the mistake</span><span lang="es">2 · Corrige el error</span></span>
+        <p lang="en">Ana says: “<b>20% of 60 students</b> is 20 students.” What did Ana do wrong? What is the right answer?</p>
+        <p lang="es">Ana dice: “<b>El 20% de 60 estudiantes</b> son 20 estudiantes.” ¿Qué hizo mal Ana? ¿Cuál es la respuesta correcta?</p>
+        <button class="btn" type="button" id="ch2"><span lang="en">Show Ana’s answer on the tag</span><span lang="es">Muestra la respuesta de Ana en la etiqueta</span></button>
+        <details class="nostudent"><summary>Answer (teacher)</summary><p>Ana used the percent as the number of students. 20 out of 60 is 1/3, about 33%, not 20%. 20% of 60 = 20/100 × 60: 20 × 60 = 1,200, and 1,200 ÷ 100 = 12 students. Check: 12 ÷ 60 = 0.2 = 20%.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <div class="ways">
+    <div class="stack2">
+      <section class="card way proj-max" aria-labelledby="w1"><h2 id="w1"><span class="n">1</span>Percent equation <span class="wayk">Traditional</span></h2>
+        <p class="eqn" id="eqn"></p>
+        <ol class="st" id="w1s"></ol>
+      </section>
+      <section class="card way" aria-labelledby="w2"><h2 id="w2"><span class="n">2</span>10% blocks <span class="wayk">Creative</span></h2>
+        <p class="small proj-hide" style="margin:0 0 6px">Cut the whole into 10 equal blocks. Each block is 10%. Half a block is 5%.</p>
+        <div class="figw" id="barw"><svg id="bar" role="img" aria-label="A bar of 10 blocks of 10 percent"></svg></div>
+        <ol class="st" id="w2s" style="margin-top:8px"></ol>
+      </section>
+    </div>
+    <section class="card way proj-max" aria-labelledby="w3"><h2 id="w3"><span class="n">3</span>The tag that splits <span class="wayk wow">WOW!</span></h2>
+      <p class="small proj-hide" style="margin:0 0 6px">The whole tag is 100%. Cut it at the percent: the red piece is the part, the blue piece is the rest. Press Next step.</p>
+      <div class="figw" id="tagw"><svg id="tag" role="img" aria-label="A price tag cut into two pieces"></svg></div>
+      <ol class="st tsteps" id="tsteps" aria-live="polite"></ol>
+      <div class="btns tagbtns">
+        <button class="btn" type="button" id="tnext">Next step ▸</button>
+        <button class="btn" type="button" id="treset">Start over</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card talk proj-max" aria-labelledby="talkh">
+    <h2 id="talkh">Talk about it</h2>
+    <div class="frames" id="talk"><div>
+      <p lang="en" class="talkq">How do you know the part is the right size? Use “out of 100”.</p>
+      <p lang="es" class="talkq">¿Cómo sabes que la parte tiene el tamaño correcto? Usa “de cada 100”.</p>
+      <ul>
+        <li data-ex="{part} is {p} percent of {whole}, because {p} out of every 100 is the same as {part} out of {whole}."><span class="blank" data-k="part"></span> is <span class="blank" data-k="p"></span>% of <span class="blank" data-k="whole"></span>, because <span class="blank" data-k="p"></span> out of every 100 is the same as <span class="blank" data-k="part"></span> out of <span class="blank" data-k="whole"></span>.</li>
+        <li lang="es"><span class="blank" data-k="part"></span> es el <span class="blank" data-k="p"></span>% de <span class="blank" data-k="whole"></span>, porque <span class="blank" data-k="p"></span> de cada 100 es lo mismo que <span class="blank" data-k="part"></span> de <span class="blank" data-k="whole"></span>.</li>
+      </ul>
+    </div></div>
+  </section>
+</div></main>
+
+<section class="band ell" aria-labelledby="ellh"><div class="wrap">
+  <h2 id="ellh">Language support (ELL)</h2>
+  <p style="margin:0;color:var(--mute)">Tap the speaker to hear a word in English or Spanish. Sentence frames fill in with the numbers in the tool right now, and the speaker reads exactly what you see.</p>
+  <div class="voices" id="voices"></div>
+  <div class="vocab" id="vocab"></div>
+  <div class="frames" id="frames">
+    <div class="card"><h3>Say it (speaking frames)</h3><ul>
+      <li data-ex="{p} percent means {p} out of every 100.">“<span class="blank" data-k="p"></span>%” means <span class="blank" data-k="p"></span> out of every 100.</li>
+      <li lang="es">“<span class="blank" data-k="p"></span>%” quiere decir <span class="blank" data-k="p"></span> de cada 100.</li>
+      <li data-ex="{p} percent of {whole} is {part}."><span class="blank" data-k="p"></span>% of <span class="blank" data-k="whole"></span> is <span class="blank" data-k="part"></span>.</li>
+      <li lang="es">El <span class="blank" data-k="p"></span>% de <span class="blank" data-k="whole"></span> es <span class="blank" data-k="part"></span>.</li>
+      <li data-ex="10 percent of {whole} is {ten}, because I divide by 10.">10% of <span class="blank" data-k="whole"></span> is <span class="blank" data-k="ten"></span>, because I divide by 10.</li>
+      <li lang="es">El 10% de <span class="blank" data-k="whole"></span> es <span class="blank" data-k="ten"></span>, porque divido entre 10.</li>
+    </ul></div>
+    <div class="card"><h3>Write it (reasoning frames)</h3><ul>
+      <li data-ex="First, I write {p} percent as {p} over 100.">First, I write <span class="blank" data-k="p"></span>% as <span class="blank" data-k="p"></span>/100.</li>
+      <li lang="es">Primero, escribo <span class="blank" data-k="p"></span>% como <span class="blank" data-k="p"></span>/100.</li>
+      <li data-ex="Next, {p} times {wn} is {pw}.">Next, <span class="blank" data-k="p"></span> × <span class="blank" data-k="wn"></span> = <span class="blank" data-k="pw"></span>.</li>
+      <li lang="es">Después, <span class="blank" data-k="p"></span> × <span class="blank" data-k="wn"></span> = <span class="blank" data-k="pw"></span>.</li>
+      <li data-ex="Then, {pw} divided by 100 is {pn}.">Then, <span class="blank" data-k="pw"></span> ÷ 100 = <span class="blank" data-k="pn"></span>.</li>
+      <li lang="es">Luego, <span class="blank" data-k="pw"></span> ÷ 100 = <span class="blank" data-k="pn"></span>.</li>
+      <li data-ex="Check: {pn} divided by {wn} is {dec}, and {dec} is {p} percent.">Check: <span class="blank" data-k="pn"></span> ÷ <span class="blank" data-k="wn"></span> = <span class="blank" data-k="dec"></span>, and <span class="blank" data-k="dec"></span> is <span class="blank" data-k="p"></span>%.</li>
+      <li lang="es">Comprobación: <span class="blank" data-k="pn"></span> ÷ <span class="blank" data-k="wn"></span> = <span class="blank" data-k="dec"></span>, y <span class="blank" data-k="dec"></span> es el <span class="blank" data-k="p"></span>%.</li>
+      <li data-ex="I used the percent equation because it shows the steps with numbers.">I used the <span class="blank" data-sel="way" data-opts="percent equation|10% blocks|tag that splits"></span> because it shows <span class="blank" data-k="why" data-long></span>.</li>
+      <li lang="es">Usé <span class="blank" data-sel="way" data-opts="la ecuación de porcentaje|los bloques de 10%|la etiqueta que se parte"></span> porque ahí veo <span class="blank" data-k="whyEs" data-long></span>.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band extra proj-hide" aria-labelledby="prh"><div class="wrap two">
+  <div class="card">
+    <h2 id="prh">Practice</h2>
+    <p class="small" style="margin-top:0">Choose a level. Mild: find the part with friendly percents. Medium: find the percent, the whole, or what you pay. Spicy: work backward, tips with cents, and two-step problems. Two wrong tries show the steps.</p>
+    <div id="prac"></div>
+  </div>
+  <div class="card teacher">
+    <h2>Printable worksheet</h2>
+    <p class="small" style="margin-top:0">8 random problems at the level you choose. The answer key prints on page 2.</p>
+    <div class="btns"><label class="sr" for="wsLevel">Level</label><select id="wsLevel" class="tb"><option value="0">Mixed levels</option><option value="1">Mild</option><option value="2">Medium</option><option value="3">Spicy</option></select><button class="btn" type="button" id="wsShow" aria-expanded="false">Preview</button><button class="btn" type="button" id="wsNew">New set</button><button class="btn" type="button" id="wsPrint">Print worksheet</button></div>
+    <div id="ws"></div>
+  </div>
+</div></section>
+
+<section class="band extra" aria-labelledby="exh" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 id="exh">Exit ticket</h2>
+    <div id="quiz"></div>
+    <p class="fb" id="score" aria-live="polite"></p>
+  </div>
+  <div class="card teacher">
+    <h2>Teacher notes</h2>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standards:</b> AZ 6.RP.A.3 — <q>Use ratio and rate reasoning to solve mathematical problems and problems in real-world context (e.g., by reasoning about data collected from measurements, tables of equivalent ratios, tape diagrams, double number line diagrams, or equations).</q><br>AZ 6.RP.A.3c — <q>Find a percent of a quantity as a rate per 100 (e.g., 30% of a quantity means 30/100 times the quantity). Solve percent problems with the unknown in all positions of the equation.</q></p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can find a percent of a number as “per 100”, and I can find the part, the percent or the whole when one of them is missing.</p>
+        <p lang="es">Puedo encontrar un porcentaje de un número como “de cada 100”, y puedo encontrar la parte, el porcentaje o el total cuando falta uno de ellos.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>percent</li><li>per 100</li><li>part</li><li>whole</li><li>discount (% off)</li><li>original price</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Discuss 8</span><span>Check 4</span><span>Practice 13</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>"A Tucson middle school has 240 students. 30% ride the Sun Tran bus. Is that more or less than 100 students?" Students estimate (10% = 24, so 30% is about 70), then check with the tool.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 1 (traditional) writes part = 30/100 × 240. Way 2 (creative) builds 30% from three 10% blocks. Way 3 (WOW) cuts the tag: press Next step and let partners say each step before the next click. Switch to <b>Store sale</b> and to <b>Find: Percent</b> and <b>Find: Whole</b> so students meet the unknown in all three positions.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="discuss"><span>Discuss · 8 min</span></label>
+          <p>"Where do you see 30% in each way?" In the equation it is 30/100, in the blocks it is 3 red blocks, on the tag it is where we cut. "When you know the part and the percent, how do you find the whole?" (find 1% or 10% first, then scale to 100%).</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"30% of 240 students ride the bus. Show me the 72 riders in all three ways."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · percent equation:</b> part = 30/100 × 240; 30 × 240 = 7,200, and 7,200 ÷ 100 = 72.</li>
+            <li><b>Way 2 · 10% blocks:</b> 10% = 240 ÷ 10 = 24, and 3 red blocks are 24 + 24 + 24 = 72.</li>
+            <li><b>Way 3 · tag that splits:</b> the red piece cut at 30% is 72; the blue piece is 240 − 72 = 168 (70%).</li>
+          </ul>
+          <p>Listen for "30 out of every 100" and "divide by 10 for 10%". A student who says "30 students" is using the percent as the part (Misconception 1).</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 13 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> shows one step at a time with the numbers on the sliders. <b>Challenge</b> asks students to work backward ($90 after 25% off) or fix Ana's mistake (20% of 60). Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 9 question types with new numbers and pictures. Wrong choices are the common mistakes (the percent used as the part, the rest instead of the part, dividing by 10 instead of 100).</li>
+        <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice, small print and these notes, and shows the equation, the tag and "Talk about it" in big text for the back of the room.</li>
+        <li><b>Predict first</b> (top of the controls card): <b>Surprise me</b> picks new random numbers and hides the answers. Students predict, then <b>Show next</b> reveals one part at a time, or tap a blurred part. <b>Hide answers</b> / <b>Show all</b> works with any numbers. In Projector Mode: R = Surprise me, N = Show next, H = hide / show all.</li>
+        <li><b>Share challenge</b> (Teacher view, beside Surprise me): set the story, the unknown and the numbers, type a question if you want, then <b>Copy challenge link</b> or <b>Share to Classroom</b>. Students open the same numbers with the answers hidden and your question on top. The numbers live in the link, so nothing is saved.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
+      </ul>
+    </details>
+    <div class="miscon" aria-labelledby="mch">
+      <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+      <div class="mc">
+        <h4>1. The percent is used as the part</h4>
+        <dl><dt>What students do</dt><dd>Say "20% of 60 students is 20 students": they copy the percent number as the answer.</dd>
+        <dt>I would ask</dt><dd>"Cut the tag at 20%. Is the red piece 20 students? What is 20 out of 60 as a percent?"</dd></dl>
+        <button class="btn" type="button" id="mc1">Show 20% of 60 = 20 on the tag</button>
+      </div>
+      <div class="mc">
+        <h4>2. Finding the whole by taking the percent again</h4>
+        <dl><dt>What students do</dt><dd>"You save $40. That is 20% off. Original price?" They find 20% of $40 = $8, so the "whole" is smaller than the part.</dd>
+        <dt>I would ask</dt><dd>"Can the red piece be bigger than the whole tag? Find 1% first: $40 ÷ 20. Then how many 1% pieces make 100%?"</dd></dl>
+        <button class="btn" type="button" id="mc2">Show the $8 "whole" on the tag</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<script src="../../assets/vm.js?v=20261208k"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+VM.chrome('../../',true);
+const P=$('p'),Wsl=$('w'),num=VM.num;let frRefresh=()=>{},supRefresh=()=>{},talkRefresh=()=>{};
+const g=v=>Number(v).toLocaleString('en-US',{maximumFractionDigits:2});   // 7,200
+const usd=v=>Number.isInteger(v)?'$'+g(v):VM.money(v);
+let ctx='survey',find='part',step=0,mis=null,splitNow=false;
+const CTX={
+ survey:{wl:'Students in the school',val:v=>`${g(v)} ${v===1?'student':'students'}`,whole:'All students',part:'Ride the bus',rest:'Do not ride',partS:'students who ride the bus',restS:'students who do not ride'},
+ sale:{wl:'Original price',val:usd,whole:'Original price',part:'You save',rest:'You pay',partS:'the money you save',restS:'the money you pay'}};
+const st=()=>{const p=+P.value,w=+Wsl.value;return{p,w,part:p*w/100,rest:w-p*w/100,C:CTX[ctx]}};
+const fmt=v=>ctx==='sale'?usd(v):g(v);
+
+// ---------- Way 1: the percent equation, one step per line ----------
+function way1(){const{p,w,part}=st(),D=fmt;
+ const eq={part:`part = <span>${p}</span>/100 × <span class="w">${D(w)}</span>`,pct:`<span class="m">${D(part)}</span> = p/100 × <span class="w">${D(w)}</span>`,whole:`<span class="m">${D(part)}</span> = ${p}/100 × whole`}[find];
+ $('eqn').innerHTML=eq;
+ const L={part:[`Percent means “per 100”: ${p}% = ${p}/100.`,`Write the equation: part = ${p}/100 × ${D(w)}.`,`Multiply first: ${p} × ${g(w)} = ${g(p*w)}.`,`Then divide by 100: ${g(p*w)} ÷ 100 = ${g(part)}. The part is ${D(part)}.`,`Check: ${g(part)} ÷ ${g(w)} = ${num(p/100)} = ${p}/100 = ${p}% ✓`],
+  pct:[`Write the equation: ${D(part)} = p/100 × ${D(w)}.`,`Divide both sides by ${g(w)}: ${g(part)} ÷ ${g(w)} = ${num(p/100)}.`,`Write the decimal per 100: ${num(p/100)} = ${p}/100.`,`So p = ${p}. The percent is ${p}%.`,`Check: ${p} × ${g(w)} = ${g(p*w)}, and ${g(p*w)} ÷ 100 = ${g(part)} ✓`],
+  whole:[`Write the equation: ${D(part)} = ${p}/100 × whole.`,`${p}/100 = ${num(p/100)}, so ${g(part)} = ${num(p/100)} × whole.`,`The opposite of × ${num(p/100)} is ÷ ${num(p/100)}: whole = ${g(part)} ÷ ${num(p/100)}.`,`Multiply both numbers by 100: ${g(part)} ÷ ${num(p/100)} = ${g(part*100)} ÷ ${p}.`,`${g(part*100)} ÷ ${p} = ${g(w)}. The whole is ${D(w)}.`,`Check: ${p} × ${g(w)} = ${g(p*w)}, and ${g(p*w)} ÷ 100 = ${g(part)} ✓`]}[find];
+ $('w1s').innerHTML=L.map((s,i)=>`<li${i===L.length-1?' class="ck"':''}>${s}</li>`).join('');
+}
+// ---------- Way 2: 10% blocks (half a block = 5%) ----------
+function blocks(){const{p,w,part}=st(),n=Math.floor(p/10),h=p%10===5,t=w/10,f=w/20;
+ const svg=$('bar'),W=$('barw').clientWidth||320,x0=8,TW=W-16,BW=TW/10,y=24,H=40,cut=x0+TW*p/100;
+ let s=`<text x="${x0}" y="14" font-size="12" fill="var(--mute)">0%</text><text x="${x0+TW/2}" y="14" font-size="12" fill="var(--mute)" text-anchor="middle">50%</text><text x="${x0+TW}" y="14" font-size="12" fill="var(--mute)" text-anchor="end">100%</text>`;
+ for(let i=0;i<10;i++){const x=x0+i*BW,on=i<n;
+  s+=`<rect x="${x+1}" y="${y}" width="${BW-2}" height="${H}" rx="4" fill="${on?'var(--mark)':'var(--line)'}" fill-opacity="${on?.85:.14}" stroke="var(--ink)" stroke-width="1"/>`;
+  if(BW>=30)s+=`<text x="${x+BW/2}" y="${y+H/2+5}" text-anchor="middle" font-size="${BW>=44?13:11}" font-weight="700" fill="${on?'var(--paper)':'var(--ink)'}">${g(t)}</text>`}
+ if(h){const x=x0+n*BW;s+=`<rect x="${x+1}" y="${y}" width="${BW/2-1}" height="${H}" rx="4" fill="var(--mark)" fill-opacity=".55" stroke="var(--ink)" stroke-width="1"/>`;
+  if(BW>=44)s+=`<text x="${x+BW/4}" y="${y+H+15}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mark)">${g(f)}</text>`}
+ s+=`<line x1="${cut}" y1="${y-6}" x2="${cut}" y2="${y+H+6}" stroke="var(--mark)" stroke-width="3"/>`;
+ const lx=Math.min(Math.max(cut,x0+40),x0+TW-40);
+ s+=`<text x="${lx}" y="${y+H+(h&&BW>=44?32:20)}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--mark)">${p}% = ${fmt(part)}</text>`;
+ const SH=y+H+(h&&BW>=44?40:28);svg.setAttribute('viewBox',`0 0 ${W} ${SH}`);svg.setAttribute('height',SH);svg.innerHTML=s;
+ const D=fmt,pieces=h?`${n?n+' × 10% + ':''}5%`:`${n} × 10%`;
+ const L={part:[`100% = ${D(w)}.`,`10% = ${g(w)} ÷ 10 = ${g(t)}.`,...(h?[`5% = half of 10% = ${g(t)} ÷ 2 = ${g(f)}.`]:[]),`${p}% = ${pieces}.`,(n?`${n} × ${g(t)} = ${g(n*t)}`+(h?`, and ${g(n*t)} + ${g(f)} = ${g(part)}.`:'.'):`5% = ${g(f)}.`),`Check: the red blocks are ${D(part)}, and ${D(part)} + ${D(w-part)} = ${D(w)} ✓`],
+  pct:[`100% = ${D(w)}, so 10% = ${g(w)} ÷ 10 = ${g(t)}.`,`How many 10% blocks make ${g(part)}? ${g(part)} ÷ ${g(t)} = ${num(part/t)}.`,`${num(part/t)} blocks × 10% = ${p}%.`,`Check: ${num(part/t)} × ${g(t)} = ${g(part)} ✓`],
+  whole:(()=>{const u=h?5:10,k=p/u,one=part/k;return[`${D(part)} is ${p}%, and ${p}% = ${k} blocks of ${u}%.`,`1 block (${u}%) = ${g(part)} ÷ ${k} = ${g(one)}.`,`100% = ${100/u} blocks: ${g(one)} × ${100/u} = ${g(w)}. The whole is ${D(w)}.`,`Check: ${g(one)} × ${k} = ${g(part)} ✓`]})()}[find];
+ $('w2s').innerHTML=L.map((x,i)=>`<li${i===L.length-1?' class="ck"':''}>${x}</li>`).join('');
+}
+// ---------- Way 3 (WOW): the tag that splits. Student-paced: Next step, one step per click ----------
+function tagSteps(){const{p,w,part,rest,C}=st(),D=fmt;
+ if(mis==='p')return[`Ana says: ${p}% of ${D(w)} is ${D(p)}. She used the percent as the part.`,`Check: ${g(p)} ÷ ${g(w)} = ${num(p/w)}, about ${Math.round(100*p/w)}%. That is not ${p}% ✗`,`Right way, step 1: ${p} × ${g(w)} = ${g(p*w)}.`,`Step 2: ${g(p*w)} ÷ 100 = ${g(part)}. ${p}% of ${D(w)} is ${D(part)}.`,`Check: ${g(part)} ÷ ${g(w)} = ${num(p/100)} = ${p}% ✓`];
+ if(mis==='w'){const bad=p*part/100;return[`A student finds ${p}% of ${D(part)}: ${p}/100 × ${g(part)} = ${g(bad)}. They say the whole is ${D(bad)}.`,`Check: ${p}% of ${D(bad)} is ${D(p*bad/100)}, not ${D(part)} ✗. The part can’t be bigger than the whole.`,`Right way, step 1: 1% = ${g(part)} ÷ ${p} = ${g(part/p)}.`,`Step 2: 100% = ${g(part/p)} × 100 = ${g(w)}. The whole is ${D(w)}.`,`Check: ${p}/100 × ${g(w)} = ${g(part)} ✓`]}
+ const ws=`${C.whole.toLowerCase()}, ${D(w)}.`,rs=`Blue piece (${C.rest.toLowerCase()}): 100% − ${p}% = ${100-p}%, and ${D(w)} − ${D(part)} = ${D(rest)}.`,ck=`Check: ${D(part)} + ${D(rest)} = ${D(w)} ✓`;
+ return{part:[`The whole tag is 100%: ${ws}`,`Cut the tag at ${p}%: ${p} out of every 100.`,`Red piece (${C.part.toLowerCase()}) = ${p}/100 × ${g(w)}: ${p} × ${g(w)} = ${g(p*w)}, and ${g(p*w)} ÷ 100 = ${g(part)}. That is ${D(part)}.`,rs,ck],
+  pct:[`The whole tag is 100%: ${ws}`,`The red piece (${C.part.toLowerCase()}) is ${D(part)}. What part of 100 is it?`,`${g(part)} ÷ ${g(w)} = ${num(p/100)} = ${p}/100 = ${p}%. Cut the tag at ${p}%.`,rs,`Check: ${p}% + ${100-p}% = 100%, and ${D(part)} + ${D(rest)} = ${D(w)} ✓`],
+  whole:[`The whole tag (${C.whole.toLowerCase()}) is unknown: ? = 100%.`,`The red piece (${C.part.toLowerCase()}) is ${D(part)}, and it is ${p}% of the tag.`,`Find 1%: ${g(part)} ÷ ${p} = ${g(part/p)}.`,`Find 100%: ${g(part/p)} × 100 = ${g(w)}. The whole tag is ${D(w)}.`,`Blue piece (${C.rest.toLowerCase()}): ${D(w)} − ${D(part)} = ${D(rest)} (${100-p}%).`,`Check: ${p}/100 × ${g(w)} = ${g(part)} ✓`]}[find];
+}
+// what the picture shows at each step: [cut, split, wholeKnown, partKnown, pctKnown, restKnown] = first step index where it shows
+const SHOW={part:[1,2,0,2,0,3],pct:[2,2,0,0,2,3],whole:[1,4,3,0,0,4]};
+function tagPath(x,y,w,h){return`M${x+18} ${y}H${x+w-6}Q${x+w} ${y} ${x+w} ${y+6}V${y+h-6}Q${x+w} ${y+h} ${x+w-6} ${y+h}H${x+18}L${x} ${y+h/2}Z`}
+function tag(){const{p,w,part,rest,C}=st(),D=fmt,svg=$('tag'),W=$('tagw').clientWidth||320,x0=6,TW=W-12,y=22,H=46,cut=x0+TW*p/100,fs=W<420?12:14,lines=tagSteps();
+ step=Math.min(step,lines.length-1);
+ let s='';const T=(x,yy,t,c,a='start',b=700)=>`<text x="${x}" y="${yy}" font-size="${fs}" font-weight="${b}" fill="${c}" text-anchor="${a}">${t}</text>`;
+ if(mis){   // mistake demos: the whole picture at once, the words go step by step
+  if(mis==='p'){const bw=TW*Math.min(1,p/w);
+   s+=`<path d="${tagPath(x0,y,TW,H)}" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><circle cx="${x0+16}" cy="${y+H/2}" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`;
+   s+=`<line x1="${cut}" y1="${y-6}" x2="${cut}" y2="${y+H+6}" stroke="var(--mark)" stroke-width="3" stroke-dasharray="6 4"/>`;
+   s+=T(x0,14,`${C.whole}: ${D(w)} = 100%`,'var(--ink)')+T(Math.min(Math.max(cut,x0+30),x0+TW-30),y+H+20,`${p}% cut`,'var(--mark)','middle');
+   s+=`<rect x="${x0}" y="${y+H+30}" width="${bw}" height="${H-8}" rx="6" fill="var(--mark)" fill-opacity=".25" stroke="var(--mark)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+   s+=T(x0,y+2*H+40,`Ana: ${D(p)} = about ${Math.round(100*p/w)}% of the tag ✗`,'var(--mark)');
+   return fin(svg,W,y+2*H+50,s,lines)}
+  const bad=p*part/100,big=TW*Math.min(1,part/w)*1.0,small=Math.max(10,big*bad/part);
+  s+=`<path d="${tagPath(x0,y,Math.max(small,24),H)}" fill="var(--soft)" stroke="var(--mark)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  s+=T(x0+Math.max(small,24)+8,y+H/2+5,`Student’s “whole”: ${D(bad)}`,'var(--mark)');
+  s+=`<rect x="${x0}" y="${y+H+16}" width="${big}" height="${H-8}" rx="6" fill="var(--mark)" fill-opacity=".85"/>`;
+  s+=T(x0,y+2*H+26,`Part: ${D(part)} is bigger than the “whole” ✗`,'var(--mark)');
+  return fin(svg,W,y+2*H+36,s,lines)}
+ const [cS,sS,wK,pK,cK,rK]=SHOW[find].map(i=>step>=i),split=sS,Y2=y+H+18;
+ s+=T(x0,14,`${C.whole}: ${wK?D(w):'?'} = 100%`,'var(--ink)');
+ if(!cS){s+=`<path d="${tagPath(x0,y,TW,H)}" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/><circle cx="${x0+16}" cy="${y+H/2}" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`;
+  s+=`<text x="${x0+TW/2}" y="${y+H/2+6}" text-anchor="middle" font-size="${fs+4}" font-weight="800" fill="var(--ink)">${wK?D(w):'?'}</text>`;
+ }else{const id='tc'+(++tagN),dy=split&&!splitNow?H+18:0;
+  s+=`<defs><clipPath id="${id}l"><rect x="0" y="0" width="${cut}" height="400"/></clipPath><clipPath id="${id}r"><rect x="${cut}" y="0" width="${W}" height="400"/></clipPath></defs>`;
+  s+=`<g class="pc" id="pcl" style="transform:translateY(${dy}px)"><g clip-path="url(#${id}l)"><path d="${tagPath(x0,y,TW,H)}" fill="var(--mark)" fill-opacity=".3" stroke="var(--mark)" stroke-width="2.5"/><circle cx="${x0+16}" cy="${y+H/2}" r="5" fill="var(--paper)" stroke="var(--mark)" stroke-width="2"/></g></g>`;
+  s+=`<g clip-path="url(#${id}r)"><path d="${tagPath(x0,y,TW,H)}" fill="var(--line)" fill-opacity="${rK?.25:.1}" stroke="var(--line)" stroke-width="2.5"/></g>`;
+  if(!split)s+=`<line x1="${cut}" y1="${y-6}" x2="${cut}" y2="${y+H+6}" stroke="var(--mark)" stroke-width="3" stroke-dasharray="6 4"/>`+T(Math.min(Math.max(cut,x0+30),x0+TW-30),y+H+20,`cut at ${cK?p+'%':'?%'}`,'var(--mark)','middle');
+  if(split){const by=y+2*H+40;
+   s+=T(x0,by,`${C.part}: ${pK?D(part):'?'} (${cK?p:'?'}%)`,'var(--mark)');
+   s+=T(x0+TW,by+20,`${C.rest}: ${rK?D(rest):'?'} (${rK?100-p:'?'}%)`,'var(--line)','end');}
+ }
+ return fin(svg,W,y+2*H+(cS&&sS?70:50),s,lines);
+}
+let tagN=0;
+function fin(svg,W,SH,s,lines){svg.setAttribute('viewBox',`0 0 ${W} ${SH}`);svg.setAttribute('height',SH);svg.innerHTML=s;
+ $('tsteps').innerHTML=lines.slice(0,step+1).map((x,i)=>`<li class="${i===step&&step>0?'new':''}${i===lines.length-1?' ck':''}">${x}</li>`).join('');
+ $('tnext').hidden=step>=lines.length-1;
+ if(splitNow){splitNow=false;const g2=$('pcl');if(g2){requestAnimationFrame(()=>requestAnimationFrame(()=>{g2.style.transform=`translateY(${46+18}px)`}))}}
+}
+$('tnext').addEventListener('click',()=>{const before=SHOW[find][1];step++;if(!mis&&step===before)splitNow=true;tag();$('tnext').hidden?$('treset').focus():0});
+$('treset').addEventListener('click',()=>{step=0;tag();$('tnext').focus()});
+
+function update(){const{p,w,part,C}=st(),D=fmt;
+ $('pv').textContent=p+'%';$('wl').textContent=C.wl;$('wv').textContent=C.val(w);
+ const Pm=`<b class="m">${D(part)}</b>`,Ww=`<b class="w">${D(w)}</b>`,Pc=`<b>${p}%</b>`;
+ $('prob').innerHTML=ctx==='survey'?{part:`A Tucson middle school has ${Ww} students. ${Pc} of them ride the Sun Tran bus. How many students ride the bus?`,pct:`${Pm} of the ${Ww} students at a Tucson middle school ride the Sun Tran bus. What percent of the students ride the bus?`,whole:`${Pm} students at a Tucson middle school ride the Sun Tran bus. That is ${Pc} of all the students. How many students go to the school?`}[find]
+  :{part:`A bike at a Tucson store costs ${Ww}. It is ${Pc} off. How much money do you save?`,pct:`A bike costs ${Ww}. On sale, you save ${Pm}. What percent off is the sale?`,whole:`On sale, you save ${Pm} on a bike. That is ${Pc} off. What was the original price?`}[find];
+ $('big').innerHTML={part:`${p}% of <span class="w">${D(w)}</span> <span class="eqs">=</span> <span class="m ans">${D(part)}</span>`,pct:`<span class="m">${D(part)}</span> of <span class="w">${D(w)}</span> <span class="eqs">=</span> <span class="ans">${p}%</span>`,whole:`${p}% of <span class="w ans">${D(w)}</span> <span class="eqs">=</span> <span class="m">${D(part)}</span>`}[find];
+ way1();blocks();tag();frRefresh();supRefresh();talkRefresh();
+}
+function setCtx(c){ctx=c;document.querySelectorAll('.ctx').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))}
+function setFind(f){find=f;document.querySelectorAll('.fnd').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f))}
+document.querySelectorAll('.ctx').forEach(b=>b.addEventListener('click',()=>{setCtx(b.dataset.c);mis=null;update()}));
+document.querySelectorAll('.fnd').forEach(b=>b.addEventListener('click',()=>{setFind(b.dataset.f);mis=null;step=0;update()}));
+[P,Wsl].forEach(x=>x.addEventListener('input',()=>{if(mis){mis=null;step=0}update()}));
+const ro=new ResizeObserver(()=>{blocks();tag()});ro.observe($('barw'));ro.observe($('tagw'));
+update();
+
+// differentiation: Need a hint? (live numbers, depends on what is unknown) + Challenge, EN | ES
+supRefresh=VM.supports($('diff'),()=>{const{p,w,part}=st(),D=fmt;
+ if(find==='part')return{h1:`${p}% means ${p} out of every 100, or ${p}/100.`,e1:`${p}% quiere decir ${p} de cada 100, o ${p}/100.`,h2:`Find 10% first: ${g(w)} ÷ 10 = ${g(w/10)}.`,e2:`Primero encuentra el 10%: ${g(w)} ÷ 10 = ${g(w/10)}.`,h3:`${p}% is ${num(p/10)} groups of 10%. Multiply, then check it with the red piece of the tag in Way 3.`,e3:`${p}% son ${num(p/10)} grupos de 10%. Multiplica y compruébalo con la pieza roja de la etiqueta en la forma 3.`};
+ if(find==='pct')return{h1:`The whole ${D(w)} is 100%. The part is ${D(part)}.`,e1:`El total ${D(w)} es el 100%. La parte es ${D(part)}.`,h2:`Divide the part by the whole: ${g(part)} ÷ ${g(w)}.`,e2:`Divide la parte entre el total: ${g(part)} ÷ ${g(w)}.`,h3:'Write the decimal as “out of 100”. Check it: where do you cut the tag in Way 3?',e3:'Escribe el decimal como “de cada 100”. Compruébalo: ¿dónde cortas la etiqueta en la forma 3?'};
+ return{h1:`${D(part)} is ${p}% of the whole. The whole is 100%.`,e1:`${D(part)} es el ${p}% del total. El total es el 100%.`,h2:`Find 1% first: ${g(part)} ÷ ${p}.`,e2:`Primero encuentra el 1%: ${g(part)} ÷ ${p}.`,h3:'Multiply 1% by 100 to get 100%. Check: the whole must be bigger than the part.',e3:'Multiplica el 1% por 100 para tener el 100%. Comprueba: el total tiene que ser más grande que la parte.'}});
+// "Talk about it" frame (also the big frame in Projector Mode)
+talkRefresh=VM.frames($('talk'),()=>{const{p,w,part}=st();return{p,part:fmt(part),whole:fmt(w)}},{part:'m',whole:'w',p:'k'});
+// demos (mistakes + challenges): set the numbers, then go to the tag
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function demo(c,f,p,w,m,s){setCtx(c);setFind(f);P.value=p;Wsl.value=w;mis=m;step=s||0;update();$('tag').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})}
+$('mc1').addEventListener('click',()=>demo('survey','part',20,60,'p'));
+$('ch2').addEventListener('click',()=>demo('survey','part',20,60,'p'));
+$('mc2').addEventListener('click',()=>demo('sale','whole',20,200,'w'));
+$('ch1').addEventListener('click',()=>demo('sale','part',25,120,null,9));
+
+VM.voicePicker($('voices'));
+VM.vocab($('vocab'),[
+ ['percent','por ciento','“Per 100”. 30% means 30 out of every 100.'],
+ ['per 100','por cada 100','For every 100. 30 per 100 is 30/100.'],
+ ['part','parte','A piece of the whole. The students who ride the bus.'],
+ ['whole','total','All of it. The whole is 100%.'],
+ ['discount','descuento','Money taken off a price. 30% off is a discount.'],
+ ['original price','precio original','The price before the sale.'],
+ ['survey','encuesta','Questions you ask a group of people.'],
+ ['benchmark','punto de referencia','An easy number to start from, like 10% or 50%.']]);
+const WHY={'percent equation':'every step with numbers','10% blocks':'the percent built from easy 10% pieces','tag that splits':'the part and the rest of the whole'};
+const WHY_ES={'percent equation':'cada paso con números','10% blocks':'el porcentaje armado con piezas fáciles de 10%','tag that splits':'la parte y el resto del total'};
+frRefresh=VM.frames($('frames'),(c={})=>{const{p,w,part}=st();return{p,whole:fmt(w),part:fmt(part),ten:fmt(w/10),wn:g(w),pw:g(p*w),pn:g(part),dec:num(p/100),why:WHY[c.way]||WHY['percent equation'],whyEs:WHY_ES[c.way]||WHY_ES['percent equation']}},{part:'m',pn:'m',whole:'w',wn:'w',ten:'w',p:'k',pw:'k',dec:'k',why:'k',whyEs:'k'});
+
+// ---------- question bank (Tucson contexts, US units) ----------
+const R=VM.rnd,PK=VM.pick;
+const kids=v=>`${g(v)} ${v===1?'student':'students'}`;
+// small percent bar for questions: 100% = whole, red = the part (svg only: safe for the game and for print)
+function pbar(p,top,left){const x=4,TW=292,c=x+TW*p/100,lx=Math.min(Math.max(c/2+2,x+4),220);
+ return`<svg viewBox="0 0 300 62" width="300" style="max-width:100%;height:auto" role="img" aria-label="${p} percent of a bar"><text x="${x}" y="12" font-size="12" font-weight="700" fill="var(--ink)">${top}</text><rect x="${x}" y="18" width="${TW}" height="24" rx="5" fill="var(--line)" fill-opacity=".15" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x}" y="18" width="${TW*p/100}" height="24" rx="5" fill="var(--mark)" fill-opacity=".8"/><text x="${x+4}" y="57" font-size="12" font-weight="700" fill="var(--mark)">${left}</text><text x="${x+TW}" y="57" font-size="12" fill="var(--mute)" text-anchor="end">100%</text></svg>`}
+// 10 × 10 grid with k squares shaded, column by column
+function grid100(k){let s='<svg viewBox="0 0 124 124" width="124" height="124" role="img" aria-label="A grid of 100 squares">';
+ for(let i=0;i<100;i++){const c=Math.floor(i/10),r=i%10;s+=`<rect x="${2+c*12}" y="${2+r*12}" width="12" height="12" fill="${i<k?'var(--mark)':'var(--paper)'}" fill-opacity="${i<k?.8:1}" stroke="var(--ink)" stroke-width=".8"/>`}
+ return s+'</svg>'}
+const W_PCT='That is the percent, not the answer. Find the percent OF the whole.',W_TEN='You divided by 10, not by 100. Percent means per 100.';
+function gen0(lv){lv=lv||1;
+ if(lv===1){const t=R(0,2);
+  if(t===0){const p=PK([10,20,25,30,40,50,60,75]),N=R(2,20)*20;if(N*p%100)return null;const a=N*p/100;
+   return{q:`A Tucson middle school has ${N} students. ${p}% of them ride the Sun Tran bus. How many students ride the bus?`,fig:pbar(p,`All students: ${N} = 100%`,`Bus: ${p}% = ?`),a,unit:'students',
+    w:[p,N-a,N*p/10,a+N/10],ww:[W_PCT,'That is the students who do NOT ride the bus.',W_TEN,`You used one 10% block too many. ${p}% is ${num(p/10)} blocks of 10%.`],hint:`find 10% first: ${N} ÷ 10.`,
+    tips:[`10% of ${N} is ${g(N/10)}. ${p}% is ${num(p/10)} of those: ${g(N/10)} × ${num(p/10)} = ${g(a)}.`,p===50?`50% is half: ${N} ÷ 2 = ${a}.`:`Estimate: ${p}% is ${p<50?'less':'more'} than half, so ${p<50?'fewer':'more'} than half of the ${N} students ride.`,`Check: ${a} ÷ ${N} = ${num(p/100)} = ${p}%.`],
+    steps:[`${p}% = ${p}/100.`,`${p} × ${N} = ${g(p*N)}.`,`${g(p*N)} ÷ 100 = ${g(a)} students.`]}}
+  if(t===1){const p=PK([20,25,50,30,40]),W=R(2,20)*10;if(W*p%100)return null;const a=W*p/100;
+   return{q:`A pair of shoes at a Tucson store costs $${W}. It is ${p}% off. How much money do you save?`,fig:pbar(p,`Price: $${W} = 100%`,`Save: ${p}% = ?`),a,unit:'dollars',
+    w:[p,W-a,W*p/10],ww:['That is the percent, not dollars. Find the percent OF the price.','That is what you pay. The question asks what you save.',W_TEN],hint:`find 10% of $${W} first.`,
+    tips:[`10% of $${W} = $${W} ÷ 10 = ${usd(W/10)}. ${p}% = ${num(p/10)} × ${usd(W/10)}.`,p===50?`50% is half: $${W} ÷ 2.`:p===25?`25% is one fourth: $${W} ÷ 4.`:`Check: you save less than the price, and save + pay = $${W}.`],
+    steps:[`${p}% of $${W} = ${p}/100 × ${W}.`,`${p} × ${W} = ${g(p*W)}.`,`${g(p*W)} ÷ 100 = ${usd(a)}.`]}}
+  const k=R(11,89);if(k%10===0)return null;
+  return{q:'A school garden in Tucson has 100 equal beds. The red beds have tomatoes. What percent of the beds have tomatoes?',fig:grid100(k),a:k,unit:'percent',
+   w:[100-k,Math.floor(k/10),k/10],ww:['That is the beds WITHOUT tomatoes.','You counted only the full red columns. Count every red square.','You divided by 10. There are 100 squares, so each square is 1%.'],hint:'each square is 1 out of 100, so 1%.',
+   tips:[`Count full columns of 10, then the extra squares: ${Math.floor(k/10)} × 10 + ${k%10} = ${k}.`,`Check: red + white = 100. ${k} + ${100-k} = 100.`],
+   steps:[`There are 100 squares, so 1 square = 1%.`,`${Math.floor(k/10)} full ${Math.floor(k/10)===1?'column':'columns'} = ${Math.floor(k/10)*10} squares, plus ${k%10} more = ${k} squares.`,`${k} out of 100 = ${k}%.`]}}
+ if(lv===2){const t=R(0,2);
+  if(t===0){const p=PK([15,20,25,30,35,40,45,60,65,70,80]),N=R(2,20)*20;if(N*p%100)return null;const a=N*p/100;
+   return{q:`${a} of the ${N} students at a Tucson middle school ride the Sun Tran bus. What percent of the students ride the bus?`,fig:pbar(p,`All students: ${N} = 100%`,`Bus: ${a} = ?%`),a:p,unit:'percent',
+    w:[a,100-p,p/10],ww:['That is the number of students, not the percent.','That is the percent who do NOT ride the bus.',`You found ${num(p/100)} but moved the decimal point one place only. Multiply by 100.`],hint:`divide the part by the whole: ${a} ÷ ${N}.`,
+    tips:[`${a} ÷ ${N} = ${num(p/100)}. Move the decimal point 2 places right: ${p}%.`,`10% of ${N} is ${g(N/10)}. ${a} ÷ ${g(N/10)} = ${num(p/10)} blocks of 10%.`],
+    steps:[`Percent = part ÷ whole: ${a} ÷ ${N} = ${num(p/100)}.`,`${num(p/100)} = ${p}/100 = ${p}%.`]}}
+  if(t===1){const p=PK([10,20,25,30,40,50]),W=R(2,20)*10;if(W*p%100)return null;const s=W*p/100,a=W-s;
+   return{q:`A skateboard at a Tucson store costs $${W}. It is ${p}% off. How much do you pay?`,fig:pbar(p,`Price: $${W} = 100%`,`Off: ${p}%`),a,unit:'dollars',
+    w:[s,W-p,W],ww:['That is what you save, not what you pay.',`You took away ${p} dollars. Take away ${p}% of $${W}.`,'That is the price before the sale.'],hint:`find ${p}% of $${W}, then subtract it from $${W}.`,
+    tips:[`Shortcut: you pay ${100-p}% of the price. ${100-p}/100 × ${W} = ${usd(a)}.`,`Check: save + pay = price. ${usd(s)} + ${usd(a)} = $${W}.`],
+    steps:[`Save: ${p}/100 × ${W} = ${usd(s)}.`,`Pay: $${W} − ${usd(s)} = ${usd(a)}.`]}}
+  const p=PK([10,20,25,40,50]),N=R(2,20)*20;if(N*p%100)return null;const part=N*p/100;
+  return{q:`${part} students at a Tucson school ride a bike to school. That is ${p}% of all the students. How many students go to the school?`,fig:pbar(p,'All students: ? = 100%',`Bike: ${part} = ${p}%`),a:N,unit:'students',
+   w:[part*p/100,part*p,N-part],ww:[`You found ${p}% of ${part}. ${part} is already ${p}% of the whole.`,`You multiplied by ${p}. Divide by ${p} to find 1%, then multiply by 100.`,'That is the students who do NOT ride a bike.'],hint:`find 1% first: ${part} ÷ ${p}.`,
+   tips:[`${p}% → 100% is × ${num(100/p)}: ${part} × ${num(100/p)} = ${N}.`,`Check: the whole must be bigger than the part (${part}). ${p}% of ${N} = ${part}.`],
+   steps:[`1% = ${part} ÷ ${p} = ${num(part/p)}.`,`100% = ${num(part/p)} × 100 = ${N} students.`,`Check: ${p}/100 × ${N} = ${part}.`]}}
+ const t=R(0,2);
+ if(t===0){const p=PK([10,20,25,30,40,50]),W=R(2,20)*10;if(W*p%100)return null;const S=W*p/100;
+  return{q:`On sale, you save $${S} on a bike at a Tucson store. That is ${p}% off. What was the original price?`,fig:pbar(p,'Original price: ? = 100%',`Save: $${S} = ${p}%`),a:W,unit:'dollars',
+   w:[S*p/100,S*100/(100-p),W-S],ww:[`You found ${p}% of $${S}. $${S} is already ${p}% of the price.`,`You used ${100-p}%. $${S} is the ${p}% you save.`,'That is what you pay, not the original price.'],hint:`$${S} is ${p}%. Find 1% first: ${S} ÷ ${p}.`,
+   tips:[`1% = ${S} ÷ ${p} = ${num(S/p)}. 100% = ${num(S/p)} × 100 = $${W}.`,`Check: ${p}% of $${W} = $${S}.`],
+   steps:[`1% = $${S} ÷ ${p} = ${usd(S/p)}.`,`100% = ${usd(S/p)} × 100 = $${W}.`,`Check: ${p}/100 × ${W} = $${S}.`]}}
+ if(t===1){const p=PK([15,18,20,12]),M=R(12,80),a=M*p/100;
+  return{q:`Your family's dinner at a Tucson restaurant costs $${M}. You leave ${p===18?'an':'a'} ${p}% tip. How much is the tip?`,fig:'',a,unit:'dollars',
+   w:[M*p/10,M+a,p],ww:[W_TEN,'That is the total with the tip. The question asks only for the tip.','That is the percent, not dollars.'],hint:`find 10% of $${M} first: move the decimal point one place left.`,
+   tips:[`10% of $${M} = ${usd(M/10)}.${p===20?` 20% = 2 × ${usd(M/10)}.`:p===15?` 15% = 10% + 5%, and 5% is half of 10%: ${usd(M/10)} + half of it = ${usd(a)}.`:` ${p}% is close to ${p>15?20:10}%, so estimate from 10% first.`}`,`Exact: ${p} × ${M} = ${g(p*M)}, then ÷ 100 = ${usd(a)}.`],
+   steps:[`${p}% of $${M} = ${p}/100 × ${M}.`,`${p} × ${M} = ${g(p*M)}.`,`${g(p*M)} ÷ 100 = ${usd(a)}.`]}}
+ const N=R(2,20)*20,p=PK([20,25,30,35,40,45]),q=PK([10,15,20,25]);if(p===q||N*p%100||N*q%100)return null;const a=N*(100-p-q)/100;
+ return{q:`A Tucson school has ${N} students. ${p}% ride the bus and ${q}% walk. The rest come by car. How many students come by car?`,fig:'',a,unit:'students',
+  w:[N*(p+q)/100,N-p-q,N*(100-p)/100],ww:['That is the students who ride the bus or walk.','You took away the percents as if they were students. Find the percents OF the students.',`You took away only the bus riders. The walkers are ${q}% too.`],hint:`by car = 100% − ${p}% − ${q}%.`,
+  tips:[`Percent by car first: 100 − ${p} − ${q} = ${100-p-q}%. Then ${100-p-q}/100 × ${N}.`,`Check: bus + walk + car = ${N}: ${N*p/100} + ${N*q/100} + ${a} = ${N}.`],
+  steps:[`By car: 100% − ${p}% − ${q}% = ${100-p-q}%.`,`${100-p-q} × ${N} = ${g((100-p-q)*N)}.`,`${g((100-p-q)*N)} ÷ 100 = ${a} students.`]};
+}
+// wrong answers: the first 3 tidy, positive, distinct common mistakes (≤ 2 decimals)
+const fair=(a,w)=>w.some(x=>Number.isInteger(x)===Number.isInteger(a));
+function gen(lv){for(let t=0;t<200;t++){const it=gen0(lv);if(!it)continue;const r2=v=>Math.round(v*100)/100,a=r2(it.a),seen=new Set([a]),wrong=[],why=[];
+  it.w.forEach((v,i)=>{const x=r2(v);if(wrong.length<3&&x>0&&Math.abs(x-v)<1e-9&&!seen.has(x)){seen.add(x);wrong.push(x);why.push((it.ww||[])[i]||'')}});
+  delete it.w;delete it.ww;if(wrong.length===3&&fair(a,wrong))return Object.assign(it,{a,wrong,why})}}
+VM.practice($('prac'),gen);
+const rebuild=VM.worksheet($('ws'),{title:'Percent of a Whole',std:'Grade 6 · AZ 6.RP.A.3c',gen});
+$('wsShow').addEventListener('click',e=>{const o=$('ws').classList.toggle('open');e.currentTarget.textContent=o?'Hide preview':'Preview';e.currentTarget.setAttribute('aria-expanded',o)});
+$('wsLevel').addEventListener('change',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsNew').addEventListener('click',()=>{rebuild($('wsLevel').value);$('ws').classList.add('open');$('wsShow').textContent='Hide preview'});
+$('wsPrint').addEventListener('click',()=>VM.print());
+
+// ---------- exit ticket: 9 question types, 3 drawn at random; new numbers every time ----------
+const uniq=o=>new Set(o).size===o.length;
+const TYPES=[
+ // 1 meaning of percent
+ ()=>{const p=R(3,19)*5;return{q:`What does ${p}% mean?`,fig:pbar(p,'100%',`${p}%`),
+  opts:[`${p} out of every 100`,`${p} out of every 10`,`1 out of every ${p}`,`${p} of anything, no matter how big`],ans:0,hint:'“cent” means 100, like 100 cents in a dollar.',
+  why:['','Percent is per 100, not per 10.','That flips it. The percent tells how many out of 100.','The size of the whole matters: 30% of 10 and 30% of 1,000 are different.'],tips:['Percent = per 100. Write it as a fraction over 100.']}},
+ // 2 hundred grid
+ ()=>{const k=R(11,89);if(k%10===0||k%10===Math.floor(k/10))return null;return{q:'What percent of the grid is shaded red?',fig:grid100(k),
+  opts:[`${k}%`,`${100-k}%`,`${Math.floor(k/10)}%`,`${num(k/10)}%`],ans:0,hint:'there are 100 squares, so each square is 1%.',
+  why:['','That is the white part.','You counted only full columns.','You divided by 10. Each square is 1%, not 10%.'],tips:[`Count columns of 10, then the extra squares: ${Math.floor(k/10)} × 10 + ${k%10} = ${k}.`]}},
+ // 3 sale: how much you save
+ ()=>{const p=PK([10,20,25,30,40]),W=R(2,15)*10;if(W*p%100)return null;const s=W*p/100;
+  return{q:`A backpack at a Tucson store costs $${W}. It is ${p}% off. How much do you save?`,fig:pbar(p,`Price: $${W}`,`Save: ${p}%`),
+   opts:[usd(s),usd(p),usd(W-s),usd(W*p/10)],ans:0,hint:`find 10% of $${W} first.`,why:['','That is the percent, not dollars.','That is what you pay.',W_TEN],tips:[`10% of $${W} = ${usd(W/10)}. Multiply by ${num(p/10)}.`]}},
+ // 4 sale: how much you pay
+ ()=>{const p=PK([10,20,25,30,40,50]),W=R(2,15)*10;if(W*p%100)return null;const s=W*p/100;
+  return{q:`Boots cost $${W}. They are ${p}% off. How much do you pay?`,fig:pbar(p,`Price: $${W}`,`Off: ${p}%`),
+   opts:[usd(W-s),usd(s),usd(W-p),usd(W)],ans:0,hint:`find what you save, then subtract it from $${W}.`,why:['','That is what you save, not what you pay.',`You took away ${p} dollars, not ${p}%.`,'That is the price before the sale.'],tips:[`You pay ${100-p}%: ${100-p}/100 × ${W} = ${usd(W-s)}.`,'Check: save + pay = price.']}},
+ // 5 find the whole (survey)
+ ()=>{const p=PK([10,20,25,40,50]),N=R(2,15)*20;if(N*p%100)return null;const part=N*p/100;if(part*p%100)return null;
+  return{q:`${part} students walk to a Tucson school. That is ${p}% of all the students. How many students are in the school?`,fig:pbar(p,'All students: ?',`Walk: ${part} = ${p}%`),
+   opts:[String(N),String(part*p/100),String(part+p),String(N-part)],ans:0,hint:`find 1%: ${part} ÷ ${p}. Then multiply by 100.`,why:['',`You found ${p}% of ${part}. ${part} is already the ${p}%.`,'You added the percent to the part.','That is the students who do NOT walk.'],tips:[`1% = ${part} ÷ ${p} = ${num(part/p)}; 100% = ${N}.`,'Eliminate: the whole must be bigger than the part.']}},
+ // 6 find the percent
+ ()=>{const p=PK([15,20,30,35,40,60,70,80]),N=R(2,15)*20;if(N*p%100)return null;const a=N*p/100;if(a===p)return null;
+  return{q:`${a} of ${N} students in a survey like green chile best. What percent is that?`,fig:'',
+   opts:[`${p}%`,`${a}%`,`${100-p}%`,`${num(p/10)}%`],ans:0,hint:`divide: ${a} ÷ ${N}.`,why:['','That is the number of students, not the percent.','That is the students who do NOT like it best.',`You wrote ${num(p/100)} as ${num(p/10)}%. Multiply the decimal by 100.`],tips:[`${a} ÷ ${N} = ${num(p/100)} = ${p}/100.`]}},
+ // 7 benchmark: from 10% to n × 10%
+ ()=>{const W=R(3,20)*10,t=W/10,n=R(2,9);if(t*n===t+n*10)return null;
+  return{q:`10% of ${W} is ${t}. What is ${n*10}% of ${W}?`,fig:'',
+   opts:[String(t*n),String(t+n*10),String(t*n*10),String(t+n)],ans:0,hint:`${n*10}% is ${n} groups of 10%.`,why:['',`You added ${n*10}. ${n*10}% is ${n} groups of 10%: multiply.`,'You multiplied by 10 too many times.',`You added ${n}. Multiply by ${n}.`],tips:[`${n*10}% = ${n} × 10% = ${n} × ${t}.`]}},
+ // 8 which equation (whole unknown)
+ ()=>{const p=PK([20,25,30,40]),S=R(2,15)*p/5;
+  return{q:`You save $${S}. That is ${p}% off the original price w. Which equation finds w?`,fig:'',
+   opts:[`${S} = ${p}/100 × w`,`w = ${p}/100 × ${S}`,`${S} = ${p} × w`,`w = ${S} − ${p}`],ans:0,hint:'the part = percent/100 × the whole. Here the part is the money you save.',
+   why:['',`That finds ${p}% of $${S}. $${S} is already ${p}% of w.`,'You forgot to write the percent over 100.','You subtracted. Percent means per 100: multiply by p/100.'],tips:['part = p/100 × whole. Put the part on one side and w on the other.']}},
+ // 9 percent as a decimal
+ ()=>{const p=R(11,95);if(p%10===0)return null;return{q:`Which decimal is equal to ${p}%?`,fig:'',
+  opts:[num(p/100),num(p/10),String(p),String(p/1000)],ans:0,hint:`${p}% = ${p}/100. Divide by 100.`,why:['','That is ÷ 10. Percent is ÷ 100.','That is the percent number, not the decimal.','That is ÷ 1,000. Move the point only 2 places.'],tips:[`÷ 100: move the decimal point 2 places left. ${p} → ${num(p/100)}.`]}}];
+function ticket(){const order=TYPES.map((_,i)=>i),out=[];
+ for(let i=order.length-1;i>0;i--){const j=R(0,i);[order[i],order[j]]=[order[j],order[i]]}
+ for(const i of order){let q=null;for(let t=0;t<40&&!(q&&uniq(q.opts));t++)q=TYPES[i]();if(q&&uniq(q.opts))out.push(q);if(out.length===3)break}
+ return out}
+VM.quiz($('quiz'),$('score'),ticket,{code:'ST',title:'Sun Tran survey and sale tags',std:'Grade 6 · AZ 6.RP.A.3c'});
+VM.register({id:'6.RP.A.3c-percents',grade:6,std:['6.RP.A.3','6.RP.A.3c'],title:'Sun Tran survey and sale tags: percent of a whole',gen,ticket});
+}
+</script>
+</body>
+</html>
