@@ -191,6 +191,34 @@ visual, Way 1/2 step lists, `steps`, the hint, "Talk about it" frames, mistake d
   line with `// §9 ok: <reason>`.
   The rest is checked in the Sample audit (step 2) and the 360 px screenshot.
 
+## 10. Lesson Plan page (`/lesson-plan/`) + phone/tablet layout for every page
+Teachers build a lesson in a few taps. The page holds NO lesson content of its own for a tool: it opens the tool in a
+hidden iframe and reads its Teacher notes (learning target EN + ES, key vocabulary, lesson flow, 3-way Check for
+understanding, misconceptions + demo buttons, hint, challenge, "Talk about it" frame, Form Code). Fix a lesson in the
+tool page, never in the Lesson Plan. Standards with no tool use `standards/az-math-6-8.json` (official text) + a template;
+free text works too (custom topic).
+- **Topic box** = ARIA combobox: focus shows every tool (quick picks); 1–2 letters filter tools (`VM.search`, same as
+  homepage and /game) + AZ standards (★ = Essential) with a ~120 ms debounce; last option "Use “…”" = custom topic; Enter
+  with nothing highlighted = exact title/code or custom topic. Tool list = `VM.catalog(root)` (homepage `grades` array).
+- **Length** 30m / 45m (default) / 60m / 90m. The 6 steps (Launch, Explore, Discuss or the tool's own step, Check for
+  understanding, Practice · Hint & Challenge, Exit ticket) scale from the tool's 45-min pacing and ALWAYS add up to the
+  length; each step keeps a minimum (Launch 3, Explore 5, Discuss 3, Check 3, Practice 5, Ticket 4).
+- **Class chips** Foundation / Standard / Challenge (one) + ELL / Bilingual and Low-tech (toggles) change pacing
+  weights, add a labelled line to the steps they touch, show Spanish (target + vocab) for ELL, and pick paper defaults for
+  Low-tech. They change only DEFAULTS: a step option the teacher picked ("your choice") is never replaced; a device option
+  on a Low-tech day gets a "Needs student devices" note instead.
+- **Step options** ("How to run it"): 4 per step; a select that wraps its text (`.lpsel`, same idea as `.frpick`).
+- **State** is in the URL (`?tool=grade-6/ratios/&min=60&class=found&ell=1&low=1&steps=explore.paper`), so a plan link
+  can be shared or bookmarked. Checks: `localStorage` `vm-lp:<topic>` on this device only (the page says so); Reset checks.
+- **Links in**: menu "Lesson plan" (teacher only) and **Open in Lesson Plan** in each tool's lesson-flow bar (VM.chrome adds it).
+- **Modes**: `#student` = today's goal + vocabulary + agenda (no setup, notes, misconceptions or checkboxes); Projector =
+  goal + agenda in big text with checkboxes (Esc exits); Print plan = the plan only, 2–3 pages.
+- **Layout for every page** (`tests/check-layout.mjs`): 360, 375, 390, 430, 768 × 1024, 1024 × 768 and 812 × 375 on a
+  touch screen, every tool and the Lesson Plan also in #student and Projector: no sideways scroll, no control off screen
+  or on top of another, no cut-off button text, tap targets ≥ 40 px (buttons, selects, inputs, checkbox labels).
+- `node tests/check-lesson-plan.mjs` checks the page; `tests/check-tools.mjs` checks the link, the official `<q>`
+  standard quotes and the bold names in "Tools & print workflow".
+
 ## Sample audit (required for every new tool and every template change)
 1. `node tests/sample-questions.mjs <tool> 2` → `tests/out/samples-<tool>.md` (every template, all 3 levels + exit ticket).
 2. Read it carefully (Claude in the same chat): right answer? each wrong really comes from its why? steps and
@@ -207,6 +235,8 @@ visual, Way 1/2 step lists, `steps`, the hint, "Talk about it" frames, mistake d
   Needs Playwright: `npm i playwright` (or set `CHROME_PATH`).
 - `node tests/check-avatars.mjs` — avatar set + style lock + assignment rules (no browser).
 - `node tests/check-setup.mjs` — game setup: search, filters, summary, last selection, 360 px.
+- `node tests/check-lesson-plan.mjs` — Lesson Plan page (§10): search, pacing, chips keep choices, checks, prefill from every tool, modes, print.
+- `node tests/check-layout.mjs` — every page at 7 phone/tablet sizes × modes (§10): overflow, tap targets, overlaps (~4 min).
 - `node tests/check-report.mjs` — mock game end-to-end: class report, Re-teach box, steps on every card, money
   with cents, tape boxes, Hide names (screen + file + JSON), downloaded file prints (not blank). `SHOTS=1` saves screenshots.
 - Layout changed? One screenshot at 360 px. Game changed? Play one game end-to-end (see the weekly review task).
@@ -238,3 +268,4 @@ visual, Way 1/2 step lists, `steps`, the hint, "Talk about it" frames, mistake d
 - 2026-12-08 — Print, round 2: iPhone/iPad Safari allows one print() per tab without asking; later prints always show Safari's "blocked from automatically printing" alert (Allow prints) and no page code can avoid it, so after the first print `VM.print()` shows a short note beside the button. Practice button is now "Print worksheet" (the worksheet holds Practice questions; picture-choice questions print with **Print (4-per-page)**). Printed tickets with picture choices show the picture + letter only. `tests/check-tools.mjs` checks the pictures print.
 - 2026-12-08 — Exit-ticket Print printed the worksheet on iPhone: print() returns at once there and the sheet opens later (after "Allow"), but a 1 s timer had already removed `body.print-tix`. Now `print-tix` stays until afterprint (not iOS), the next tap on the page, or a worksheet print. `tests/check-tools.mjs` clicks worksheet → ticket → worksheet Print with an iPhone-like print() and checks what each prints 1.7 s later.
 - 2026-12-08 — Exit-ticket answer key landed on page 1 in iPhone Safari: WebKit ignores page breaks inside a `position:absolute` box, and Safari's own margins + header/footer leave less room. Print box `#vmtix` is now static in print, tickets are 9.6 in tall with a page break after them (and before the key), and the Form Code never gets cut off (title shrinks instead). `tests/check-tools.mjs` checks all of it on every tool.
+- 2026-12-08 — Lesson Plan page `/lesson-plan/` (§10): topic/standard autocomplete, 45-min default + 30/60/90, class + support chips that keep the teacher's step choices, checkable steps + Reset checks (this device only), prefill from every tool ("Open in Lesson Plan") and from `?std=`; `VM.catalog` shared with /game. Site-wide phone/tablet audit (`tests/check-layout.mjs`, 7 sizes × modes): "Hide x" checkbox labels 44 px, homepage EN | ES 40 px on touch, Desert courtyard rule buttons 44 px, frame pickers' select covers the whole 40 px; "Projector Mode" label restored in 11 tools' Teacher notes; Reid Park standards quoted with `<q>`. check-tools now checks official quotes + bold tool-note names.

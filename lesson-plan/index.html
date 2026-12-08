@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson Plan · VisibleMath</title>
+<meta name="description" content="Build a Grades 6–8 math lesson plan in a few taps: pick a topic or Arizona standard, a length (30–90 min) and your class. Timed steps you can swap and check off, misconceptions, print and Projector Mode. No login, no student data.">
+<link rel="stylesheet" href="../assets/base.css?v=20261208i">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body class="vm-proj lp-page">
+
+<header class="band top proj-hide nostudent"><div class="wrap">
+  <div class="meta"><span class="tag">For teachers</span><span class="tag">Grades 6–8</span><span class="tag">Arizona standards</span><span class="tag">No login</span></div>
+  <h1>Lesson plan in a few taps</h1>
+  <p>Pick a topic, a length and your class. You get a timed plan you can change step by step, check off while you teach, project and print.</p>
+</div></header>
+
+<style>
+/* Lesson Plan page (docs/GUIDELINES.md §10). Colours only through the shared CSS variables. */
+.lp{padding-top:8px}
+.lpset{display:grid;gap:14px}
+.lprow{display:grid;gap:6px}.lprow>.lbl{font-weight:800;font-size:15px}
+.lpcombo{position:relative}
+.lpcombo input{scroll-margin-top:12px;width:100%;font-size:17px;min-height:48px;padding:10px 44px 10px 14px;border-radius:12px;border:2px solid var(--grid);background:var(--paper);color:var(--ink)}
+.lpcombo input:focus{border-color:var(--line)}
+.lpclear{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--mute);font-size:22px;cursor:pointer}
+.lplist{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:var(--paper);border:2px solid var(--line);border-radius:12px;box-shadow:0 10px 28px color-mix(in srgb,var(--ink) 20%,transparent);max-height:min(60vh,420px);overflow-y:auto;overscroll-behavior:contain}
+.lplist[hidden]{display:none}
+.lplist .grp{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:8px 10px 2px}
+.lplist [role=option]{display:grid;gap:2px;padding:9px 10px;min-height:44px;border-radius:8px;cursor:pointer}
+.lplist [role=option] b{font-weight:700;line-height:1.3}.lplist [role=option] span{font-size:13px;color:var(--mute);line-height:1.3}
+.lplist [role=option][aria-selected=true],.lplist [role=option]:hover{background:var(--soft)}
+.lplist [role=option][aria-selected=true]{box-shadow:inset 3px 0 0 var(--line)}
+.lplist mark{background:none;color:var(--line);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips .lvl{min-height:44px;padding:6px 16px}
+.chips .lvl.tog[aria-pressed=true]{background:var(--line);border-color:var(--line);color:var(--paper)}
+.chips .lvl[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips .lvl.tog[aria-pressed=true]{background:var(--line);border-color:var(--line)}
+.lphint{margin:0}
+.lpempty .btns .btn{text-align:left}
+/* plan */
+.lphead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between}
+.lphead h2{font-size:clamp(22px,3.4vw,30px);margin:4px 0}
+.lpsum{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.lpsum .tag{color:var(--ink)}
+.lpact{display:flex;flex-wrap:wrap;gap:8px}
+.lpact .btn,.lpact a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.lpgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media(max-width:900px){.lpgrid{grid-template-columns:1fr}}
+.lpcol{display:grid;gap:16px;align-content:start}
+.lpcard h3{display:flex;gap:8px;align-items:center;font-size:19px;font-weight:800;margin:0 0 8px}
+.lpstdt{font-size:15px;margin:.2em 0 .6em}
+.lpstdt q{display:inline}
+.lt input{width:100%;font:inherit;font-weight:600;border:0;border-bottom:2px dashed var(--grid);background:transparent;color:var(--ink);padding:4px 0;min-height:40px}
+.vl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}
+.vl li{border:1px solid var(--grid);border-radius:10px;padding:8px 10px;font-size:15px;line-height:1.35}
+.vl b{display:block}.vl [lang=es]{display:block;color:var(--line);font-weight:600}.vl .small{display:block;margin-top:2px}
+/* flow */
+.lpflow{counter-reset:st}
+.lpflow>li{display:grid;gap:4px}
+.lpflow .chk{justify-content:space-between}
+.lpflow .chk span:not(.mins){flex:1}.lpflow .mins{flex:none}
+.lpflow .mins{font-variant-numeric:tabular-nums;font-weight:800;color:var(--line);white-space:nowrap}
+.lpopt{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:13px;font-weight:700;color:var(--mute)}
+.lpsel{position:relative;display:block;flex:1 1 100%;min-height:44px;padding:9px 34px 9px 12px;border-radius:10px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);font-size:15px;font-weight:600;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.lpsel::after{content:"";position:absolute;right:13px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--line);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.lpsel:hover{border-color:var(--line)}.lpsel:has(select:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+/* a <select> cannot wrap (iPhone cut long choices off): the chosen text wraps in .lptxt, the real select lies invisible on top */
+.lpsel select{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;border:0;font:inherit;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.lpopt .mine{font-size:12px;color:var(--line)}
+.lpd{font-size:15px}.lpd p{margin:.35em 0}.lpd ul{margin:.3em 0;padding-left:1.2em}.lpd li{margin:.2em 0}
+.lpadd{margin:.4em 0 0;padding:6px 10px;border-radius:8px;background:var(--soft);font-size:14px}
+.lpadd b{color:var(--line)}
+.lpwarn{color:var(--mark);font-weight:700;font-size:13px}
+.flow>li.done .lpopt,.flow>li.done .lpd{display:none}
+.lpnote{margin:8px 0 0}
+.pace span.on{background:var(--ink);color:var(--paper)}
+iframe.lpsrc{position:absolute;left:-9999px;top:0;width:400px;height:300px;border:0;visibility:hidden}
+/* student view: today's goal + agenda only */
+body[data-mode=student] .lpflow input{display:none}
+body[data-mode=student] .lpflow .chk{cursor:default}
+.lpstu{display:none}body[data-mode=student] .lpstu{display:block}
+/* Projector Mode: agenda in big text */
+body.vm-proj[data-mode=present] .lpflow .chk{font-size:24px;min-height:56px}
+body.vm-proj[data-mode=present] .lpflow .chk input{width:28px;height:28px}
+body.vm-proj[data-mode=present] .lt p{font-size:26px}
+body.vm-proj[data-mode=present] .lpgrid{grid-template-columns:1fr}
+body.vm-proj[data-mode=present] .vl li,body.vm-proj[data-mode=present] .kv li{font-size:22px}
+@media print{
+  body.lp-page *{visibility:visible}                         /* base.css hides everything but worksheets in print */
+  body.lp-page .bar,body.lp-page .foot,body.lp-page .lpset,body.lp-page .lpact,body.lp-page .flowbar .btn,body.lp-page .lpopt select,body.lp-page .lpopt label,body.lp-page .lpsel::after,body.lp-page .top,body.lp-page .lpempty,body.lp-page .lpstu,body.lp-page #vm-tip{display:none!important}
+  body.lp-page{background:#fff;color:#111;font-size:12px}
+  body.lp-page .band{padding:0}
+  body.lp-page .card{border:0;padding:0}
+  body.lp-page .lpgrid{grid-template-columns:1fr;gap:8px}
+  body.lp-page .lpsel{border:0;padding:0;min-height:0;font-weight:800}
+  body.lp-page .flow>li{break-inside:avoid;padding:4px 8px}
+  body.lp-page .flow>li.done .lpd,body.lp-page .flow>li.done .lpopt{display:block}
+  body.lp-page .flow>li.done .lpopt{display:flex}
+  body.lp-page .lpd,body.lp-page .lpstdt,body.lp-page .mc,body.lp-page .notes,body.lp-page .lpadd,body.lp-page .vl li{font-size:11px}
+  body.lp-page .lpflow .chk{min-height:0;font-size:13px}body.lp-page .flow{gap:4px}body.lp-page .flow .cfu3{font-size:11px}
+  body.lp-page h3{font-size:15px;margin-bottom:4px}body.lp-page .lphead h2{font-size:20px}body.lp-page .mc dl{gap:1px}body.lp-page .mc h4{font-size:13px;margin-bottom:2px}
+  body.lp-page .mc{break-inside:avoid;padding:6px 8px;margin:4px 0}
+  body.lp-page .lpnote{display:none}
+}
+</style>
+
+<main class="band lp" aria-label="Lesson plan builder"><div class="wrap">
+
+  <section class="card lpset nostudent proj-hide" aria-labelledby="seth">
+    <h2 id="seth" class="sr">Set up the lesson</h2>
+    <div class="lprow">
+      <label class="lbl" for="lpq">Topic or standard</label>
+      <div class="lpcombo">
+        <input id="lpq" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lplist" autocomplete="off" spellcheck="false" placeholder="Type 1–2 letters: ratio, slope, 7.EE, integers…" aria-describedby="lpqh">
+        <button type="button" class="lpclear" id="lpclear" aria-label="Clear topic" hidden>×</button>
+        <ul class="lplist" id="lplist" role="listbox" aria-label="Topics and standards" hidden></ul>
+      </div>
+      <p class="small lphint" id="lpqh">Tap the box for quick picks. A topic that is not in the list still works: press Enter for a plan template.</p>
+    </div>
+    <div class="lprow">
+      <span class="lbl" id="durl">Length</span>
+      <div class="chips" id="dur" role="group" aria-labelledby="durl"><button type="button" class="lvl" data-v="30" aria-pressed="false">30m</button><button type="button" class="lvl" data-v="45" aria-pressed="true">45m</button><button type="button" class="lvl" data-v="60" aria-pressed="false">60m</button><button type="button" class="lvl" data-v="90" aria-pressed="false">90m</button></div>
+    </div>
+    <div class="lprow">
+      <span class="lbl" id="levl">Class</span>
+      <div class="chips" id="lev" role="group" aria-labelledby="levl"><button type="button" class="lvl" data-v="found" aria-pressed="false">Foundation</button><button type="button" class="lvl" data-v="std" aria-pressed="true">Standard</button><button type="button" class="lvl" data-v="chal" aria-pressed="false">Challenge</button></div>
+      <div class="chips" id="sup" role="group" aria-label="Supports"><button type="button" class="lvl tog" data-v="ell" aria-pressed="false">ELL / Bilingual</button><button type="button" class="lvl tog" data-v="low" aria-pressed="false">Low-tech / Paper &amp; board</button></div>
+    </div>
+  </section>
+
+  <section class="card lpempty nostudent" id="lpempty" aria-labelledby="emh">
+    <h2 id="emh" style="font-size:20px">Quick picks</h2>
+    <p class="small" style="margin-top:0">Each VisibleMath tool already has a lesson: tap one, or type a topic or standard above.</p>
+    <div id="quick"></div>
+  </section>
+
+  <article id="plan" hidden aria-live="polite">
+    <div class="card lpcard">
+      <div class="lphead">
+        <div><span class="small" id="lpkind"></span><h2 id="lptitle"></h2><div class="lpsum" id="lpsum"></div></div>
+        <div class="lpact nostudent proj-hide" id="lpact"></div>
+      </div>
+      <p class="lpstu">Today in math class. Open the tool from your teacher's link.</p>
+    </div>
+    <div class="lpgrid">
+      <div class="lpcol">
+        <section class="card lpcard proj-max" aria-labelledby="tgh">
+          <h3 id="tgh">Learning target</h3>
+          <div class="lt" id="lpgoal"></div>
+          <div id="lpvocab"></div>
+        </section>
+        <section class="card lpcard" aria-labelledby="flh">
+          <h3 id="flh">Lesson flow · <span id="lpmin">45</span> min</h3>
+          <div class="pace teacher" id="lppace" aria-label="Pacing"></div>
+          <div class="flowbar nostudent"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn proj-hide" type="button" id="flowReset">Reset checks</button></div>
+          <ol class="flow lpflow" id="lpflow"></ol>
+          <p class="small lpnote nostudent proj-hide">Checkmarks are saved in this browser on this device only. They do not sync to another device (for example, laptop to iPad). No student data is saved.</p>
+        </section>
+      </div>
+      <div class="lpcol">
+        <section class="card lpcard teacher" aria-labelledby="sth">
+          <h3 id="sth">Standards</h3>
+          <div id="lpstd"></div>
+        </section>
+        <section class="card lpcard teacher" aria-labelledby="mch">
+          <div class="miscon" style="margin:0;border:0;padding:0">
+            <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
+            <div id="lpmc"></div>
+          </div>
+        </section>
+        <section class="card lpcard teacher" aria-labelledby="mth">
+          <h3 id="mth">Materials &amp; links</h3>
+          <ul class="notes tools" id="lpmat"></ul>
+        </section>
+      </div>
+    </div>
+  </article>
+</div></main>
+
+<script src="../assets/vm.js?v=20261208i"></script>
+<script>
+VM.chrome('../', true);
+(() => {
+const $ = id => document.getElementById(id), esc = VM.esc, ROOT = '../';
+const DUR = [30, 45, 60, 90], LEVELS = { found: 'Foundation', std: 'Standard', chal: 'Challenge' };
+// ---------- state: everything lives in the URL (shareable) + checks in localStorage on this device ----------
+const S = { topic: null, min: 45, lvl: 'std', ell: false, low: false, pick: {} };   // pick = only steps the teacher chose
+let CAT = [], STD = [], T = null;   // catalog, standards, loaded topic data
+
+// ---------- stages (Launch → Exit ticket) and their swappable options ----------
+// base = minutes in a 45-min lesson; min = shortest it can be. Options: dev = needs student devices; low = works with paper & board.
+const STAGES = [
+  { id: 'launch', name: 'Launch', base: 5, min: 3 },
+  { id: 'explore', name: 'Explore', base: 10, min: 5 },
+  { id: 'discuss', name: 'Discuss', base: 8, min: 3 },
+  { id: 'cfu', name: 'Check for understanding', base: 4, min: 3 },
+  { id: 'practice', name: 'Practice · Hint & Challenge', base: 13, min: 5 },
+  { id: 'ticket', name: 'Exit ticket', base: 5, min: 4 }
+];
+const W = { found: { explore: 1.2, discuss: 1.1, practice: .9 }, std: {}, chal: { explore: .85, practice: 1.2 } };
+const P = s => `<p>${s}</p>`;
+const tg = () => T.target.en.replace(/^I can /i, '').replace(/\.$/, '');
+const OPTS = {
+  launch: [
+    { id: 'story', label: 'Story problem', low: 1, text: () => P(T.flow.launch || `Pose one short Tucson story problem about ${esc(T.title)}. Students guess first, then tell a partner why.`) },
+    { id: 'notice', label: 'Notice & wonder', low: 1, text: () => P(`Show ${T.tool ? `the WOW way (${esc(T.wow)}) in Projector Mode` : 'one picture, table or graph about the topic'} with no question. Students say "I notice…" and "I wonder…". Write 3 of each on the board, then pick the wonder you will answer today.`) },
+    { id: 'estimate', label: 'Estimate first', low: 1, text: () => P(`Show the launch problem. Students write a too-low guess, a too-high guess and a best guess, then share. Come back to the guesses at the end of the lesson.`) },
+    { id: 'review', label: 'Warm-up review (3 questions)', low: 1, text: () => P(`3 quick questions from the last lesson on mini whiteboards or paper. Go over only the one most students missed.`) }
+  ],
+  explore: [
+    { id: 'demo', label: 'Teacher demo on the projector', low: 0, text: () => P(T.flow.explore || `Model one example and think aloud. Then do one together (We do), then students do one (You do).`) + (T.tool ? P('Use <b>Projector Mode</b> in the tool (big text; Esc exits).') : '') },
+    { id: 'pairs', label: 'Partners on devices', dev: 1, text: () => P(`Share the student link (${T.tool ? '<b>#student</b>: notes and answers hidden' : 'your activity'}). One partner moves the controls, the other explains what changed. Switch every 3 minutes. Each pair writes one sentence about ${T.tool ? 'all three ways: ' + esc(T.ways) : 'what they found'}.`) },
+    { id: 'stations', label: '3 stations, one per way', dev: 1, text: m => P(`Set up 3 tables${T.tool ? ': ' + T.wayList.map(esc).join(' · ') : ''}. Groups move every ${Math.max(2, Math.round(m / 3))} min and leave one sticky note at each station: "Here the answer is…".`) },
+    { id: 'paper', label: 'Paper & board', low: 1, text: () => P(`Draw ${T.tool ? esc(T.wayList[0]) + ' and ' + esc(T.wayList[1]) : 'two ways (a table and a picture)'} on the board with the launch numbers. Students copy them on paper and fill in the next 2 rows or steps with a partner.${T.tool ? ' If you have one computer, show ' + esc(T.wow) + ' on the projector.' : ''}`) }
+  ],
+  discuss: [
+    { id: 'tool', label: () => T.tool ? 'Tool: ' + T.discussName : 'Where is it in each way?', low: 1, text: () => T.flow.discuss || P(`Ask: "Where do you see the answer in each way? Which way is fastest? Which way helps you check?"`) },
+    { id: 'compare', label: 'Compare two ways', low: 1, text: () => P(`Put two ways side by side${T.tool ? ` (${esc(T.wayList[0])} and ${esc(T.wow)})` : ''}. Ask: "Where is the same number in both? When would you use each one?"`) },
+    { id: 'mistake', label: 'Fix a mistake', low: 1, text: () => { const m = T.mc[0]; return m ? P(`Show this mistake: ${esc(m.do)}`) + P(`Ask: ${esc(m.ask)}`) + (m.demo ? P(`In the tool: press <b>${esc(m.demo)}</b>.`) : '') : ''; } },
+    { id: 'talk', label: 'Turn & talk + sentence frame', low: 1, text: () => P(`Partners answer: <b>${esc(T.talk.en)}</b>`) + (T.talk.es ? `<p lang="es" class="small">${esc(T.talk.es)}</p>` : '') + P('Each partner says the frame out loud once. Call on 2 pairs.') }
+  ],
+  cfu: [
+    { id: 'tool', label: () => T.tool ? '3-way question (tool)' : 'One question, every student', low: 1, text: () => T.flow.cfu || P(`Ask one question about today's target. Every student answers on paper first, then you call on 3 students. Listen for the reason, not only the number.`) },
+    { id: 'boards', label: 'Mini whiteboards', low: 1, text: () => P(`Give one question${T.cfuQ ? `: <b>${esc(T.cfuQ)}</b>` : ''}. Everyone writes, then "3, 2, 1, show me." Sort the boards in your head: right · the common mistake${T.mc[0] ? ` (${esc(T.mc[0].name)})` : ''} · other. Re-teach the middle group now.`) },
+    { id: 'hinge', label: 'ABCD hinge question', low: 1, text: () => P(`Show one exit-ticket question. Students hold up A, B, C or D (cards or fingers).${T.tool ? ' Each wrong choice is a known mistake, so you see at once who needs what.' : ' Make each wrong choice a common mistake.'}`) },
+    { id: 'fist', label: 'Fist to five + 1 question', low: 1, text: () => P(`Students show 0–5 fingers for "I can ${esc(tg())}." Ask a 1 or 2 to explain the first step; pair your 4s and 5s with them for practice.`) }
+  ],
+  practice: [
+    { id: 'tool', label: 'Practice in the tool', dev: 1, text: () => P(T.tool ? `Practice in the tool (${lvlText()}). <b>Need a hint?</b> shows one step at a time. <b>Challenge</b>: ${T.chal.map(c => esc(c.kind)).join(' and ') || 'work backward / fix a mistake'}.` : `Students practice ${lvlText()} problems. Give a hint card with step 1 to anyone who is stuck.`) },
+    { id: 'sheet', label: 'Printed worksheet', low: 1, text: () => P(T.tool ? `In the tool, <b>Printable worksheet</b> → level ${lvlWord()} → <b>Print worksheet</b> (8 problems; answer key on page 2). Early finishers do the Challenge prompts.` : `Print 6–8 problems at the ${lvlWord()} level, with the answer key on a separate page.`) },
+    { id: 'groups', label: 'Hint table + Challenge table', low: 1, text: () => P(`Meet a small group at the hint table${T.hint[0] ? ` and go one step at a time: "${esc(T.hint[0])}"` : ''}. Everyone else practices. Fast finishers move to the Challenge table${T.chal[0] ? `: <i>${esc(T.chal[0].en)}</i>` : ''}.`) },
+    { id: 'game', label: 'Live class game', dev: 1, text: () => P(T.tool ? `Open <a href="${ROOT}game/?tool=${esc(T.href)}">VisibleMath Live</a> with this tool, start at ${lvlWord()}. After each question, read the top mistake and its "why" out loud.` : `Play a quick class game with 5–10 questions. After each question, talk about the most common wrong answer.`) }
+  ],
+  ticket: [
+    { id: 'screen', label: 'On screen in the tool', dev: 1, text: () => P(T.tool ? `Students answer the 3-question exit ticket in the tool (student link). Press "New exit ticket" for each class: new numbers every time.` : `Students answer 3 questions on a device form.`) },
+    { id: 'print', label: 'Print (4-per-page)', low: 1, text: () => P(T.tool ? `In the tool: <b>Print (4-per-page)</b>. 4 tickets per sheet with the Form Code (${esc(T.code)}-…); the answer key with the same code is on page 2. Cut, hand out, collect.` : `Print 3 questions, 4 tickets per page, and keep an answer key.`) },
+    { id: 'proj', label: 'Projected, answer on paper', low: 1, text: () => P(`Show the exit ticket in Projector Mode. Students write A, B, C or D and their name on a sticky note.${T.tool ? ' After you collect them, press "Show answers" (it stays visible in Projector Mode) and go over one question.' : ''}`) },
+    { id: 'frame', label: 'Sentence-frame ticket', low: 1, text: () => P(`Students finish one frame in writing, in English or Spanish: <b>${esc(T.talk.en)}</b>`) + (T.talk.es ? `<p lang="es" class="small">${esc(T.talk.es)}</p>` : '') }
+  ]
+};
+const lvlWord = () => ({ found: 'Mild', std: 'Mild → Medium', chal: 'Medium → Spicy' })[S.lvl];
+const lvlText = () => lvlWord() + (S.lvl === 'found' ? ', smaller numbers first' : S.lvl === 'chal' ? ', Challenge prompts first' : '');
+// class / support chips add a line to a stage; they never change a step the teacher picked
+const ADD = {
+  found: { launch: 'Model one example first (I do), then one together (We do).', explore: 'Start with the first row or the smallest numbers. Keep the board example up the whole time.', practice: 'Mild level. Give everyone hint step 1 before they start.', ticket: 'Read each question out loud.' },
+  std: { practice: 'Mild first, then Medium once 2 in a row are right.' },
+  chal: { discuss: 'Ask: "Will this always work? Find a case where it does not."', practice: 'Start at Medium; move to Spicy after 2 right. Challenge prompts first.', ticket: 'Ask for one sentence: why is your answer right?' },
+  ell: { launch: () => `Pre-teach 3 words with a picture or gesture: ${T.vocab.slice(0, 3).map(v => `<b>${esc(v[0])}</b>${v[1] ? ' / <span lang="es">' + esc(v[1]) + '</span>' : ''}`).join(', ') || 'the key words'}.`, explore: 'Pair students who share a home language. Point to each part as you say its name.', discuss: () => `Post the sentence frame (EN | ES)${T.tool ? '; the speaker buttons in the tool read it aloud' : ''}. Accept answers in English or Spanish.`, ticket: 'Students may answer in English or Spanish; read the questions aloud.' },
+  low: { explore: 'Draw the ways on the board; one teacher computer is enough.', practice: 'Printed worksheet or problems on the board.' }
+};
+
+// ---------- pacing: scale the 45-min plan to 30/45/60/90; the steps always add up to the length ----------
+function pace() {
+  const w = W[S.lvl] || {};
+  const raw = STAGES.map(s => (T.pace[s.id] || s.base) * (w[s.id] || 1) * (S.ell && (s.id === 'launch' || s.id === 'discuss') ? 1.1 : 1));
+  const tot = raw.reduce((a, b) => a + b, 0), f = raw.map(r => r / tot * S.min);
+  let m = f.map((x, i) => Math.max(STAGES[i].min, Math.floor(x)));
+  let diff = S.min - m.reduce((a, b) => a + b, 0);
+  const order = f.map((x, i) => [x - Math.floor(x), i]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  for (let k = 0; diff > 0; k++) { m[order[k % order.length]]++; diff--; }
+  while (diff < 0) { const i = m.map((x, j) => [x - STAGES[j].min, j]).sort((a, b) => b[0] - a[0])[0][1]; m[i]--; diff++; }
+  return m;
+}
+
+// ---------- topic data: a VisibleMath tool (read from its own page: Teacher notes, vocab, hint, challenge) or a template ----------
+const clean = el => {   // keep only text + simple tags from a tool page (same site, but never copy scripts or handlers)
+  const keep = { B: 1, I: 1, Q: 1, BR: 1, P: 1, UL: 1, LI: 1, EM: 1, STRONG: 1 };
+  const walk = n => n.nodeType === 3 ? esc(n.textContent) : n.nodeType !== 1 ? '' : keep[n.tagName]
+    ? `<${n.tagName.toLowerCase()}>${[...n.childNodes].map(walk).join('')}${n.tagName === 'BR' ? '' : `</${n.tagName.toLowerCase()}>`}`
+    : [...n.childNodes].map(walk).join('');
+  return el ? [...el.childNodes].map(walk).join('') : '';   // the element's content, without the element itself
+};
+const txt = (d, s) => ((d.querySelector(s) || {}).textContent || '').replace(/\s+/g, ' ').trim();
+function loadTool(t) {
+  return new Promise((res, rej) => {
+    const f = document.createElement('iframe');
+    f.className = 'lpsrc'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.title = 'lesson source';
+    let tries = 0;
+    f.onload = () => {
+      const poll = () => {
+        let d; try { d = f.contentDocument; } catch (e) {}
+        const ok = d && f.contentWindow.VM && f.contentWindow.VM.tools.length && d.querySelector('.vocab .v') && d.querySelector('#flow');
+        if (!ok) { if (++tries > 120) { f.remove(); return rej(new Error('timeout')); } return setTimeout(poll, 100); }
+        const flow = {}, pace = {}, mid = [];
+        d.querySelectorAll('#flow > li').forEach(li => {
+          const id = li.querySelector('input').dataset.step, lab = txt(li, '.chk span'), mins = +((lab.match(/(\d+)\s*min/) || [])[1] || 0);
+          const body = [...li.children].filter(c => !c.matches('label')).map(c => `<${c.tagName === 'UL' ? 'ul class="cfu3"' : 'p'}>${clean(c)}</${c.tagName === 'UL' ? 'ul' : 'p'}>`).join('');
+          const k = ['launch', 'explore', 'cfu', 'practice', 'ticket'].includes(id) ? id : 'discuss';
+          if (k === 'discuss') mid.push({ name: lab.replace(/\s*·.*$/, ''), body, mins }); else { flow[k] = body; pace[k] = mins; }
+        });
+        flow.launch = (flow.launch || '').replace(/^<p>|<\/p>$/g, '');
+        flow.explore = (flow.explore || '').replace(/^<p>|<\/p>$/g, '');
+        if (mid.length) { flow.discuss = mid.map(x => (mid.length > 1 ? `<p><b>${esc(x.name)}:</b></p>` : '') + x.body).join(''); pace.discuss = mid.reduce((a, x) => a + x.mins, 0); }
+        const wl = t.ways.split('·').map(s => s.trim()).filter(Boolean);
+        const out = {
+          tool: true, href: t.href, title: txt(d, 'h1'), std: t.std, grade: t.grade, intro: txt(d, '.top p'),
+          stdHtml: clean(d.querySelector('.tnstd')).replace(/^\s*<b>Standards:<\/b>\s*/, ''),
+          target: { en: txt(d, '.lt p[lang=en]'), es: txt(d, '.lt p[lang=es]') },
+          vocab: [...d.querySelectorAll('.vocab .v')].map(v => [txt(v, 'h3'), txt(v, '.es').replace(/^Español:\s*/, ''), txt(v, 'p')]).filter(v => v[0]),
+          kv: [...d.querySelectorAll('.kv li')].map(x => x.textContent.trim()),
+          flow, pace, discussName: mid.map(x => x.name).join(' + ') || 'Discuss',
+          cfuQ: txt(d, '#flow .cfu b'),
+          mc: [...d.querySelectorAll('.miscon .mc')].map(m => { const dd = m.querySelectorAll('dd'); return { name: txt(m, 'h4').replace(/^\d+\.\s*/, ''), do: (dd[0] || {}).textContent || '', ask: (dd[1] || {}).textContent || '', demo: txt(m, 'button') }; }),
+          hint: [...d.querySelectorAll('#hintp .hsteps li')].map(li => txt(li, '[lang=en]')),
+          chal: [...d.querySelectorAll('.chq')].map(c => ({ kind: (txt(c, '.chk-k [lang=en]') || txt(c, '.chk-k')).replace(/^\d+\s*·\s*/, ''), en: txt(c, 'p[lang=en]') })),
+          talk: { en: txt(d, '.talk p[lang=en]') || txt(d, '.talk .talkq'), es: txt(d, '.talk p[lang=es]') },
+          code: (txt(d, '.formcode').match(/[A-Z]{2}(?=-)/) || [''])[0],
+          wow: wl[2] || 'the WOW way', wayList: wl.length >= 3 ? wl : ['Way 1', 'Way 2', 'Way 3'], ways: wl.join(' · ')
+        };
+        f.remove(); res(out);
+      };
+      poll();
+    };
+    f.src = ROOT + t.href;
+    document.body.appendChild(f);
+  });
+}
+// a standard or a typed topic with no tool: a clean template (official text for standards, generic steps)
+const DOM_MC = {
+  RP: [['Adds instead of multiplies', 'Change 2 : 3 to 4 : 5 by adding 2 to each part.', '"Draw both mixes. Do they look the same? What did you do to each part?"'], ['Flips the order', 'Write the ratio in the wrong order (3 : 2 for 2 : 3).', '"Which number goes with which word? Point to the labels."']],
+  NS: [['Sign mix-up', 'Treat −5 as bigger than −2, or drop the sign in a sum.', '"Show both on a number line. Which one is farther left?"'], ['Uses the wrong operation rule', 'Applies a rule ("two negatives make a positive") to addition.', '"Show it with chips or a number line. Does the rule fit?"']],
+  EE: [['Undoes in the wrong order', 'Divides first in 3x + 5 = 20, then subtracts.', '"What happened to x last? Undo that first."'], ['Changes only one side', 'Subtracts 5 on the left side only.', '"Is the scale still balanced? What must the other side do?"']],
+  F: [['Mixes up rate and start', 'Uses the starting value as the rate of change.', '"What changes each step? What was there at 0?"'], ['Reads the graph from the wrong axis', 'Reads x when the question asks for y.', '"Which axis is the question about? Trace it with your finger."']],
+  G: [['Mixes up area and perimeter', 'Adds the sides when the question asks for area.', '"Are we covering the inside or walking around the edge?"'], ['Uses the wrong length', 'Uses a slanted side as the height.', '"Where is the right angle? Draw the height."']],
+  SP: [['Mean vs. median', 'Uses the middle value when the question asks for the mean.', '"Do we share it out evenly, or line it up and find the middle?"'], ['Ignores the sample', 'Makes a claim about everyone from a tiny or biased sample.', '"Who did we ask? Could the answer change with other people?"']],
+  X: [['Answer does not make sense', 'Gives a number without checking if it is reasonable.', '"Is your answer too big or too small for the story? Estimate first."'], ['Mixes up the words', 'Picks the wrong operation from one key word.', '"Act it out or draw it. What is really happening?"']]
+};
+function template(kind, s, text) {
+  const dom = s ? s.domain : 'X', title = s ? `AZ ${s.code}: ${s.summary}` : text, toolsFor = s ? CAT.filter(t => t.std.some(c => c.startsWith(s.code))) : [];
+  return {
+    tool: false, kind, title, std: s ? [s.code] : [], grade: s ? s.grade : 0, toolsFor,
+    stdHtml: s ? `AZ ${esc(s.code)} — <q>${esc(s.text)}</q>${s.parts.map(p => `<br>AZ ${esc(p.code)} — <q>${esc(p.text)}</q>`).join('')}` : '<p>Custom topic: add the Arizona standard code you teach (Grades 6–8 codes are on the AZ Department of Education site).</p>',
+    target: { en: s ? `I can ${s.summary.charAt(0).toLowerCase() + s.summary.slice(1)}.` : `I can solve problems about ${text}.`, es: '' }, editTarget: true,
+    vocab: [], kv: [], flow: {}, pace: {}, discussName: 'Discuss', cfuQ: '',
+    mc: DOM_MC[dom] ? DOM_MC[dom].map(([name, d, ask]) => ({ name, do: d, ask, demo: '' })) : [], hint: [], chal: [],
+    talk: { en: 'My answer is ___ because ___.', es: 'Mi respuesta es ___ porque ___.' }, code: '', wow: '', wayList: [], ways: ''
+  };
+}
+
+// ---------- render ----------
+const optList = id => OPTS[id].map(o => ({ ...o, label: typeof o.label === 'function' ? o.label() : o.label }));
+function chosen(id) {   // teacher's pick (kept), else the default for these chips
+  const L = optList(id), p = S.pick[id];
+  if (p && L.find(o => o.id === p)) return { id: p, mine: true };
+  let d = L[0].id;
+  if (S.low && L[0].dev) d = (L.find(o => o.low && !o.dev) || L[0]).id;
+  if (S.low && id === 'explore') d = 'paper';
+  if (S.low && id === 'cfu') d = 'boards';
+  if (S.ell && id === 'discuss' && T.talk.en) d = 'talk';
+  if (S.lvl === 'found' && id === 'practice' && !S.low) d = 'groups';
+  return { id: d, mine: false };
+}
+const ckKey = () => 'vm-lp:' + (T.tool ? T.href : T.title.toLowerCase());
+function render() {
+  if (!T) { $('plan').hidden = true; $('lpempty').hidden = false; return; }
+  $('plan').hidden = false; $('lpempty').hidden = true;
+  $('lpkind').textContent = T.tool ? `VisibleMath tool · Grade ${T.grade}` : T.kind === 'std' ? `Arizona standard · Grade ${T.grade} · no tool yet` : 'Custom topic';
+  $('lptitle').textContent = T.title;
+  $('lpsum').innerHTML = [...T.std.map(c => `AZ ${esc(c)}`), `${S.min} min`, LEVELS[S.lvl], S.ell ? 'ELL / Bilingual' : '', S.low ? 'Low-tech' : ''].filter(Boolean).map(x => `<span class="tag">${x}</span>`).join('');
+  const stu = T.tool ? `${location.origin}${location.pathname.replace(/lesson-plan\/.*$/, '')}${T.href}#student` : '';
+  $('lpact').innerHTML = (T.tool ? `<a class="btn" href="${ROOT}${esc(T.href)}">Open the tool</a><button class="btn" type="button" id="lpcopy">Copy student link</button>` : '') + `<button class="btn" type="button" id="lpprint">Print plan</button>`;
+  if ($('lpcopy')) $('lpcopy').onclick = async () => { try { await navigator.clipboard.writeText(stu); $('lpcopy').textContent = 'Copied!'; } catch (e) { $('lpcopy').insertAdjacentHTML('afterend', `<p class="small">Student link: ${esc(stu)}</p>`); } };
+  $('lpprint').onclick = () => VM.print();
+  // target + vocabulary (Spanish shown with ELL / Bilingual)
+  $('lpgoal').innerHTML = (T.editTarget ? `<label class="sr" for="lpt">Learning target</label><input id="lpt" value="${esc(T.target.en)}">` : `<p lang="en">${esc(T.target.en)}</p>`) + (T.target.es && S.ell ? `<p lang="es">${esc(T.target.es)}</p>` : '');
+  if ($('lpt')) $('lpt').oninput = e => { T.target.en = e.target.value; };
+  $('lpvocab').innerHTML = T.vocab.length ? (S.ell
+    ? `<p class="kvh"><b>Key vocabulary · English / Español</b></p><ul class="vl">${T.vocab.slice(0, 8).map(v => `<li><b>${esc(v[0])}</b><span lang="es">${esc(v[1])}</span><span class="small proj-hide">${esc(v[2])}</span></li>`).join('')}</ul>`
+    : `<p class="kvh"><b>Key vocabulary</b></p><ul class="kv">${(T.kv.length ? T.kv : T.vocab.map(v => v[0])).map(w => `<li>${esc(w)}</li>`).join('')}</ul>`)
+    : `<p class="small">Key vocabulary: pick 4–6 words from the standard and post them${S.ell ? ' with their Spanish words' : ''}.</p>`;
+  // flow
+  const mins = pace();
+  $('lpmin').textContent = S.min;
+  $('lppace').innerHTML = STAGES.map((s, i) => `<span>${s.id === 'discuss' && T.tool ? esc(T.discussName.split(' + ')[0]) : s.name.split(' · ')[0].replace('Check for understanding', 'Check')} ${mins[i]}</span>`).join('');
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(ckKey()) || '{}'); } catch (e) {}
+  $('lpflow').innerHTML = STAGES.map((s, i) => {
+    const L = optList(s.id), c = chosen(s.id), o = L.find(x => x.id === c.id);
+    const name = s.id === 'discuss' && T.tool ? T.discussName : s.name;
+    const adds = [[LEVELS[S.lvl], ADD[S.lvl][s.id]], ['ELL', S.ell && ADD.ell[s.id]], ['Low-tech', S.low && ADD.low[s.id]]].filter(a => a[1]).map(([k, a]) => `<b>${k}:</b> ${typeof a === 'function' ? a() : a}`);
+    return `<li data-st="${s.id}"><label class="chk"><input type="checkbox" data-step="${s.id}"${saved[s.id] ? ' checked' : ''}><span>${esc(name)}</span><span class="mins">${mins[i]} min</span></label>
+      <div class="lpopt teacher"><label for="o-${s.id}">How to run it</label><span class="lpsel"><span class="lptxt" aria-hidden="true">${esc(o.label)}${o.dev ? ' · devices' : ''}</span><select id="o-${s.id}" data-st="${s.id}">${L.map(x => `<option value="${x.id}"${x.id === c.id ? ' selected' : ''}>${esc(x.label)}${x.dev ? ' · devices' : ''}</option>`).join('')}</select></span>${c.mine ? '<span class="mine">your choice</span>' : ''}</div>
+      <div class="lpd teacher">${o.text(mins[i])}${S.low && o.dev ? '<p class="lpwarn">Needs student devices. Pick a paper option for a low-tech day.</p>' : ''}${adds.length ? `<p class="lpadd">${adds.join('<br>')}</p>` : ''}</div></li>`;
+  }).join('');
+  $('lpflow').querySelectorAll('select').forEach(sel => sel.addEventListener('change', () => { S.pick[sel.dataset.st] = sel.value; render(); const n = $('o-' + sel.dataset.st); if (n) n.focus(); }));
+  const boxes = [...$('lpflow').querySelectorAll('input[type=checkbox]')];
+  const paint = () => { const n = boxes.filter(b => b.checked).length; boxes.forEach(b => b.closest('li').classList.toggle('done', b.checked)); $('flowCount').textContent = `${n} of ${boxes.length} steps done`; $('flowReset').disabled = !n; };
+  const save = () => { try { localStorage.setItem(ckKey(), JSON.stringify(Object.fromEntries(boxes.map(b => [b.dataset.step, b.checked])))); } catch (e) {} };
+  boxes.forEach(b => b.addEventListener('change', () => { paint(); save(); }));
+  $('flowReset').onclick = () => { boxes.forEach(b => b.checked = false); paint(); save(); boxes[0].focus(); };
+  paint();
+  // standards, misconceptions, materials
+  $('lpstd').innerHTML = `<p class="lpstdt">${T.stdHtml}</p>` + (T.toolsFor && T.toolsFor.length ? `<p class="small">A VisibleMath tool covers this standard: ${T.toolsFor.map(t => `<button type="button" class="btn" data-tool="${esc(t.href)}">${esc(t.title)}</button>`).join(' ')}</p>` : '');
+  $('lpstd').querySelectorAll('[data-tool]').forEach(b => b.onclick = () => pickTool(CAT.find(t => t.href === b.dataset.tool)));
+  $('lpmc').innerHTML = T.mc.map((m, i) => `<div class="mc"><h4>${i + 1}. ${esc(m.name)}</h4><dl><dt>What students do</dt><dd>${esc(m.do)}</dd><dt>I would ask</dt><dd>${esc(m.ask)}</dd>${m.demo ? `<dt>Show it</dt><dd>In the tool, Teacher notes: <b>${esc(m.demo)}</b></dd>` : `<dt>Check it</dt><dd>Ask 2 students to show it on the board, one right way and one with this mistake. The class finds the mistake.</dd>`}</dl></div>`).join('');
+  $('lpmat').innerHTML = T.tool ? [
+    `<li><b>Tool:</b> <a href="${ROOT}${esc(T.href)}">${esc(T.title)}</a> (Teacher view). Ways: ${esc(T.ways)}.</li>`,
+    `<li><b>#student link:</b> hides Teacher notes and answer keys. Use "Copy student link" above.</li>`,
+    `<li><b>Projector Mode:</b> top bar of the tool (and of this page); Esc exits. Teacher notes hide; the exit ticket "Show answers" stays.</li>`,
+    `<li><b>Print (4-per-page):</b> exit tickets with Form Code ${esc(T.code)}-…, answer key on page 2.</li>`,
+    `<li><b>Live game:</b> <a href="${ROOT}game/?tool=${esc(T.href)}">VisibleMath Live with this tool</a>.</li>`
+  ].join('') : `<li>Board, markers, paper or mini whiteboards.</li><li>${T.kind === 'std' ? 'Official standard text is on the left; ' : ''}add your own problems for the Launch and Practice steps.</li><li><a href="${ROOT}index.html">All VisibleMath tools</a></li>`;
+  syncUrl();
+}
+
+// ---------- URL (shareable, prefill from a tool page: ?tool=grade-6/ratios/) ----------
+function syncUrl() {
+  const q = new URLSearchParams();
+  if (T) { if (T.tool) q.set('tool', T.href); else if (T.kind === 'std') q.set('std', T.std[0]); else q.set('topic', T.title); }
+  if (S.min !== 45) q.set('min', S.min);
+  if (S.lvl !== 'std') q.set('class', S.lvl);
+  if (S.ell) q.set('ell', 1); if (S.low) q.set('low', 1);
+  const p = Object.entries(S.pick).map(([k, v]) => k + '.' + v).join(','); if (p) q.set('steps', p);
+  const s = q.toString().replace(/%2F/gi, '/');
+  try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash); } catch (e) {}
+}
+function readUrl() {
+  const q = new URLSearchParams(location.search);
+  const m = +q.get('min'); if (DUR.includes(m)) S.min = m;
+  if (LEVELS[q.get('class')]) S.lvl = q.get('class');
+  S.ell = q.get('ell') === '1'; S.low = q.get('low') === '1';
+  (q.get('steps') || '').split(',').forEach(x => { const [k, v] = x.split('.'); if (OPTS[k] && OPTS[k].some(o => o.id === v)) S.pick[k] = v; });
+  return q;
+}
+function chips() {
+  $('dur').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === S.min));
+  $('lev').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S.lvl));
+  $('sup').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', !!S[b.dataset.v]));
+}
+$('dur').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.min = +b.dataset.v; chips(); render(); });
+$('lev').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.lvl = b.dataset.v; chips(); render(); });
+$('sup').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[b.dataset.v] = !S[b.dataset.v]; chips(); render(); });
+
+// ---------- choose a topic ----------
+let seq = 0;
+async function pickTool(t) {
+  const my = ++seq;
+  $('lpq').value = t.title; $('lpclear').hidden = false;
+  $('plan').hidden = false; $('lpempty').hidden = true;
+  $('lptitle').textContent = t.title; $('lpkind').textContent = 'Loading the lesson from the tool…'; $('lpflow').innerHTML = '';
+  try { const d = await loadTool(t); if (my !== seq) return; T = d; }
+  catch (e) { if (my !== seq) return; T = template('custom', null, t.title); T.title = t.title; }
+  render();
+}
+function pickStd(s) { seq++; $('lpq').value = `AZ ${s.code}: ${s.summary}`; $('lpclear').hidden = false; T = template('std', s); render(); }
+function pickCustom(text) { seq++; text = text.trim(); if (!text) return; $('lpq').value = text; $('lpclear').hidden = false; T = template('custom', null, text); render(); }
+
+// ---------- autocomplete: tools + Arizona standards + free text (light debounce for phone / iPad typing) ----------
+const list = $('lplist'), inp = $('lpq');
+let items = [], act = -1, deb;
+const hl = (s, q) => { let h = esc(s); q.split(/\s+/).filter(w => w.length > 0).forEach(w => { const re = new RegExp('(^|[^\\w])(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'); h = h.replace(re, '$1<mark>$2</mark>'); }); return h; };
+function stdMatch(s, q) {
+  const n = VM.search.norm, words = n(q).split(/[\s,;]+/).filter(w => w && w !== 'az');
+  const hay = n([s.code, s.summary, s.domain, `grade ${s.grade}`].join(' ')).split(/[^a-z0-9.]+/);
+  return words.length && words.every(w => /^[678]$/.test(w) ? s.grade === +w : /[.\d]/.test(w) ? ('.' + n(s.code)).includes('.' + w) || s.parts.some(p => ('.' + n(p.code)).includes('.' + w)) : w.length > 1 && (hay.some(x => x.startsWith(w)) || s.domain.toLowerCase() === w));
+}
+function build(q) {
+  q = q.trim(); items = []; let h = '';
+  const add = (kind, data, main, sub) => { const i = items.length; items.push({ kind, data }); return `<li role="option" id="lpo-${i}" data-i="${i}" aria-selected="false"><b>${main}</b>${sub ? `<span>${sub}</span>` : ''}</li>`; };
+  if (!q) {
+    h += '<li class="grp" role="presentation">Quick picks · VisibleMath tools</li>';
+    [6, 7, 8].forEach(g => CAT.filter(t => t.grade === g).forEach(t => h += add('tool', t, esc(t.title), `Grade ${g} · AZ ${t.std.join(', ')}`)));
+  } else {
+    const ts = CAT.filter(t => VM.search.match(t, q));
+    if (ts.length) { h += '<li class="grp" role="presentation">VisibleMath tools</li>'; ts.forEach(t => h += add('tool', t, hl(t.title, q), `Grade ${t.grade} · AZ ${hl(t.std.join(', '), q)}`)); }
+    const ss = STD.filter(s => stdMatch(s, q)).slice(0, 8);
+    if (ss.length) { h += '<li class="grp" role="presentation">Arizona standards</li>'; ss.forEach(s => { const has = CAT.find(t => t.std.some(c => c.startsWith(s.code))); h += add(has ? 'tool' : 'std', has || s, `AZ ${hl(s.code, q)}${s.essential ? ' ★' : ''}`, hl(s.summary, q) + (has ? ` · tool: ${esc(has.title)}` : ' · plan template')); }); }
+    h += '<li class="grp" role="presentation">Your own topic</li>' + add('custom', q, `Use “${esc(q)}”`, 'Plan template for any topic');
+  }
+  list.innerHTML = h; act = -1; open(true);
+}
+function open(on) { list.hidden = !on; inp.setAttribute('aria-expanded', on); if (!on) inp.removeAttribute('aria-activedescendant'); }
+function move(d) {
+  if (list.hidden) build(inp.value);
+  const opts = [...list.querySelectorAll('[role=option]')]; if (!opts.length) return;
+  act = (act + d + opts.length) % opts.length;
+  opts.forEach((o, i) => o.setAttribute('aria-selected', i === act));
+  inp.setAttribute('aria-activedescendant', opts[act].id); opts[act].scrollIntoView({ block: 'nearest' });
+}
+function choose(i) {
+  const it = items[i]; if (!it) return; open(false);
+  if (it.kind === 'tool') pickTool(it.data); else if (it.kind === 'std') pickStd(it.data); else pickCustom(it.data);
+}
+inp.addEventListener('focus', () => { if (matchMedia('(max-width: 700px)').matches) inp.scrollIntoView({ block: 'start', behavior: 'smooth' });   // phones: room for the list above the keyboard
+  if (!inp.value.trim() || !T) build(T ? '' : inp.value); });
+inp.addEventListener('click', () => { if (list.hidden) build(T && inp.value === T.title ? '' : inp.value); });
+inp.addEventListener('input', () => { $('lpclear').hidden = !inp.value; clearTimeout(deb); deb = setTimeout(() => build(inp.value), 120); });
+inp.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+  else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); open(false); } }
+  else if (e.key === 'Enter') {
+    e.preventDefault(); clearTimeout(deb);
+    if (act >= 0 && !list.hidden) return choose(act);
+    const q = inp.value.trim(); if (!q) return;
+    const exact = CAT.find(t => VM.search.norm(t.title) === VM.search.norm(q)) || null, sx = STD.find(s => s.code.toLowerCase() === q.toLowerCase().replace(/^az\s*/, ''));
+    open(false);
+    if (exact) pickTool(exact); else if (sx) { const has = CAT.find(t => t.std.some(c => c.startsWith(sx.code))); has ? pickTool(has) : pickStd(sx); } else pickCustom(q);
+  }
+});
+list.addEventListener('mousedown', e => e.preventDefault());   // keep focus in the box while tapping a choice
+list.addEventListener('click', e => { const o = e.target.closest('[role=option]'); if (o) choose(+o.dataset.i); });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.lpcombo')) open(false); });
+$('lpclear').addEventListener('click', () => { inp.value = ''; $('lpclear').hidden = true; inp.focus(); build(''); });
+
+// ---------- start ----------
+(async () => {
+  const q = readUrl(); chips();
+  try { CAT = await VM.catalog(ROOT); } catch (e) {}
+  try { STD = (await (await fetch(ROOT + 'standards/az-math-6-8.json')).json()).standards; } catch (e) {}
+  $('quick').innerHTML = [6, 7, 8].map(g => `<p class="kvh"><b>Grade ${g}</b></p><div class="btns">${CAT.filter(t => t.grade === g).map(t => `<button type="button" class="btn" data-h="${esc(t.href)}">${esc(t.title.split(':')[0])}</button>`).join('')}</div>`).join('');
+  $('quick').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) pickTool(CAT.find(t => t.href === b.dataset.h)); });
+  const want = (q.get('tool') || '').replace(/index\.html$/, '').replace(/^\/+/, ''), st = q.get('std'), tp = q.get('topic');
+  const t = want && CAT.find(t => t.href.startsWith(want.endsWith('/') ? want : want + '/'));
+  if (t) pickTool(t);
+  else if (st) { const s = STD.find(s => s.code === st); const has = s && CAT.find(t => t.std.some(c => c.startsWith(s.code))); has ? pickTool(has) : s ? pickStd(s) : pickCustom(st); }
+  else if (tp) pickCustom(tp);
+  else render();
+})();
+})();
+</script>
+</body>
+</html>
