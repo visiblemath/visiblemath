@@ -1,4 +1,4 @@
-# VisibleMath Live — game server for visiblemath.org/game and /play
+# VisibleMath Live — game server for visiblemath.org/host and /join
 # Deployed as its own Worker ("visiblemath-live"). The Pages site reaches it through
 # a Service binding named LIVE (see functions/live/[[path]].js).
 name = "visiblemath-live"

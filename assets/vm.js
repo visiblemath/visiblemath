@@ -63,7 +63,7 @@ window.VM = (() => {
     }
   }
 
-  // ---------- tool catalog: the homepage `grades` array (one source for /game, /lesson-plan) ----------
+  // ---------- tool catalog: the homepage `grades` array (one source for /host, /lesson-plan) ----------
   // → [{href:'grade-6/ratios/', grade, title, std:[…], kw, desc, ways}] (ways = plain text "Ratio table · …")
   async function catalog(root) {
     const html = await (await fetch(root + 'index.html', { cache: 'no-store' })).text();
@@ -799,7 +799,7 @@ window.VM = (() => {
   };
 
 
-  // ---------- tool search (homepage catalog + /game setup share this one matcher) ----------
+  // ---------- tool search (homepage catalog + /host setup share this one matcher) ----------
   // t = {title, desc, kw, std: ['6.RP.A.3'…], grade}. Every word of the query must match (AND). A word matches:
   //  6 / 7 / 8 → that grade · a domain (rp, ns, ee, g, f, sp) → any standard with that domain, every grade ·
   //  a code piece with a dot or digit (7.ee, ns.c, 8.g.b, 6.rp.a.3) → any standard containing it, from the start of a part ·

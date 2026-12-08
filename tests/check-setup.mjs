@@ -1,4 +1,4 @@
-// Game setup checks (/game): search by standard (substring: ns → 6.NS + 7.NS) + keyword + many words, grade + topic chips,
+// Game setup checks (/host): search by standard (substring: ns → 6.NS + 7.NS) + keyword + many words, grade + topic chips,
 // clear/reset, Select/Clear shown, re-teach prompt from recent games, selection kept while filtering, selection summary, last selection (localStorage only), phone layout.   npm i playwright · node tests/check-setup.mjs
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,7 +19,7 @@ let fail = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if 
 await page.route('**/live/new', r => r.fulfill({ status: 503, body: 'test' }));         // never open a real game
 await page.route('**/grade-*/**', r => r.request().resourceType() === 'document' && r.request().frame() !== page.mainFrame() ? r.fulfill({ status: 404, body: '' }) : r.continue());
 
-await page.goto(base + 'game/');
+await page.goto(base + 'host/');
 await page.waitForSelector('#picks .pick');
 const total = await page.$$eval('#picks .pick', b => b.length);
 const shown = () => page.$$eval('#picks .pick:not([hidden])', b => b.map(x => x.dataset.h.split('/')[1]));
@@ -115,7 +115,7 @@ await page.click('#open');
 await page.waitForTimeout(300);
 const stored = await page.evaluate(() => localStorage.getItem('vm-game-last'));
 ok(stored && JSON.parse(stored).tools.length === 2 && !/name|pin|student/i.test(stored), 'last selection stored locally (tool links only): ' + stored);
-await page.goto(base + 'game/'); await page.waitForSelector('#picks .pick');
+await page.goto(base + 'host/'); await page.waitForSelector('#picks .pick');
 ok(await page.isVisible('#flast') && /Use last selection \(2\)/.test(await page.innerText('#flast')), 'after reload: "Use last selection (2)" shows');
 await page.click('#flast');
 const back = await page.$$eval('.pick[aria-pressed="true"]', b => b.map(x => x.dataset.h.split('/')[1]).sort().join());
@@ -140,7 +140,7 @@ await page.keyboard.press('/'); ok(await page.evaluate(() => document.activeElem
 
 // phone: no horizontal overflow, launch bar stays on screen while scrolling the list
 const phone = await ctx.newPage(); await phone.setViewportSize({ width: 360, height: 700 });
-await phone.goto(base + 'game/'); await phone.waitForSelector('#picks .pick');
+await phone.goto(base + 'host/'); await phone.waitForSelector('#picks .pick');
 await phone.click('.pick');
 ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '360 px: no horizontal overflow');
 await phone.click('#fdom [data-v="NS"]');

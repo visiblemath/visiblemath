@@ -234,7 +234,7 @@ const OPTS = {
     { id: 'tool', label: 'Practice in the tool', dev: 1, text: () => P(T.tool ? `Practice in the tool (${lvlText()}). <b>Need a hint?</b> shows one step at a time. <b>Challenge</b>: ${T.chal.map(c => esc(c.kind)).join(' and ') || 'work backward / fix a mistake'}.` : `Students practice ${lvlText()} problems. Give a hint card with step 1 to anyone who is stuck.`) },
     { id: 'sheet', label: 'Printed worksheet', low: 1, text: () => P(T.tool ? `In the tool, <b>Printable worksheet</b> → level ${lvlWord()} → <b>Print worksheet</b> (8 problems; answer key on page 2). Early finishers do the Challenge prompts.` : `Print 6–8 problems at the ${lvlWord()} level, with the answer key on a separate page.`) },
     { id: 'groups', label: 'Hint table + Challenge table', low: 1, text: () => P(`Meet a small group at the hint table${T.hint[0] ? ` and go one step at a time: "${esc(T.hint[0])}"` : ''}. Everyone else practices. Fast finishers move to the Challenge table${T.chal[0] ? `: <i>${esc(T.chal[0].en)}</i>` : ''}.`) },
-    { id: 'game', label: 'Live class challenge', dev: 1, text: () => P(T.tool ? `Open <a href="${ROOT}game/?tool=${esc(T.href)}">VisibleMath Live</a> with this tool, start at ${lvlWord()}. After each question, read the top mistake and its "why" out loud.` : `Play a quick class game with 5–10 questions. After each question, talk about the most common wrong answer.`) }
+    { id: 'game', label: 'Live class challenge', dev: 1, text: () => P(T.tool ? `Open <a href="${ROOT}host/?tool=${esc(T.href)}">VisibleMath Live</a> with this tool, start at ${lvlWord()}. After each question, read the top mistake and its "why" out loud.` : `Play a quick class game with 5–10 questions. After each question, talk about the most common wrong answer.`) }
   ],
   ticket: [
     { id: 'screen', label: 'On screen in the tool', dev: 1, text: () => P(T.tool ? `Students answer the 3-question exit ticket in the tool (student link). Press "New exit ticket" for each class: new numbers every time.` : `Students answer 3 questions on a device form.`) },
@@ -416,7 +416,7 @@ function render() {
     `<li><b>#student link:</b> hides Teacher notes and answer keys. Use "Copy student link" above.</li>`,
     `<li><b>Projector Mode:</b> top bar of the tool (and of this page); Esc exits. Teacher notes hide; the exit ticket "Show answers" stays.</li>`,
     `<li><b>Print (4-per-page):</b> exit tickets with Form Code ${esc(T.code)}-…, answer key on page 2.</li>`,
-    `<li><b>Live challenge:</b> <a href="${ROOT}game/?tool=${esc(T.href)}">VisibleMath Live with this tool</a>.</li>`
+    `<li><b>Live challenge:</b> <a href="${ROOT}host/?tool=${esc(T.href)}">VisibleMath Live with this tool</a>.</li>`
   ].join('') : `<li>Board, markers, paper or mini whiteboards.</li><li>${T.kind === 'std' ? 'Official standard text is on the left; ' : ''}add your own problems for the Launch and Practice steps.</li><li><a href="${ROOT}index.html">All VisibleMath tools</a></li>`;
   syncUrl();
 }

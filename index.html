@@ -151,7 +151,7 @@ body:not([data-g=all]) .trust{display:none}
       <div class="pills"><span class="tag">The Number System</span><span class="tag">Expressions &amp; Equations</span><span class="tag">Functions</span><span class="tag">Geometry</span><span class="tag">Statistics &amp; Probability</span></div>
       <p class="count" data-count="8"></p>
     </div>
-    <div class="btns" style="margin-top:18px"><a class="btn" href="game/" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--mark);border-color:var(--mark);color:#fff">Start a live class challenge</a><a class="btn" href="play/" style="text-decoration:none;display:inline-flex;align-items:center">Student: join a live session</a></div>
+    <div class="btns" style="margin-top:18px"><a class="btn" href="host/" style="text-decoration:none;display:inline-flex;align-items:center;background:var(--mark);border-color:var(--mark);color:#fff">Start a live class challenge</a><a class="btn" href="join/" style="text-decoration:none;display:inline-flex;align-items:center">Student: join a live session</a></div>
     <ul class="trust" aria-label="Good to know"><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>No login</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>No student data</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Works on Chromebooks</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-4 3v-3H4z"/><path d="M15 9h5v8h-1v3l-4-3h-4v-2"/></svg>English + Spanish cognates</li></ul>
   </div>
   <div class="card lg" id="lg" data-s="1">
@@ -168,7 +168,7 @@ body:not([data-g=all]) .trust{display:none}
       <div class="lg-board">
         <div class="lg-bar"><span>VisibleMath Live</span><span>PIN 482 715</span></div>
         <div class="lg-sc s1">
-          <p class="lg-mute">Go to <b style="color:var(--ink)">visiblemath.org/play</b> and type the PIN</p>
+          <p class="lg-mute">Go to <b style="color:var(--ink)">visiblemath.org/join</b> and type the PIN</p>
           <p class="lg-pin a">482 715</p>
           <div class="lg-avs" data-av="roadrunner javelina gila-monster coyote horned-lizard bobcat" data-d0="0.6" data-step="0.45"></div>
           <p class="lg-big a" style="--d:3.4s;margin-top:1.6cqw">6 players joined</p>
@@ -544,7 +544,7 @@ const picIO='IntersectionObserver' in window&&new IntersectionObserver(es=>es.fo
  if(e.isIntersecting&&!still.matches){play(p);p._t=setInterval(()=>play(p),(+p.firstElementChild.dataset.t||9)*1000)}else p.firstElementChild.classList.remove('run')}),{threshold:.35});
 function render(){
  const q=document.getElementById('q').value;
- const match=t=>VM.search.match(t,q);   // same matcher as /game: whole words, domains (ee, rp…), code pieces (7.ee, 8.f)
+ const match=t=>VM.search.match(t,q);   // same matcher as /host: whole words, domains (ee, rp…), code pieces (7.ee, 8.f)
  const html=grades.filter(G=>gsel==='all'||String(G.g)===gsel).map(G=>{const ts=G.tools.filter(t=>(t.grade=G.g,match(t)));return ts.length?`<section class="band grade" id="grade-${G.g}" data-g="${G.g}"><div class="wrap">
   <h2>Grade ${G.g}<span>${VM.esc(G.topic)}</span></h2>
   <div class="tools">${ts.map(t=>`<a class="card t" href="${t.href}"><div class="pic" aria-hidden="true">${PICS[t.href]||PICS.none}</div><div class="tbody"><div class="meta">${t.std.map(s=>`<span class="tag">AZ ${s}</span>`).join(' ')}</div><h3>${VM.esc(t.title)}</h3><p>${VM.esc(t.desc)}</p>${t.ways?`<p class="ways3">${t.ways}</p>`:''}<span class="go">Explore tool <i>→</i></span></div></a>`).join('')}</div>

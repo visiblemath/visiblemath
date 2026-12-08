@@ -1,5 +1,5 @@
 // Common words in VisibleMath word problems: [english, español, simple meaning].
-// Used by /play so students can tap words in a question. Tool vocabulary (VM.vocab) always comes first.
+// Used by /join so students can tap words in a question. Tool vocabulary (VM.vocab) always comes first.
 window.VM_GLOSSARY = [
  ['how many','cuántos','Asks for a count.'],['how much','cuánto','Asks for an amount, like money or cups.'],['how far','qué tan lejos','Asks for a distance.'],
  ['how long','cuánto mide / cuánto tiempo','Asks for a length or a time.'],

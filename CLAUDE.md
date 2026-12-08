@@ -23,7 +23,7 @@ Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), 
   320×130 SVG (CSS variables only, shared `k-*` animation classes, still with reduced motion). Rules: docs/GUIDELINES.md §8.
 - `about.html`, `privacy.html`.
 - `lesson-plan/index.html` — Lesson Plan builder for teachers (GUIDELINES §10). Reads each tool's Teacher notes; never copy lesson text into it.
-- Live game: `game/` (teacher board), `play/` (student phone). Server = Worker `visiblemath-live` (`live/`, deployed by Cloudflare Workers Builds from this repo, root dir `live`), reached via Pages Function `functions/live/[[path]].js` + Service binding `LIVE`.
+- Live challenge: `host/` (teacher board), `join/` (student phone); old `/game/` and `/play/` are redirect stubs (keep ?query). Student-facing words: "live class challenge" / "session", not "game" (school web filters). Server = Worker `visiblemath-live` (`live/`, deployed by Cloudflare Workers Builds from this repo, root dir `live`), reached via Pages Function `functions/live/[[path]].js` + Service binding `LIVE`.
 - Tool path: `grade-N/<slug>/index.html`; site root from a tool = `'../../'`; page starts with `VM.chrome('../../', true)`.
 
 ## Arizona standards (source of truth)

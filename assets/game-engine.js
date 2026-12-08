@@ -271,9 +271,9 @@
     const pinTxt = S.pin.slice(0, 3) + ' ' + S.pin.slice(3);        // "703 361": easier to read from the back row
     $('pin').textContent = pinTxt; $('pin').setAttribute('aria-label', 'Session PIN ' + S.pin.split('').join(' '));
     $('pin2').textContent = pinTxt; $('qrPin').textContent = 'PIN ' + pinTxt;
-    const join = location.origin + '/play/?code=' + S.pin;
+    const join = location.origin + '/join/?code=' + S.pin;
     S.join = join;
-    $('joinurl').textContent = $('joinurlEs').textContent = location.host + '/play';
+    $('joinurl').textContent = $('joinurlEs').textContent = location.host + '/join';
     $('joinlink').href = join;
     try { const svg = qrSVG(join); $('qrcode').innerHTML = svg; $('qrBig').innerHTML = svg; } catch (e) { $('qr').hidden = true; }
     $('lobbyTools').textContent = S.banks.map(b => b.title).join(' · ');

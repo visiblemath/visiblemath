@@ -103,7 +103,7 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
   if (out.length) fail++;
 }
 
-// ---------- 2c. homepage search: same matcher as /game (VM.search) — whole words, domains, code pieces ----------
+// ---------- 2c. homepage search: same matcher as /host (VM.search) — whole words, domains, code pieces ----------
 {
   const out = [], page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.on('pageerror', e => out.push(e.message));

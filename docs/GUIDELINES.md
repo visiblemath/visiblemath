@@ -65,7 +65,7 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
 - **One source for the solution:** the board reveal, the class report, the downloaded report and the student feedback all
   use `VMFB.solution(q)` (in `assets/feedback.js`) = the question's `steps`, or — for exit-ticket items without steps —
   its `hint` as one "Key step". Never write a second copy of steps/why/tips in game code.
-- **Class report** (game/ end screen + `Download report (.html)`), principal-ready: headline numbers (students,
+- **Class report** (host/ end screen + `Download report (.html)`), principal-ready: headline numbers (students,
   questions, % of answers correct, % of questions answered), a red **Re-teach first** box (every question under 60%,
   weakest first, with its top mistake + why), question list, one feedback card per question with **How the class
   answered** (a bar per answer, why under each wrong one), steps, smart ways, then the student table.
@@ -100,7 +100,7 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   top-left; same eyes (two catch-lights), same blush, same nose shine, fur tuft on furry heads. No gradients/filters.
   New animal → build it from the existing parts (`mammal`/`bird`/`reptile` + EARS/HORNS/MARK/SNOUT/BEAK/CREST), add it to
   the list AND to `live/src/avatar-ids.js` in the same place, run `node tests/check-avatars.mjs`.
-- **Game setup** (`/game`, "1. Choose tools") and the homepage catalog share one matcher, `VM.search` in `assets/vm.js`. One search box filters live; every space-separated word must match (AND).
+- **Game setup** (`/host`, "1. Choose tools") and the homepage catalog share one matcher, `VM.search` in `assets/vm.js`. One search box filters live; every space-separated word must match (AND).
   A word matches: `6`/`7`/`8` → that grade; a domain (`ns`, `rp`, `ee`, `g`, `f`, `sp`) → every unit with it, all grades;
   a code piece with a dot or digit (`7.ns`, `ns.c`, `8.g.b`) → any standard containing it from the start of a part;
   otherwise any word of the title, description, `kw` (math + context words: taco, thermometer…) or grade by prefix, or a
@@ -198,7 +198,7 @@ understanding, misconceptions + demo buttons, hint, challenge, "Talk about it" f
 tool page, never in the Lesson Plan. Standards with no tool use `standards/az-math-6-8.json` (official text) + a template;
 free text works too (custom topic).
 - **Topic box** = ARIA combobox: focus shows every tool (quick picks); 1–2 letters filter tools (`VM.search`, same as
-  homepage and /game) + AZ standards (★ = Essential) with a ~120 ms debounce; last option "Use “…”" = custom topic; Enter
+  homepage and /host) + AZ standards (★ = Essential) with a ~120 ms debounce; last option "Use “…”" = custom topic; Enter
   with nothing highlighted = exact title/code or custom topic. Tool list = `VM.catalog(root)` (homepage `grades` array).
 - **Length** 30m / 45m (default) / 60m / 90m. The 6 steps (Launch, Explore, Discuss or the tool's own step, Check for
   understanding, Practice · Hint & Challenge, Exit ticket) scale from the tool's 45-min pacing and ALWAYS add up to the
@@ -274,3 +274,4 @@ free text works too (custom topic).
 - 2026-12-08 — iPhone Safari: a "How to run it" picker re-opened after a pick (the page rebuilt the selects and called focus()). A change now updates only that step; no page may rebuild or focus() a `<select>` after a change (checked in check-lesson-plan + check-tools).
 - 2026-12-08 — Predict first (LESSON_GUIDELINES §3): **Surprise me** (random sliders, answers hidden) + **Hide answers / Show next / Show all** on every tool, from `VM.predict`; tools mark the live answer with `.ans`; Projector keys R / N / H; Teacher notes line "Predict first". Sea level's own Random button removed (Surprise me replaces it). Checked in `tests/check-tools.mjs` (done: all 12 tools).
 - 2026-12-08 — Share challenge (LESSON_GUIDELINES §3): teacher sets numbers + optional question → **Copy challenge link** / **Share to Classroom**; the link (`?ch=…&cq=…#student`) opens the same numbers with answers hidden and a Challenge banner; nothing stored. Controls need ids, choice buttons `aria-pressed`. Teacher notes line "Share challenge". Checked in `tests/check-tools.mjs` (done: all 12 tools).
+- 2026-12-08 — School web filters: student-facing words say "live class challenge" / "session", not "game". Pages moved: /game → /host (teacher), /play → /join (students); /game/ and /play/ are redirect stubs that keep the query (?code=, ?pin=, ?tool=).

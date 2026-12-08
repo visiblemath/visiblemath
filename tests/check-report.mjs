@@ -55,7 +55,7 @@ await page.routeWebSocket(/\/live\/ws\//, ws => {
   });
 });
 
-await page.goto(base + 'game/?tool=grade-6/ratios/');
+await page.goto(base + 'host/?tool=grade-6/ratios/');
 await page.waitForSelector('.pick', { timeout: 15000 });
 for (const href of ['grade-6/ratios/', 'grade-7/unit-rate/', 'grade-8/pythagorean/']) {
   const b = page.locator(`.pick[data-h^="${href}"]`);

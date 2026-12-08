@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisibleMath Live: live math challenge for your class</title>
+<meta name="description" content="A free live math challenge for Grades 6–8. Students join on any device with a PIN. Questions come from the VisibleMath tools, wrong answers are real student mistakes, and the teacher sees which mistake the class made.">
+<link rel="stylesheet" href="../assets/base.css?v=20261208k">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/game.css?v=20261208m">
+<link rel="stylesheet" href="../assets/avatars.css?v=20261208m">
+</head>
+<body>
+
+<main>
+<!-- 1. setup -->
+<section id="setup" class="gm stack">
+  <div>
+    <div class="meta"><span class="tag">VisibleMath Live</span><span class="tag">Grades 6–8</span><span class="tag">No login</span></div>
+    <h1>Live math challenge for your class</h1>
+    <p class="lead">Students join on a phone or Chromebook with a PIN. Every wrong choice is a real student mistake, so after each question you see <b>which</b> mistake the class made, with worked steps to re-teach it. Correct answers score 500–1,000 points (faster = more), plus streak bonuses. Wrong answers score 0.</p>
+  </div>
+  <div class="card">
+    <h2>1. Choose tools</h2>
+    <p class="small" style="margin:0">Questions are made fresh from each tool. Choose more than one tool to mix topics.</p>
+    <div class="finder" role="search">
+      <div class="frecent" id="frecent" hidden role="region" aria-label="Re-teach from recent sessions">
+        <div class="spread"><b>Re-teach from recent sessions</b><button type="button" class="fclear" id="frecentX" aria-label="Hide this">×</button></div>
+        <ul id="frecentList"></ul>
+        <div class="row"><button type="button" class="btn go" id="frecentGo"></button><span class="small">Under 60% correct in the last 14 days, on this device only.</span></div>
+      </div>
+      <div class="fsearch">
+        <label class="sr" for="fq">Search tools</label>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input type="search" id="fq" placeholder="Standard (NS, 7.NS), topic (slope) or title" autocomplete="off" spellcheck="false" aria-describedby="fcount" aria-controls="picks">
+        <button type="button" class="fclear" id="fclear" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="lvls fgrades" id="fgrade" role="group" aria-label="Grade"><button type="button" class="lvl" data-v="0" aria-pressed="true">All</button><button type="button" class="lvl" data-v="6" aria-pressed="false" aria-label="Grade 6"><span class="gl">Grade </span>6</button><button type="button" class="lvl" data-v="7" aria-pressed="false" aria-label="Grade 7"><span class="gl">Grade </span>7</button><button type="button" class="lvl" data-v="8" aria-pressed="false" aria-label="Grade 8"><span class="gl">Grade </span>8</button></div>
+      <div class="lvls fdoms" id="fdom" role="group" aria-label="Topic (AZ domain)"></div>
+      <div class="frow"><span class="small" id="fcount" aria-live="polite"></span><button type="button" class="btn ghost flast" id="flast" hidden></button></div>
+      <div class="fbulk" id="fbulk" hidden><button type="button" class="btn" id="fselall">Select shown</button><button type="button" class="btn ghost" id="fclrall">Clear shown</button><button type="button" class="btn ghost" id="freset2">Reset filters</button></div>
+    </div>
+    <div id="picks"><p class="small">Loading tools…</p></div>
+    <div class="fempty" id="fempty" hidden><p><b>No tools match.</b> <span class="small">Try NS, 7.RP, or a word like ratio, integer, slope.</span></p><button type="button" class="btn" id="freset">Reset filters</button></div>
+  </div>
+  <div class="card">
+    <h2>2. Session options</h2>
+    <div class="optgrid" style="margin-top:12px">
+      <div class="opt"><span>Questions</span><div class="lvls" id="oN"><button type="button" class="lvl" data-v="5" aria-pressed="false">5</button><button type="button" class="lvl" data-v="10" aria-pressed="true">10</button><button type="button" class="lvl" data-v="15" aria-pressed="false">15</button><button type="button" class="lvl" data-v="20" aria-pressed="false">20</button></div></div>
+      <div class="opt"><span>Answers</span><div class="lvls" id="oStyle"><button type="button" class="lvl" data-v="mix" aria-pressed="true">Mixed</button><button type="button" class="lvl" data-v="mc" aria-pressed="false">Choices</button><button type="button" class="lvl" data-v="type" aria-pressed="false">Type a number</button></div></div>
+      <div class="opt"><span>Start level</span><div class="lvls" id="oLevel"><button type="button" class="lvl" data-v="1" aria-pressed="true">Mild</button><button type="button" class="lvl" data-v="2" aria-pressed="false">Medium</button><button type="button" class="lvl" data-v="3" aria-pressed="false">Spicy</button></div></div>
+      <div class="opt"><span>Time per question</span><div class="lvls" id="oTimer"><button type="button" class="lvl" data-v="0" aria-pressed="false">No timer</button><button type="button" class="lvl" data-v="30" aria-pressed="false">30 s</button><button type="button" class="lvl" data-v="60" aria-pressed="true">60 s</button><button type="button" class="lvl" data-v="90" aria-pressed="false">90 s</button></div></div>
+      <div class="opt"><span>Points</span><div class="lvls" id="oSpeed"><button type="button" class="lvl" data-v="1" aria-pressed="true">Faster = more</button><button type="button" class="lvl" data-v="0" aria-pressed="false">Accuracy only</button></div><span class="small" style="font-weight:400">Faster = more: a correct answer earns 500–1,000 points, depending on how fast it comes. Accuracy only: every correct answer earns 1,000 (kinder to ELLs and students with extra-time accommodations).</span></div>
+      <div class="opt"><label class="chk"><input type="checkbox" id="oAdapt" checked> Adaptive level (≥ 80% correct → harder, &lt; 40% → easier)</label>
+        <label class="chk"><input type="checkbox" id="oVocab" checked> ELL help on student devices (Spanish words)</label></div>
+    </div>
+  </div>
+  <div class="launch" id="launch">
+    <div class="lsum"><b id="chosenN" aria-live="polite">Choose at least 1 tool.</b><span class="small" id="chosenEst"></span><span class="small lwarn" id="chosenWarn"></span></div>
+    <button type="button" class="btn go" id="open" disabled>Open session</button>
+  </div>
+  <p class="err" id="setupErr" aria-live="polite"></p>
+</section>
+
+<!-- 2. lobby -->
+<section id="lobby" class="gm stack hidden">
+  <div class="card pinbox">
+    <div>
+      <p style="margin:0 0 4px;font-size:22px;font-weight:800">Scan the code, or</p>
+      <p style="margin:0;font-size:22px">go to <a class="joinurl" id="joinlink" target="_blank" rel="noopener"><span id="joinurl"></span></a> and enter</p>
+      <div class="pin" id="pin" role="text"></div>
+      <p class="es" lang="es">Escanea el código, o ve a <b id="joinurlEs"></b> y escribe el PIN.</p>
+      <div class="row noprint" style="margin-top:10px">
+        <button type="button" class="btn" id="copyJoin">Copy join link</button>
+        <button type="button" class="btn" id="fsBtn" aria-pressed="false">Full screen</button>
+      </div>
+      <p class="small" id="lobbyTools"></p>
+    </div>
+    <figure class="qr" id="qr"><button type="button" class="qrbtn" id="qrBtn" aria-label="Make the QR code bigger"><div id="qrcode"></div></button><figcaption>📱 Scan to join <span class="small">· click to zoom</span></figcaption></figure>
+    <div style="text-align:right"><div class="count" id="pcount">0 players</div><button type="button" class="btn go" id="start" disabled style="margin-top:10px">Start</button></div>
+  </div>
+  <div class="card"><h3>Players <span class="small">(click a name to remove it)</span></h3><div class="players" id="players"></div>
+  <p class="small">Students: use your first name or a nickname. Nothing is saved after the session.</p>
+  <p class="small es" lang="es">Estudiantes: escriban su primer nombre o un apodo. No se guarda nada después del juego.</p></div>
+  <div class="qrzoom" id="qrZoom" hidden role="dialog" aria-modal="true" aria-label="Big QR code"><figure class="qr big"><div id="qrBig"></div><figcaption><span id="qrPin"></span> · click to close</figcaption></figure></div>
+</section>
+
+<!-- 3. question -->
+<section id="play" class="gm hidden">
+  <div class="qhead">
+    <div class="row"><b id="qn"></b><span id="qlv" class="lvlbadge"></span><span class="small" id="qtool"></span><span class="small">PIN <b id="pin2"></b></span></div>
+    <div class="row"><span id="answered" class="count"></span><span class="timer" id="timer" aria-live="off"></span></div>
+  </div>
+  <div id="qbody"></div>
+  <div class="row noprint" style="margin-top:18px">
+    <button type="button" class="btn" id="readQ">Read aloud</button>
+    <button type="button" class="btn go" id="revealNow">Show answer</button>
+  </div>
+</section>
+
+<!-- 4. reveal -->
+<section id="reveal" class="gm hidden">
+  <div class="reveal">
+    <div>
+      <p class="count" id="rrate" style="margin:0"></p>
+      <div id="rbody"></div>
+    </div>
+    <div class="stack">
+      <div class="miss" id="rmiss"></div>
+      <p class="note hidden" id="rnote"></p>
+      <div class="card"><div class="spread"><h3 style="margin:0">Leaderboard</h3><button type="button" class="btn anonbtn" aria-pressed="false">Hide names</button></div><ol class="lb" id="lb" style="margin-top:10px"></ol></div>
+      <div class="row"><button type="button" class="btn go" id="next">Next question</button><button type="button" class="btn ghost" id="endNow">End session</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. end + report -->
+<section id="end" class="gm stack hidden">
+  <h1 style="text-align:center" class="noprint">Final results</h1>
+  <div class="podium noprint" id="podium" aria-live="polite"></div>
+  <div class="card">
+    <div class="spread"><h2>Class report</h2><div class="row noprint"><button type="button" class="btn anonbtn" aria-pressed="false" title="Show students as Student 01, 02… for a demo or a principal visit">Hide names</button><button type="button" class="btn" id="csv">Download CSV</button><button type="button" class="btn" id="print">Print</button><button type="button" class="btn" id="again">New session</button></div></div>
+    <p class="small" id="repmeta"></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="reteach" id="reteach"></div>
+    <h3>Questions</h3><div id="repq"></div>
+    <div class="spread" style="margin-top:20px"><h3>Feedback: every question, step by step</h3><span class="row noprint"><button type="button" class="btn" id="fbDown">Download report (.html)</button><button type="button" class="btn" id="fbShare" title="Same report, every name replaced by Student 01, 02… (JSON included). Use this one for a principal, a colleague or Claude.">Download for sharing (no names)</button></span></div>
+    <p class="small noprint">Correct answer, how the class answered, the most common mistake and why, worked steps and smart ways. The downloaded file is the whole report in one page: it opens offline, prints cleanly, and keeps names hidden if you turned on Hide names.</p>
+    <div id="fbcards"></div>
+    <h3 style="margin-top:20px">Students</h3>
+    <div class="rep"><table id="reptab"></table></div>
+    <p class="small noprint">This report lives only in this browser tab. Download or print it before you close the tab.</p>
+  </div>
+</section>
+</main>
+<p class="status" id="status" hidden></p>
+
+<script src="../assets/vm.js?v=20261208k"></script>
+<script>VM.chrome('../', false);</script>
+<script src="../assets/qrcode.js?v=20261207e"></script>
+<script src="../assets/feedback.js?v=20261208m"></script>
+<script src="../assets/avatars.js?v=20261207v"></script>
+<script src="../assets/game-engine.js?v=20261208n"></script>
+</body>
+</html>

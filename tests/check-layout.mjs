@@ -1,4 +1,4 @@
-// Phone / tablet layout audit for EVERY page (docs/GUIDELINES.md §10): homepage, about, privacy, /game, /play,
+// Phone / tablet layout audit for EVERY page (docs/GUIDELINES.md §10): homepage, about, privacy, /host, /join,
 // /lesson-plan and every tool, at 360, 375, 390, 430 px (phones), 768 × 1024 and 1024 × 768 (tablet portrait and
 // landscape) and 812 × 375 (phone landscape), on a touch screen. Tools and the Lesson Plan also in #student and
 // Projector Mode. Fails on: sideways scroll, a control off screen, a button whose text is cut off, two controls on
@@ -18,7 +18,7 @@ const server = http.createServer((req, res) => {
 }).listen(0);
 const base = `http://localhost:${server.address().port}/`;
 const tools = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/\{href:'(grade-\d\/[^']+)'/g)].map(m => m[1]);
-let pages = ['index.html', 'about.html', 'privacy.html', 'game/', 'play/', 'lesson-plan/', 'lesson-plan/?tool=grade-6/ratios/&ell=1', 'lesson-plan/?std=6.NS.A.1', ...tools];
+let pages = ['index.html', 'about.html', 'privacy.html', 'host/', 'join/', 'lesson-plan/', 'lesson-plan/?tool=grade-6/ratios/&ell=1', 'lesson-plan/?std=6.NS.A.1', ...tools];
 if (process.env.ONLY) pages = pages.filter(p => p.includes(process.env.ONLY));
 const VIEWS = [[360, 740], [375, 812], [390, 844], [430, 932], [768, 1024], [1024, 768], [812, 375]];
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});

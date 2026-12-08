@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join a live session · VisibleMath Live</title>
+<meta name="description" content="Join a VisibleMath Live class session with the PIN on your teacher's screen.">
+<link rel="stylesheet" href="../assets/base.css?v=20261208k">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/game.css?v=20261208m">
+<link rel="stylesheet" href="../assets/avatars.css?v=20261208m">
+</head>
+<body>
+<main class="ph">
+
+<section id="join">
+  <h1>Join a live session</h1>
+  <p class="small" id="pinHint">Look at the board for the PIN. <span class="es" lang="es">· Mira la pizarra para ver el PIN.</span></p>
+  <form id="jform" autocomplete="off">
+    <div class="pinset" id="pinset" hidden><span>Session PIN <span id="pinShow"></span> ✓</span><button type="button" class="btn" id="pinEdit">Change <span class="es" lang="es">· Cambiar</span></button></div>
+    <div class="field" id="pinField"><label for="pinIn">Session PIN <span class="es" lang="es">· PIN de la sesión</span></label><input class="big3" id="pinIn" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="123 456" required></div>
+    <div class="field"><label for="nameIn">Your name <span class="es" lang="es">· Tu nombre</span></label><input class="big3" id="nameIn" maxlength="18" placeholder="First name or nickname" required></div>
+    <button class="btn go" type="submit" id="jbtn">Join · Entrar</button>
+  </form>
+  <p class="err" id="jerr" aria-live="polite"></p>
+  <p class="small">No login. Your name and answers are deleted when the session ends (at the latest after 4 hours).<br><span class="es" lang="es">Sin cuenta. Tu nombre y tus respuestas se borran al final de la sesión (a más tardar en 4 horas).</span></p>
+</section>
+
+<section id="wait" class="center" hidden>
+  <p class="myav" id="myav"></p>
+  <h2>You're in, <span id="me"></span>!</h2>
+  <p class="small" id="myanimal"></p>
+  <p>Look at the board. The session starts soon.</p>
+</section>
+
+<section id="ask" hidden>
+  <div class="spread"><span class="small" id="qinfo"></span><span class="lvlbadge" id="qlv"></span></div>
+  <p class="qtext" id="qtext"></p>
+  <p class="small" id="tapnote" hidden>Tap a <span class="tw" style="pointer-events:none">dotted word</span> to see it in Spanish. · Toca una palabra.</p>
+  <div class="wordlist" id="wordpop" hidden></div>
+  <div id="qfig"></div>
+  <div class="tools">
+    <button type="button" class="btn" id="read">Read aloud</button>
+    <button type="button" class="btn" id="words" aria-expanded="false" hidden>Words · Palabras</button>
+  </div>
+  <div class="wordlist" id="wordlist" hidden></div>
+  <div id="answer"></div>
+</section>
+
+<section id="sent" class="center" hidden>
+  <p class="huge">✍️</p>
+  <h2>Answer sent!</h2>
+  <p>Wait for the board.</p>
+</section>
+
+<section id="result" hidden>
+  <div class="center"><p class="huge" id="rIcon"></p><h2 id="rHead"></h2><p id="rPts"></p></div>
+  <p class="note" id="rRight"></p>
+  <div id="rHow"></div>
+  <div class="card" style="margin-top:12px"><h3>Leaderboard</h3><ol class="lb" id="rTop"></ol></div>
+  <div class="scorebox"><div><span>Score</span><b id="rScore">0</b></div><div><span>Rank</span><b id="rRank">–</b></div><div><span>Streak</span><b id="rStreak">0</b></div></div>
+  <p class="small center">Wait for the next question.</p>
+</section>
+
+<section id="over" class="center" hidden>
+  <p class="myav" id="oAv"></p>
+  <p class="huge" id="oIcon">🏁</p>
+  <h2 id="oHead">All done!</h2>
+  <p id="oText"></p>
+  <ol class="lb" id="oTop" style="text-align:left;margin:14px 0"></ol>
+  <button type="button" class="btn" id="leave">Join another session</button>
+</section>
+
+<section id="fbk" hidden>
+  <h2 style="margin-top:24px">My feedback</h2>
+  <p class="small" id="fbSum"></p>
+  <div class="btns noprint"><button type="button" class="btn go" id="fbSave" style="width:auto">Save as PDF</button><button type="button" class="btn" id="fbDl">Download file</button></div>
+  <p class="small noprint">Wrong answers first? Read “Why it went wrong” and the smart ways. Save it for review before a test.</p>
+  <div id="fbList"></div>
+</section>
+
+</main>
+<p class="status" id="status" hidden></p>
+
+<script src="../assets/vm.js?v=20261208k"></script>
+<script src="../assets/feedback.js?v=20261208m"></script>
+<script src="../assets/avatars.js?v=20261207v"></script>
+<script src="../assets/glossary.js?v=20261207d"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const esc = VM.esc;
+const LV = ['', 'Mild', 'Medium', 'Spicy'];
+const S = { pin: '', name: '', pid: '', ws: null, retry: 0, q: null, done: false, mine: '', log: [] };
+const SCREENS = ['join', 'wait', 'ask', 'sent', 'result', 'over'];
+const show = n => { SCREENS.forEach(s => $(s).hidden = s !== n); scrollTo(0, 0); };
+const status = t => { $('status').textContent = t; $('status').hidden = !t; };
+
+// pictures come from the teacher's screen: keep only safe drawing tags
+const OK_TAGS = new Set('svg g defs symbol use clipPath mask pattern linearGradient radialGradient stop line rect circle ellipse path polygon polyline text tspan defs marker title desc table thead tbody tr th td caption div span b i em strong small sup sub br p ul ol li'.split(' '));
+function clean(html) {
+  const t = document.createElement('template'); t.innerHTML = String(html || '');
+  t.content.querySelectorAll('*').forEach(el => {
+    if (!OK_TAGS.has(el.localName)) { el.remove(); return; }
+    [...el.attributes].forEach(a => { if (/^on/i.test(a.name) || (/^(href|xlink:href|src)$/i.test(a.name) && !/^#[\w-]+$/.test(a.value)) || /url\s*\((?!\s*['"]?#)|expression|javascript:/i.test(a.value)) el.removeAttribute(a.name); });
+  });
+  return t.innerHTML;
+}
+
+const NAME_MSG = {
+  taken: 'Someone in this session already has that name. Add your last initial, like “Ana M.”',
+  bad: 'Please choose a kind, school-friendly name.',
+  short: 'Your name needs at least 2 letters.',
+  letters: 'Please use letters in your name.',
+  empty: 'Please type your name.'
+};
+function connect() {
+  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/live/ws/${S.pin}?role=player`);
+  S.ws = ws;
+  ws.onopen = () => { S.retry = 0; status(''); ws.send(JSON.stringify({ t: 'hello', name: S.name, pid: S.pid })); };
+  ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } onMsg(m); };
+  ws.onclose = () => {
+    if (S.ws !== ws || S.done) return;
+    status('Reconnecting…');
+    setTimeout(connect, Math.min(1000 * 2 ** S.retry++, 8000));
+  };
+}
+const send = o => { try { S.ws.send(JSON.stringify(o)); } catch (e) { status('Not connected. Trying again…'); } };
+
+function onMsg(m) {
+  if (m.t === 'welcome') {
+    S.pid = m.pid; S.name = m.name; S.av = m.av; S.avv = m.avv || 0;
+    if (window.VMA && m.av) { $('myav').innerHTML = VMA.svg(m.av, S.avv, { size: 112 }); $('myanimal').textContent = `Your animal: ${VMA.name(m.av, S.avv)}`; $('oAv').innerHTML = VMA.svg(m.av, S.avv, { size: 88 }); }
+    try { sessionStorage.setItem('vm-live-' + S.pin, JSON.stringify({ pid: m.pid, name: m.name })); } catch (e) {}
+    $('me').textContent = m.name; $('rScore').textContent = (m.score || 0).toLocaleString();
+    if ($('join').hidden === false) show('wait');
+  } else if (m.t === 'name') {
+    S.done = true; try { S.ws.close(); } catch (e) {}
+    $('jerr').textContent = NAME_MSG[m.why] || NAME_MSG.bad; show('join'); $('nameIn').select();
+  } else if (m.t === 'q') ask(m.q);
+  else if (m.t === 'got') show('sent');
+  else if (m.t === 'result') result(m);
+  else if (m.t === 'end') {
+    S.done = true;
+    $('oIcon').textContent = m.rank === 1 ? '🏆' : m.rank <= 3 ? '🥈' : '🏁';
+    $('oHead').textContent = m.rank <= 3 ? `You are #${m.rank}!` : 'All done!';
+    $('oText').textContent = `Rank ${m.rank} of ${m.of} · ${m.score.toLocaleString()} points. Great work!`;
+    board($('oTop'), m.top);
+    const ok = S.log.filter(x => x.ok).length;
+    $('fbSum').textContent = `${S.name} · ${new Date().toLocaleDateString(undefined, { dateStyle: 'long' })} · ${ok} of ${S.log.length} correct · ${m.score.toLocaleString()} points`;
+    $('fbList').innerHTML = S.log.map(VMFB.card).join('');
+    $('fbk').hidden = !S.log.length;
+    show('over');
+  } else if (m.t === 'bye') {
+    S.done = true;
+    const why = { removed: 'The teacher removed you from this session.', full: 'This session is full.', over: 'This session is over.', name: 'Please type a name.', time: 'This session has ended.', ended: 'The teacher ended the session.' }[m.why] || 'The session has ended.';
+    if (m.why === 'name') { S.done = false; $('jerr').textContent = why; show('join'); return; }
+    $('oIcon').textContent = '🏁'; $('oHead').textContent = 'All done!'; $('oText').textContent = why; show('over');
+    try { sessionStorage.removeItem('vm-live-' + S.pin); } catch (e) {}
+  }
+}
+
+function ask(q) {
+  S.q = q; S.mine = '';
+  $('qinfo').textContent = `Question ${q.n}${q.total ? ' of ' + q.total : ''}`;
+  $('qlv').textContent = LV[q.level] || ''; $('qlv').className = 'lvlbadge l' + q.level;
+  $('qtext').innerHTML = tapWords(q.text, q.vocab || []);
+  $('tapnote').hidden = !$('qtext').querySelector('.tw'); $('wordpop').hidden = true;
+  $('qfig').innerHTML = q.fig ? `<div class="qfig">${clean(q.fig)}</div>` : '';
+  const hasWords = q.vocab && q.vocab.length;
+  $('words').hidden = !hasWords;
+  $('wordlist').hidden = true; $('words').setAttribute('aria-expanded', 'false');
+  if (hasWords) VM.vocab($('wordlist'), q.vocab);
+  if (q.typed) {
+    $('answer').innerHTML = `<form id="tform" autocomplete="off"><div class="field"><label for="tin">Your answer</label>
+      <div class="typed-in"><input class="big3" id="tin" inputmode="text" enterkeyhint="send" placeholder="${q.unit === 'dollars' ? '12.50' : '0.5 or 1/2'}" required>${q.unit ? `<span class="unit">${esc(q.unit)}</span>` : ''}</div></div>
+      <button class="btn go" type="submit">Send</button><p class="small">Decimals, fractions (1/2) and mixed numbers (2 1/2) are OK.</p></form>`;
+    $('tform').addEventListener('submit', e => { e.preventDefault(); const v = $('tin').value.trim(); if (v) { S.mine = v + (q.unit ? ' ' + q.unit : ''); send({ t: 'answer', v }); } });
+  } else {
+    $('answer').innerHTML = `<div class="ch">${q.choices.map((c, i) => `<button type="button" class="c${q.choiceFigs ? ' pic' : ''}" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${q.choiceFigs ? `<span class="cfig">${clean(q.choiceFigs[i])}</span>` : ''}<span class="lab">${esc(c)}</span></button>`).join('')}</div>`;
+  }
+  show('ask');
+}
+$('answer').addEventListener('click', e => { const b = e.target.closest('.c'); if (b) { S.mine = S.q.choices[+b.dataset.i]; send({ t: 'answer', v: +b.dataset.i }); } });
+$('read').addEventListener('click', () => { const q = S.q; if (q) VM.say(q.text + (q.choices ? '. ' + q.choices.map((c, i) => 'ABCD'[i] + ': ' + c).join('. ') : '')); });
+$('words').addEventListener('click', e => { const open = $('wordlist').hidden; $('wordlist').hidden = !open; e.currentTarget.setAttribute('aria-expanded', open); });
+
+// vocabulary words in the question become tappable: tap → Spanish + simple meaning + listen
+function tapWords(text, vocab) {
+  S.words = vocab.concat(window.VM_GLOSSARY || []);
+  const seen = new Set(), list = [];
+  S.words.forEach((w, i) => w[0].replace(/\s*\(.*?\)\s*/g, ' ').split('/').map(k => k.trim()).forEach(key => {
+    if (key.length > 1 && !seen.has(key.toLowerCase())) { seen.add(key.toLowerCase()); list.push({ i, key }); }
+  }));
+  list.sort((a, b) => b.key.length - a.key.length);
+  const re = new RegExp(`\\b(${list.map(x => x.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(e?s)?\\b`, 'gi');
+  let out = '', last = 0, m;
+  while ((m = re.exec(text))) {
+    const hit = list.find(x => x.key.toLowerCase() === m[1].toLowerCase());
+    out += esc(text.slice(last, m.index)) + `<button type="button" class="tw" data-w="${hit.i}">${esc(m[0])}</button>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
+$('qtext').addEventListener('click', e => {
+  const b = e.target.closest('.tw'); if (!b || !S.q) return;
+  const pop = $('wordpop'), same = !pop.hidden && pop.dataset.w === b.dataset.w;
+  document.querySelectorAll('#qtext .tw').forEach(x => x.classList.toggle('on', x === b && !same));
+  if (same) { pop.hidden = true; return; }
+  VM.vocab(pop, [S.words[+b.dataset.w]]); pop.dataset.w = b.dataset.w; pop.hidden = false;
+});
+const board = (el, top) => { el.innerHTML = (top || []).map((p, i) => `<li${p.name === S.name ? ' class="me"' : ''}><span class="lbn">${i + 1}</span>${window.VMA && p.av ? VMA.svg(p.av, p.avv || 0, { size: 30 }) : ''}<span class="lbname">${esc(p.name)}</span><span class="s">${p.score.toLocaleString()}</span></li>`).join(''); };
+
+function result(m) {
+  $('rIcon').textContent = !m.answered ? '⏰' : m.ok ? '✅' : '❌';
+  $('rHead').textContent = !m.answered ? 'Time is up' : m.ok ? 'Correct!' : 'Not this time';
+  $('rHead').className = m.ok ? 'ok' : 'no';
+  $('rPts').textContent = m.ok ? `+${m.pts.toLocaleString()} points${m.streak >= 2 ? ` · 🔥 ${m.streak} in a row` : ''}` : (m.steps && m.steps.length ? 'Keep going. Read the steps below.' : 'Keep going!');
+  $('rRight').innerHTML = 'Correct answer: <b>' + esc(m.right) + '</b>' + (m.rightFig ? `<span class="cfig" style="display:block;max-width:240px;margin-top:6px">${clean(m.rightFig)}</span>` : '');
+  $('rHow').innerHTML = (!m.ok && m.answered && m.why ? `<p class="fb-why"><b>Why:</b> ${esc(m.why)}</p>` : '') + (!m.ok && m.hint && !m.why ? `<p><b>Hint:</b> ${esc(m.hint)}</p>` : '') +
+    (m.steps && m.steps.length ? `<details${m.ok ? '' : ' open'}><summary><b>How to solve it</b></summary><ol class="steps">${m.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : '') +
+    (m.tips && m.tips.length ? `<details${m.ok ? ' open' : ''}><summary><b>💡 Smart ways</b></summary><ul class="steps">${m.tips.map(s => `<li>${esc(s)}</li>`).join('')}</ul></details>` : '');
+  if (S.q && !S.log.some(x => x.n === S.q.n)) S.log.push({ n: S.q.n, text: S.q.text, fig: clean(S.q.fig), level: LV[S.q.level] || '', tool: S.q.tool || '', mine: S.mine, ok: m.ok, answered: m.answered,
+    right: m.right, rightFig: m.rightFig ? clean(m.rightFig) : '', why: m.why, hint: m.hint, steps: m.steps || [], tips: m.tips || [] });
+  $('rScore').textContent = m.score.toLocaleString();
+  $('rRank').textContent = m.rank ? `${m.rank}/${m.of}` : '–';
+  $('rStreak').textContent = m.streak;
+  board($('rTop'), m.top);
+  show('result');
+}
+
+$('jform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pin = $('pinIn').value.replace(/\D/g, ''), name = $('nameIn').value.trim();
+  if (pin.length !== 6) { $('jerr').textContent = 'The PIN has 6 numbers.'; return; }
+  if (!name) { $('jerr').textContent = 'Please type your name.'; return; }
+  $('jerr').textContent = ''; $('jbtn').disabled = true; $('jbtn').textContent = 'Joining… · Entrando…';
+  try {
+    const r = await (await fetch('/live/check/' + pin + '?name=' + encodeURIComponent(name), { cache: 'no-store' })).json();
+    if (!r.ok) throw new Error('nogame');
+    if (r.name) throw new Error('name:' + r.name);
+  } catch (x) {
+    $('jerr').textContent = x.message === 'nogame' ? 'No session with that PIN. Check the board and try again.' : x.message.startsWith('name:') ? NAME_MSG[x.message.slice(5)] || NAME_MSG.bad : 'Cannot reach the session. Check your internet.';
+    if (x.message.startsWith('name:')) $('nameIn').select();
+    $('jbtn').disabled = false; $('jbtn').textContent = 'Join · Entrar'; return;
+  }
+  S.pin = pin; S.name = name; S.done = false;
+  try { const old = JSON.parse(sessionStorage.getItem('vm-live-' + pin) || 'null'); if (old) S.pid = old.pid; } catch (x) {}
+  $('jbtn').disabled = false; $('jbtn').textContent = 'Join · Entrar';
+  connect();
+});
+$('fbSave').addEventListener('click', () => VMFB.printOnly('fbk'));
+$('fbDl').addEventListener('click', () => VMFB.download(`VisibleMath-feedback-${S.name}-${new Date().toISOString().slice(0, 10)}`, 'My VisibleMath feedback', `<h1>My feedback</h1><p class="small">${esc($('fbSum').textContent)}</p>` + $('fbList').innerHTML, '../'));
+$('leave').addEventListener('click', () => { $('fbk').hidden = true; S.log = []; S.done = true; try { S.ws.close(); } catch (e) {} S.pid = ''; $('pinIn').value = ''; pinLocked(false); show('join'); });
+
+const qs = new URLSearchParams(location.search), p = qs.get('code') || qs.get('pin');   // ?code= (copied join link) or ?pin= (QR from older games)
+function pinLocked(on) {
+  const d = $('pinIn').value.replace(/\D/g, '');
+  $('pinset').hidden = !on; $('pinField').hidden = on; $('pinHint').hidden = on;   // PIN came from the link/QR: no need to look at the board
+  $('pinShow').textContent = d.slice(0, 3) + ' ' + d.slice(3);                  // "857 705", same as the board
+}
+$('pinEdit').addEventListener('click', () => { pinLocked(false); $('pinIn').focus(); });
+if (p && /^\d{6}$/.test(p)) { $('pinIn').value = p; pinLocked(true); setTimeout(() => $('nameIn').focus(), 50); }
+})();
+</script>
+</body>
+</html>
