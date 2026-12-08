@@ -16,11 +16,31 @@
   const clip = s => { s = String(s); return s.length > 14 ? s.slice(0, 13) + '…' : s; };
   // A typed wrong answer that is not one of the tool's 3 known mistakes: name the pattern only when it is clear.
   // Prefixed "Likely" because it is a guess from the number alone; '' = no clear pattern (the card then says "Ask…").
-  function guessWhy(v, a, unit) {
+  // Numbers printed in the question ("5/8 cup", "$80", "12 cups"), as [text, value]: a typed answer that IS one of them,
+  // or one of them combined with another, is the classic "grab the numbers and do something" mistake.
+  function qNums(text) {
+    const out = [];
+    for (const m of String(text || '').replace(/(\d),(\d{3})/g, '$1$2').matchAll(/(?<![\w.])(\d+(?:\.\d+)?)(?:\/(\d+))?(?![\w.]*\d)/g)) {
+      const v = m[2] ? +m[1] / +m[2] : +m[1];
+      if (Number.isFinite(v) && !out.some(o => o[1] === v)) out.push([m[0], v]);
+    }
+    return out.slice(0, 8);
+  }
+  function guessWhy(v, a, unit, text) {
     if (!Number.isFinite(v) || !Number.isFinite(a) || a === 0) return '';
     const u = unit === 'dollars' ? '$' : '', d = Math.abs(v - a);
     if (sameNum(v, -a)) return 'Likely a sign slip: the size is right, the sign is not.';
     if ([10, 100, 0.1, 0.01].some(f => sameNum(v, a * f))) return 'Likely a decimal-point slip: the digits are right, the place value is not.';
+    const ns = qNums(text), own = ns.find(n => sameNum(v, n[1]));
+    if (own) return `Likely copied ${u}${own[0]} from the question instead of solving.`;
+    const part = ns.find(n => n[0].includes('/') && n[0].split('/').some(x => sameNum(v, +x)));   // 8 from "5/8"
+    if (part) return `Likely used one part of the fraction ${part[0]}. Use the whole fraction.`;
+    for (const [x, xv] of ns) for (const [y, yv] of ns) {
+      if (x === y || xv === 1 || yv === 1) continue;
+      if (sameNum(v, xv * yv)) return `Likely multiplied ${x} × ${y}. Check which numbers go together.`;
+      if (yv && sameNum(v, xv / yv)) return `Likely divided ${x} ÷ ${y}. Check what to divide by what.`;
+      if (xv > yv && sameNum(v, xv - yv)) return `Likely subtracted ${x} − ${y}. Ratios and rates scale by multiplying, not by adding or subtracting.`;
+    }
     if (sameNum(v, a * 2) || sameNum(v, a / 2)) return 'Likely doubled or halved by mistake: check if you multiplied or divided by 2.';
     if (sameNum(d, 1) || sameNum(d, 10) || sameNum(d, 100)) return `Likely an adding or carrying slip: off by exactly ${u}${VM.num(d)}.`;
     if (d / Math.abs(a) <= 0.05) return 'Very close: likely a small arithmetic or rounding slip. Redo the last step.';
@@ -32,6 +52,10 @@
   const fmtAns = (v, unit) => Math.abs(v) >= 1e6
     ? new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(v).replace(/^-/, '−') + (unit && unit !== 'dollars' ? ' ' + unit : '')
     : fmt(v, unit);
+  // 9/8 = 1.125 would show as "1.13": a typed fraction that does not fit in 2 decimals is shown as the student typed it
+  const typedLabel = (a, unit) => /^\s*-?\s*\d+(\s+\d+)?\s*\/\s*\d+\s*$/.test(a.raw || '') && Math.abs(a.v * 100 - Math.round(a.v * 100)) > 1e-9
+    ? a.raw.trim().replace(/\s+/g, ' ').replace(/^-/, '−') + (unit && unit !== 'dollars' ? ' ' + unit : '')
+    : fmtAns(a.v, unit);
   const fmt = (v, unit) => unit === 'dollars' ? (v < 0 ? '−' : '') + VM.money(Math.abs(v)) : VM.num(v).replace(/^-/, '−') + (unit ? ' ' + unit : '');
 
   const S = {
@@ -414,16 +438,18 @@
       const m = new Map();
       ans.forEach(a => {
         const k = a.v == null ? 'x:' + a.raw.trim().toLowerCase() : 'n:' + Math.round(a.v * 100);
-        if (!m.has(k)) m.set(k, { label: a.v == null ? `"${clip(a.raw)}"` : fmtAns(a.v, q.unit), v: a.v, n: 0, ok: a.ok });
+        if (!m.has(k)) m.set(k, { label: a.v == null ? `"${clip(a.raw)}"` : typedLabel(a, q.unit), v: a.v, n: 0, ok: a.ok });
         m.get(k).n++;
       });
-      groups = [...m.values()].sort((x, y) => y.ok - x.ok || y.n - x.n);
+      groups = [...m.values()];
       groups.forEach(g => { g.known = !g.ok && g.v != null && q.wrongVals.some(w => sameNum(g.v, w)); });
+      // same count: the tool's known mistakes first, then other numbers, then text that is not a number
+      groups.sort((x, y) => y.ok - x.ok || y.n - x.n || y.known - x.known || (x.v == null) - (y.v == null));
     }
     groups.forEach(g => {
-      g.why = g.ok ? '' : q.kind === 'mc' ? ((q.whyC || [])[g.i] || '') : g.v != null ? (q.why[q.wrongVals.findIndex(w => sameNum(g.v, w))] || guessWhy(g.v, q.a, q.unit)) : 'Not a number. Ask what they meant.';
+      g.why = g.ok ? '' : q.kind === 'mc' ? ((q.whyC || [])[g.i] || '') : g.v != null ? (q.why[q.wrongVals.findIndex(w => sameNum(g.v, w))] || guessWhy(g.v, q.a, q.unit, q.text)) : 'Not a number. Ask what they meant.';
     });
-    const wrongs = groups.filter(g => !g.ok && g.n).sort((x, y) => y.n - x.n);
+    const wrongs = groups.filter(g => !g.ok && g.n).sort((x, y) => y.n - x.n || (x.v === null) - (y.v === null));
     q.top = wrongs[0] || null;
     q.groups = groups;
     S.log.push(q);
@@ -481,7 +507,7 @@
     if (!a) return { t: '–', c: '' };
     if (a.ok) return { t: '✓', c: 'y' };
     if (q.kind === 'mc') { const t = q.choices[a.v] || '?'; return { t, c: 'x', tip: t.length > 14 ? t : '' }; }   // long choice text: full text in the tooltip
-    const t = Number.isFinite(a.v) && a.v != null ? fmtAns(a.v, q.unit) : `"${clip(a.raw || '?')}"`;
+    const t = Number.isFinite(a.v) && a.v != null ? typedLabel(a, q.unit) : `"${clip(a.raw || '?')}"`;
     return { t, c: 'x', raw: a.raw && a.raw !== t ? a.raw : '', tip: a.raw && a.raw !== t ? 'Typed: ' + a.raw : '' };
   }
   const pct = x => x == null || !isFinite(x) ? '—' : Math.round(100 * x) + '%';
@@ -512,18 +538,21 @@
     // headline numbers
     const given = qs.reduce((n, q) => n + q.answers.size, 0), right = qs.reduce((n, q) => n + [...q.answers.values()].filter(a => a.ok).length, 0);
     const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
-    $('kpis').innerHTML = kpi(L.length, L.length === 1 ? 'student' : 'students') + kpi(qs.length, qs.length === 1 ? 'question' : 'questions')
+    const idle = L.filter(p => !qs.some(q => q.answers.has(p.pid))).length;   // joined but never answered (left, or a second login)
+    $('kpis').innerHTML = kpi(L.length, (L.length === 1 ? 'student' : 'students') + (idle ? ` (${idle} never answered)` : '')) + kpi(qs.length, qs.length === 1 ? 'question' : 'questions')
       + kpi(pct(given ? right / given : null), 'of answers correct') + kpi(pct(L.length && qs.length ? given / (L.length * qs.length) : null), 'of questions answered');
-    $('repq').innerHTML = qs.map(q => `<div class="rq${q.rate !== null && q.rate < 0.6 ? ' low' : ''}"><b><a href="#fbq${q.n}">Q${q.n}</a></b><span>${esc(q.text)} <span class="small">(${LV[q.lv]} · ${esc(q.b.title)})</span></span><b>${pct(q.rate)}</b><span class="small">${q.rate === null ? 'No answers' : q.top ? 'Top mistake: ' + esc(q.top.label) : 'No mistakes'}</span></div>`).join('');
+    // a % from a few answers misleads ("0% correct" when 2 of 54 answered): say how many answered when under half did
+    const few = q => q.answers.size < L.length / 2 ? `Only ${q.answers.size} of ${L.length} answered.` : '';
+    $('repq').innerHTML = qs.map(q => `<div class="rq${q.rate !== null && q.rate < 0.6 ? ' low' : ''}"><b><a href="#fbq${q.n}">Q${q.n}</a></b><span>${esc(q.text)} <span class="small">(${LV[q.lv]} · ${esc(q.b.title)})</span></span><b>${pct(q.rate)}</b><span class="small">${few(q) ? few(q) + ' ' : ''}${q.rate === null ? 'No answers' : q.top ? 'Top mistake: ' + esc(q.top.label) : 'No mistakes'}</span></div>`).join('');
     // Re-teach first: every question under 60%, weakest first, with its top mistake and why
     const weak = qs.filter(q => q.rate !== null && q.rate < 0.6).sort((a, b) => a.rate - b.rate);
     $('reteach').innerHTML = weak.length
-      ? `<h3>Re-teach first</h3><ol>${weak.map(q => `<li><a href="#fbq${q.n}"><b>Q${q.n}</b></a> · <b>${pct(q.rate)} correct</b> · ${esc(q.b.title)}${q.top ? `<br><span class="rt-m">Top mistake: <b>${esc(q.top.label)}</b> (${q.top.n} student${q.top.n > 1 ? 's' : ''})${q.top.why ? ' — ' + esc(q.top.why) : ''}</span>` : ''}</li>`).join('')}</ol><p class="small">Under 60% correct. Use the worked steps below, then ask a new question of the same kind.</p>`
+      ? `<h3>Re-teach first</h3><ol>${weak.map(q => `<li><a href="#fbq${q.n}"><b>Q${q.n}</b></a> · <b>${pct(q.rate)} correct</b> · ${esc(q.b.title)}${few(q) ? ` · <b>${few(q)}</b>` : ''}${q.top ? `<br><span class="rt-m">Top mistake: <b>${esc(q.top.label)}</b> (${q.top.n} student${q.top.n > 1 ? 's' : ''})${q.top.why ? ' — ' + esc(q.top.why) : ''}</span>` : ''}</li>`).join('')}</ol><p class="small">Under 60% correct. Use the worked steps below, then ask a new question of the same kind.</p>`
       : '<h3>No re-teach needed</h3><p class="small" style="margin:0">Every question was 60% correct or better.</p>';
     $('reteach').classList.toggle('ok', !weak.length);
     $('repmeta').textContent = `${new Date().toLocaleDateString('en-US', { dateStyle: 'long' })} · ${S.banks.map(b => `${b.title} (Grade ${b.grade}${b.std && b.std.length ? ', AZ ' + b.std.join(', ') : ''})`).join(' · ')}`;
     $('fbcards').innerHTML = qs.map(q => VMFB.card({ n: q.n, text: q.text, fig: q.fig, level: LV[q.lv], tool: q.b.title, right: q.show, rightFig: q.showFig || '',
-      hint: q.hint, steps: q.steps, tips: q.tips, cls: { rate: q.rate, top: q.top ? q.top.label : '', topN: q.top ? q.top.n : 0, topWhy: q.topWhy || '', dist: distOf(q) } })).join('');
+      hint: q.hint, steps: q.steps, tips: q.tips, cls: { rate: q.rate, answered: q.answers.size, of: L.length, top: q.top ? q.top.label : '', topN: q.top ? q.top.n : 0, topWhy: q.topWhy || '', dist: distOf(q) } })).join('');
     $('reptab').innerHTML = `<thead><tr><th>Student</th>${qs.map(q => `<th>Q${q.n}</th>`).join('')}<th>Correct</th><th>Score</th></tr></thead><tbody>${L.map(p => `<tr><td><span class="av-cell">${avHTML(p, 24)}<span>${nameHTML(p)}</span></span></td>${qs.map(q => { const c = cell(p, q); return `<td class="${c.c}"${c.tip ? ` title="${esc(c.tip)}"` : ''}>${esc(c.t)}</td>`; }).join('')}<td>${p.right}/${qs.length}</td><td>${p.score.toLocaleString('en-US')}</td></tr>`).join('')}</tbody>`;
   }
 

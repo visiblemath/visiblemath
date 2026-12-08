@@ -91,9 +91,13 @@ export const cleanName = s => String(s || '').replace(/[<>&"'`]/g, '').replace(/
 
 // ---------- answer checking ----------
 // Accepts 12.5, 12.50, $12.50, 12,5 (decimal comma), 1,200, 25/2, 12 1/2, -3, −3, "12.5 cups".
-export function parseNum(s) {
+// comma = 'dec' reads EVERY comma as a decimal comma (1,250 → 1.25): the grader tries both readings (see check()).
+export function parseNum(s, comma) {
   s = String(s ?? '').toLowerCase().replace(/[−–—]/g, '-').replace(/[$%]/g, '').trim();
-  s = s.replace(/(\d),(\d{3})(?!\d)/g, '$1$2');            // 1,200 -> 1200
+  // Vietnamese keyboards (Telex/VNI) turn a 0 typed next to letters into o/ô/ơ: "ô,5" → "0,5"
+  s = s.replace(/(^|[\s-])[oóòỏõọôốồổỗộơớờởỡợ](?=[.,]\d)/g, '$10');
+  s = s.replace(/(^|[^\d.])0,(\d)/g, '$10.$2');           // 0,125 -> 0.125 (never a thousands comma)
+  if (comma !== 'dec') s = s.replace(/(\d),(\d{3})(?!\d)/g, '$1$2');   // 1,200 -> 1200
   s = s.replace(/(\d),(\d)/g, '$1.$2');                    // 12,5  -> 12.5 (Spanish / Vietnamese style)
   s = s.replace(/[a-z]+\.?/g, ' ').replace(/\s*\/\s*/g, '/').replace(/\s*-\s*/g, ' -').replace(/\s+/g, ' ').trim();
   const n = '(\\d+\\.?\\d*|\\.\\d+)';
@@ -104,6 +108,13 @@ export function parseNum(s) {
   return NaN;
 }
 export const sameNum = (v, a) => Number.isFinite(v) && (Math.abs(v - a) < 1e-9 || Math.round(v * 100) === Math.round(a * 100));
+// Grade a typed answer. "1,250" is 1250 in the US but 1.25 in Vietnam and Spain: either reading may be the right one.
+export function check(raw, a) {
+  const v = parseNum(raw);
+  if (sameNum(v, a)) return { v, ok: true };
+  const d = parseNum(raw, 'dec');
+  return sameNum(d, a) ? { v: d, ok: true } : { v, ok: false };
+}
 
 // Scoring. Correct answer: 500–1,000 points, more the faster it comes (speed on), or a flat 1,000 (speed off);
 // × level (Mild/Medium 1, Spicy… see mult); + streak bonus (+100 per answer in a row, max +500); + 200 for a typed answer.
@@ -237,7 +248,7 @@ export class Room {
         const p = this.players.get(pid); if (!p) return;
         const k = this.cur.key;
         let v, ok;
-        if (k.type === 'num') { v = parseNum(m.v); ok = sameNum(v, k.a); }
+        if (k.type === 'num') ({ v, ok } = check(m.v, k.a));
         else { v = Number.isInteger(m.v) ? m.v : -1; ok = v === k.ans; }
         p.streak = ok ? p.streak + 1 : 0;
         const secs = Math.round((Date.now() - this.cur.t0) / 100) / 10;

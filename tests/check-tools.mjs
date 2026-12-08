@@ -7,16 +7,17 @@ let fail = 0;
 
 // ---------- 1. typed-answer grader (live/src/index.js) ----------
 {
-  const { parseNum, sameNum } = await import(pathToFileURL(path.join(ROOT, 'live/src/index.js')));
+  const { parseNum, sameNum, check } = await import(pathToFileURL(path.join(ROOT, 'live/src/index.js')));
   const cases = [ // [typed, answer, should be correct]
     ['12.5', 12.5, true], ['  12.5  ', 12.5, true], ['12.50', 12.5, true], ['12.5 cups', 12.5, true], ['12.5cups', 12.5, true], ['$12.50', 12.5, true],
     ['12,5', 12.5, true], ['25/2', 12.5, true], ['12 1/2', 12.5, true], ['12  1/2', 12.5, true], ['12 1/2 cups', 12.5, true],
     ['0.5', 0.5, true], ['.5', 0.5, true], ['1/2', 0.5, true], ['1 / 2', 0.5, true], ['2/4', 0.5, true], ['50%', 50, true],
     ['-3', -3, true], ['−3', -3, true], ['- 3', -3, true], ['-3 ft', -3, true], ['−1/4', -0.25, true],
     ['1,200', 1200, true], ['1200 ft', 1200, true], ['1/3', 0.33, true], ['2/3', 0.67, true], ['12.504', 12.5, true],
-    ['12.49', 12.5, false], ['3', -3, false], ['1/0', 0, false], ['abc', 0, false], ['', 0, false], ['12 5', 12.5, false], ['1/2/3', 0.5, false]
+    ['0,125', 0.125, true], ['0,5', 0.5, true], ['-0,25', -0.25, true], ['1,250', 1.25, true], ['1,250', 1250, true], ['ô,5', 0.5, true], ['Ô,5', 0.5, true], ['o.5', 0.5, true],
+    ['0,125', 125, false], ['12.49', 12.5, false], ['3', -3, false], ['1/0', 0, false], ['abc', 0, false], ['', 0, false], ['12 5', 12.5, false], ['1/2/3', 0.5, false]
   ];
-  const bad = cases.filter(([t, a, ok]) => sameNum(parseNum(t), a) !== ok);
+  const bad = cases.filter(([t, a, ok]) => check(t, a).ok !== ok);
   console.log((bad.length ? '✗ ' : '✓ ') + `typed-answer grader: ${cases.length - bad.length}/${cases.length} cases` + (bad.length ? '\n   ' + bad.map(([t, a, ok]) => `"${t}" vs ${a} should be ${ok ? 'correct' : 'wrong'} (parsed ${parseNum(t)})`).join('\n   ') : ''));
   if (bad.length) fail++;
 }

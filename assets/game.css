@@ -120,7 +120,7 @@ iframe.bank{position:absolute;left:-9999px;top:0;width:800px;height:600px;visibi
 .ph .scorebox b{font-size:26px}
 .status{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
 
-@media print{body.ingame *{visibility:visible}.bar,.foot,.noprint,.status,iframe.bank{display:none!important}.gm{padding:0}.card{border:0;padding:0}.rep table{font-size:12px}}
+@media print{body.ingame *{visibility:visible}.rep{overflow:visible!important}.rep table{width:100%;font-size:9.5px}.rep th,.rep td{padding:3px 2px}.rep td{max-width:9ch}.rep td:first-child{max-width:14ch}.bar,.foot,.noprint,.status,iframe.bank{display:none!important}.gm{padding:0}.card{border:0;padding:0}}
 .ph [hidden]{display:none!important}
 .gm .qfig,.ph .qfig{padding-left:34px}.gm .qfig svg,.ph .qfig svg{overflow:visible}
 .tw{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:3px dotted var(--line);cursor:pointer}
@@ -199,6 +199,8 @@ body.rp-doc{background:var(--paper)}.rp-doc h2{margin-top:28px;font-size:22px}.r
   .rp-students{break-before:page}
   .rep td[title]{text-decoration:none}
   .rep table{font-size:11px}.rep thead{display:table-header-group}.rep tr{break-inside:avoid}
+  /* the screen keeps a sideways scroll; paper cannot scroll, so every column (Q10, Correct, Score) must fit the page */
+  .rep{overflow:visible!important}.rep table{width:100%;font-size:9.5px}.rep th,.rep td{padding:3px 2px}.rep td{max-width:9ch}.rep td:first-child{max-width:14ch}
   .kpi,.fd-bar,.fd-bar i,.fb-tips,.fb-why{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{color:inherit;text-decoration:none}
 }
