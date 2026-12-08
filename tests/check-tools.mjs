@@ -320,6 +320,7 @@ for (const t of tools) {
         const nx = document.getElementById('vm-next'); let k = 0;
         while (!nx.hidden && k < 10) { const b = document.querySelectorAll('.vm-masked').length; nx.click(); k++; if (document.querySelectorAll('.vm-masked').length !== b - 1) { bad('Predict first', 'Show next did not show exactly one part'); break; } }
         if (document.querySelectorAll('.vm-masked').length) bad('Predict first', 'parts still hidden after Show next');
+        if (getComputedStyle(nx).display !== 'none') bad('Predict first', '"Show next" still shows when nothing is hidden');
         if ([...document.querySelectorAll('main .way *')].some(x => x.inert)) bad('Predict first', 'a way stays inert after it is shown');
       }
     }
@@ -375,6 +376,39 @@ for (const t of tools) {
       m.forEach(x => lay.push(`#${h}: ${x}`));
     }
     lay.forEach(x => errs.push(`${w}px: ${x}`));
+    await pg.close();
+  }
+  // Share challenge (LESSON_GUIDELINES §3): the link brings back the same numbers, answers hidden, question shown as text
+  if (!errs.length) {
+    const pg = await browser.newPage({ viewport: { width: 390, height: 800 } }), pe = [];
+    pg.on('pageerror', e => pe.push(e.message));
+    await pg.goto(base + t); await pg.waitForFunction(() => window.VM && VM.tools.length);
+    const Q = 'Predict y <b>first</b> & why?';
+    const before = await pg.evaluate(q => {
+      const card = document.getElementById('vm-pred').closest('.card');
+      const bs = [...card.querySelectorAll('button[aria-pressed]')].filter(b => !b.closest('#vm-pred'));
+      if (bs.length > 1) bs[bs.length - 1].click();          // a non-default choice must come back too
+      document.getElementById('vm-sur').click();
+      const ids = [...card.querySelectorAll('input[type=range],input[type=checkbox]')].filter(o => !o.closest('#vm-pred'));
+      return { link: VM.challengeLink(q), noid: ids.filter(o => !o.id).length, vals: ids.map(o => o.id + '=' + (o.type === 'checkbox' ? o.checked : o.value)).join(' '),
+        pressed: bs.map(b => b.getAttribute('aria-pressed')).join() };
+    }, Q);
+    if (before.noid) errs.push(`Share challenge: ${before.noid} control(s) in the controls card have no id`);
+    await pg.goto(before.link); await pg.waitForFunction(() => window.VM && VM.tools.length); await pg.waitForTimeout(50);
+    const after = await pg.evaluate(() => {
+      const card = document.getElementById('vm-pred').closest('.card');
+      const bs = [...card.querySelectorAll('button[aria-pressed]')].filter(b => !b.closest('#vm-pred'));
+      const ids = [...card.querySelectorAll('input[type=range],input[type=checkbox]')].filter(o => !o.closest('#vm-pred'));
+      const bn = document.getElementById('vm-chban');
+      return { vals: ids.map(o => o.id + '=' + (o.type === 'checkbox' ? o.checked : o.value)).join(' '), pressed: bs.map(b => b.getAttribute('aria-pressed')).join(),
+        mode: document.body.dataset.mode, masked: document.querySelectorAll('.vm-masked').length, q: bn && bn.querySelector('.chbq')?.textContent, html: bn && bn.querySelector('.chbq b') };
+    });
+    if (after.vals !== before.vals) errs.push(`Share challenge: numbers not restored (${before.vals} → ${after.vals})`);
+    if (after.pressed !== before.pressed) errs.push(`Share challenge: choice buttons not restored (${before.pressed} → ${after.pressed})`);
+    if (after.mode !== 'student') errs.push('Share challenge: link does not open in Student mode');
+    if (!after.masked) errs.push('Share challenge: answers not hidden on the challenge link');
+    if (after.q !== Q || after.html) errs.push('Share challenge: question not shown as plain text');
+    pe.forEach(x => errs.push('Share challenge: ' + x));
     await pg.close();
   }
   // print: the worksheet fits on ≤ 4 pages (questions + answer key) and the 4-per-page exit ticket on 2 (tickets + key), at A4 and Letter.

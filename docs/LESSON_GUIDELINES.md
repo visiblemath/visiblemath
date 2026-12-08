@@ -88,6 +88,11 @@ the tool's `update()`.
   part shows just that part; **Show all** clears. Projector keys: R, N, H. Every tool marks its live answer with class
   `ans` (the whole `.big` when it is the answer, or just the answer span when `.big` also shows the question); never mark
   slider labels or the problem itself. Teacher notes: one `<b>Predict first</b>` line right after Projector Mode.
+- **Share challenge** (teacher only, same bar): the current numbers go into the link as `?ch=id.value~…~_p.<pressed
+  button indexes>` plus an optional teacher question `cq` (≤ 140 chars, always shown with textContent, never as HTML),
+  then `#student`. Opening it sets the numbers, hides the answers and shows a "Challenge" banner above the controls card.
+  Nothing is stored anywhere. So every slider / checkbox in the controls card needs an `id`, and choice buttons there
+  must use `aria-pressed`. Teacher notes: one `<b>Share challenge</b>` line right after Predict first.
 
 ## 4. Printable exit tickets (4 per page) + answer key
 - Pass a 4th argument to `VM.quiz`: `VM.quiz($('quiz'), $('score'), ticket, {code: 'AF', title: 'Agua fresca ratios', std: 'Grade 6 · AZ …'})`.

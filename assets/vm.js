@@ -143,6 +143,7 @@ window.VM = (() => {
   // each .way card (its h2 stays), and the "Talk about it" frames (its question stays).
   // Show next reveals one part at a time (step by step, no timers); tapping a blurred part shows it too.
   // Projector keys: R = Surprise me, N = Show next, H = hide / show all. A slider with data-keep is never moved.
+  let chLink = () => location.href;
   function predict(card) {
     card = card || [...document.querySelectorAll('main .card')].find(c => c.querySelector('input[type=range]'));
     if (!card || document.getElementById('vm-pred')) return;
@@ -152,7 +153,12 @@ window.VM = (() => {
     bar.innerHTML = `<button type="button" class="tb" id="vm-sur" title="New random numbers, answers hidden (key R in Projector Mode)">${DIE}<span>Surprise me</span></button>`
       + `<button type="button" class="tb ansbtn" id="vm-hide" aria-pressed="false" title="Hide the answers so the class predicts first (key H)">Hide answers</button>`
       + `<button type="button" class="tb" id="vm-next" hidden title="Show the next part (key N)">Show next</button>`
-      + `<span class="small predtip" id="vm-ptip" aria-live="polite"></span>`;
+      + `<span class="small predtip" id="vm-ptip" aria-live="polite"></span>`
+      + `<button type="button" class="tb teacher" id="vm-shch" aria-expanded="false" aria-controls="vm-share">Share challenge</button>`
+      + `<div class="chshare teacher" id="vm-share" hidden><label for="vm-chq">Your question (optional)</label>`
+      + `<input id="vm-chq" type="text" maxlength="140" placeholder="Example: Predict the answer before you look.">`
+      + `<div class="btns"><button type="button" class="btn" id="vm-chcopy">Copy challenge link</button><a class="btn" id="vm-chgc" target="_blank" rel="noopener">Share to Classroom</a></div>`
+      + `<p class="small">The link keeps these numbers and your question. Students open it with the answers hidden. Nothing is saved.</p></div>`;
     card.prepend(bar);
     const sur = bar.querySelector('#vm-sur'), hb = bar.querySelector('#vm-hide'), nb = bar.querySelector('#vm-next'), ptip = bar.querySelector('#vm-ptip');
     // the parts, in reveal order
@@ -217,6 +223,56 @@ window.VM = (() => {
       if (k === 'r') surprise(); else if (k === 'n') next(); else if (k === 'h') hb.click(); else return;
       e.preventDefault();
     });
+    // ---------- Share challenge: the numbers live in the link (?ch=…&cq=…). Nothing is stored. ----------
+    // ch = "id.value~id.value~_p.0-3": every range slider / checkbox with an id in the controls card, plus the
+    // indexes of the card's pressed buttons (aria-pressed=true). cq = the teacher's question (≤ 140 chars, shown as text).
+    const ctls = () => [...card.querySelectorAll('input[type=range][id],input[type=checkbox][id]')].filter(o => !bar.contains(o));
+    const prs = () => [...card.querySelectorAll('button[aria-pressed]')].filter(b => !bar.contains(b));
+    function stateStr() {
+      const out = ctls().map(o => o.id + '.' + (o.type === 'checkbox' ? (o.checked ? 1 : 0) : o.value));
+      const on = prs().map((b, i) => b.getAttribute('aria-pressed') === 'true' ? i : -1).filter(i => i >= 0);
+      if (on.length) out.unshift('_p.' + on.join('-'));
+      return out.join('~');
+    }
+    chLink = q => {
+      const u = new URL(location.href); u.hash = 'student';
+      u.searchParams.set('ch', stateStr()); q = String(q || '').trim().slice(0, 140);
+      if (q) u.searchParams.set('cq', q); else u.searchParams.delete('cq');
+      return u.toString();
+    };
+    const fire = o => { o.dispatchEvent(new Event('input', { bubbles: true })); o.dispatchEvent(new Event('change', { bubbles: true })); };
+    function applyState(str) {
+      const kv = String(str).split('~').map(x => { const i = x.indexOf('.'); return i > 0 ? [x.slice(0, i), x.slice(i + 1)] : null; }).filter(Boolean);
+      const pr = kv.find(([k]) => k === '_p');
+      if (pr) { const bs = prs(); pr[1].split('-').map(Number).forEach(i => { const b = bs[i]; if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }); }
+      kv.forEach(([k, v]) => {
+        const o = k !== '_p' && document.getElementById(k);
+        if (!o || o.tagName !== 'INPUT' || !card.contains(o) || bar.contains(o)) return;
+        if (o.type === 'checkbox') { if (o.checked !== (v === '1')) { o.checked = v === '1'; fire(o); } }
+        else if (o.type === 'range' && v !== '' && isFinite(+v)) { o.value = +v; fire(o); }   // the browser keeps it inside min / max / step
+      });
+    }
+    const shb = bar.querySelector('#vm-shch'), shp = bar.querySelector('#vm-share'), chq = bar.querySelector('#vm-chq'), chgc = bar.querySelector('#vm-chgc');
+    shb.addEventListener('click', () => { shp.hidden = !shp.hidden; shb.setAttribute('aria-expanded', !shp.hidden); if (!shp.hidden) chq.focus(); });
+    const gcSet = () => { chgc.href = 'https://classroom.google.com/share?url=' + encodeURIComponent(chLink(chq.value)) + '&title=' + encodeURIComponent('Challenge: ' + document.title + ' · VisibleMath'); };
+    gcSet(); chgc.addEventListener('pointerdown', gcSet); chgc.addEventListener('focus', gcSet);
+    bar.querySelector('#vm-chcopy').addEventListener('click', async e => {
+      const b = e.currentTarget, link = chLink(chq.value);
+      try { await navigator.clipboard.writeText(link); b.textContent = 'Copied!'; tip('Challenge link copied. Paste it into Classroom, Canvas or an email.'); }
+      catch (err) { tip('Copy this challenge link: ' + link); }
+      setTimeout(() => { b.textContent = 'Copy challenge link'; }, 2000);
+    });
+    // opened from a challenge link: set the numbers, hide the answers, show the question
+    const qs = new URLSearchParams(location.search);
+    if (qs.has('ch')) {
+      applyState(qs.get('ch')); hideAll();
+      const bn = document.createElement('div');
+      bn.className = 'card chbanner'; bn.id = 'vm-chban'; bn.setAttribute('role', 'note');
+      bn.innerHTML = '<h2>Challenge</h2><p class="chbq"></p><p class="small">Predict first. Then tap <b>Show next</b> to check, one part at a time.</p>';
+      const cq = (qs.get('cq') || '').trim().slice(0, 140), qp = bn.querySelector('.chbq');
+      if (cq) qp.textContent = cq; else qp.remove();
+      card.before(bn);
+    }
     paint();
   }
 
@@ -859,5 +915,5 @@ window.VM = (() => {
     try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
     return t;
   }
-  return { search, catalog, esc, rowKeys, chrome, mini, predict, flow, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: () => printNow(), supports, practice, worksheet, rnd, pick, num, money, register, tools };
+  return { search, catalog, esc, rowKeys, chrome, mini, predict, challengeLink: q => chLink(q), flow, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: () => printNow(), supports, practice, worksheet, rnd, pick, num, money, register, tools };
 })();
