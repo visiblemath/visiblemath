@@ -378,15 +378,29 @@ function render() {
   $('lpmin').textContent = S.min;
   $('lppace').innerHTML = STAGES.map((s, i) => `<span>${s.id === 'discuss' && T.tool ? esc(T.discussName.split(' + ')[0]) : s.name.split(' · ')[0].replace('Check for understanding', 'Check')} ${mins[i]}</span>`).join('');
   let saved = {}; try { saved = JSON.parse(localStorage.getItem(ckKey()) || '{}'); } catch (e) {}
+  // one step's text for the chosen option (+ class/support lines)
+  const body = (s, o, m) => {
+    const adds = [[LEVELS[S.lvl], ADD[S.lvl][s.id]], ['ELL', S.ell && ADD.ell[s.id]], ['Low-tech', S.low && ADD.low[s.id]]].filter(a => a[1]).map(([k, a]) => `<b>${k}:</b> ${typeof a === 'function' ? a() : a}`);
+    return `${o.text(m)}${S.low && o.dev ? '<p class="lpwarn">Needs student devices. Pick a paper option for a low-tech day.</p>' : ''}${adds.length ? `<p class="lpadd">${adds.join('<br>')}</p>` : ''}`;
+  };
+  const optTxt = o => o.label + (o.dev ? ' · devices' : '');
   $('lpflow').innerHTML = STAGES.map((s, i) => {
     const L = optList(s.id), c = chosen(s.id), o = L.find(x => x.id === c.id);
     const name = s.id === 'discuss' && T.tool ? T.discussName : s.name;
-    const adds = [[LEVELS[S.lvl], ADD[S.lvl][s.id]], ['ELL', S.ell && ADD.ell[s.id]], ['Low-tech', S.low && ADD.low[s.id]]].filter(a => a[1]).map(([k, a]) => `<b>${k}:</b> ${typeof a === 'function' ? a() : a}`);
     return `<li data-st="${s.id}"><label class="chk"><input type="checkbox" data-step="${s.id}"${saved[s.id] ? ' checked' : ''}><span>${esc(name)}</span><span class="mins">${mins[i]} min</span></label>
-      <div class="lpopt teacher"><label for="o-${s.id}">How to run it</label><span class="lpsel"><span class="lptxt" aria-hidden="true">${esc(o.label)}${o.dev ? ' · devices' : ''}</span><select id="o-${s.id}" data-st="${s.id}">${L.map(x => `<option value="${x.id}"${x.id === c.id ? ' selected' : ''}>${esc(x.label)}${x.dev ? ' · devices' : ''}</option>`).join('')}</select></span>${c.mine ? '<span class="mine">your choice</span>' : ''}</div>
-      <div class="lpd teacher">${o.text(mins[i])}${S.low && o.dev ? '<p class="lpwarn">Needs student devices. Pick a paper option for a low-tech day.</p>' : ''}${adds.length ? `<p class="lpadd">${adds.join('<br>')}</p>` : ''}</div></li>`;
+      <div class="lpopt teacher"><label for="o-${s.id}">How to run it</label><span class="lpsel"><span class="lptxt" aria-hidden="true">${esc(optTxt(o))}</span><select id="o-${s.id}" data-st="${s.id}">${L.map(x => `<option value="${x.id}"${x.id === c.id ? ' selected' : ''}>${esc(optTxt(x))}</option>`).join('')}</select></span><span class="mine"${c.mine ? '' : ' hidden'}>your choice</span></div>
+      <div class="lpd teacher">${body(s, o, mins[i])}</div></li>`;
   }).join('');
-  $('lpflow').querySelectorAll('select').forEach(sel => sel.addEventListener('change', () => { S.pick[sel.dataset.st] = sel.value; render(); const n = $('o-' + sel.dataset.st); if (n) n.focus(); }));
+  // A pick changes only that step, in place. Never rebuild the <select> or call focus() on it here: on iPhone/iPad Safari
+  // a select that gets focus() opens its picker again, so the teacher's choice looked like it re-opened (Nathan, 2026-12-08).
+  $('lpflow').querySelectorAll('select').forEach(sel => sel.addEventListener('change', () => {
+    const li = sel.closest('li'), i = STAGES.findIndex(x => x.id === sel.dataset.st), s = STAGES[i], o = optList(s.id).find(x => x.id === sel.value);
+    S.pick[s.id] = o.id;
+    li.querySelector('.lptxt').textContent = optTxt(o);
+    li.querySelector('.mine').hidden = false;
+    li.querySelector('.lpd').innerHTML = body(s, o, mins[i]);
+    syncUrl();
+  }));
   const boxes = [...$('lpflow').querySelectorAll('input[type=checkbox]')];
   const paint = () => { const n = boxes.filter(b => b.checked).length; boxes.forEach(b => b.closest('li').classList.toggle('done', b.checked)); $('flowCount').textContent = `${n} of ${boxes.length} steps done`; $('flowReset').disabled = !n; };
   const save = () => { try { localStorage.setItem(ckKey(), JSON.stringify(Object.fromEntries(boxes.map(b => [b.dataset.step, b.checked])))); } catch (e) {} };

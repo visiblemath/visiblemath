@@ -301,6 +301,15 @@ for (const t of tools) {
     const talk = document.querySelector('main section.card.talk.proj-max .frames.vmfr');
     if (!talk) bad('Projector Mode', 'no "Talk about it" card (section.card.talk.proj-max with VM.frames)');
     else if (!talk.querySelector('li[lang="es"]')) bad('Talk about it', 'frame has no Spanish twin');
+    // iPhone Safari re-opens a picker whose <select> is rebuilt or gets focus() after a pick: a change must do neither
+    {
+      let f = 0; const of = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (...a) { if (this.tagName === 'SELECT') f++; return of.apply(this, a); };
+      const sels = [...document.querySelectorAll('main select')].filter(x => x.options.length > 1);
+      sels.forEach(x => { const i = x.selectedIndex; x.selectedIndex = (i + 1) % x.options.length; x.dispatchEvent(new Event('change', { bubbles: true })); });
+      if (sels.some(x => !x.isConnected)) bad('select', 'a change rebuilt a <select> (iPhone re-opens its picker)');
+      if (f) bad('select', 'a change called focus() on a <select> (iPhone re-opens its picker)');
+      HTMLElement.prototype.focus = of;
+    }
     // practice: never the same template twice in a row (VM.practice)
     const pr = document.getElementById('prac');
     if (pr) {
