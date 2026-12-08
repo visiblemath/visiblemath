@@ -316,3 +316,14 @@ body.vm-proj[data-mode=present] .way.vm-masked::after,body.vm-proj[data-mode=pre
 @media(prefers-reduced-motion:reduce){.vm-masked .ans,.way.vm-masked>*,.talk.vm-masked li{transition:none}}
 @media print{.predbar{display:none!important}.vm-masked .ans,.way.vm-masked>*,.talk.vm-masked li{filter:none!important;opacity:1!important}.way.vm-masked::after,.talk.vm-masked::after{display:none!important}}
 @media(max-width:600px){.predbar .predtip{display:none}}
+/* Share challenge (VM.predict): teacher panel + banner on a challenge link */
+.chshare{flex:1 1 100%;display:grid;gap:8px;background:var(--soft);border-radius:12px;padding:12px}
+.chshare[hidden]{display:none}
+.chshare label{font-weight:700;font-size:14px}.chshare .small{margin:0}
+.chshare input{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box}
+.chshare input:focus-visible{outline:3px solid var(--line);outline-offset:1px}
+.chbanner{border:2px solid var(--mark);margin-bottom:12px}
+.chbanner h2{margin:0 0 6px;font-size:20px;color:var(--mark)}.chbanner .chbq{font-size:20px;font-weight:700;margin:0 0 6px}.chbanner .small{margin:0}
+body.vm-proj[data-mode=present] .chbanner .chbq{font-size:28px}
+@media print{.chbanner{display:none!important}}
+.predbar [hidden]{display:none!important}
