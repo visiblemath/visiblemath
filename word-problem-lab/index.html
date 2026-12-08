@@ -157,6 +157,7 @@ button.pill:hover{box-shadow:0 0 0 2px var(--mark)}
 .note{font-size:14px;color:var(--mute);margin-top:6px}
 .sol{margin-top:10px}
 .sol ol{margin:10px 0 0;padding-left:1.3em}.sol li{margin:.35em 0}
+.ckrow[hidden],#planbox[hidden],.trapbox[hidden]{display:none!important}
 .ckrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .ckrow input{font-size:18px;padding:8px 12px;min-height:44px;width:8em;border-radius:10px;border:2px solid var(--grid);background:var(--paper);color:var(--ink)}
 .fbk{font-weight:600;min-height:1.4em;margin-top:6px}.fbk.yes{color:var(--line)}.fbk.no{color:var(--mark)}
@@ -270,6 +271,9 @@ details.tn ol.notes li .es{margin-bottom:4px}
             </div>
           </div>
         </div>
+        <div class="pbox" id="planbox" hidden><h3>My reasoning / plan<span class="es" lang="es">Mi razonamiento / plan</span></h3>
+          <textarea id="myplan" rows="5" style="width:100%;font:16px/1.5 Lexend,system-ui,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--grid);background:var(--paper);color:var(--ink)" aria-label="My reasoning or plan" placeholder="Write your reasoning, a small case you tried, or your proof…"></textarea>
+          <p class="note">Stays on this device only.<span class="esi" lang="es"> · Se queda solo en este dispositivo.</span></p></div>
         <div class="pbox"><h3>Say or write your plan<span class="es" lang="es">Di o escribe tu plan</span></h3>
           <div class="frames2" id="frames"></div>
           <div class="btns" style="margin-top:10px"><button type="button" class="btn" id="exBtn" aria-pressed="false">Show examples for this problem<span class="esi" lang="es"> · Ver ejemplos</span></button></div>
@@ -380,6 +384,11 @@ const SIG = [
   ['original', 'original', 'The amount at the start, before the change.', 'start', 'original', 'La cantidad al inicio, antes del cambio.'],
   ['how many', 'how many', 'The question asks for a count of things.', '?', '¿cuántos?', 'La pregunta pide contar cosas.'],
   ['how much', 'how much', 'The question asks for an amount, often money.', '?', '¿cuánto?', 'La pregunta pide una cantidad, muchas veces dinero.'],
+  ['invariants?', 'invariant', 'Something that never changes, no matter which move you make. It can prove that a goal is impossible.', '≡', 'invariante', 'Algo que nunca cambia, sin importar el movimiento. Puede demostrar que una meta es imposible.'],
+  ['prove|proof|rigorously|justify|show that', 'prove', 'Explain with reasons that work in EVERY case, not just one example.', '∴', 'demostrar', 'Explicar con razones que sirven en TODOS los casos, no solo en un ejemplo.'],
+  ['grid|board', 'grid', 'Rows and columns of cells (squares). A 6 × 8 grid has 6 rows and 8 columns.', 'rows × cols', 'cuadrícula / tablero', 'Filas y columnas de casillas. Una cuadrícula de 6 × 8 tiene 6 filas y 8 columnas.'],
+  ['moves?', 'move', 'One action that follows the rule. Ask: what changes, and what stays the same after one move?', 'step', 'movimiento', 'Una acción que sigue la regla. Pregunta: ¿qué cambia y qué se queda igual después de un movimiento?'],
+  ['is it possible|can you|can we', 'is it possible', 'A Yes/No question. Answer Yes or No, then prove it.', 'Yes / No', '¿es posible?', 'Una pregunta de Sí/No. Responde Sí o No y demuéstralo.'],
   ['integers?|negative numbers?', 'integers', 'Whole numbers and their opposites: …, −2, −1, 0, 1, 2, … Below 0 is negative.', '+ / −', 'enteros', 'Los números enteros y sus opuestos: …, −2, −1, 0, 1, 2, … Debajo de 0 es negativo.'],
   ['seconds?', 'second', 'A unit of time. 60 seconds = 1 minute.', 'time', 'segundo', 'Unidad de tiempo. 60 segundos = 1 minuto.'],
   ['minutes?', 'minute', 'A unit of time. 60 minutes = 1 hour.', 'time', 'minuto', 'Unidad de tiempo. 60 minutos = 1 hora.'],
@@ -446,7 +455,7 @@ function findQty(s, si) {
     const neg = !!m[3]; if (neg) v = -v;
     const q = {si, v, s: st, e: m.index + m[0].length, money: !!m[2], pct: !!m[8], neg, unit: '', mult: false};
     if (m[7] && !m[5] && /^\d+$/.test(m[4])) { q.frac = [+m[4], +m[7]]; q.ftxt = m[4] + '/' + m[7]; }
-    unitAfter(s, q); out.push(q);
+    q.ne = q.e; unitAfter(s, q); flagQty(s, q); out.push(q);
   }
   // fraction words: "one third", "two-fifths", "a quarter", "half of"
   const DEN = {half: 2, halves: 2, third: 3, thirds: 3, quarter: 4, quarters: 4, fourth: 4, fourths: 4, fifth: 5, fifths: 5, sixth: 6, sixths: 6, eighth: 8, eighths: 8, tenth: 10, tenths: 10};
@@ -459,7 +468,7 @@ function findQty(s, si) {
   const rw = new RegExp('\\b(' + Object.keys(NUMW).join('|') + ')\\b', 'gi');
   while ((m = rw.exec(s))) {
     const q = {si, v: NUMW[m[1].toLowerCase()], s: m.index, e: m.index + m[0].length, money: false, pct: false, neg: false, unit: '', mult: false, word: true};
-    unitAfter(s, q); if (q.unit) out.push(q);
+    q.ne = q.e; unitAfter(s, q); flagQty(s, q); if (q.unit) out.push(q);
   }
   return out.sort((a, b) => a.s - b.s);
 }
@@ -523,8 +532,83 @@ function findTarget(P) {
   return {si: P.qi, t0, t1, phrase, kind};
 }
 
+/* ---------------- eligibility gate: which kind of problem is this? ---------------- */
+// Branch 1 = numeric (ratio, rate, percent, equation …) · Branch 2 = reasoning / grid / proof · Branch 3 = unclear
+function reasonKind(P) {
+  const low = P.text.toLowerCase(), ql = P.qi >= 0 ? P.sents[P.qi].t.toLowerCase() : '';
+  const strong = /\b(sub-?rectangles?|every cell|each cell|all cells|all the cells|initial state|invariants?|colou?ring|chessboard|tilings?|pigeonhole|dominoes|domino)\b/.test(low)
+    || (/\b(grid|board|table)\b/.test(low) && /\b(moves?|tiles?|cells?|squares?)\b/.test(low));
+  const proof = /\b(prove|proof|show that|explain why|justify|rigorous(ly)?|determine whether|find all|for which)\b/.test(low);
+  const yesno = /^(?:[^,?]*,\s*)?(can|could|is|are|does|do|will|would)\b/.test(ql) || /\b(is it possible|can you|can we|is there a way|does there exist|is it true)\b/.test(ql);
+  const asksNumber = /\bhow (many|much)\b|\bwhat (is|was|are|will)\b|\bfind the\b/.test(ql);
+  if (strong || proof) return {kind: 'proof', strong, proof, yesno: yesno && !asksNumber};
+  if (yesno && !asksNumber) return {kind: 'yesno', yesno: true};
+  return null;
+}
+// numbers that are NOT quantities to scale: grid sizes (2026 × 2026, 6 by 8) and starting states (initially … 0)
+function flagQty(s, q) {
+  const tail = s.slice(q.ne), head = s.slice(0, q.s);
+  if (/^\s*(?:[×xX*]|by)\s*(?:\d|[a-z]\b)/.test(tail) || /(?:\d|\b[a-z])\s*(?:[×xX*]|by)\s*$/.test(head)) q.dim = true;
+  if (/(initially|at first|at the start|starts? (?:at|with)|begins? (?:at|with)|(?:every|each|all(?: the)?) cells?\b[^.]{0,30}\b(?:has|have|contains?|is|are|equals?|shows?)|contains? the number|has the value|value of|is written)\s*(?:the number|the value|a|an)?\s*$/i.test(head)) q.init = true;
+}
+const QQ = P => P.qty.filter(q => !q.dim && !q.init);
+// last check: never print a meaningless answer such as "0 grid"
+function saneSol(P, sol) {
+  if (!sol) return false;
+  if (sol.answer === undefined) return true;
+  if (!isFinite(sol.answer)) return false;
+  const strict = /^(rate|ratio|equation|compare|sumdiff|pctmore)$/.test(P.type);
+  if (strict && sol.answer <= 0) return false;
+  if (/^(chain|percent|pchange)$/.test(P.type) && sol.answer < 0) return false;
+  if (/\b(grids?|boards?|cells?|moves?|tiles?|squares?)\b/i.test(sol.unit || '') && !/\bhow many (cells|moves|tiles|squares)\b/i.test(P.text)) return false;
+  return true;
+}
+// tile size and grid sizes, for the reasoning hints
+function gridFacts(P) {
+  const pairs = [...P.text.matchAll(/(\d+)\s*[×xX*]\s*(\d+)/g)].map(m => [+m[1], +m[2]]);
+  const tile = pairs.find(p => Math.min(...p) === 1 && Math.max(...p) > 1), k = tile ? Math.max(...tile) : 0;
+  const grid = pairs.find(p => Math.min(...p) > 3) || null;
+  return {k, grid};
+}
+function reasoningPlan(P) {
+  const {k, grid} = gridFacts(P), rk = P.rk || {}, facts = [];
+  if (grid && k) { const [a, b] = grid, cells = a * b;
+    facts.push(L2(`${fmt(a)} ÷ ${k} = ${fmt(Math.floor(a / k))} remainder ${a % k}.`, `${fmt(a)} ÷ ${k} = ${fmt(Math.floor(a / k))}, residuo ${a % k}.`));
+    facts.push(L2(`The grid has ${fmt(a)} × ${fmt(b)} = ${fmt(cells)} cells. ${fmt(cells)} ÷ ${k} has remainder ${cells % k}.`, `La cuadrícula tiene ${fmt(a)} × ${fmt(b)} = ${fmt(cells)} casillas. ${fmt(cells)} ÷ ${k} tiene residuo ${cells % k}.`)); }
+  if (rk.kind === 'yesno') return {facts, k, grid, tips: [
+    L2('Answer type: Yes or No — with a reason that uses numbers.', 'Tipo de respuesta: Sí o No, con una razón que use números.'),
+    L2('Find the number you need (for example the total cost, total time, or total amount).', 'Encuentra el número que necesitas (por ejemplo el costo total, el tiempo total o la cantidad total).'),
+    L2('Compare it with what you have: is it more, less, or the same?', 'Compáralo con lo que tienes: ¿es más, menos o igual?'),
+    L2('Answer Yes or No, and show the two numbers you compared.', 'Responde Sí o No y muestra los dos números que comparaste.')]};
+  const tips = [
+    L2(rk.yesno ? 'Decide the answer type: Yes or No, then prove it. One example proves “Yes”. Something that never changes (an invariant) proves “No”.' : 'This asks for an explanation or proof, not one number. Say clearly what you will prove.',
+      rk.yesno ? 'Decide el tipo de respuesta: Sí o No, y demuéstralo. Un ejemplo demuestra «Sí». Algo que nunca cambia (un invariante) demuestra «No».' : 'Esto pide una explicación o demostración, no un solo número. Di claramente qué vas a demostrar.'),
+    L2(`Try small cases first${k ? ` (${k}×${k}, ${k + 1}×${k + 1}, ${2 * k}×${2 * k})` : ' (2×2, 3×3, 4×4)'}. What always works? What never works?`, `Prueba primero casos pequeños${k ? ` (${k}×${k}, ${k + 1}×${k + 1}, ${2 * k}×${2 * k})` : ' (2×2, 3×3, 4×4)'}. ¿Qué siempre funciona? ¿Qué nunca funciona?`),
+    k ? L2(`Count: each move adds 1 to exactly ${k} cells, so the total of all cells goes up by ${k} every move. What total do you need at the end?`, `Cuenta: cada movimiento suma 1 a exactamente ${k} casillas, así que el total sube ${k} en cada movimiento. ¿Qué total necesitas al final?`)
+      : L2('Count something: the total, the number of moves, or how many items change each time.', 'Cuenta algo: el total, el número de movimientos o cuántas cosas cambian cada vez.'),
+    k ? L2(`Look for an invariant: color cell (row + column) by its remainder when divided by ${k}. A 1×${k} or ${k}×1 tile always covers one cell of each color.`, `Busca un invariante: colorea cada casilla según el residuo de (fila + columna) ÷ ${k}. Una ficha de 1×${k} o ${k}×1 siempre cubre una casilla de cada color.`)
+      : L2('Look for an invariant: parity (even/odd), a remainder, or a coloring that never changes after a move.', 'Busca un invariante: paridad (par/impar), un residuo o un coloreado que nunca cambia después de un movimiento.')];
+  return {facts, tips, k, grid};
+}
+// small-case sketch for grid / tile problems: cells colored by (row + column) mod k, two sample tiles
+function drawGrid(P, C) {
+  const {k} = gridFacts(P); if (!k || k > 6) return '';
+  const n = k * 2, cs = Math.min(44, Math.floor(300 / n)), x0 = 40, y0 = 30, cols = [[C.line, .22], [C.gold, .3], [C.mark, .14], [C.ink, .08], [C.line, .5], [C.gold, .6]];
+  let body = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const [col, op] = cols[(r + c) % k];
+    body += `<rect x="${x0 + c * cs}" y="${y0 + r * cs}" width="${cs}" height="${cs}" fill="${col}" fill-opacity="${op}" stroke="${C.grid}" stroke-width="1.5"/>`;
+    body += tx(x0 + c * cs + cs / 2, y0 + r * cs + cs / 2 + 5, '0', C, {size: 13, w: 400, fill: C.mute}); }
+  body += `<rect x="${x0 + cs}" y="${y0 + cs}" width="${cs * k}" height="${cs}" fill="none" stroke="${C.mark}" stroke-width="4" rx="4"/>`;
+  body += `<rect x="${x0 + (n - 1) * cs}" y="${y0 + 2 * cs}" width="${cs}" height="${cs * k}" fill="none" stroke="${C.mark}" stroke-width="4" rx="4"/>`;
+  const lx = x0 + n * cs + 30;
+  body += tx(lx, y0 + 20, W(`Small case: ${n}×${n}`, `Caso pequeño: ${n}×${n}`), C, {a: 'start', size: 16}) + tx(lx, y0 + 46, W(`Red outlines = 1×${k} and ${k}×1 moves`, `Rojo = movimientos 1×${k} y ${k}×1`), C, {a: 'start', size: 13, w: 400, fill: C.mute})
+    + tx(lx, y0 + 68, W(`Colors repeat every ${k} cells`, `Los colores se repiten cada ${k} casillas`), C, {a: 'start', size: 13, w: 400, fill: C.mute});
+  return wrapSvg(660, Math.max(y0 + n * cs + 30, 160), body, C);
+}
+
 function classify(P) {
-  const low = P.text.toLowerCase(), Q = P.qty, plain = Q.filter(q => !q.pct && !q.mult);
+  const rk = reasonKind(P); if (rk) { P.rk = rk; return 'reasoning'; }
+  const low = P.text.toLowerCase(), Q = QQ(P), plain = Q.filter(q => !q.pct && !q.mult);
   if (/\bsum\b/.test(low) && /\bdifference\b/.test(low)) return 'sumdiff';
   if (/\d\s?%\s+(more|less|fewer)\s+[a-z]+(\s+[a-z]+)?\s+than\b/.test(low)) return 'pctmore';
   const intLike = Q.some(q => q.neg) || /below (zero|sea level)|temperature|elevation|°|degrees/.test(low);
@@ -559,7 +643,7 @@ const L2 = (en, es) => ({en, es});
 /* ---------------- solvers: one per problem type ---------------- */
 const SOLVE = {
   ratio(P) {
-    const q = P.qty.filter(x => !x.pct && !x.mult); if (q.length < 2) return null;
+    const q = QQ(P).filter(x => !x.pct && !x.mult); if (q.length < 2) return null;
     const [a, b, c] = q, ua = a.unit || 'units', ub = b.unit || 'units';
     const out = {auto: 'dnl', relate: L2(`The two amounts grow together. Every group has ${qt(a)} and ${qt(b)}. To keep the same ratio, multiply both amounts by the same number.`, `Las dos cantidades crecen juntas. Cada grupo tiene ${qt(a)} y ${qt(b)}. Para mantener la misma razón, multiplica las dos cantidades por el mismo número.`)};
     if (!c) { out.eq = {L: [T(a), O(':'), T(b)], R: []}; return out; }
@@ -583,7 +667,7 @@ const SOLVE = {
     return out;
   },
   rate(P) {
-    const q = P.qty.filter(x => !x.pct && !x.mult); if (q.length < 2 && !q.some(x => rateTail(P, x))) return null;
+    const q = QQ(P).filter(x => !x.pct && !x.mult); if (q.length < 2 && !q.some(x => rateTail(P, x))) return null;
     // 1) find the rate: "100 grams per hour", "$12 each", "116 miles in 2 hours"
     let R = null;
     for (const x of q) { const t = rateTail(P, x); if (t) { R = {num: x, n: t.n, D: t.D, bq: t.num ? q.find(y => y.si === x.si && y.s > x.e && y.s - x.e < 14) : undefined}; break; } }
@@ -648,7 +732,8 @@ const SOLVE = {
     return out;
   },
   rateOld(P) {
-    const q = P.qty.filter(x => !x.pct && !x.mult); if (q.length < 2) return null;
+    const q = QQ(P).filter(x => !x.pct && !x.mult); if (q.length < 2) return null;
+    if (!(q[0].unit || q[0].money) || !(q[1].unit || q[1].money)) return null; // a rate needs two real quantities with units
     const out = {auto: 'dnl', relate: null};
     if (q.length >= 3) {
       const [a, b, c] = q; const r = a.v / b.v;
@@ -685,7 +770,7 @@ const SOLVE = {
     return out;
   },
   percent(P) {
-    const pq = P.qty.find(x => x.pct), plain = P.qty.filter(x => !x.pct && !x.mult);
+    const pq = QQ(P).find(x => x.pct), plain = QQ(P).filter(x => !x.pct && !x.mult);
     const low = P.text.toLowerCase(), ql = P.qi >= 0 ? P.sents[P.qi].t.toLowerCase() : '';
     const out = {auto: 'tape'};
     if (!pq && plain.length >= 2) { // what percent is a of b
@@ -724,7 +809,7 @@ const SOLVE = {
     return out;
   },
   pchange(P) {
-    const q = P.qty.filter(x => !x.pct && !x.mult); if (q.length < 2) return null;
+    const q = QQ(P).filter(x => !x.pct && !x.mult); if (q.length < 2) return null;
     const [o, n] = q, ch = n.v - o.v, ans = ch / o.v * 100, up = ch >= 0, unit = o.unit;
     return {auto: 'tape', answer: Math.abs(ans), pct: true, unit: '%',
       relate: L2(`Find the change (new − original), then compare the change to the ORIGINAL amount. Percent change = change ÷ original × 100.`, `Encuentra el cambio (nuevo − original) y compáralo con la cantidad ORIGINAL. Cambio porcentual = cambio ÷ original × 100.`),
@@ -742,7 +827,7 @@ const SOLVE = {
       dnl: {top: {name: unit || 'amount', t: [V(0, ''), V(Math.abs(ch), ''), T(o)]}, bot: {name: 'percent', t: [V(0, '', {pct: true}), X('%', {pct: true}), V(100, '', {pct: true})]}, pos: [0, Math.abs(ch), o.v]}};
   },
   integer(P) {
-    const q = P.qty.filter(x => !x.pct && !x.mult); if (!q.length) return null;
+    const q = QQ(P).filter(x => !x.pct && !x.mult); if (!q.length) return null;
     const UP = /\b(rose|rise|rises|risen|increased?|warmed|warmer|climbed?|climbs|gained?|up|higher|ascended?|ascends|deposit(?:ed|s)?|earned?|adds?|added|grew)\b/i,
       DOWN = /\b(fell|falls?|fallen|dropped|drops?|decreased?|cooled|colder|descended?|descends|dove|dives?|sank|sinks?|lost|loses?|down|lower|withdrew|spent|spends?|owes?)\b/i;
     let prevEnd = {}; const moves = [];
@@ -776,7 +861,7 @@ const SOLVE = {
       nl: {min: Math.min(0, ...vals), max: Math.max(0, ...vals), name: deg ? 'degrees' : unit, pts: [{v: vals[0], t: st ? T(st, 'start') : V(0, 'start')}, {v: ans, t: X('end'), end: true}], jumps}});
   },
   equation(P) {
-    const q = P.qty.filter(x => !x.pct && !x.mult); if (q.length < 3) return null;
+    const q = QQ(P).filter(x => !x.pct && !x.mult); if (q.length < 3) return null;
     const sOf = x => P.sents[x.si].t.toLowerCase();
     let tot = q.find(x => /\b(total|in all|altogether|bill|spent|all together)\b/.test(sOf(x)));
     let rate = q.find(x => x !== tot && /\b(each|per|every|a ticket|apiece)\b/.test(sOf(x)));
@@ -1037,12 +1122,14 @@ function unitClues(P) {
 function traps(P) {
   const low = P.text.toLowerCase(), out = [];
   const add = (key, en, es) => out.push({key, en, es});
+  if (P.type === 'reasoning') add('kind', `Problem type: ${P.rk && P.rk.yesno ? 'Yes/No + proof' : 'reasoning / proof'}. Numbers like grid sizes (${gridFacts(P).grid ? gridFacts(P).grid.join(' × ') : 'm × n'}) and starting values are not amounts to scale. Do not use a unit rate here.`, `Tipo de problema: ${P.rk && P.rk.yesno ? 'Sí/No + demostración' : 'razonamiento / demostración'}. Los tamaños de la cuadrícula y los valores iniciales no son cantidades para escalar. No uses una tasa unitaria aquí.`);
+  if (P.type === 'unclear') add('kind', 'Not enough clear information to compute one number. Mark what you need to find in Step 2, or write your own plan in Step 3.', 'No hay suficiente información clara para calcular un número. Marca lo que buscas en el paso 2 o escribe tu plan en el paso 3.');
   if (/\b(remaining|remainder|left ?over|the rest|what was left|what is left|what remains)\b|\bafter (spending|giving|selling|using|eating|paying|reading)\b/.test(low))
     add('rem', 'Remainder trap: a fraction or percent “of the remaining” is taken from what is left at that step, not from the original whole.', 'Trampa del resto: una fracción o porcentaje «de lo que queda» se toma de lo que queda en ese paso, no del total original.');
-  if (/\b(initially|at first|originally|in the beginning|at the start|started with|to begin with)\b/.test(low) && /\b(after|later|now|then|becomes?|became|in the end|finally|left)\b/.test(low) || /\bwent (up|down)\b.*\b(then|later|after)\b/.test(low))
+  if (P.type !== 'reasoning' && /\b(initially|at first|originally|in the beginning|at the start|started with|to begin with)\b/.test(low) && /\b(after|later|now|then|becomes?|became|in the end|finally|left)\b/.test(low) || /\bwent (up|down)\b.*\b(then|later|after)\b/.test(low))
     add('ba', 'Before vs. after: keep the starting amount and the amount after each change separate. Label them “before” and “after”.', 'Antes y después: separa la cantidad inicial y la cantidad después de cada cambio. Márcalas «antes» y «después».');
   const cm = low.match(/\b(more|less|fewer)\s+(?:[a-z]+\s+){0,2}than\s+(?:the\s+)?([a-z]+)|\btimes as (?:many|much)(?:\s+[a-z]+)?\s+as\s+([a-z]+)/);
-  if (cm || /percent (more|less)|% (more|less|fewer)/.test(low)) { const base = cm ? (cm[2] || cm[3]) : '';
+  if (P.type !== 'reasoning' && (cm || /percent (more|less)|% (more|less|fewer)/.test(low))) { const base = cm ? (cm[2] || cm[3]) : '';
     add('base', `Comparison base: the amount after “than” or “as”${base ? ` (${base})` : ''} is the base you compare to. It is the 100% or the 1 box.`, `Base de comparación: la cantidad después de «than» o «as»${base ? ` (${base})` : ''} es la base con la que comparas. Es el 100% o la caja de 1.`); }
   if (/\b(total|sum|difference|together|combined|at the same time|twice as many|in all|altogether|both)\b/.test(low) || unitClues(P).length || /\bat (?:this|the same|this same) (rate|pace)\b/.test(low))
     add('link', 'Linked quantities: the amounts are connected. You may need an in-between answer (a total, a unit rate, or a converted unit) before the final answer.', 'Cantidades conectadas: las cantidades están relacionadas. Quizás necesites una respuesta intermedia (un total, una tasa unitaria o una unidad convertida) antes de la respuesta final.');
@@ -1148,7 +1235,8 @@ function go(quiet) {
   $('msg').textContent = '';
   const P = parse(text); S.P = P; S.adjusted = false; S.solN = 0; S.diag = 'auto'; S.step = 1; S.max = 1;
   S.sol = (SOLVE[P.type] && safe(() => SOLVE[P.type](P))) || null;
-  if (!S.sol && P.type !== 'generic') { P.type = 'generic'; }
+  if (S.sol && !saneSol(P, S.sol)) { S.sol = null; P.type = 'unclear'; }
+  if (!S.sol && !/^(generic|reasoning|unclear)$/.test(P.type)) { P.type = 'unclear'; }
   autoTags();
   if (!P.qty.length) $('msg').textContent = 'I did not find any numbers. You can still read the sentences and tag words in Step 2. · No encontré números; puedes marcar palabras en el paso 2.';
   if (!quiet) try { const u = new URL(location.href); u.search = S.sample >= 0 ? '?s=' + (S.sample + 1) : (text.length < 700 ? '?p=' + encodeURIComponent(text) : ''); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
@@ -1180,7 +1268,7 @@ function items() {
 }
 
 /* ---------------- render ---------------- */
-function renderAll() { renderStep1(); renderStep2(); renderStep3(); renderStep4(); }
+function renderAll() { renderStep1(); renderStep2(); renderStep3(); renderBranch(); renderStep4(); }
 
 function renderStep1() {
   const P = S.P;
@@ -1202,10 +1290,10 @@ function renderStep1() {
   const seen = [...new Set(P.sig.map(g => g.g))];
   $('chips').innerHTML = seen.length ? seen.sort((a, b) => (SIG[a].op === 'time' || /length|weight|mass|volume/.test(SIG[a].op)) - (SIG[b].op === 'time' || /length|weight|mass|volume/.test(SIG[b].op))).map(g => `<button type="button" class="sg" data-g="${g}" aria-expanded="false">${esc(SIG[g].en)}<span class="esi" lang="es"> · ${esc(SIG[g].es)}</span></button>`).join('') : `<span class="none">No math signal words found. Read each sentence slowly: what happens to the numbers?<span class="es" lang="es">No hay palabras clave. Lee cada oración despacio: ¿qué pasa con los números?</span></span>`;
   $('wcard').hidden = true;
-  const IDEA = {ratio: 'ratio', rate: 'unit rate', percent: 'percent', pchange: 'percent change', integer: 'integers', equation: 'equation', compare: 'times as many', balance: 'equation', chain: 'left', sumdiff: 'difference', pctmore: 'more than'};
+  const IDEA = {ratio: 'ratio', rate: 'unit rate', percent: 'percent', pchange: 'percent change', integer: 'integers', equation: 'equation', compare: 'times as many', balance: 'equation', chain: 'left', sumdiff: 'difference', pctmore: 'more than', reasoning: P.rk && P.rk.kind === 'proof' ? 'invariant' : 'is it possible'};
   const gi = SIG.findIndex(g => g.en === IDEA[P.type]);
   $('bigRow').hidden = gi < 0;
-  const ABOUT = {chain: ['what is left (or the new amount) after each step', 'lo que queda (o la nueva cantidad) después de cada paso'], sumdiff: ['two numbers linked by their sum and their difference', 'dos números unidos por su suma y su diferencia'], pctmore: ['a percent more or less than a base amount', 'un porcentaje más o menos que una cantidad base']}[P.type];
+  const ABOUT = {reasoning: ['reasoning and proof — it is NOT solved with a unit rate or one equation', 'razonamiento y demostración — NO se resuelve con una tasa unitaria ni con una sola ecuación'], unclear: null, chain: ['what is left (or the new amount) after each step', 'lo que queda (o la nueva cantidad) después de cada paso'], sumdiff: ['two numbers linked by their sum and their difference', 'dos números unidos por su suma y su diferencia'], pctmore: ['a percent more or less than a base amount', 'un porcentaje más o menos que una cantidad base']}[P.type];
   if (gi >= 0) $('bigidea').innerHTML = `<button type="button" class="sg" data-g="${gi}" aria-expanded="false">${esc(SIG[gi].en)}<span class="esi" lang="es"> · ${esc(SIG[gi].es)}</span></button><span class="note" style="margin:0">This problem is about ${esc(ABOUT ? ABOUT[0] : SIG[gi].en)}.<span class="esi" lang="es"> · Este problema trata de: ${esc(ABOUT ? ABOUT[1] : SIG[gi].es)}.</span></span>`;
   $('sum1').innerHTML = ` · ${P.sents.length} sentence${P.sents.length === 1 ? '' : 's'}, ${seen.length} math word${seen.length === 1 ? '' : 's'}<span class="esi" lang="es"> (${P.sents.length} oraciones, ${seen.length} palabras)</span>`;
 }
@@ -1236,13 +1324,13 @@ function renderStep2() {
   $('adjs').innerHTML = S.P.sents.map((s, si) => `<li><span class="sn">${si === S.P.qi ? 'Q' : 'S' + (si + 1)}</span>${s.toks.map((tk, ti) => `<button type="button" class="tk ${S.tags[si][ti]}" data-si="${si}" data-ti="${ti}" aria-label="${esc(tk.w)}: ${S.tags[si][ti] === 'g' ? 'given' : S.tags[si][ti] === 'u' ? 'unknown' : 'not tagged'}">${esc(tk.w)}</button>`).join('')}</li>`).join('');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-it]'); if (!b || !S.P) return; const [si, a, z] = b.dataset.it.split(':').map(Number);
-  const cur = S.tags[si][a], nx = {'': 'g', g: 'u', u: ''}[cur]; for (let i = a; i <= z; i++) S.tags[si][i] = nx; S.adjusted = true; renderStep2(); renderStep3(); renderStep4(); });
+  const cur = S.tags[si][a], nx = {'': 'g', g: 'u', u: ''}[cur]; for (let i = a; i <= z; i++) S.tags[si][i] = nx; S.adjusted = true; renderStep2(); renderStep3(); renderBranch(); renderStep4(); });
 $('adjBtn').addEventListener('click', () => { const p = $('adjPanel'); p.hidden = !p.hidden; $('adjBtn').setAttribute('aria-expanded', String(!p.hidden)); });
 $('adjs').addEventListener('click', e => { const b = e.target.closest('.tk'); if (!b) return; const si = +b.dataset.si, ti = +b.dataset.ti;
   S.tags[si][ti] = {'': 'g', g: 'u', u: ''}[S.tags[si][ti]]; S.adjusted = true;
-  renderStep2(); renderStep3(); renderStep4();
+  renderStep2(); renderStep3(); renderBranch(); renderStep4();
   const nb = $('adjs').querySelector(`.tk[data-si="${si}"][data-ti="${ti}"]`); if (nb) nb.focus(); });
-$('adjReset').addEventListener('click', () => { autoTags(); S.adjusted = false; renderStep2(); renderStep3(); renderStep4(); });
+$('adjReset').addEventListener('click', () => { autoTags(); S.adjusted = false; renderStep2(); renderStep3(); renderBranch(); renderStep4(); });
 
 // The unknown with its conditions: "Total grams of grain" + "for 2 chickens in 3,600 minutes"
 const PREP_ES = {in: 'en', for: 'para', after: 'después de', with: 'con', at: 'a', on: 'en', by: 'para', during: 'durante', within: 'dentro de', to: 'a', from: 'de', of: 'de'};
@@ -1291,11 +1379,33 @@ function renderStep3() {
   const F = [['Starter', 'Inicio', 'The problem gives me ___ and asks for ___.', 'El problema me da ___ y pregunta por ___.', `The problem gives me ${giv} and asks for ${targetLabel()}.`, `El problema me da ${giv} y pregunta por ${targetLabelEs()}.`],
     ['Reasoning', 'Razonamiento', 'I will use ___ because ___.', 'Voy a usar ___ porque ___.', `I will use ${st.en}.`, `Voy a usar ${st.es}.`],
     ['Plan', 'Plan', 'First I need to find ___, then I can ___.', 'Primero necesito encontrar ___, luego puedo ___.', `First I need to find ${fi.en}, then I can ${th.en}.`, `Primero necesito encontrar ${fi.es}, luego puedo ${th.es}.`]];
+  if (S.P.type === 'reasoning') { const {k} = gridFacts(S.P); F.splice(0, 3,
+    ['Starter', 'Inicio', 'The question asks whether ___.', 'La pregunta pide saber si ___.', `The question asks whether we can ${(S.P.qi >= 0 ? S.P.sents[S.P.qi].t : '').replace(/^.*?\b(?:can you|can we|is it possible to)\s+/i, '').replace(/\?$/, '')}.`, 'La pregunta pide saber si es posible lograr la meta.'],
+    ['Reasoning', 'Razonamiento', 'I will look at ___ because it never changes after a move.', 'Voy a mirar ___ porque nunca cambia después de un movimiento.', k ? `I will look at the total of all cells (and a coloring by remainder ÷ ${k}) because each move changes them in the same way.` : 'I will look at the total because each move changes it in the same way.', k ? `Voy a mirar el total de las casillas (y un coloreado por residuo ÷ ${k}) porque cada movimiento los cambia igual.` : 'Voy a mirar el total porque cada movimiento lo cambia igual.'],
+    ['Plan', 'Plan', 'First I will try a small case like ___, then I will ___.', 'Primero probaré un caso pequeño como ___, luego ___.', k ? `First I will try a small case like ${k}×${k} and ${k + 1}×${k + 1}, then I will check the remainder of the total when divided by ${k}.` : 'First I will try a small case, then I will look for a pattern that never changes.', k ? `Primero probaré ${k}×${k} y ${k + 1}×${k + 1}, luego revisaré el residuo del total al dividir entre ${k}.` : 'Primero probaré un caso pequeño, luego buscaré un patrón que nunca cambia.']); }
   const bl = s => esc(s).replace(/___/g, '<span class="blank"></span>');
   $('frames').innerHTML = F.map(f => `<div class="fr"><div class="flv">${f[0]}<span class="esi" lang="es"> · ${f[1]}</span></div>
     <div class="row"><span>${bl(f[2])}</span><button type="button" class="spk" data-say="${esc(f[2].replace(/___/g, ', blank, '))}" data-lang="en-US" aria-label="Listen">${SPK}</button></div>
     <div class="row" lang="es"><span>${bl(f[3])}</span><button type="button" class="spk" data-say="${esc(f[3].replace(/___/g, ', espacio, '))}" data-lang="es-US" aria-label="Escuchar">${SPK}</button></div>
     <div class="ex row"><span>Example: ${esc(f[4])}<span class="es" lang="es">Ejemplo: ${esc(f[5])}</span></span><button type="button" class="spk" data-say="${esc(f[4])}" data-lang="en-US" aria-label="Listen to the example">${SPK}</button></div></div>`).join('');
+}
+function renderBranch() {
+  const R = S.P.type === 'reasoning', U = S.P.type === 'unclear' || S.P.type === 'generic';
+  $('planbox').hidden = !(R || U);
+  const key = 'wpl-plan:' + S.P.text.slice(0, 120);
+  try { $('myplan').value = localStorage.getItem(key) || ''; } catch (e) { $('myplan').value = ''; }
+  $('myplan').oninput = () => { try { localStorage.setItem(key, $('myplan').value); } catch (e) {} };
+  if (R) {
+    const rp = reasoningPlan(S.P), yes = S.P.rk && S.P.rk.yesno, q = S.P.qi >= 0 ? S.P.sents[S.P.qi].t : '';
+    const pf = S.P.rk && S.P.rk.kind === 'proof';
+    $('find').innerHTML = `<p style="margin:0">${esc(q)}</p><span class="var">${yes ? 'Answer type: Yes or No — with ' + (pf ? 'a proof' : 'a reason') : 'Answer type: an explanation / proof'}</span><span class="es" lang="es">${yes ? 'Tipo de respuesta: Sí o No, con una demostración' : 'Tipo de respuesta: una explicación / demostración'}</span>`;
+    $('relate').innerHTML = `<p style="margin:0"><b>${pf ? 'This is a reasoning / combinatorics / proof problem.' : 'This is a Yes / No question.'}</b> ${pf ? 'It is not solved with a unit rate or one equation, so there is no “x = …” here.' : 'Compute what you need, then compare and answer Yes or No.'}</p><p class="es" lang="es">Este es un problema de razonamiento / combinatoria / demostración. No se resuelve con una tasa unitaria ni con una ecuación, así que aquí no hay «x = …».</p>`
+      + `<p class="note">Open the hints below one at a time. Try each idea on paper before you open the next one.<span class="esi" lang="es"> · Abre las pistas una a la vez y prueba cada idea en papel antes de abrir la siguiente.</span></p>`;
+    $('sum3').textContent = ' · reasoning / proof'; $('chkRow').hidden = true;
+  } else if (U) {
+    $('relate').insertAdjacentHTML('afterbegin', `<p style="margin:0 0 6px;font-weight:600;color:var(--mark)">I cannot compute one clear number from this text, so I will not guess.<span class="es" lang="es">No puedo calcular un número claro con este texto, así que no voy a adivinar.</span></p>`);
+    $('relate').insertAdjacentHTML('beforeend', `<p class="note">Next: mark what you need to find in Step 2 (gold), or write your own plan below.<span class="esi" lang="es"> · Marca lo que buscas en el paso 2 o escribe tu plan abajo.</span></p>`);
+  }
 }
 // one bullet per sentence: the sentence (short version) with its given facts in bold
 function factLine(si, its) {
@@ -1324,6 +1434,12 @@ function genericRelate(gi) {
 }
 // Progressive hints: 1 trap & unit check → 2 bridge step → 3 set up the math → worked steps (one per click)
 function solSteps() {
+  if (S.P.type === 'reasoning') { const t = reasoningPlan(S.P).tips, f = reasoningPlan(S.P).facts;
+    const lab = S.P.rk && S.P.rk.kind === 'yesno' ? [['Hint 1 · What kind of answer', 'Pista 1 · Qué tipo de respuesta'], ['Hint 2 · Find the number', 'Pista 2 · Encuentra el número'], ['Hint 3 · Compare', 'Pista 3 · Compara'], ['Hint 4 · Answer', 'Pista 4 · Responde']] : [['Hint 1 · What kind of answer', 'Pista 1 · Qué tipo de respuesta'], ['Hint 2 · Small cases', 'Pista 2 · Casos pequeños'], ['Hint 3 · Count something', 'Pista 3 · Cuenta algo'], ['Hint 4 · Look for an invariant', 'Pista 4 · Busca un invariante']];
+    const out = t.map((x, i) => ({en: x.en, es: x.es, hen: lab[i][0], hes: lab[i][1]}));
+    if (f.length) out.splice(3, 0, {en: f.map(x => x.en).join(' '), es: f.map(x => x.es).join(' '), hen: 'Useful facts', hes: 'Datos útiles'});
+    out.push({en: 'Now write your answer (Yes/No) and your reasons in “My reasoning / plan”.', es: 'Ahora escribe tu respuesta (Sí/No) y tus razones en «Mi razonamiento / plan».', hen: 'Your turn', hes: 'Tu turno'});
+    return out; }
   const sol = S.sol, cl = [...unitClues(S.P), ...traps(S.P)];
   const h1 = cl.length ? L2('Trap & unit check: watch for ' + cl.map(c => c.en.split(':')[0].toLowerCase()).join(', ') + '. ' + cap(cl[0].en.split(': ').slice(1).join(': ')), 'Revisa trampas y unidades: cuidado con ' + cl.map(c => c.es.split(':')[0].toLowerCase()).join(', ') + '. ' + cap(cl[0].es.split(': ').slice(1).join(': ')))
     : L2('Trap & unit check: all units match. Is the question about the start, a change, or the end?', 'Revisa trampas y unidades: las unidades coinciden. ¿La pregunta es sobre el inicio, un cambio o el final?');
@@ -1343,7 +1459,7 @@ function paintSol() {
   const st = solSteps();
   $('solSteps').innerHTML = st.slice(0, S.solN).map(s => `<li style="list-style:none;margin-left:-1.3em"><span class="hlab">${esc(s.hen)}<span class="esi" lang="es"> · ${esc(s.hes)}</span></span>${esc(s.en.replace(/^(Trap & unit check|Set up the math|Bridge step): /, ''))}<span class="es" lang="es">${esc(s.es.replace(/^(Revisa trampas y unidades|Plantea la operación|Paso puente): /, ''))}</span></li>`).join('');
   $('solNext').disabled = S.solN >= st.length;
-  $('solNext').innerHTML = S.solN === 0 ? IN('Show hint 1', 'Ver pista 1') : S.solN < 3 ? IN('Next hint', 'Siguiente pista') : S.solN === 3 ? IN('Show worked step 1', 'Ver paso resuelto 1') : IN('Next worked step', 'Siguiente paso resuelto');
+  $('solNext').innerHTML = S.solN === 0 ? IN('Show hint 1', 'Ver pista 1') : S.P.type === 'reasoning' || S.solN < 3 ? IN('Next hint', 'Siguiente pista') : S.solN === 3 ? IN('Show worked step 1', 'Ver paso resuelto 1') : IN('Next worked step', 'Siguiente paso resuelto');
   $('solReset').hidden = !S.solN;
 }
 $('solBtn').addEventListener('click', () => { const p = $('solPanel'); p.hidden = !p.hidden; $('solBtn').setAttribute('aria-expanded', String(!p.hidden)); });
@@ -1444,6 +1560,13 @@ function drawDiagram(forExport) {
   const gen = S.P.type === 'generic' || !S.sol || S.adjusted;
   const dm = {split: (useSol && sol.split) || null, eq: (useSol && sol.eq) || g.eq, tape: (useSol && sol.tape) || (gen ? g.tape : null), nl: (useSol && sol.nl) || (gen ? g.nl : null), dnl: (useSol && sol.dnl) || (gen ? g.dnl : null)};
   let svg = '', used = kind;
+  if (S.P.type === 'reasoning') {
+    svg = drawGrid(S.P, C); if (forExport) return svg || drawEq(dm.eq, C);
+    $('dname').innerHTML = IN('Small-case sketch', 'Boceto de un caso pequeño') + `<span class="note" style="display:block;font-weight:400">Reasoning problems do not use a tape, number line or rate diagram. Draw a small case instead.<span class="esi" lang="es"> · Los problemas de razonamiento no usan cinta ni recta numérica; dibuja un caso pequeño.</span></span>`;
+    $('diag').innerHTML = svg || `<p class="note" style="margin:8px">Sketch a small version of the problem on paper (for example a 3×3 or 4×4 case) and test the rule by hand.<span class="es" lang="es">Dibuja en papel una versión pequeña del problema (por ejemplo 3×3 o 4×4) y prueba la regla a mano.</span></p>`;
+    $('dcap').innerHTML = svg ? esc('Try a few moves on the small grid. What happens to the total? What happens to each color?') + `<span class="es" lang="es">Haz algunos movimientos en la cuadrícula pequeña. ¿Qué pasa con el total? ¿Y con cada color?</span>` : '';
+    return svg;
+  }
   if (kind === 'tape') svg = dm.tape ? drawTape(dm.tape, C) : '';
   else if (kind === 'split') svg = !dm.split ? '' : dm.split.kind === 'chain' ? drawSplit(dm.split, C) : drawTape(dm.split, C);
   else if (kind === 'nl') svg = dm.nl ? drawNL(dm.nl, C) : '';
@@ -1608,7 +1731,7 @@ $('png').addEventListener('click', () => {
 $('copy').addEventListener('click', () => {
   if (!S.P) return; const its = items(), sol = S.sol;
   const rel = sol && sol.relate ? sol.relate : genericRelate(its.filter(i => i.tag === 'g'));
-  const txt = ['WORD PROBLEM', S.P.text, '', 'WHAT WE KNOW', ...its.filter(i => i.tag === 'g').map(i => '• ' + i.text), '', 'WHAT WE NEED TO FIND', '• ' + (S.P.qi >= 0 ? S.P.sents[S.P.qi].t : ''), '• x = ' + targetLabel(), '',
+  const txt = ['WORD PROBLEM', S.P.text, '', 'WHAT WE KNOW', ...its.filter(i => i.tag === 'g').map(i => '• ' + i.text), '', 'WHAT WE NEED TO FIND', '• ' + (S.P.qi >= 0 ? S.P.sents[S.P.qi].t : ''), S.P.type === 'reasoning' ? '• Answer type: ' + (S.P.rk && S.P.rk.yesno ? 'Yes or No, with a proof' : 'explanation / proof') : '• x = ' + targetLabel(), '',
     ...([...unitClues(S.P), ...traps(S.P)].length ? ['UNIT & TRAP CLUES', ...[...unitClues(S.P), ...traps(S.P)].map(c => '• ' + c.en), ''] : []),
     'HOW THE QUANTITIES RELATE', rel.en, ...(sol && sol.setup ? ['Setup: ' + sol.setup] : []), ...(S.bi ? ['', rel.es] : []), '', 'Made with VisibleMath Word Problem Lab · visiblemath.org'].join('\n').replace(/^(WORD PROBLEM|WHAT WE KNOW|WHAT WE NEED TO FIND|HOW THE QUANTITIES RELATE)$/gm, h => S.bi ? h + ' / ' + ({'WORD PROBLEM': 'PROBLEMA VERBAL', 'WHAT WE KNOW': 'LO QUE SABEMOS', 'WHAT WE NEED TO FIND': 'LO QUE NECESITAMOS ENCONTRAR', 'HOW THE QUANTITIES RELATE': 'CÓMO SE RELACIONAN LAS CANTIDADES'})[h] : h);
   const done = () => flash('copy', 'Copied!');
