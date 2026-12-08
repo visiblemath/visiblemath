@@ -710,7 +710,12 @@
     $('revealNow').addEventListener('click', reveal);
     $('readQ').addEventListener('click', () => S.cur && VM.say(S.cur.text + (S.cur.kind === 'mc' ? '. ' + S.cur.choices.map((c, i) => LETTERS[i] + ': ' + c).join('. ') : '')));
     $('next').addEventListener('click', () => S.qi >= S.o.n ? finish() : ask());
-    $('endNow').addEventListener('click', () => { if (S.log.length && confirm('End the session now and show results?')) finish(); });
+    // End now during an open question: the server already scored its answers, so close it first (reveal → log),
+    // else the report misses that question while "Correct" and the score count it
+    $('endNow').addEventListener('click', () => {
+      const open = S.cur && !S.cur.closed;
+      if ((S.log.length || open) && confirm('End the session now and show results?')) { if (open) reveal(); finish(); }
+    });
     $('csv').addEventListener('click', csv);
     $('print').addEventListener('click', () => print());
     $('fbDown').addEventListener('click', () => downloadReport());

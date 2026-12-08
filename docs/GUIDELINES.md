@@ -247,6 +247,12 @@ free text works too (custom topic).
 - `node tests/check-layout.mjs` — every page at 7 phone/tablet sizes × modes (§10): overflow, tap targets, overlaps (~4 min).
 - `node tests/check-report.mjs` — mock game end-to-end: class report, Re-teach box, steps on every card, money
   with cents, tape boxes, Hide names (screen + file + JSON), downloaded file prints (not blank). `SHOTS=1` saves screenshots.
+- `node tests/check-live.mjs` — live server (no browser, fake clock): names, joining, grading (choices + typed), speed
+  points, level, streaks (a skipped question breaks it), refusals (2nd tap, bad index, after reveal, removed student),
+  reconnects (same seat by pid or by name when offline; teacher resume), kick, end, full room.
+- `node tests/check-join.mjs` — student phone at 360 px: join link, PIN/name errors, unsafe text + pictures stripped,
+  double tap = 1 answer, typed answer as typed, result + why, reload keeps the seat, removed, final feedback.
+- Also in check-report: late answers counted, variety rule, CSV (formula-safe), print width.
 - Layout changed? One screenshot at 360 px. Game changed? Play one game end-to-end (see the weekly review task).
 
 ## Change log
@@ -283,3 +289,4 @@ free text works too (custom topic).
 - 2026-12-08 — School web filters: student-facing words say "live class challenge" / "session", not "game". Pages moved: /game → /host (teacher), /play → /join (students); /game/ and /play/ are redirect stubs that keep the query (?code=, ?pin=, ?tool=).
 - 2026-12-08 — iPhone Safari printed the bottom row of 4-per-page tickets with a figure (100-grid) pushed down and its choices cut off: WebKit paginated inside the static ticket grid. The 4 tickets now sit in an absolute `.tix-grid` inside the static, positioned `.tix-page` (page breaks around the page still work); `tests/check-tools.mjs` checks it. `?v=20261208p`.
 - 2026-12-08 — Variety rule for the live session (§5): one style (template) per session; a repeat only when the tools have no new template left, and then typed vs. multiple choice. `tests/check-report.mjs` checks it.
+- 2026-12-08 — Live review: a skipped question breaks the streak; a reloaded phone gets its seat back (no "name taken" ghost players); choice index checked; new `tests/check-live.mjs` + `tests/check-join.mjs`.
