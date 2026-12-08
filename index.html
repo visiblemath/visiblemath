@@ -358,19 +358,19 @@ const PITCHER=(x,lh,d,t)=>`<g class="k-rise" ${S(d,t)}><rect x="${x+4}" y="${110
   <g stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" fill="none"><polygon points="${x},42 ${x-12},30 ${x+8},36" fill="var(--paper)"/><path d="M${x+48} 50c16 0 16 34 0 34"/><rect x="${x}" y="34" width="48" height="80" rx="8"/></g>
   <path d="M${x+7} 44v26" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
 const PICS={
- 'grade-6/fraction-division/index.html':SC(10,`<g stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linejoin="round"><rect x="14" y="16" width="52" height="8" rx="3" fill="var(--ink)"/><path d="M16 26V104Q16 112 24 112H56Q64 112 64 104V26"/></g>
-  <rect class="k-rd" ${S(.2,.8,';--d2:1.2s;--t2:1.6s')} x="18" y="58" width="44" height="52" rx="4" fill="var(--mark)" fill-opacity=".45"/>
-  <text x="40" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="var(--mark)">2/3 cup</text>
-  <g class="k-to" ${S(1,1.6,';--dx:110px;--dy:0px')}><path d="M60 38h22v16q0 6 -6 6h-10q-6 0 -6 -6z" fill="var(--mark)" fill-opacity=".55" stroke="var(--ink)" stroke-width="2"/><rect x="82" y="44" width="16" height="4" rx="2" fill="var(--ink)"/></g>
-  <text class="k-in" ${S(.4)} x="90" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="var(--line)">1 glass = 3/4 cup</text>
-  <g stroke="var(--ink)" stroke-width="2.5" fill="none"><path d="M150 50V108Q150 114 156 114H182Q188 114 188 108V50"/></g>
-  ${[1,2,3,4,5,6,7,8].map(i=>`<line x1="181" x2="188" y1="${114-i*6.4}" y2="${114-i*6.4}" stroke="var(--mute)" stroke-width="1.2"/>`).join('')}
-  <rect class="k-rise" ${S(2.4,1.8)} x="152" y="62.8" width="34" height="49.2" rx="3" fill="var(--line)" fill-opacity=".5"/>
-  <path class="k-draw" ${S(3.6,.8)} pathLength="1" stroke-dasharray="1" d="M212 63H192" stroke="var(--mark)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  <text class="k-in" ${S(4.2)} x="216" y="67" font-size="11" font-weight="700" fill="var(--mark)">8 of 9 pieces</text>
-  <text class="k-in" ${S(5.6)} x="312" y="96" text-anchor="end" font-size="18" font-weight="800" fill="var(--ink)">2/3 ÷ 3/4</text>
-  <text class="k-in" ${S(6.4)} x="312" y="120" text-anchor="end" font-size="18" font-weight="800" fill="var(--mark)">= 8/9 glass</text>
-  ${SPARK(214,100,6,7)}${SPARK(232,116,4,7.2)}`),
+ 'grade-6/fraction-division/index.html':SC(10,`<text class="k-in" ${S(.1)} x="42" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="var(--mark)">jar</text>
+  <rect class="k-rd" ${S(.3,.8,';--d2:1.6s;--t2:1.4s')} x="24" y="57" width="36" height="55" rx="3" fill="var(--mark)" fill-opacity=".45"/>
+  <g stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linejoin="round"><path d="M22 30V108Q22 114 28 114H56Q62 114 62 108V30"/></g><rect x="19" y="22" width="46" height="8" rx="3" fill="var(--ink)"/>
+  <text x="42" y="127" text-anchor="middle" font-size="12" font-weight="800" fill="var(--mark)">2/3 cup</text>
+  <g class="k-to" ${S(1.4,1.4,';--dx:62px;--dy:6px')}><path d="M66 46h18v10q0 6 -6 6h-6q-6 0 -6 -6z" fill="var(--mark)" fill-opacity=".6" stroke="var(--ink)" stroke-width="2"/><rect x="84" y="49" width="12" height="3.5" rx="1.7" fill="var(--ink)"/></g>
+  <text x="136" y="40" text-anchor="middle" font-size="11" font-weight="700" fill="var(--line)">1 glass = 3/4 cup</text>
+  <rect class="k-rise" ${S(2.8,1.6)} x="120" y="57.3" width="32" height="54.7" rx="2" fill="var(--line)" fill-opacity=".5"/>
+  <path d="M118 50V108Q118 114 124 114H148Q154 114 154 108V50" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+  ${[1,2,3,4,5,6,7,8].map(i=>`<line x1="148" x2="154" y1="${(114-i*7).toFixed(1)}" y2="${(114-i*7).toFixed(1)}" stroke="var(--ink)" stroke-width="1"/>`).join('')}
+  <text class="k-in" ${S(4.6)} x="136" y="127" text-anchor="middle" font-size="12" font-weight="800" fill="var(--mark)">8 of 9 parts</text>
+  <text class="k-in" ${S(5.6)} x="312" y="70" text-anchor="end" font-size="19" font-weight="800" fill="var(--ink)">2/3 ÷ 3/4</text>
+  <text class="k-in" ${S(6.4)} x="312" y="98" text-anchor="end" font-size="19" font-weight="800" fill="var(--mark)">= 8/9 glass</text>
+  ${SPARK(206,114,6,7)}${SPARK(224,122,4,7.2)}`),
  'grade-6/percents/index.html':SC(10,`<defs><clipPath id="pcL"><rect x="0" y="0" width="100" height="130"/></clipPath><clipPath id="pcR"><rect x="100" y="0" width="220" height="130"/></clipPath></defs>
   <text class="k-in" ${S(.2)} x="280" y="12" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">Price $80 = 100%</text>
   <g class="k-drop" ${S(.3)}>
