@@ -120,6 +120,12 @@ Keep each tip to 1–2 short sentences. No new math the standard does not cover.
   Setup option "Points: Accuracy only" = flat 1,000 (kinder to ELLs / extra-time accommodations). Report + JSON state the rule.
 - **Final results podium**: 2nd · 1st · 3rd with the animal (1st larger), medal, name (or "Student 07"), animal name,
   points and "x/y correct"; names wrap at spaces only; the rise animation is off with reduced motion.
+- **Variety rule** (Nathan, 2026-12-08): no two questions of the same *style* in one session. Same topic/tool is fine;
+  the same template with new numbers is not ("90 of the 360 students ride the bus…" then "63 of the 140 students…").
+  Style = the question's words without numbers; ≥ 70 % word overlap = same style. The picker (`nextQuestion()` in
+  `assets/game-engine.js`) tries other templates of the same tool, then other tools; only if none is left may a style
+  repeat, and then it must look different (typed vs. multiple choice). Tools need no change; a tool with many templates
+  just gets more variety. Checked in check-report (20 planned sessions × 10).
 - `node tests/check-report.mjs` plays a mock game (no server) and checks all of the above (it serves stale CSS to
   unversioned requests on purpose).
 - Student names: server filter in `live/src/index.js` + word list `live/src/names-data.js`
@@ -276,3 +282,4 @@ free text works too (custom topic).
 - 2026-12-08 — Share challenge (LESSON_GUIDELINES §3): teacher sets numbers + optional question → **Copy challenge link** / **Share to Classroom**; the link (`?ch=…&cq=…#student`) opens the same numbers with answers hidden and a Challenge banner; nothing stored. Controls need ids, choice buttons `aria-pressed`. Teacher notes line "Share challenge". Checked in `tests/check-tools.mjs` (done: all 12 tools).
 - 2026-12-08 — School web filters: student-facing words say "live class challenge" / "session", not "game". Pages moved: /game → /host (teacher), /play → /join (students); /game/ and /play/ are redirect stubs that keep the query (?code=, ?pin=, ?tool=).
 - 2026-12-08 — iPhone Safari printed the bottom row of 4-per-page tickets with a figure (100-grid) pushed down and its choices cut off: WebKit paginated inside the static ticket grid. The 4 tickets now sit in an absolute `.tix-grid` inside the static, positioned `.tix-page` (page breaks around the page still work); `tests/check-tools.mjs` checks it. `?v=20261208p`.
+- 2026-12-08 — Variety rule for the live session (§5): one style (template) per session; a repeat only when the tools have no new template left, and then typed vs. multiple choice. `tests/check-report.mjs` checks it.
