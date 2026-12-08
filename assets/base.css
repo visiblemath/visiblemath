@@ -237,10 +237,10 @@ body.vm-proj[data-mode=present] .hsteps li,body.vm-proj[data-mode=present] .chq 
 /* printable exit tickets: 4 per letter page + answer key (built by VM.quiz → printTickets) */
 #vmtix{display:none}
 body.print-tix #vmtix{display:block;position:fixed;left:-20in;top:0;color-scheme:light;background:#fff;color:#111;font-size:11px;line-height:1.35}
-.tix-page{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:7.4in;height:10.1in}   /* fits Letter and A4 inside .4in margins */
+.tix-page{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:7.4in;height:9.6in;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}   /* fits Letter and A4, also with Safari's own margins + header/footer */
 .tix{overflow:hidden;border:1px dashed #888;padding:.16in}
-.tix-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px}
-.tix-code{font-weight:800;font-size:13px;border:1.5px solid #111;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.tix-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px}.tix-head>b{flex:1 1 auto;min-width:0}
+.tix-code{font-weight:800;font-size:13px;border:1.5px solid #111;border-radius:5px;padding:1px 6px;white-space:nowrap;flex:none}
 .tix-name{margin:4px 0 6px}
 .tix-qs{margin:0;padding-left:1.3em}.tix-qs>li{margin:0 0 7px}.tix-qs p{margin:0 0 3px;font-weight:600}
 .tix .qfig{margin:3px 0;max-width:2.6in;color:#1f6f8b}.tix .qfig svg{max-height:1.25in;width:auto;max-width:100%}
@@ -249,14 +249,15 @@ body.print-tix #vmtix{display:block;position:fixed;left:-20in;top:0;color-scheme
 .tix-opts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px 10px}
 .tix-opts.figs .qfig svg{max-height:.8in}
 .tix-foot{font-size:9px;color:#555;margin-top:4px}
-.tix-key{break-before:page;width:7.4in;font-size:13px}.tix-key .tix-head{font-size:16px}
+.tix-key{break-before:page;page-break-before:always;width:7.4in;font-size:13px}.tix-key .tix-head{font-size:16px}
 .key-quick{display:flex;gap:24px;font-size:20px;border:2px solid #111;border-radius:8px;padding:6px 12px;width:max-content}
 .tix-key ol>li{margin:0 0 12px}.tix-key p{margin:2px 0}.tix-key ul{margin:2px 0;padding-left:1.2em;color:#333}
 @media print{
   @page{margin:.4in}   /* no fixed size: Letter and A4 both work */
   body.print-tix>*:not(#vmtix){display:none!important}
   body.print-tix #vmtix,body.print-tix #vmtix *{visibility:visible}
-  body.print-tix #vmtix{position:absolute;left:0;top:0}
+  /* static, not absolute: Safari/WebKit ignores page breaks inside an absolutely positioned box (key ended up on page 1) */
+  body.print-tix #vmtix{position:static;left:auto;top:auto}
   body.print-tix #vmtix .small{color:#444}
 }
 .vmfr p[lang=es]{display:none}.vmfr.fr-es p[lang=es]{display:block}.vmfr.fr-es p[lang=en]{display:none}
