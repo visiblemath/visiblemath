@@ -301,6 +301,28 @@ for (const t of tools) {
     const talk = document.querySelector('main section.card.talk.proj-max .frames.vmfr');
     if (!talk) bad('Projector Mode', 'no "Talk about it" card (section.card.talk.proj-max with VM.frames)');
     else if (!talk.querySelector('li[lang="es"]')) bad('Talk about it', 'frame has no Spanish twin');
+    // Predict first (LESSON_GUIDELINES §3): Surprise me moves sliders + hides answers; Show next reveals one part at a time
+    {
+      const pb = document.getElementById('vm-pred'), cc = pb && pb.closest('.card');
+      if (!pb) bad('Predict first', 'no Surprise me / Hide answers bar (VM.predict)');
+      else {
+        const ans = [...cc.querySelectorAll('.ans')].filter(x => x.textContent.trim());
+        if (!ans.length) bad('Predict first', 'the controls card has no .ans part with text (mark the live answer)');
+        if (ans.some(x => x.querySelector('input'))) bad('Predict first', '.ans must not contain sliders or inputs');
+        const sl = [...cc.querySelectorAll('input[type=range]')].filter(o => !o.closest('[hidden]') && !o.disabled), v0 = sl.map(o => o.value).join();
+        let moved = false;
+        for (let i = 0; i < 5 && !moved; i++) { document.getElementById('vm-sur').click(); moved = sl.map(o => o.value).join() !== v0; }
+        if (sl.length && !moved) bad('Predict first', 'Surprise me did not move any slider');
+        const n = document.querySelectorAll('.vm-masked').length, ways = document.querySelectorAll('main .way').length;
+        if (n < ways + 1) bad('Predict first', `${n} parts hidden after Surprise me (want the answer + ${ways} ways + talk)`);
+        const a1 = cc.querySelector('.ans'); if (a1 && !/blur/.test(getComputedStyle(a1).filter)) bad('Predict first', 'the answer is not blurred when hidden');
+        if (/NaN|undefined/.test(cc.textContent)) bad('Predict first', 'NaN/undefined in the controls card after Surprise me');
+        const nx = document.getElementById('vm-next'); let k = 0;
+        while (!nx.hidden && k < 10) { const b = document.querySelectorAll('.vm-masked').length; nx.click(); k++; if (document.querySelectorAll('.vm-masked').length !== b - 1) { bad('Predict first', 'Show next did not show exactly one part'); break; } }
+        if (document.querySelectorAll('.vm-masked').length) bad('Predict first', 'parts still hidden after Show next');
+        if ([...document.querySelectorAll('main .way *')].some(x => x.inert)) bad('Predict first', 'a way stays inert after it is shown');
+      }
+    }
     // iPhone Safari re-opens a picker whose <select> is rebuilt or gets focus() after a pick: a change must do neither
     {
       let f = 0; const of = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (...a) { if (this.tagName === 'SELECT') f++; return of.apply(this, a); };

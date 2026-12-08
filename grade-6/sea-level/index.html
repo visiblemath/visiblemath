@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Above and Below Sea Level</title>
 <meta name="description" content="Grade 6 positive and negative numbers, opposites, ordering and absolute value (AZ 6.NS.C.5, 6.NS.C.6, 6.NS.C.7): number line, words-to-numbers and a Rocky Point mirror sea, synced. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208i">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208j">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -62,11 +62,10 @@
     <div class="btns" style="margin-top:8px">
       <button class="btn" type="button" id="opp">Make B the opposite of A</button>
       <button class="btn" type="button" id="swap">Swap A and B</button>
-      <button class="btn" type="button" id="rand">Random</button>
     </div>
     <div class="sumline" style="margin-top:10px">
-      <div class="big" id="big" aria-live="polite"></div>
-      <div class="rates" id="rates"></div>
+      <div class="big ans" id="big" aria-live="polite"></div>
+      <div class="rates ans" id="rates"></div>
     </div>
   </div>
 
@@ -223,6 +222,7 @@
       <ul class="notes tools">
         <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 10 question types with new numbers. Wrong choices are the common mistakes.</li>
         <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice, small print and these notes, and shows the number line, the mirror sea and "Talk about it" in big text for the back of the room.</li>
+        <li><b>Predict first</b> (top of the controls card): <b>Surprise me</b> picks new random numbers and hides the answers. Students predict, then <b>Show next</b> reveals one part at a time, or tap a blurred part. <b>Hide answers</b> / <b>Show all</b> works with any numbers. In Projector Mode: R = Surprise me, N = Show next, H = hide / show all.</li>
         <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
         <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
       </ul>
@@ -245,7 +245,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208i"></script>
+<script src="../../assets/vm.js?v=20261208j"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -396,7 +396,6 @@ function update(){
 [A,B].forEach(x=>x.addEventListener('input',update));
 $('opp').addEventListener('click',()=>{B.value=-A.value;update()});
 $('swap').addEventListener('click',()=>{const t=A.value;A.value=B.value;B.value=t;update()});
-$('rand').addEventListener('click',()=>{let a,b;do{a=R(-50,50);b=R(-50,50)}while(a===b);A.value=a;B.value=b;update()});
 new ResizeObserver(nline).observe($('nl'));
 
 // ---------- ELL ----------

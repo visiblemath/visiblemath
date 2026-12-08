@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desert Trail Gear Packs: Two-Step Equations</title>
 <meta name="description" content="Grade 7 two-step equations (AZ 7.EE.B.4a): px + q = r and p(x + q) = r. Algebra vs arithmetic, an area model, and a rewind-the-trail visual, synced. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208i">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208j">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -237,6 +237,7 @@
       <ul class="notes tools">
         <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 8 question types with new numbers (first step, matching equation, arithmetic steps, find the mistake, which x works, distributing, area model, compare two methods). Wrong choices are common mistakes.</li>
         <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice, small print and these notes, and shows the algebra, the trail and "Talk about it" in big text.</li>
+        <li><b>Predict first</b> (top of the controls card): <b>Surprise me</b> picks new random numbers and hides the answers. Students predict, then <b>Show next</b> reveals one part at a time, or tap a blurred part. <b>Hide answers</b> / <b>Show all</b> works with any numbers. In Projector Mode: R = Surprise me, N = Show next, H = hide / show all.</li>
         <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code (DT-…), and the answer key with the same code on page 2.</li>
         <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
       </ul>
@@ -259,7 +260,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208i"></script>
+<script src="../../assets/vm.js?v=20261208j"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -464,7 +465,7 @@ function update(){
  const s=st(),pl=plan(s);
  $('pv').textContent=s.p;$('qv').textContent=s.q<0?`${M(-s.q)} off (−${-s.q})`:M(s.q);$('xv').textContent=s.hide?'hidden':M(s.x);
  $('story').textContent=story(s);
- $('big').innerHTML=`${s.eq} <span class="eqs">→</span> <span class="m">x = ${s.hide?'?':num(s.x)}</span>`;
+ $('big').innerHTML=`${s.eq} <span class="eqs">→</span> <span class="m ans">x = ${s.hide?'?':num(s.x)}</span>`;
  way1(s,pl);way2(s,pl);
  way3(s);frRefresh();supRefresh();talkRefresh();
 }
