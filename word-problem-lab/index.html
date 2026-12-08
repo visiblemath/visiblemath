@@ -13,7 +13,7 @@
 <body class="vm-proj wpl">
 
 <header class="band top"><div class="wrap">
-  <div class="meta"><span class="tag">Grades 6–8</span><span class="tag">AZ 6.RP.A.3</span><span class="tag">AZ 7.RP.A.3</span><span class="tag">AZ 7.NS.A.1</span><span class="tag">AZ 7.EE.B.4</span><span class="tag">AZ 8.EE.C.7</span><span class="tag">AZ 7.NS.A.3</span><span class="tag">Tricky (HSG) problems</span><span class="tag">ELL support</span></div>
+  <div class="meta"><span class="tag">Grades 6–8</span><span class="tag">AZ 6.RP.A.3</span><span class="tag">AZ 7.RP.A.3</span><span class="tag">AZ 7.NS.A.1</span><span class="tag">AZ 7.EE.B.4</span><span class="tag">AZ 8.EE.C.7</span><span class="tag">AZ 8.EE.C.8</span><span class="tag">AZ 7.NS.A.3</span><span class="tag">Tricky (HSG) problems</span><span class="tag">ELL support</span></div>
   <h1>Word Problem Lab<span class="es" lang="es">Laboratorio de problemas verbales</span></h1>
   <p>Paste a word problem or pick a sample. Read it, sort it, plan it, then see it as a picture.<span class="es" lang="es">Pega un problema verbal o elige un ejemplo. Léelo, ordénalo, planéalo y míralo como un dibujo.</span></p>
   <p class="guide">1. Paste or pick → 2. Sort &amp; spot traps → 3. See the visual<span class="es" lang="es">1. Pega o elige → 2. Ordena y encuentra trampas → 3. Mira el dibujo</span></p>
@@ -328,6 +328,7 @@ const SAMPLES = [
   {std: '7.EE.B.4a', t: 'Desert Museum trip', es: 'Viaje al Desert Museum', text: 'A class takes a field trip to the Arizona-Sonora Desert Museum. Each student ticket costs $12. The class also pays $30 for the bus. The total cost is $270. How many students went on the trip?'},
   {std: '6.EE.B.7', t: 'Reading challenge', es: 'Reto de lectura', text: 'At a Tucson library reading challenge, Mia read 3 times as many pages as Leo. Mia read 96 pages. How many pages did Leo read?'},
   {std: '8.EE.C.7b', t: 'Saving money', es: 'Ahorrar dinero', text: 'Kayla has $50 and saves $15 each week. Diego has $110 and saves $5 each week. After how many weeks will they have the same amount of money?'},
+  {std: '8.EE.C.8', t: 'Bike rentals', es: 'Alquiler de bicicletas', text: 'Arizona Desert Bike Rental charges a $15 helmet fee plus $8 per hour to rent a mountain bike. Saguaro Trail Bikes charges no fee, but it charges $10.50 per hour for the same bike. After how many hours do both shops charge the same total amount, and what is that total cost?'},
   {std: '6.RP.A.3d', t: 'Chickens & minutes', es: 'Gallinas y minutos', grp: 'hsg', text: 'One chicken eats 100 grams of grain in 1 hour. At this same rate, how many grams of grain can 2 chickens eat in 3,600 minutes?'},
   {std: '7.NS.A.3', t: 'Money left after two buys', es: 'Dinero que queda', grp: 'hsg', text: 'Ana had $120. She spent 1/3 of her money on a book, and then she spent 1/4 of the remaining money on lunch. How much money does Ana have left?'},
   {std: '7.NS.A.3', t: 'Stickers at first', es: 'Calcomanías al inicio', grp: 'hsg', text: 'Leo gave away 2/5 of his stickers. Then he gave away 1/3 of the remaining stickers. Now he has 24 stickers left. How many stickers did Leo have at first?'},
@@ -1049,37 +1050,52 @@ const SOLVE = {
         note: L2(`The ${Bw} bar is 100%. The ${A} bar is ${fmt(k * 100)}% of it.`, `La barra de ${Bw} es el 100%. La barra de ${A} es el ${fmt(k * 100)}% de ella.`)}};
   },
   balance(P) {
-    const people = [];
-    P.sents.forEach((s, si) => { if (si === P.qi) return; const qs = P.qty.filter(x => x.si === si && !x.pct); if (qs.length < 2) return;
-      const rq = qs.find(x => /^\s*(each|per|every|a|an)\s+(week|month|day|hour|year|minute)/i.test(s.t.slice(x.e))) || qs[1]; const st = qs.find(x => x !== rq);
-      const before = s.t.slice(st.e, rq.s); const sign = /\b(spends?|spent|loses?|lost|uses?|used|drops?|decreases?|withdraws?|pays?)\b/i.test(before) ? -1 : 1;
-      people.push({name: (s.t.match(/\b[A-Z][a-z]+\b/) || ['A'])[0], a: st, r: rq, sign, per: (s.t.slice(rq.e).match(/(week|month|day|hour|year|minute)/i) || ['', 'week'])[1]}); });
+    // two plans / two people: y = start + rate·x for each, then set them equal
+    const people = [], TIME = /^\s*(?:each|per|every|an?)\s+(week|month|day|hour|year|minute|visit|ride|game|class|mile|ticket|session)s?\b/i;
+    P.sents.forEach((s, si) => { if (si === P.qi) return; const qs = QQ(P).filter(x => x.si === si && !x.pct && !x.mult);
+      const rq = qs.find(x => TIME.test(s.t.slice(x.e))); if (!rq) return;
+      const st = qs.find(x => x !== rq) || null;
+      const before = st ? s.t.slice(Math.min(st.e, rq.s), Math.max(st.e, rq.s)) : s.t.slice(0, rq.s);
+      const sign = /\b(spends?|spent|loses?|lost|uses?|used|drops?|decreases?|withdraws?)\b/i.test(before) ? -1 : 1;
+      const nm = (s.t.match(/^(?:(?:The|A|An)\s+)?([A-Z][\w'’-]*(?:\s+[A-Z][\w'’-]*)*)/) || [])[1] || (people.length ? 'B' : 'A');
+      people.push({name: nm, a: st, av: st ? st.v : 0, r: rq, sign, per: s.t.slice(rq.e).match(TIME)[1].toLowerCase()}); });
     if (people.length < 2) return null;
-    const [p1, p2] = people, a = p1.a.v, r = p1.sign * p1.r.v, b = p2.a.v, s = p2.sign * p2.r.v;
+    const [p1, p2] = people, a = p1.av, r = p1.sign * p1.r.v, b = p2.av, s = p2.sign * p2.r.v;
     if (r === s) return null;
-    const ans = (b - a) / (r - s), per = p1.per + 's', mon = p1.a.money;
-    const M = v => mon ? '$' + fmt(v) : fmt(v), sg = v => (v < 0 ? ' − ' : ' + ') + fmt(Math.abs(v));
-    return {auto: 'eq', answer: ans, unit: per,
-      relate: L2(`Each person starts with an amount and changes by the same amount every ${p1.per}. Write one expression for each person, then set them equal: they have the same amount.`, `Cada persona empieza con una cantidad y cambia la misma cantidad cada ${p1.per === 'week' ? 'semana' : p1.per}. Escribe una expresión para cada persona e iguálalas: tienen la misma cantidad.`),
-      setup: `${fmt(a)}${sg(r)}x = ${fmt(b)}${sg(s)}x`,
-      eq: {L: [T(p1.a, p1.name + ' start'), O(r < 0 ? '−' : '+'), V(Math.abs(r), 'per ' + p1.per, {money: mon}), O('×'), X(per)], R: [T(p2.a, p2.name + ' start'), O(s < 0 ? '−' : '+'), V(Math.abs(s), 'per ' + p2.per, {money: mon}), O('×'), X(per)]},
-      steps: [L2(`Let x = the number of ${per}.`, `Sea x = el número de ${per === 'weeks' ? 'semanas' : per}.`), L2(`${p1.name}: ${fmt(a)}${sg(r)}x. ${p2.name}: ${fmt(b)}${sg(s)}x.`, `${p1.name}: ${fmt(a)}${sg(r)}x. ${p2.name}: ${fmt(b)}${sg(s)}x.`),
-        L2(`Set them equal: ${fmt(a)}${sg(r)}x = ${fmt(b)}${sg(s)}x.`, `Iguálalas: ${fmt(a)}${sg(r)}x = ${fmt(b)}${sg(s)}x.`),
-        L2(`Get x on one side: ${fmt(r - s)}x = ${fmt(b - a)}.`, `Deja la x en un lado: ${fmt(r - s)}x = ${fmt(b - a)}.`),
-        L2(`Divide: x = ${fmt(b - a)} ÷ ${fmt(r - s)} = ${fmt(ans)}.`, `Divide: x = ${fmt(b - a)} ÷ ${fmt(r - s)} = ${fmt(ans)}.`),
-        L2(`Check: ${p1.name} has ${M(a + r * ans)} and ${p2.name} has ${M(b + s * ans)}. ✓`, `Comprueba: ${p1.name} tiene ${M(a + r * ans)} y ${p2.name} tiene ${M(b + s * ans)}. ✓`)],
-      strat: L2('an equation with x on both sides, because both people change every ' + p1.per, 'una ecuación con x en los dos lados, porque las dos personas cambian cada ' + (p1.per === 'week' ? 'semana' : p1.per)),
-      first: L2('an expression for each person', 'una expresión para cada persona'), then: L2('set them equal and solve', 'igualarlas y resolver'),
-      tape: {rows: [{name: p1.name, segs: [{w: a, t: T(p1.a)}, {w: Math.max(r * Math.max(ans, 1), 1), t: X('', {lab: `${fmt(r)} × x`})}]}, {name: p2.name, segs: [{w: b, t: T(p2.a)}, {w: Math.max(s * Math.max(ans, 1), 1), t: X('', {lab: `${fmt(s)} × x`})}]}],
-        note: L2('When the two bars are the same length, they have the same amount.', 'Cuando las dos barras tienen el mismo largo, tienen la misma cantidad.')},
-      dnl: {top: {name: p1.name, t: [T(p1.a), V(a + r, '', {money: mon}), X('', {money: mon})]}, bot: {name: p2.name, t: [T(p2.a), V(b + s, '', {money: mon}), X('', {money: mon})]}, pos: [0, 1, Math.max(ans, 2)], mid: [V(0, per), V(1, ''), X(per)]}};
+    const x = (b - a) / (r - s), y = a + r * x, per = p1.per + 's', mon = p1.r.money;
+    const M = v => mon ? '$' + fmt(v) : fmt(v);
+    const ex = (c, k) => { const kx = k === 0 ? '' : (k === 1 ? '' : k === -1 ? '−' : fmt(k)) + 'x'; if (!c) return kx || '0'; if (!kx) return fmt(c); return `${fmt(c)} ${k < 0 ? '−' : '+'} ${k === 1 || k === -1 ? '' : fmt(Math.abs(k))}x`; };
+    const e1 = ex(a, r), e2 = ex(b, s), yLab = mon ? 'total cost' : 'total';
+    const lo = Math.min(r, s), L1 = ex(a, r - lo), R1 = ex(b, s - lo), xOnLeft = r > s;
+    const c = xOnLeft ? b - a : a - b, k = Math.abs(r - s);
+    const steps = [L2(`Let x = the number of ${per} and y = the ${yLab}.`, `Sea x = el número de ${esW(per)} y y = el ${mon ? 'costo total' : 'total'}.`),
+      L2(`${p1.name}: y = ${e1}`, `${p1.name}: y = ${e1}`), L2(`${p2.name}: y = ${e2}`, `${p2.name}: y = ${e2}`),
+      L2(`Same total, so set them equal: ${e1} = ${e2}`, `Mismo total, así que iguálalas: ${e1} = ${e2}`)];
+    if (lo !== 0) steps.push(L2(`Subtract ${ex(0, lo)} from both sides: ${L1} = ${R1}`, `Resta ${ex(0, lo)} en los dos lados: ${L1} = ${R1}`));
+    const cst = xOnLeft ? a : b;
+    if (cst) steps.push(L2(`Subtract ${fmt(cst)} from both sides: ${xOnLeft ? `${ex(0, k)} = ${fmt(c)}` : `${fmt(c)} = ${ex(0, k)}`}`, `Resta ${fmt(cst)} en los dos lados: ${xOnLeft ? `${ex(0, k)} = ${fmt(c)}` : `${fmt(c)} = ${ex(0, k)}`}`));
+    if (k !== 1) steps.push(L2(`Divide by ${fmt(k)}: x = ${fmt(c)} ÷ ${fmt(k)} = ${fmt(x)}`, `Divide entre ${fmt(k)}: x = ${fmt(c)} ÷ ${fmt(k)} = ${fmt(x)}`));
+    steps.push(L2(`Find y: y = ${e2.replace(/(\d*\.?\d*)x/, (m0, n) => (n ? n + ' × ' : '') + fmt(x))} = ${fmt(y)}. Check: ${e1.replace(/(\d*\.?\d*)x/, (m0, n) => (n ? n + ' × ' : '') + fmt(x))} = ${fmt(a + r * x)} ✓`, `Encuentra y: y = ${e2.replace(/(\d*\.?\d*)x/, (m0, n) => (n ? n + ' × ' : '') + fmt(x))} = ${fmt(y)}. Comprueba: ${e1.replace(/(\d*\.?\d*)x/, (m0, n) => (n ? n + ' × ' : '') + fmt(x))} = ${fmt(a + r * x)} ✓`));
+    steps.push(L2(`Answer: after ${fmt(x)} ${per}, both are ${M(y)}.`, `Respuesta: después de ${fmt(x)} ${esW(per)}, los dos son ${M(y)}.`));
+    const term = (c0, k0, nm) => c0 ? [V(c0, nm + ' start', {money: mon}), O(k0 < 0 ? '−' : '+'), V(Math.abs(k0), 'per ' + p1.per, {money: mon}), O('×'), X(per)] : [V(Math.abs(k0), 'per ' + p1.per, {money: mon}), O('×'), X(per)];
+    return {auto: 'eq', answer: x, unit: per, alt: {v: y, label: M(y)},
+      relate: L2(`Write one equation for each: y = start + (rate) × x. ${p1.name}: y = ${e1}. ${p2.name}: y = ${e2}. The totals are the same, so set the right sides equal and solve for x, then find y.`,
+        `Escribe una ecuación para cada uno: y = inicio + (tasa) × x. ${p1.name}: y = ${e1}. ${p2.name}: y = ${e2}. Los totales son iguales: iguala los lados derechos, resuelve x y luego encuentra y.`),
+      setup: `y = ${e1}  and  y = ${e2}  →  ${e1} = ${e2}`,
+      eq: {L: term(a, r, p1.name), R: term(b, s, p2.name), sys: {rows: [[p1.name, e1], [p2.name, e2]], eqn: `${e1} = ${e2}`}}, steps,
+      bridge: L2(`Write y = … for each one first: y = ${e1} and y = ${e2}. Then set them equal.`, `Primero escribe y = … para cada uno: y = ${e1} y y = ${e2}. Luego iguálalas.`),
+      strat: L2('two equations y = …, because both totals are the same at one point', 'dos ecuaciones y = …, porque los dos totales son iguales en un punto'),
+      first: L2('x (when the totals are equal)', 'x (cuando los totales son iguales)'), then: L2('put x back in to find y', 'sustituir x para encontrar y'),
+      tape: {rows: [{name: p1.name, segs: [...(a ? [{w: a, t: V(a, '', {money: mon})}] : []), {w: Math.max(Math.abs(r) * Math.max(x, 1), 1), t: X('', {lab: `${fmt(r)} × x`})}]}, {name: p2.name, segs: [...(b ? [{w: b, t: V(b, '', {money: mon})}] : []), {w: Math.max(Math.abs(s) * Math.max(x, 1), 1), t: X('', {lab: `${fmt(s)} × x`})}]}],
+        note: L2('When the two bars are the same length, the totals are equal.', 'Cuando las dos barras tienen el mismo largo, los totales son iguales.')},
+      dnl: {top: {name: p1.name, t: [V(a, '', {money: mon}), V(a + r, '', {money: mon}), X('', {money: mon})]}, bot: {name: p2.name, t: [V(b, '', {money: mon}), V(b + s, '', {money: mon}), X('', {money: mon})]}, pos: [0, 1, Math.max(x, 2)], mid: [V(0, per), V(1, ''), X(per)]}};
   }
 };
 /* ---------------- clauses, unit clues, traps ---------------- */
 // split one sentence into readable clauses (char ranges) and label each: setup / change / question
 const CL_CUT = /(,\s+(?:and|but|then|so|while|when|if|after|before|where|until|because)\b)|(\s+(?:but|while|when|if|after|before|where|until|because|given that|and then|then)\s)|(,?\s+(?:at (?:this|the same|this same) (?:rate|pace|speed)))|(\s+and\s+(?=(?:he|she|they|it|we|you|then|later|[A-Z][a-z]+\s)\b|(?:spent|spends|gave|gives|sold|sells|used|uses|ate|eats|bought|buys|paid|pays|got|gets|has|had|lost|loses|read|reads|kept|keeps|donated|added|adds|took|takes|earned|earns|saved|went)\b))|(;\s+)|(,\s+(?=[a-z]))/g;
 const CHANGE_W = /\b(if|when|after|before|then|later|now|until|becomes?|became|rose|rise|fell|fall|dropped|spent|spends|gave|gives|sold|sells|used|uses|ate|eats|lost|loses|increased?|decreased?|went (?:up|down)|left|remaining|remainder|rest|more|fewer|less|at (?:this|the same|this same) (?:rate|pace|speed)|given that|got|gets|bought|buys|paid|pays|donated|added|took|kept|read|reads|saves?|earns?)\b/i;
-function clauses(s, isQ) {
+function clauses(s, isQ, raw) {
   const t = s.t, cuts = [0]; let m; CL_CUT.lastIndex = 0;
   while ((m = CL_CUT.exec(t))) { if (!m.index) continue; const g6 = m[6]; let at = m.index + (m[1] || m[2] || m[3] || m[4] ? (m[0].match(/^[,;]?\s*/)[0].length) : m[0].length);
     if (g6 && t.slice(cuts[cuts.length - 1], m.index).trim().split(/\s+/).length < 3) continue;
@@ -1090,9 +1106,12 @@ function clauses(s, isQ) {
   // merge tiny pieces (fewer than 2 words) into the next piece
   for (let i = 0; i < parts.length; i++) if (parts.length > 1 && t.slice(parts[i].a, parts[i].b).trim().split(/\s+/).filter(w => /\w/.test(w)).length < 2) {
     if (i + 1 < parts.length) { parts[i + 1].a = parts[i].a; parts.splice(i, 1); i--; } else { parts[i - 1].b = parts[i].b; parts.splice(i, 1); } }
-  return parts.map(p => { const c = t.slice(p.a, p.b);
+  const lab0 = parts.map(p => { const c = t.slice(p.a, p.b);
     const lab = isQ ? (/\b(how|what|which|find|who|when|determine|calculate|write|show)\b/i.test(c) || /\?\s*$/.test(c) && parts.length === 1 ? 'q' : 'c') : CHANGE_W.test(c) ? 'c' : 's';
     return {...p, lab}; });
+  if (raw) return lab0;
+  const out = []; lab0.forEach(p => { const last = out[out.length - 1]; if (last && last.lab === p.lab) last.b = p.b; else out.push({...p}); });
+  return out;
 }
 const CL_LAB = {s: ['Setup / Fact', 'Planteamiento / Dato'], c: ['Change / Condition', 'Cambio / Condición'], q: ['Question', 'Pregunta']};
 
@@ -1143,7 +1162,7 @@ function chainOps(P) {
   const ops = []; let start = null, fin = null;
   const allQ = P.qty.filter(q => q.si !== P.qi && !q.mult);
   P.sents.forEach((s, si) => { if (si === P.qi) return;
-    clauses(s, false).forEach(c => { const txt = s.t.slice(c.a, c.b), low = txt.toLowerCase();
+    clauses(s, false, true).forEach(c => { const txt = s.t.slice(c.a, c.b), low = txt.toLowerCase();
       const qs = allQ.filter(q => q.si === si && q.s >= c.a && q.s < c.b);
       if (/\b(left|remaining|now\b[^,.]*\b(?:has|have|had)|in the end|at the end|ends? up|was left|were left|finally\b[^,.]*\b(?:has|have|had))\b/.test(low) && !REMOVE_V.test(low.replace(/\bleft\b/, '')) && qs.length) { fin = qs[qs.length - 1]; return; }
       const rv = low.match(REMOVE_V), av = low.match(ADD_V);
@@ -1284,7 +1303,7 @@ function renderStep1() {
     // a span crossing a clause cut would be lost: fall back to the whole sentence as one clause
     const ok = spans.every(sp => cls.some(c => sp.s >= c.a && sp.e <= c.b));
     const parts = ok ? cls : [{a: 0, b: s.t.length, lab: isq ? 'q' : 's'}];
-    html = `<div class="cls">${parts.map(c => `<div class="cl"><span class="ctag ${c.lab}">${CL_LAB[c.lab][0]}<span class="esi" lang="es"> · ${CL_LAB[c.lab][1]}</span></span><span>${seg(c.a, c.b)}</span></div>`).join('')}</div>`;
+    html = parts.length === 1 ? `<span>${seg(0, s.t.length)}</span>` : `<div class="cls">${parts.map(c => `<div class="cl"><span class="ctag ${c.lab}">${CL_LAB[c.lab][0]}<span class="esi" lang="es"> · ${CL_LAB[c.lab][1]}</span></span><span>${seg(c.a, c.b)}</span></div>`).join('')}</div>`;
     return `<li class="${isq ? 'isq' : ''}"><span class="sn">${isq ? IN('Question', 'Pregunta') : IN('Sentence ' + (si + 1), 'Oración ' + (si + 1))}</span>${html}</li>`;
   }).join('');
   const seen = [...new Set(P.sig.map(g => g.g))];
@@ -1293,7 +1312,7 @@ function renderStep1() {
   const IDEA = {ratio: 'ratio', rate: 'unit rate', percent: 'percent', pchange: 'percent change', integer: 'integers', equation: 'equation', compare: 'times as many', balance: 'equation', chain: 'left', sumdiff: 'difference', pctmore: 'more than', reasoning: P.rk && P.rk.kind === 'proof' ? 'invariant' : 'is it possible'};
   const gi = SIG.findIndex(g => g.en === IDEA[P.type]);
   $('bigRow').hidden = gi < 0;
-  const ABOUT = {reasoning: ['reasoning and proof — it is NOT solved with a unit rate or one equation', 'razonamiento y demostración — NO se resuelve con una tasa unitaria ni con una sola ecuación'], unclear: null, chain: ['what is left (or the new amount) after each step', 'lo que queda (o la nueva cantidad) después de cada paso'], sumdiff: ['two numbers linked by their sum and their difference', 'dos números unidos por su suma y su diferencia'], pctmore: ['a percent more or less than a base amount', 'un porcentaje más o menos que una cantidad base']}[P.type];
+  const ABOUT = {balance: ['two equations y = … that you set equal (a system of equations)', 'dos ecuaciones y = … que se igualan (un sistema de ecuaciones)'], reasoning: ['reasoning and proof — it is NOT solved with a unit rate or one equation', 'razonamiento y demostración — NO se resuelve con una tasa unitaria ni con una sola ecuación'], unclear: null, chain: ['what is left (or the new amount) after each step', 'lo que queda (o la nueva cantidad) después de cada paso'], sumdiff: ['two numbers linked by their sum and their difference', 'dos números unidos por su suma y su diferencia'], pctmore: ['a percent more or less than a base amount', 'un porcentaje más o menos que una cantidad base']}[P.type];
   if (gi >= 0) $('bigidea').innerHTML = `<button type="button" class="sg" data-g="${gi}" aria-expanded="false">${esc(SIG[gi].en)}<span class="esi" lang="es"> · ${esc(SIG[gi].es)}</span></button><span class="note" style="margin:0">This problem is about ${esc(ABOUT ? ABOUT[0] : SIG[gi].en)}.<span class="esi" lang="es"> · Este problema trata de: ${esc(ABOUT ? ABOUT[1] : SIG[gi].es)}.</span></span>`;
   $('sum1').innerHTML = ` · ${P.sents.length} sentence${P.sents.length === 1 ? '' : 's'}, ${seen.length} math word${seen.length === 1 ? '' : 's'}<span class="esi" lang="es"> (${P.sents.length} oraciones, ${seen.length} palabras)</span>`;
 }
@@ -1470,6 +1489,7 @@ $('ansBtn').addEventListener('click', checkAns); $('ans').addEventListener('keyd
 function checkAns() {
   const raw = $('ans').value.replace(/[$,%\s]/g, '').replace('−', '-'); const v = parseFloat(raw), a = S.sol.answer, f = $('fbk');
   if (!isFinite(v)) { f.className = 'fbk no'; f.textContent = 'Type a number. · Escribe un número.'; return; }
+  if (S.sol.alt && Math.abs(v - r2(S.sol.alt.v)) < 0.011) { f.className = 'fbk yes'; f.textContent = `Yes, ${S.sol.alt.label} is the total (y). Now give x too: after how many ${S.sol.unit}? · Sí, ese es el total (y). Ahora da también x.`; return; }
   if (Math.abs(v - r2(a)) < 0.011) { f.className = 'fbk yes'; f.textContent = `Yes! ${ansStr(a, S.sol.unit, S.sol.money, S.sol.pct)}. Now check it in the story. · ¡Sí! Ahora compruébalo en la historia.`; }
   else { f.className = 'fbk no'; f.textContent = `Not yet. ${Math.abs(v) > Math.abs(a) ? 'Your answer is too big.' : 'Your answer is too small.'} Open the next hint step. · Todavía no. ${Math.abs(v) > Math.abs(a) ? 'Es muy grande.' : 'Es muy pequeña.'} Mira el siguiente paso.`; }
 }
@@ -1578,7 +1598,8 @@ function drawDiagram(forExport) {
   $('dname').innerHTML = (S.diag === 'auto' ? 'Auto → ' : '') + esc(name[1]) + `<span class="esi" lang="es"> · ${esc(name[2])}</span>` + (used !== kind ? `<span class="note" style="display:block;font-weight:400">A ${esc(DIAGS.find(d => d[0] === kind)[1].toLowerCase())} does not fit this problem well, so here is the relationship box. Try another style.<span class="esi" lang="es"> · Este tipo de diagrama no sirve bien aquí; prueba otro.</span></span>` : '');
   $('diag').innerHTML = svg;
   const note = dm[used] && dm[used].note;
-  $('dcap').innerHTML = esc(CAP[used].en) + (note ? ' ' + esc(note.en) : '') + `<span class="es" lang="es">${esc(CAP[used].es)}${note ? ' ' + esc(esW(note.es)) : ''}</span>`;
+  const capT = used === 'eq' && dm.eq && dm.eq.sys ? L2('Write y = … for each one. Both totals are the same y, so set the right sides equal, solve for x, then find y.', 'Escribe y = … para cada uno. Los dos totales son el mismo y: iguala los lados derechos, resuelve x y luego encuentra y.') : CAP[used];
+  $('dcap').innerHTML = esc(capT.en) + (note && !(used === 'eq' && dm.eq.sys) ? ' ' + esc(note.en) : '') + `<span class="es" lang="es">${esc(capT.es)}${note && !(used === 'eq' && dm.eq.sys) ? ' ' + esc(esW(note.es)) : ''}</span>`;
   return svg;
 }
 const tw = (s, size = 18) => String(s).length * size * .58;
@@ -1692,7 +1713,21 @@ function drawSplit(dm, C) {
   return wrapSvg(660, y + H + 30, body, C);
 }
 
+// system of two equations: y = … on two lines, then the equation you get by setting them equal
+function drawSystem(sys, C) {
+  const big = 26, col = t => t.replace(/(\d[\d,.]*)/g, `<tspan fill="${C.line}">$1</tspan>`).replace(/\b([xy])\b/g, `<tspan fill="${C.mark}" font-style="italic">$1</tspan>`);
+  const line = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.size || big}" font-weight="800" fill="${C.ink}" text-anchor="${o.a || 'start'}">${col(esc(t))}</text>`;
+  let body = '', y = 50; const xEq = 250;
+  sys.rows.forEach(([nm, e]) => { body += nameLines(nm).map((ln, i, a) => tx(xEq - 24, y - 8 + (i - (a.length - 1) / 2) * 17, ln, C, {a: 'end', size: 14, w: 600, fill: C.mute})).join('');
+    body += line(xEq, y, `y = ${e}`); y += 62; });
+  body += `<line x1="60" y1="${y - 34}" x2="600" y2="${y - 34}" stroke="${C.grid}" stroke-width="2"/>`;
+  body += tx(xEq - 24, y + 2, W('Same y, so:', 'Mismo y:'), C, {a: 'end', size: 14, w: 600, fill: C.mark});
+  body += line(xEq, y + 8, sys.eqn);
+  body += `<rect x="${xEq - 14}" y="${y - 26}" width="${Math.max(tw(sys.eqn, big) + 28, 160)}" height="48" rx="10" fill="none" stroke="${C.gold}" stroke-width="3" stroke-dasharray="7 5"/>`;
+  return wrapSvg(660, y + 44, body, C);
+}
 function drawEq(dm, C) {
+  if (dm.sys) return drawSystem(dm.sys, C);
   const H = 62, gap = 10;
   const layout = seq => { let x = 16; const parts = [];
     seq.forEach(t => { if (t.op) { const w = Math.max(tw(t.op, 26), 26); parts.push({op: t.op, x, w}); x += w + gap; return; }
