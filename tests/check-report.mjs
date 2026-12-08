@@ -37,14 +37,15 @@ await page.routeWebSocket(/\/live\/ws\//, ws => {
       const k = m.key; let n = 0;
       P.forEach((p, i) => {
         if (i === 11) return;                      // one student never answers
-        const good = k.type !== 'mc' && i === 7 ? false : rnd() < 0.6;   // player 7 always misses typed questions (off by one)
+        const good = k.type !== 'mc' && (i === 7 || i === 9) ? false : rnd() < 0.6;   // players 7 + 9 always miss typed questions
         let v, raw2;
         if (k.type === 'mc') { v = good ? k.ans : (k.ans + 1 + (i % 2)) % m.q.choices.length; raw2 = String(v); }
         else {
           v = good ? k.a : k.wrong[i % 3]; raw2 = String(v);
           if (!good && i === 3) raw2 = String(v).replace('.', ',');            // Vietnamese/Spanish decimal comma
           if (!good && i === 5) { v = -1e12; raw2 = '-1000000000000'; }       // keyboard mash
-          if (!good && i === 7) { v = k.a + 1; raw2 = String(v); }            // off by one: not a known mistake
+          if (!good && i === 7) { v = [1, 100, -1].map(d => k.a + d).find(x => !k.wrong.some(w => Math.abs(w - x) < 0.005)); raw2 = String(v); }   // off by 1 (or 100): not a known mistake
+          if (!good && i === 9) { const t = Math.round(k.a * 300) + 100; v = t / 300; raw2 = `${t}/300`; }   // a + 1/3: a fraction that 2 decimals would round
         }
         p.streak = good ? p.streak + 1 : 0; const pts = good ? 1000 + 100 * Math.min(p.streak, 5) : 0;
         p.score += pts; p.done++; if (good) p.right++;
@@ -125,10 +126,21 @@ const tableTxt = await page.$$eval('#reptab td:not(:first-child)', t => t.map(x 
 const share = await download(false, '#fbShare');
 const sd = JSON.parse(share.match(/id="vm-report-data">([\s\S]*?)<\/script>/)[1]);
 ok(!NAMES.some(n => new RegExp('[>"]' + n + '[<"]').test(share)) && sd.namesHidden === true && /class="[^"]*vm-anon/.test(share), '"Download for sharing": no names anywhere, namesHidden: true');
-const typedCount = await page.$$eval('#fbcards .fb-card .fb-dist', ds => ds.filter(d => [...d.querySelectorAll('.fd b')].some(b => /^\$?−?\d/.test(b.textContent)) && d.querySelectorAll('.fd').length > 3).length);
 const likely = await page.$$eval('#fbcards .fd small', s => s.filter(x => /^Likely/.test(x.textContent)).length);
 const typedQs = (await page.$$eval('#fbcards .fb-card', cs => cs.length)) - await page.$$eval('#fbcards .fb-card', cs => cs.filter(c => /multiple choice/.test(c.textContent)).length);
-if (typedCount) ok(likely > 0, `typed answers outside the 3 known mistakes get a "Likely …" reason (${likely} found)`);
+// judge from the JSON (MC questions with number choices look like typed ones on screen; a top mistake shows its reason above the bars)
+const typedJ = sd.questions.filter(q => q.type === 'typed'), likelyJ = typedJ.reduce((n, q) => n + q.answers.filter(a => /^Likely/.test(a.why)).length, 0);
+if (typedJ.length) ok(likelyJ > 0, `typed answers outside the 3 known mistakes get a "Likely …" reason (${likelyJ} found, ${likely} under the bars)`);
+// class test 2026-12-08: 9/8 showed as "1.13"; 7 of 54 never answered; Q10 + Score were cut off on paper
+const eighths = sd.questions.filter(q => q.type === 'typed').flatMap(q => q.answers).filter(a => /\/300\b/.test(a.answer)).length
+  + sd.students.flatMap(s => s.answers).filter(a => a && /\/300\b/.test(a.answer || '')).length;
+if (typedJ.length) ok(eighths > 0, `typed fractions that 2 decimals would round are shown as typed (${eighths} × "…/300")`);
+ok(/1 never answered/.test(await page.textContent('#kpis')), 'headline: students who never answered are counted');
+// 5 questions here at 420 px ≈ 10 questions on A4 portrait (the class test)
+await page.emulateMedia({ media: 'print' }); await page.setViewportSize({ width: 420, height: 900 });
+const cut = await page.$eval('#reptab', t => { const r = t.getBoundingClientRect(), c = t.closest('.card').getBoundingClientRect(); return Math.round(r.right - c.right); });
+ok(cut <= 1, `print: the student table fits the page, last column not cut off (${cut}px over)`);
+await page.emulateMedia({ media: 'screen' }); await page.setViewportSize({ width: 1280, height: 900 });
 // open the file and print it: must not be blank
 const f = path.join(OUT, 'report-download.html'); fs.writeFileSync(f, shown);
 const p2 = await browser.newPage({ viewport: { width: 900, height: 1000 } });

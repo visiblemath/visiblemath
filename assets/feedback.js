@@ -14,10 +14,10 @@ window.VMFB = (() => {
   }
 
   // it = {n, text, fig, level, tool, mine, ok, answered, right, rightFig, why, hint, steps:[], tips:[],
-  //       cls:{rate, top, topN, topWhy, dist:[{label, n, ok, why}]}}   (cls = class report card)
+  //       cls:{rate, answered, of, top, topN, topWhy, dist:[{label, n, ok, why}]}}   (cls = class report card)
   function card(it) {
     const head = it.cls
-      ? `<span class="fb-badge">${it.cls.rate == null ? 'No answers' : Math.round(100 * it.cls.rate) + '% correct'}</span>`
+      ? `<span class="fb-badge">${it.cls.rate == null ? 'No answers' : Math.round(100 * it.cls.rate) + '% correct'}</span>${it.cls.of ? `<span class="fb-meta">${it.cls.answered} of ${it.cls.of} answered</span>` : ''}`
       : `<span class="fb-badge ${it.ok ? 'ok' : 'no'}">${it.ok ? '✓ Correct' : it.answered ? '✗ Not this time' : '⏰ No answer'}</span>`;
     let h = `<article class="fb-card"${it.cls ? ` id="fbq${it.n}"` : ''}><div class="fb-top"><b>Question ${it.n}</b>${head}${it.level ? `<span class="fb-meta">${esc(it.level)}${it.tool ? ' · ' + esc(it.tool) : ''}</span>` : ''}</div>`;
     h += `<p class="fb-q">${esc(it.text)}</p>${it.fig ? `<div class="qfig fb-fig">${it.fig}</div>` : ''}`;
