@@ -37,6 +37,10 @@ Inside `.card.teacher` after `<h2>Teacher notes</h2>`: three `<details class="tn
    `VM.chrome` wires the boxes (`VM.flow`): a checked step folds its text away; checks are saved in `localStorage` on that device
    only (key `vm-flow:<path>`), never student data. Styles live in `base.css` (`.tn .lt .kv .pace .flow .chk`).
 3. **Tools & print workflow** — New exit ticket, Projector Mode, Print (4-per-page) + Form Code, `#student` links.
+   Every line starts with its bold name (`<b>Projector Mode</b> (top bar, Esc to exit) …`).
+- The **Lesson Plan** page (`/lesson-plan/`, GUIDELINES §10) reads these Teacher notes from the tool page itself, so keep the
+  markup above (`.lt p[lang]`, `.kv`, `#flow li` with `data-step`, `.cfu` + `.cfu3`, `.mc` with `dd` + button, `.chq .chk-k [lang=en]`,
+  `.talk p[lang]`). VM.chrome adds **Open in Lesson Plan** to `.flowbar`.
 - Modes: `.teacher` hides the whole card in `#student` and Projector Mode. The exit ticket "Show answers" button stays visible in
   Projector Mode (teachers reveal answers to the class after the ticket); it is hidden only in `#student`.
 

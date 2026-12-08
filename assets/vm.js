@@ -28,7 +28,7 @@ window.VM = (() => {
     const bar = document.createElement('header');
     bar.className = 'bar';
     bar.innerHTML = `<a class="brand" href="${root}index.html">Visible<span>Math</span></a>
-      <nav aria-label="Grades"><a href="${root}index.html#grade-6">Grade 6</a><a href="${root}index.html#grade-7">Grade 7</a><a href="${root}index.html#grade-8">Grade 8</a><a href="${root}about.html">About</a></nav>
+      <nav aria-label="Grades"><a href="${root}index.html#grade-6">Grade 6</a><a href="${root}index.html#grade-7">Grade 7</a><a href="${root}index.html#grade-8">Grade 8</a><a href="${root}lesson-plan/" class="teacher">Lesson plan</a><a href="${root}about.html">About</a></nav>
       ${tool ? `<div class="bartools"><button type="button" class="tb teacher" id="vm-copy">Copy student link</button><a class="tb teacher" id="vm-gc" target="_blank" rel="noopener">Share to Classroom</a><div class="modes" role="group" aria-label="View mode"><button type="button" data-m="teacher">Teacher</button><button type="button" data-m="student">Student</button><button type="button" data-m="present" title="Projector Mode: big text for the back of the room. Esc exits.">Projector</button></div></div>` : ''}`;
     document.body.prepend(bar);
     const f = document.createElement('footer');
@@ -44,17 +44,33 @@ window.VM = (() => {
       addEventListener('hashchange', () => setMode(location.hash.slice(1)));
       addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && document.body.dataset.mode === 'present') setMode(prevMode); });
       setMode(location.hash.slice(1));
-      const link = location.origin + location.pathname + '#student';
-      document.getElementById('vm-gc').href = 'https://classroom.google.com/share?url=' + encodeURIComponent(link) + '&title=' + encodeURIComponent(document.title + ' · VisibleMath');
+      // student link = this page + its query (the Lesson Plan keeps its topic there) + #student; read at tap time
+      const stuLink = () => location.origin + location.pathname + location.search + '#student';
+      const gc = document.getElementById('vm-gc'), gcSet = () => { gc.href = 'https://classroom.google.com/share?url=' + encodeURIComponent(stuLink()) + '&title=' + encodeURIComponent(document.title + ' · VisibleMath'); };
+      gcSet(); gc.addEventListener('pointerdown', gcSet); gc.addEventListener('focus', gcSet);
       document.getElementById('vm-copy').addEventListener('click', async e => {
-        const b = e.currentTarget;
+        const b = e.currentTarget, link = stuLink();
         try { await navigator.clipboard.writeText(link); b.textContent = 'Copied!'; tip('Student link copied. Paste it into Classroom, Canvas or an email.'); }
         catch (err) { tip('Copy this student link: ' + link); }
         setTimeout(() => { b.textContent = 'Copy student link'; }, 2000);
       });
       setTimeout(() => mini(), 0);
       setTimeout(() => flow(), 0);
+      // Teacher notes → "Open in Lesson Plan" (same topic, any length, class chips): /lesson-plan/?tool=grade-N/slug/
+      const slug = (location.pathname.match(/(grade-\d\/[^/]+\/)/) || [])[1], fb = document.querySelector('.flowbar');
+      if (slug && fb && !document.getElementById('vm-lp')) fb.insertAdjacentHTML('beforeend', `<a class="btn" id="vm-lp" href="${root}lesson-plan/?tool=${slug}">Open in Lesson Plan</a>`);
     }
+  }
+
+  // ---------- tool catalog: the homepage `grades` array (one source for /game, /lesson-plan) ----------
+  // → [{href:'grade-6/ratios/', grade, title, std:[…], kw, desc, ways}] (ways = plain text "Ratio table · …")
+  async function catalog(root) {
+    const html = await (await fetch(root + 'index.html', { cache: 'no-store' })).text();
+    const re = /\{href:'(grade-(\d)\/[^']+?)(?:index\.html)?',title:'((?:[^'\\]|\\.)*)',std:\[([^\]]*)\](?:,kw:'((?:[^'\\]|\\.)*)')?(?:,desc:'((?:[^'\\]|\\.)*)')?(?:,ways:'((?:[^'\\]|\\.)*)')?/g;
+    const un = s => (s || '').replace(/\\(.)/g, '$1');
+    const out = []; let m;
+    while ((m = re.exec(html))) out.push({ href: m[1], grade: +m[2], title: un(m[3]), std: m[4].match(/\d[^']*/g) || [], kw: un(m[5]), desc: un(m[6]), ways: un(m[7]).replace(/<[^>]+>/g, '') });
+    return out;
   }
 
   // ---------- quick controls: a fixed bar that slides down when the controls card scrolls off screen ----------
@@ -758,5 +774,5 @@ window.VM = (() => {
     try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
     return t;
   }
-  return { search, esc, rowKeys, chrome, mini, flow, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: () => printNow(), supports, practice, worksheet, rnd, pick, num, money, register, tools };
+  return { search, catalog, esc, rowKeys, chrome, mini, flow, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: () => printNow(), supports, practice, worksheet, rnd, pick, num, money, register, tools };
 })();

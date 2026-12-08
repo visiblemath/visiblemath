@@ -7,7 +7,7 @@ const db = JSON.parse(readFileSync('standards/az-math-6-8.json', 'utf8'));
 const ok = new Set();
 for (const s of db.standards) { ok.add(s.code); s.parts.forEach(p => ok.add(p.code)); }
 
-const files = ['index.html'];
+const files = ['index.html', 'lesson-plan/index.html'];
 for (const g of ['grade-6', 'grade-7', 'grade-8']) {
   for (const d of readdirSync(g)) {
     const f = join(g, d, 'index.html');

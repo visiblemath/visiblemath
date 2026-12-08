@@ -129,7 +129,7 @@ body[data-mode=student] .nostudent{display:none!important}
 /* sentence-frame choice: the chosen text wraps (a <select> cannot), the real select is invisible on top */
 .frpick{position:relative;display:inline-block;max-width:calc(100% - .5em);vertical-align:middle;font-weight:700;color:var(--ink);background:var(--soft);border-bottom:2px solid var(--line);border-radius:6px 6px 0 0;padding:4px 26px 4px 8px;min-height:36px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;text-align:left}
 .frpick::after{content:"";position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--line);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
-.frsel{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;border:0;font:inherit;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.frsel{position:absolute;inset:0 0 -2px 0;width:100%;height:calc(100% + 2px);opacity:0;margin:0;border:0;font:inherit;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none}
 .frpick:has(.frsel:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
 
 .blank.fill.long{display:inline;white-space:normal;text-align:left;border-bottom:0;padding:0;text-decoration:underline 2px;text-underline-offset:7px}
@@ -296,3 +296,8 @@ body.vm-proj[data-mode=present] .talkq{font-size:26px}
 .notes.tools{padding-left:1.1em;margin:0 0 6px}
 /* touch screens: comfortable tap targets */
 @media(pointer:coarse){.spk{width:40px;height:40px}.frpick{min-height:40px}.say{min-width:40px;min-height:40px}}
+
+/* v5: control labels with a checkbox get a full 44 px tap target (was 25 px: "Hide x"); lesson-plan link in Teacher notes */
+label.ctl:has(>input[type=checkbox]){display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+label.ctl>input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:var(--mark)}
+.flowbar a.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:14px;padding:6px 14px}

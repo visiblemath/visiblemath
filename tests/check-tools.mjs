@@ -34,6 +34,7 @@ const server = http.createServer((req, res) => {
 const base = `http://localhost:${server.address().port}/`;
 const tools = [...fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').matchAll(/\{href:'(grade-\d\/[^']+)'/g)].map(m => m[1]);
 if (process.env.ONLY) tools.splice(0, tools.length, ...tools.filter(t => t.includes(process.env.ONLY)));
+const STDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'standards/az-math-6-8.json'), 'utf8')).standards;
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 
 // ---------- 2a. homepage card pictures: every tool has its own animated thumbnail (GUIDELINES §8) ----------
@@ -326,6 +327,9 @@ for (const t of tools) {
       document.querySelectorAll('.v .es').forEach(e => { const s = e.querySelector('.spk'); if (!s) return o.push(`vocab "${e.textContent.trim()}" has no Spanish speaker`); const r = e.getBoundingClientRect(), k = s.getBoundingClientRect(); if (k.right < r.right - 2) o.push(`vocab "${e.textContent.trim()}": Spanish speaker not aligned right`); });
       document.querySelectorAll('#vmmini .mi span').forEach(x => { if (x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > innerWidth) o.push(`quick-controls label cut off: "${x.textContent}"`); });
       if (document.documentElement.scrollWidth > innerWidth) o.push('page scrolls sideways');
+      const lp = document.querySelector('.flowbar #vm-lp');   // Teacher notes → Lesson Plan with this topic (VM.chrome adds it)
+      if (!lp || !/lesson-plan\/\?tool=grade-\d\/[^/]+\/$/.test(lp.getAttribute('href'))) o.push('Teacher notes: no "Open in Lesson Plan" link in the lesson-flow bar');
+      else if (lp.getBoundingClientRect().right > innerWidth) o.push('"Open in Lesson Plan" is cut off');
       return o;
     });
     // modes: #student hides notes + answers; Projector hides notes but keeps "Show answers" on the exit ticket
@@ -429,6 +433,19 @@ for (const t of tools) {
   const src = fs.readFileSync(path.join(ROOT, t.endsWith('/') ? t + 'index.html' : t), 'utf8').split('\n').filter(l => !l.includes('// §9 ok:')).join('\n');
   const timers = (src.match(/setTimeout\(/g) || []).length;
   if (/setInterval\(/.test(src) || timers > 1) errs.push(`§9 step by step: ${timers} setTimeout${/setInterval\(/.test(src) ? ' + setInterval' : ''} — walkthroughs must use a Next step button, not timers (or mark a non-walkthrough timer with // §9 ok: reason)`);
+  // Teacher notes: official standard text, word for word, in <q> (CLAUDE.md); every "Tools & print workflow" line starts
+  // with its bold name (a retrofit once dropped "Projector Mode" from 11 tools)
+  {
+    const html = fs.readFileSync(path.join(ROOT, t.endsWith('/') ? t + 'index.html' : t), 'utf8');
+    const tn = (html.match(/<p class="tnstd">([\s\S]*?)<\/p>/) || [])[1] || '';
+    const qs = [...tn.matchAll(/AZ ([0-9.A-Za-z]+) — <q>([\s\S]*?)<\/q>/g)];
+    if (!qs.length) errs.push('Teacher notes: standards must quote the official text in <q> (AZ code — <q>text</q>)');
+    const off = c => { for (const s of STDS) { if (s.code === c) return s.text; const p = s.parts.find(p => p.code === c); if (p) return p.text; } return null; };
+    const norm = x => x.replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    for (const [, c, q] of qs) { const o = off(c); if (o == null) errs.push(`Teacher notes: ${c} is not in standards/az-math-6-8.json`); else if (norm(q) !== norm(o)) errs.push(`Teacher notes: ${c} quote differs from the official text`); }
+    const tl = (html.match(/<ul class="notes tools">([\s\S]*?)<\/ul>/) || [])[1] || '';
+    [...tl.matchAll(/<li>([\s\S]*?)<\/li>/g)].forEach(([, li]) => { if (!/^<b>/.test(li.trim())) errs.push(`Tools & print workflow: line "${li.trim().slice(0, 30)}…" has no bold name`); });
+  }
   const problems = [...errs, ...(r.out || [])];
   console.log((problems.length ? '✗ ' : '✓ ') + t + (r.info && r.info.length ? '   [right answer position — ' + r.info.join(' · ') + ']' : '') + (problems.length ? '\n   ' + problems.join('\n   ') : ''));
   if (problems.length) fail++;

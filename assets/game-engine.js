@@ -80,11 +80,7 @@
   const RECENT = 'vm-game-recent';
   async function loadCatalog() {
     try {
-      const html = await (await fetch(ROOT + 'index.html', { cache: 'no-store' })).text();
-      const re = /\{href:'(grade-(\d)\/[^']+?)(?:index\.html)?',title:'((?:[^'\\]|\\.)*)',std:\[([^\]]*)\](?:,kw:'((?:[^'\\]|\\.)*)')?(?:,desc:'((?:[^'\\]|\\.)*)')?/g;
-      const un = s => (s || '').replace(/\\(.)/g, '$1');
-      let m;
-      while ((m = re.exec(html))) S.catalog.push({ href: m[1], grade: +m[2], title: un(m[3]), std: m[4].match(/\d[^']*/g) || [], kw: un(m[5]), desc: un(m[6]) });
+      S.catalog.push(...(await VM.catalog(ROOT)).map(({ ways, ...t }) => t));
     } catch (e) {}
     if (!S.catalog.length) { $('picks').innerHTML = '<p class="err">Could not load the tool list. Refresh the page.</p>'; return; }
     const doms = Object.keys(DOMAINS).filter(d => S.catalog.some(t => t.std.some(c => domOf(c) === d)));
