@@ -28,7 +28,7 @@ window.VM = (() => {
     const bar = document.createElement('header');
     bar.className = 'bar';
     bar.innerHTML = `<a class="brand" href="${root}index.html">Visible<span>Math</span></a>
-      <nav aria-label="Grades"><a href="${root}index.html#grade-6">Grade 6</a><a href="${root}index.html#grade-7">Grade 7</a><a href="${root}index.html#grade-8">Grade 8</a><a href="${root}word-problem-lab/">Word Problem Lab</a><a href="${root}lesson-plan/" class="teacher">Lesson plan</a><a href="${root}about.html">About</a></nav>
+      <nav aria-label="Grades"><a href="${root}index.html#grade-6">Grade 6</a><a href="${root}index.html#grade-7">Grade 7</a><a href="${root}index.html#grade-8">Grade 8</a><a href="${root}lesson-plan/" class="teacher">Lesson plan</a><a href="${root}about.html">About</a></nav>
       ${tool ? `<div class="bartools"><button type="button" class="tb teacher" id="vm-copy">Copy student link</button><a class="tb teacher" id="vm-gc" target="_blank" rel="noopener">Share to Classroom</a><div class="modes" role="group" aria-label="View mode"><button type="button" data-m="teacher">Teacher</button><button type="button" data-m="student">Student</button><button type="button" data-m="present" title="Projector Mode: big text for the back of the room. Esc exits.">Projector</button></div></div>` : ''}`;
     document.body.prepend(bar);
     const f = document.createElement('footer');
