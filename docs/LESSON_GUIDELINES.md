@@ -81,6 +81,13 @@ the tool's `update()`.
   - `.proj-max` on the key ways and the talk card (bigger table cells and frames).
 - Add a **"Talk about it"** card at the end of `<main>`: `section.card.talk.proj-max` with a `.frames` block
   (one question `<p lang="en">` + `<p lang="es">`, one live frame `<li>` + Spanish twin), wired with `VM.frames`.
+- **Predict first** (all tools, from `VM.predict`, built into the controls card by `VM.chrome`): **Surprise me** moves every
+  visible slider in the controls card to a new random step (a slider with `data-keep` never moves), then hides the answers.
+  **Hide answers** blurs, in this order: the controls card's `.ans` parts, each `.way` card (its h2 stays), and the "Talk
+  about it" frames (its question stays). **Show next** shows one part at a time (step by step, no timers); tapping a blurred
+  part shows just that part; **Show all** clears. Projector keys: R, N, H. Every tool marks its live answer with class
+  `ans` (the whole `.big` when it is the answer, or just the answer span when `.big` also shows the question); never mark
+  slider labels or the problem itself. Teacher notes: one `<b>Predict first</b>` line right after Projector Mode.
 
 ## 4. Printable exit tickets (4 per page) + answer key
 - Pass a 4th argument to `VM.quiz`: `VM.quiz($('quiz'), $('score'), ticket, {code: 'AF', title: 'Agua fresca ratios', std: 'Grade 6 · AZ …'})`.
@@ -115,7 +122,7 @@ true minus signs (−3, never -3) and no `1x` · Practice never shows the same t
 ## 6. Checklist when adopting on another tool
 1. Teacher notes v2 (3 groups, see §1) + Misconceptions block (2–3 items).
 2. Hint (3 steps) + Challenge (2 prompts) with Spanish twins and teacher answers.
-3. `<body class="vm-proj">`, `.proj-hide` / `.proj-max` classes, "Talk about it" card.
+3. `<body class="vm-proj">`, `.proj-hide` / `.proj-max` classes, "Talk about it" card, `.ans` on the live answer (Predict first).
 4. `{code, title, std}` on `VM.quiz`, and the code added to the table in §4.
 5. Teacher notes: one line on Need a hint? / Challenge and on Projector Mode + Print (4-per-page).
 6. Run `node standards/check.mjs`, `node tests/check-tools.mjs`, print preview (2 pages), 1280 / 360 light and dark,

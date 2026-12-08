@@ -55,6 +55,7 @@ window.VM = (() => {
         setTimeout(() => { b.textContent = 'Copy student link'; }, 2000);
       });
       setTimeout(() => mini(), 0);
+      setTimeout(() => predict(), 0);
       setTimeout(() => flow(), 0);
       // Teacher notes → "Open in Lesson Plan" (same topic, any length, class chips): /lesson-plan/?tool=grade-N/slug/
       const slug = (location.pathname.match(/(grade-\d\/[^/]+\/)/) || [])[1], fb = document.querySelector('.flowbar');
@@ -123,7 +124,7 @@ window.VM = (() => {
         const l = labelOf(p.o); p.t.textContent = l ? l.textContent.replace(/\s+/g, ' ').trim() : '';
         p.w.hidden = !!p.o.closest('[hidden]') || p.o.disabled;
       });
-      if (mb) { mb.innerHTML = big.innerHTML; mb.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); }
+      if (mb) { mb.className = big.className; mb.innerHTML = big.innerHTML; mb.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); }
     }
     const later = () => { if (!queued) { queued = true; requestAnimationFrame(refresh); } };
     new MutationObserver(later).observe(card, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'disabled'] });
@@ -133,6 +134,90 @@ window.VM = (() => {
     const show = () => { const on = out && inMain; bar.classList.toggle('show', on); bar.inert = !on; };
     new IntersectionObserver(([e]) => { out = !e.isIntersecting && e.boundingClientRect.top < 0; show(); }).observe(card);
     new IntersectionObserver(([e]) => { inMain = e.isIntersecting; show(); }, { rootMargin: '0px 0px -60% 0px' }).observe(main);
+  }
+
+  // ---------- Predict first: "Surprise me" + "Hide answers" (docs/LESSON_GUIDELINES.md §3) ----------
+  // Built on every tool page, in the controls card (the first card in <main> with a slider).
+  // Surprise me: every visible slider in that card jumps to a new random step, then the answers hide.
+  // Hide answers blurs, in this order: the card's .ans parts (the live answer; mark them in each tool),
+  // each .way card (its h2 stays), and the "Talk about it" frames (its question stays).
+  // Show next reveals one part at a time (step by step, no timers); tapping a blurred part shows it too.
+  // Projector keys: R = Surprise me, N = Show next, H = hide / show all. A slider with data-keep is never moved.
+  function predict(card) {
+    card = card || [...document.querySelectorAll('main .card')].find(c => c.querySelector('input[type=range]'));
+    if (!card || document.getElementById('vm-pred')) return;
+    const DIE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg>';
+    const bar = document.createElement('div');
+    bar.className = 'predbar'; bar.id = 'vm-pred'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Predict first');
+    bar.innerHTML = `<button type="button" class="tb" id="vm-sur" title="New random numbers, answers hidden (key R in Projector Mode)">${DIE}<span>Surprise me</span></button>`
+      + `<button type="button" class="tb ansbtn" id="vm-hide" aria-pressed="false" title="Hide the answers so the class predicts first (key H)">Hide answers</button>`
+      + `<button type="button" class="tb" id="vm-next" hidden title="Show the next part (key N)">Show next</button>`
+      + `<span class="small predtip" id="vm-ptip" aria-live="polite"></span>`;
+    card.prepend(bar);
+    const sur = bar.querySelector('#vm-sur'), hb = bar.querySelector('#vm-hide'), nb = bar.querySelector('#vm-next'), ptip = bar.querySelector('#vm-ptip');
+    // the parts, in reveal order
+    const parts = [];
+    if (card.querySelector('.ans')) parts.push({ el: card, name: 'the answer', ctl: true });
+    document.querySelectorAll('main .way').forEach((w, i) => { const h = w.querySelector('h2'); parts.push({ el: w, name: h ? h.textContent.replace(/\s+/g, ' ').replace(/^\d+/, '').replace(/(Traditional|Creative|WOW!?)$/, '').trim() : 'way ' + (i + 1) }); });
+    const talk = document.querySelector('main .talk'); if (talk) parts.push({ el: talk, name: 'Talk about it' });
+    let hidden = new Set();
+    const lives = [...card.querySelectorAll('[aria-live]')];
+    function paint() {
+      parts.forEach(p => {
+        const on = hidden.has(p);
+        p.el.classList.toggle('vm-masked', on);
+        if (p.ctl) { document.body.classList.toggle('vm-ctlmask', on); lives.forEach(l => l.setAttribute('aria-live', on ? 'off' : 'polite')); }
+        else {
+          [...p.el.children].forEach(c => { if (c.tagName !== 'H2') c.inert = on; });
+          if (on) { p.el.tabIndex = 0; p.el.setAttribute('role', 'button'); p.el.setAttribute('aria-label', 'Show ' + p.name); }
+          else { p.el.removeAttribute('tabindex'); p.el.removeAttribute('role'); p.el.removeAttribute('aria-label'); }
+        }
+      });
+      const n = hidden.size, on = n > 0;
+      hb.setAttribute('aria-pressed', on); hb.textContent = on ? 'Show all' : 'Hide answers';
+      nb.hidden = !on;
+      const nx = parts.find(p => hidden.has(p));
+      nb.textContent = nx ? `Show next: ${nx.name}` : 'Show next';
+      ptip.textContent = on ? 'Predict first, then show one part at a time.' : '';
+    }
+    function hideAll() { hidden = new Set(parts); paint(); }
+    function show(p, scroll) {
+      if (!p || !hidden.has(p)) return; hidden.delete(p); paint();
+      if (scroll && !p.ctl) p.el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+    }
+    const next = () => show(parts.find(p => hidden.has(p)), true);
+    function surprise() {
+      const sl = [...card.querySelectorAll('input[type=range]')].filter(o => !o.closest('[hidden]') && !o.disabled && !o.closest('[data-keep]') && !o.hasAttribute('data-keep'));
+      sl.forEach(o => {
+        const mn = +o.min || 0, mx = o.max === '' ? 100 : +o.max, st = +o.step || 1, k = Math.round((mx - mn) / st);
+        if (k < 1) return;
+        let v; do { v = mn + st * Math.floor(Math.random() * (k + 1)); } while (k > 0 && String(+v.toFixed(6)) === o.value);
+        o.value = +v.toFixed(6);
+        o.dispatchEvent(new Event('input', { bubbles: true })); o.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      hideAll();
+    }
+    sur.addEventListener('click', surprise);
+    hb.addEventListener('click', () => { if (hidden.size) { hidden.clear(); paint(); } else hideAll(); });
+    nb.addEventListener('click', next);
+    // tap / Enter on a blurred part shows just that part
+    parts.forEach(p => {
+      p.el.addEventListener('click', e => {
+        if (!hidden.has(p)) return;
+        if (p.ctl) { if (!e.target.closest('.ans')) return; }
+        else if (e.target.closest('h2')) return;
+        e.preventDefault(); e.stopPropagation(); show(p);
+      }, true);
+      if (!p.ctl) p.el.addEventListener('keydown', e => { if (hidden.has(p) && e.target === p.el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(p); } });
+    });
+    addEventListener('keydown', e => {
+      if (document.body.dataset.mode !== 'present' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      if (e.target.closest && e.target.closest('input:not([type=range]):not([type=checkbox]), textarea, select, [contenteditable]')) return;
+      const k = e.key.toLowerCase();
+      if (k === 'r') surprise(); else if (k === 'n') next(); else if (k === 'h') hb.click(); else return;
+      e.preventDefault();
+    });
+    paint();
   }
 
   // ---------- speech ----------
@@ -774,5 +859,5 @@ window.VM = (() => {
     try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
     return t;
   }
-  return { search, catalog, esc, rowKeys, chrome, mini, flow, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: () => printNow(), supports, practice, worksheet, rnd, pick, num, money, register, tools };
+  return { search, catalog, esc, rowKeys, chrome, mini, predict, flow, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: () => printNow(), supports, practice, worksheet, rnd, pick, num, money, register, tools };
 })();

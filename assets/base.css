@@ -301,3 +301,18 @@ body.vm-proj[data-mode=present] .talkq{font-size:26px}
 label.ctl:has(>input[type=checkbox]){display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 label.ctl>input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:var(--mark)}
 .flowbar a.btn{display:inline-flex;align-items:center;text-decoration:none;font-size:14px;padding:6px 14px}
+
+/* Predict first (VM.predict): Surprise me + Hide answers / Show next; blurred parts, tap to show */
+.predbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.predbar .tb{gap:6px}.predbar .predtip{margin:0;color:var(--mute)}
+.vm-masked .ans,body.vm-ctlmask #vmmini .ans,.way.vm-masked>:not(h2),.talk.vm-masked li{filter:blur(14px);opacity:.5;user-select:none;-webkit-user-select:none;transition:filter .3s ease,opacity .3s ease}
+.vm-masked .ans{cursor:pointer}
+.way.vm-masked>:not(h2),.talk.vm-masked li{pointer-events:none}
+.way.vm-masked,.talk.vm-masked{position:relative;cursor:pointer}
+.way.vm-masked::after,.talk.vm-masked::after{content:"Tap to show";position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:99px;font-weight:700;font-size:16px;pointer-events:none;white-space:nowrap}
+.way.vm-masked:focus-visible,.talk.vm-masked:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+body.vm-proj[data-mode=present] .predbar .tb{font-size:18px;min-height:48px}
+body.vm-proj[data-mode=present] .way.vm-masked::after,body.vm-proj[data-mode=present] .talk.vm-masked::after{font-size:22px}
+@media(prefers-reduced-motion:reduce){.vm-masked .ans,.way.vm-masked>*,.talk.vm-masked li{transition:none}}
+@media print{.predbar{display:none!important}.vm-masked .ans,.way.vm-masked>*,.talk.vm-masked li{filter:none!important;opacity:1!important}.way.vm-masked::after,.talk.vm-masked::after{display:none!important}}
+@media(max-width:600px){.predbar .predtip{display:none}}

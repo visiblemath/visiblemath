@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tucson Gem Show: One, None, or Infinitely Many Solutions</title>
 <meta name="description" content="Grade 8 linear equations in one variable (AZ 8.EE.C.7): distribute, combine like terms, cancel matching gems on two trays, and build equations with one, no, or infinitely many solutions. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208i">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208j">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -227,6 +227,7 @@
       <ul class="notes tools">
         <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 8 question types with new numbers. Wrong choices are the common mistakes (distributing to one term, adding x terms, reading a = a as x = a).</li>
         <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice, small print and these notes, and shows the algebra steps, the equation builder and "Talk about it" in big text.</li>
+        <li><b>Predict first</b> (top of the controls card): <b>Surprise me</b> picks new random numbers and hides the answers. Students predict, then <b>Show next</b> reveals one part at a time, or tap a blurred part. <b>Hide answers</b> / <b>Show all</b> works with any numbers. In Projector Mode: R = Surprise me, N = Show next, H = hide / show all.</li>
         <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
         <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
       </ul>
@@ -249,7 +250,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208i"></script>
+<script src="../../assets/vm.js?v=20261208j"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -400,7 +401,7 @@ function wowDraw(){const S=st();
 // ---------- update everything ----------
 function update(){const S=st();
  K.forEach(k=>$(k+'v').textContent=S[k]);
- $('big').innerHTML=`<span class="m">${lhs(S)}</span> = <span class="w">${ex(S.s,S.t)}</span><span class="vd">${verdict(S)}</span>`;
+ $('big').innerHTML=`<span class="m">${lhs(S)}</span> = <span class="w">${ex(S.s,S.t)}</span><span class="vd ans">${verdict(S)}</span>`;
  $('w1eq').innerHTML=`<span class="m">${lhs(S)}</span> = <span class="w">${ex(S.s,S.t)}</span>`;
  w1L=w1Lines(S);w1i=0;w1draw();w2i=0;w2draw();wowDraw();
  frRefresh();supRefresh();talkRefresh()}
