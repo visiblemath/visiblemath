@@ -23,11 +23,11 @@
 </style>
 <main class="band"><div class="wrap priv">
   <h1>Privacy</h1>
-  <p>VisibleMath is built so that a teacher can share it with students without any privacy review worries. In short: <b>the tools never ask students for anything, and nothing about them is collected.</b> The only exception is the live class game: there a student types a nickname, and it is deleted when the game ends (details below).</p>
+  <p>VisibleMath is built so that a teacher can share it with students without any privacy review worries. In short: <b>the tools never ask students for anything, and nothing about them is collected.</b> The only exception is the live class challenge: there a student types a nickname, and it is deleted when the session ends (details below).</p>
 
   <div class="facts">
     <div>No accounts<span>No sign-up, no login, no passwords.</span></div>
-    <div>No student data<span>No emails, and no names, answers or scores are saved. Only the live game sends a nickname and answers, and only while the game runs.</span></div>
+    <div>No student data<span>No emails, and no names, answers or scores are saved. Only the live challenge sends a nickname and answers, and only while the session runs.</span></div>
     <div>No cookies or trackers<span>No analytics, no ads, no third-party scripts.</span></div>
     <div>Self-contained<span>Fonts and code are served from visiblemath.org itself.</span></div>
   </div>
@@ -38,9 +38,9 @@
     <li>If someone chooses a voice and speed for the read-aloud buttons, that choice is saved in the browser's local storage on that device only, so it is remembered next time. It never leaves the device and can be cleared by clearing the browser's site data.</li>
   </ul>
 
-  <h2>Live class game</h2>
-  <p>In the live game (<a href="game/">VisibleMath Live</a>), students type a first name or nickname to join with a PIN. While the game runs, that nickname, the answers and the points are kept in the memory of the game server (a Cloudflare Worker) so the teacher's screen can show results. They are never written to disk or logged, and they are deleted when the teacher ends the game. If the game is never ended, they are deleted 4 hours after it opens. The class report exists only in the teacher's browser tab; the teacher may download it as a file on their own device.</p>
-  <p>To help the teacher plan the next game, the teacher's own browser keeps two small notes in local storage: the tools chosen for the last game, and, for each tool in recent games, how many class answers were correct out of how many. They contain no names, answers or PIN, never leave that device, and older games drop off after 30 days.</p>
+  <h2>Live class challenge</h2>
+  <p>In the live challenge (<a href="game/">VisibleMath Live</a>), students type a first name or nickname to join with a PIN. While the session runs, that nickname, the answers and the points are kept in the memory of the session server (a Cloudflare Worker) so the teacher's screen can show results. They are never written to disk or logged, and they are deleted when the teacher ends the session. If the session is never ended, they are deleted 4 hours after it opens. The class report exists only in the teacher's browser tab; the teacher may download it as a file on their own device.</p>
+  <p>To help the teacher plan the next session, the teacher's own browser keeps two small notes in local storage: the tools chosen for the last session, and, for each tool in recent sessions, how many class answers were correct out of how many. They contain no names, answers or PIN, never leave that device, and older games drop off after 30 days.</p>
 
   <h2>Read-aloud voices</h2>
   <p>The speaker buttons use the voices built into the student's own device or browser. Some browsers offer "online" or "natural" voices; with those, the browser maker processes the words being read (for example, "For every 3 cups of watermelon…") to produce speech. These are the page's math sentences, not personal information. Choosing a voice without "Online" or "Natural" in its name keeps speech on the device.</p>

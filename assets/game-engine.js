@@ -269,7 +269,7 @@
     }
     S.level = S.o.level; S.recentSaved = false; S.log = []; S.qi = 0; S.ended = false;
     const pinTxt = S.pin.slice(0, 3) + ' ' + S.pin.slice(3);        // "703 361": easier to read from the back row
-    $('pin').textContent = pinTxt; $('pin').setAttribute('aria-label', 'Game PIN ' + S.pin.split('').join(' '));
+    $('pin').textContent = pinTxt; $('pin').setAttribute('aria-label', 'Session PIN ' + S.pin.split('').join(' '));
     $('pin2').textContent = pinTxt; $('qrPin').textContent = 'PIN ' + pinTxt;
     const join = location.origin + '/play/?code=' + S.pin;
     S.join = join;
@@ -295,7 +295,7 @@
       `<rect x="${c + m + 0.5}" y="${r + m + 0.5}" width="6" height="6" rx="1.9" fill="none" stroke="var(--mark)" stroke-width="1"/><rect x="${c + m + 2}" y="${r + m + 2}" width="3" height="3" rx="0.9" fill="var(--ink)"/>`).join('');
     const x = lo + m, cx = x + L / 2;
     const badge = `<rect x="${x}" y="${x}" width="${L}" height="${L}" rx="${L * 0.24}" fill="var(--mark)"/><text x="${cx}" y="${cx + L * 0.17}" text-anchor="middle" font-family="Lexend,system-ui,sans-serif" font-weight="800" font-size="${L * 0.48}" fill="#fff">VM</text>`;
-    return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="QR code to join the game"><rect width="${W}" height="${W}" rx="3" fill="#fff"/><path d="${dots}" fill="var(--ink)"/>${eyes}${badge}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="QR code to join the session"><rect width="${W}" height="${W}" rx="3" fill="#fff"/><path d="${dots}" fill="var(--ink)"/>${eyes}${badge}</svg>`;
   }
 
   function connect() {
@@ -551,7 +551,7 @@
     if (hide) t.content.querySelectorAll('.nm-r').forEach(x => x.remove());   // real names never leave the tab
     VMFB.download(`VisibleMath-class-report-${new Date().toISOString().slice(0, 10)}`, 'VisibleMath class report', t.innerHTML, ROOT, {
       theme: 'light', bodyClass: 'rp-doc' + (hide ? ' vm-anon' : ''), data: reportData(hide),
-      foot: 'Made with VisibleMath Live · visiblemath.org · No accounts: students join with a nickname, and nothing is stored after the game.',
+      foot: 'Made with VisibleMath Live · visiblemath.org · No accounts: students join with a nickname, and nothing is stored after the session.',
       script: "document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>print());document.querySelectorAll('.anonbtn').forEach(b=>b.onclick=()=>{const on=document.body.classList.toggle('vm-anon');b.setAttribute('aria-pressed',on);b.textContent=on?'Show names':'Hide names'})"
     });
   }
@@ -616,7 +616,7 @@
     $('revealNow').addEventListener('click', reveal);
     $('readQ').addEventListener('click', () => S.cur && VM.say(S.cur.text + (S.cur.kind === 'mc' ? '. ' + S.cur.choices.map((c, i) => LETTERS[i] + ': ' + c).join('. ') : '')));
     $('next').addEventListener('click', () => S.qi >= S.o.n ? finish() : ask());
-    $('endNow').addEventListener('click', () => { if (S.log.length && confirm('End the game now and show results?')) finish(); });
+    $('endNow').addEventListener('click', () => { if (S.log.length && confirm('End the session now and show results?')) finish(); });
     $('csv').addEventListener('click', csv);
     $('print').addEventListener('click', () => print());
     $('fbDown').addEventListener('click', () => downloadReport());

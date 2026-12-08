@@ -106,7 +106,7 @@ ok(/Long for a quick class activity/.test(await page.innerText('#chosenWarn')), 
 await page.click('#oN [data-v="5"]');
 for (const b of await page.$$('.pick[aria-pressed="false"]')) await b.click();
 ok(/More tools than questions/.test(await page.innerText('#chosenWarn')), `${total} tools with 5 questions → "more tools than questions" warning`);
-ok(await page.isEnabled('#open'), 'Open game enabled');
+ok(await page.isEnabled('#open'), 'Open session enabled');
 
 // last selection: saved when a game opens, offered back after reload (this browser only)
 for (const b of await page.$$('.pick[aria-pressed="true"]')) await b.click();
@@ -149,7 +149,7 @@ ok(!clip.length && await phone.evaluate(() => document.documentElement.scrollWid
 await phone.click('#freset2');
 await phone.evaluate(() => document.querySelector('#picks .pick').scrollIntoView());
 const lb = await phone.$eval('#launch', e => { const r = e.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top < innerHeight; });
-ok(lb, '360 px: Open game bar stays in view while choosing tools');
+ok(lb, '360 px: Open session bar stays in view while choosing tools');
 if (process.env.SHOTS) { fs.mkdirSync(path.join(ROOT, 'tests/out'), { recursive: true }); await phone.fill('#fq', '7.'); await phone.screenshot({ path: path.join(ROOT, 'tests/out/setup-360.png') }); }
 
 ok(!errs.length, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));

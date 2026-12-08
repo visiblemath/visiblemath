@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Join a game · VisibleMath Live</title>
-<meta name="description" content="Join a VisibleMath Live math game with the PIN on your teacher's screen.">
+<title>Join a live session · VisibleMath Live</title>
+<meta name="description" content="Join a VisibleMath Live class session with the PIN on your teacher's screen.">
 <link rel="stylesheet" href="../assets/base.css?v=20261208k">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
@@ -16,23 +16,23 @@
 <main class="ph">
 
 <section id="join">
-  <h1>Join a game</h1>
+  <h1>Join a live session</h1>
   <p class="small" id="pinHint">Look at the board for the PIN. <span class="es" lang="es">· Mira la pizarra para ver el PIN.</span></p>
   <form id="jform" autocomplete="off">
-    <div class="pinset" id="pinset" hidden><span>Game PIN <span id="pinShow"></span> ✓</span><button type="button" class="btn" id="pinEdit">Change <span class="es" lang="es">· Cambiar</span></button></div>
-    <div class="field" id="pinField"><label for="pinIn">Game PIN <span class="es" lang="es">· PIN del juego</span></label><input class="big3" id="pinIn" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="123 456" required></div>
+    <div class="pinset" id="pinset" hidden><span>Session PIN <span id="pinShow"></span> ✓</span><button type="button" class="btn" id="pinEdit">Change <span class="es" lang="es">· Cambiar</span></button></div>
+    <div class="field" id="pinField"><label for="pinIn">Session PIN <span class="es" lang="es">· PIN de la sesión</span></label><input class="big3" id="pinIn" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" placeholder="123 456" required></div>
     <div class="field"><label for="nameIn">Your name <span class="es" lang="es">· Tu nombre</span></label><input class="big3" id="nameIn" maxlength="18" placeholder="First name or nickname" required></div>
     <button class="btn go" type="submit" id="jbtn">Join · Entrar</button>
   </form>
   <p class="err" id="jerr" aria-live="polite"></p>
-  <p class="small">No login. Your name and answers are deleted when the game ends (at the latest after 4 hours).<br><span class="es" lang="es">Sin cuenta. Tu nombre y tus respuestas se borran al final del juego (a más tardar en 4 horas).</span></p>
+  <p class="small">No login. Your name and answers are deleted when the session ends (at the latest after 4 hours).<br><span class="es" lang="es">Sin cuenta. Tu nombre y tus respuestas se borran al final de la sesión (a más tardar en 4 horas).</span></p>
 </section>
 
 <section id="wait" class="center" hidden>
   <p class="myav" id="myav"></p>
   <h2>You're in, <span id="me"></span>!</h2>
   <p class="small" id="myanimal"></p>
-  <p>Look at the board. The game starts soon.</p>
+  <p>Look at the board. The session starts soon.</p>
 </section>
 
 <section id="ask" hidden>
@@ -67,10 +67,10 @@
 <section id="over" class="center" hidden>
   <p class="myav" id="oAv"></p>
   <p class="huge" id="oIcon">🏁</p>
-  <h2 id="oHead">Game over</h2>
+  <h2 id="oHead">All done!</h2>
   <p id="oText"></p>
   <ol class="lb" id="oTop" style="text-align:left;margin:14px 0"></ol>
-  <button type="button" class="btn" id="leave">Join another game</button>
+  <button type="button" class="btn" id="leave">Join another session</button>
 </section>
 
 <section id="fbk" hidden>
@@ -110,7 +110,7 @@ function clean(html) {
 }
 
 const NAME_MSG = {
-  taken: 'Someone in this game already has that name. Add your last initial, like “Ana M.”',
+  taken: 'Someone in this session already has that name. Add your last initial, like “Ana M.”',
   bad: 'Please choose a kind, school-friendly name.',
   short: 'Your name needs at least 2 letters.',
   letters: 'Please use letters in your name.',
@@ -145,7 +145,7 @@ function onMsg(m) {
   else if (m.t === 'end') {
     S.done = true;
     $('oIcon').textContent = m.rank === 1 ? '🏆' : m.rank <= 3 ? '🥈' : '🏁';
-    $('oHead').textContent = m.rank <= 3 ? `You are #${m.rank}!` : 'Game over';
+    $('oHead').textContent = m.rank <= 3 ? `You are #${m.rank}!` : 'All done!';
     $('oText').textContent = `Rank ${m.rank} of ${m.of} · ${m.score.toLocaleString()} points. Great work!`;
     board($('oTop'), m.top);
     const ok = S.log.filter(x => x.ok).length;
@@ -155,9 +155,9 @@ function onMsg(m) {
     show('over');
   } else if (m.t === 'bye') {
     S.done = true;
-    const why = { removed: 'The teacher removed you from this game.', full: 'This game is full.', over: 'This game is over.', name: 'Please type a name.', time: 'This game has ended.', ended: 'The teacher ended the game.' }[m.why] || 'The game has ended.';
+    const why = { removed: 'The teacher removed you from this session.', full: 'This session is full.', over: 'This session is over.', name: 'Please type a name.', time: 'This session has ended.', ended: 'The teacher ended the session.' }[m.why] || 'The session has ended.';
     if (m.why === 'name') { S.done = false; $('jerr').textContent = why; show('join'); return; }
-    $('oIcon').textContent = '🏁'; $('oHead').textContent = 'Game over'; $('oText').textContent = why; show('over');
+    $('oIcon').textContent = '🏁'; $('oHead').textContent = 'All done!'; $('oText').textContent = why; show('over');
     try { sessionStorage.removeItem('vm-live-' + S.pin); } catch (e) {}
   }
 }
@@ -242,7 +242,7 @@ $('jform').addEventListener('submit', async e => {
     if (!r.ok) throw new Error('nogame');
     if (r.name) throw new Error('name:' + r.name);
   } catch (x) {
-    $('jerr').textContent = x.message === 'nogame' ? 'No game with that PIN. Check the board and try again.' : x.message.startsWith('name:') ? NAME_MSG[x.message.slice(5)] || NAME_MSG.bad : 'Cannot reach the game. Check your internet.';
+    $('jerr').textContent = x.message === 'nogame' ? 'No session with that PIN. Check the board and try again.' : x.message.startsWith('name:') ? NAME_MSG[x.message.slice(5)] || NAME_MSG.bad : 'Cannot reach the session. Check your internet.';
     if (x.message.startsWith('name:')) $('nameIn').select();
     $('jbtn').disabled = false; $('jbtn').textContent = 'Join · Entrar'; return;
   }
