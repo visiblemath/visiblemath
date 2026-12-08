@@ -237,7 +237,10 @@ body.vm-proj[data-mode=present] .hsteps li,body.vm-proj[data-mode=present] .chq 
 /* printable exit tickets: 4 per letter page + answer key (built by VM.quiz → printTickets) */
 #vmtix{display:none}
 body.print-tix #vmtix{display:block;position:fixed;left:-20in;top:0;color-scheme:light;background:#fff;color:#111;font-size:11px;line-height:1.35}
-.tix-page{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:7.4in;height:9.6in;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}   /* fits Letter and A4, also with Safari's own margins + header/footer */
+.tix-page{position:relative;width:7.4in;height:9.6in;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}   /* fits Letter and A4, also with Safari's own margins + header/footer */
+/* the 4 tickets sit in an absolute box: iPhone Safari never paginates inside it. In the static grid it pushed a
+   figure (100-grid) down past a page boundary it imagined inside the bottom row, cutting off the choices (bug 2026-12-08) */
+.tix-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .tix{overflow:hidden;border:1px dashed #888;padding:.16in;break-inside:avoid;page-break-inside:avoid}   /* a ticket never splits across pages */
 .tix-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px}.tix-head>b{flex:1 1 auto;min-width:0}
 .tix-code{font-weight:800;font-size:13px;border:1.5px solid #111;border-radius:5px;padding:1px 6px;white-space:nowrap;flex:none}

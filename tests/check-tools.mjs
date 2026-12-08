@@ -426,6 +426,8 @@ for (const t of tools) {
         if (cs(box).position === 'absolute' || cs(box).position === 'fixed') o.push('#vmtix is position:' + cs(box).position + ' in print (WebKit ignores page breaks there)');
         if (cs(key).breakBefore !== 'page' && cs(key).pageBreakBefore !== 'always') o.push('no page break before the answer key');
         if (cs(pgEl).breakAfter !== 'page' && cs(pgEl).pageBreakAfter !== 'always') o.push('no page break after the tickets');
+        const gr = box.querySelector('.tix-grid');
+        if (!gr || cs(gr).position !== 'absolute' || cs(pgEl).position === 'static') o.push('tickets not in an absolute .tix-grid inside a positioned .tix-page (iPhone Safari pushes figures past an imagined page break)');
         if (pgEl.getBoundingClientRect().height > 9.65 * 96) o.push('tickets taller than 9.6 in (Safari margins + header/footer)');
         box.querySelectorAll('.tix-code').forEach(c => { const t = c.closest('.tix'); if (t && c.getBoundingClientRect().right > t.getBoundingClientRect().right - 1) o.push(`Form Code cut off in ticket header (${Math.round(c.getBoundingClientRect().right)} > ${Math.round(t.getBoundingClientRect().right)})`); });
         return [...new Set(o)];

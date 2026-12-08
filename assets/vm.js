@@ -555,7 +555,7 @@ window.VM = (() => {
       <div class="tix-name">Name: ______________________ Date: ________</div>
       <ol class="tix-qs">${items.map(q => `<li><p>${esc(q.q)}</p>${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}<ol class="tix-opts${q.optFigs ? ' figs' : ''}">${q.opts.map((o, j) => `<li><b>${L[j]}.</b> ${q.optFigs ? `<span class="qfig">${q.optFigs[j] || ''}</span>` : esc(o)}</li>`).join('')}</ol></li>`).join('')}</ol>
       <div class="tix-foot">visiblemath.org</div></div></div>`;
-    box.innerHTML = `<div class="tix-page">${one.repeat(4)}</div>
+    box.innerHTML = `<div class="tix-page"><div class="tix-grid">${one.repeat(4)}</div></div>
       <div class="tix-key"><div class="tix-head"><b>Teacher answer key · ${esc(title)}</b><span class="tix-code">Form ${esc(form)}</span></div>
       <p class="small">${esc(std)} · Match the Form Code on each ticket before grading.</p>
       <p class="key-quick">${items.map((q, i) => `<span>${i + 1}. <b>${L[q.ans]}</b></span>`).join('')}</p>
