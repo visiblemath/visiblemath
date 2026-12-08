@@ -1,0 +1,26 @@
+/* VisibleMath animal avatars (assets/avatars.js). Used by the live game (game/, play/), saved feedback files, and the homepage hero.
+/* ---------- animal avatars (assets/avatars.js) — ONE style for all 100: 2px round outline, flat palette ----------
+   The palette stays the same in light and dark mode (animals keep their colours); only the page around them changes. */
+:root{--av-k:#2b2622;--av-bk:#3a3431;--av-wh:#ffffff;--av-cr:#f7eedc;--av-sa:#e7c591;--av-ta:#c8935a;--av-br:#8b5a36;--av-db:#5b3e2c;
+  --av-gy:#aab0b4;--av-sl:#66737c;--av-ru:#c4573a;--av-or:#ea8b3a;--av-go:#f2c14e;--av-re:#d63f2a;--av-pk:#f2a9a0;--av-gr:#6ba566;
+  --av-ol:#8e9a5a;--av-te:#2f8f8a;--av-bl:#3f7fc0;--av-pu:#7d5ba6;--av-ye:#f6d64a;
+  --av-b0:#fbe8c6;--av-b1:#d8ecf7;--av-b2:#e1efd8;--av-b3:#fde0d3;--av-b4:#ebe1f5;--av-b5:#d5f1ea;--av-rsw:#d9a441;--av-rus:#4f86c6;
+  --av-shade:rgba(43,38,34,.17);--av-hi:rgba(255,255,255,.34)}
+.av{display:inline-block;flex:none;vertical-align:middle;overflow:hidden;border-radius:50%}
+.av *{stroke:var(--av-k);stroke-width:2}
+.av .n{stroke:none}.av .no{fill:none}.av .thin{stroke-width:1.2}.av .thick{stroke-width:3}
+.av .k{fill:var(--av-k)}.av .bk{fill:var(--av-bk)}.av .wh{fill:var(--av-wh)}.av .cr{fill:var(--av-cr)}.av .sa{fill:var(--av-sa)}.av .ta{fill:var(--av-ta)}
+.av .br{fill:var(--av-br)}.av .db{fill:var(--av-db)}.av .gy{fill:var(--av-gy)}.av .sl{fill:var(--av-sl)}.av .ru{fill:var(--av-ru)}.av .or{fill:var(--av-or)}
+.av .go{fill:var(--av-go)}.av .re{fill:var(--av-re)}.av .pk{fill:var(--av-pk)}.av .gr{fill:var(--av-gr)}.av .ol{fill:var(--av-ol)}.av .te{fill:var(--av-te)}
+.av .bl{fill:var(--av-bl)}.av .pu{fill:var(--av-pu)}.av .ye{fill:var(--av-ye)}
+.av .whl{stroke:var(--av-wh)}.av .orl{stroke:var(--av-or)}.av .bll{stroke:var(--av-bl)}.av .bkl{stroke:var(--av-bk)}.av .brl{stroke:var(--av-br)}
+.av .crl{stroke:var(--av-cr)}.av .gol{stroke:var(--av-go)}.av .rel{stroke:var(--av-re)}.av .sal{stroke:var(--av-sa)}.av .rul{stroke:var(--av-ru)}.av .sll{stroke:var(--av-sl)}
+.av .tk{fill:none;stroke-width:6}.av .tta,.av .tsa,.av .tcr,.av .tbk{fill:none;stroke-width:2.2}
+.av .tta{stroke:var(--av-ta)}.av .tsa{stroke:var(--av-sa)}.av .tcr{stroke:var(--av-cr)}.av .tbk{stroke:var(--av-bk)}
+.av .b0{fill:var(--av-b0)}.av .b1{fill:var(--av-b1)}.av .b2{fill:var(--av-b2)}.av .b3{fill:var(--av-b3)}.av .b4{fill:var(--av-b4)}.av .b5{fill:var(--av-b5)}
+.av .ring{fill:none;stroke-width:3}.av .ring2{fill:none;stroke:var(--av-wh);stroke-width:1;stroke-opacity:.7}
+.av .shade{fill:var(--av-shade)}.av .hi{fill:var(--av-hi)}.av .hi2{fill:var(--av-wh);fill-opacity:.75}.av .bghi{fill:var(--av-wh);fill-opacity:.4}
+.av .blush{fill:var(--av-pk);fill-opacity:.6}.av .blush2{fill:var(--av-re);fill-opacity:.35}.av .rsw{stroke:var(--av-rsw)}.av .rus{stroke:var(--av-rus)}
+.av .avv{font:800 13px Lexend,system-ui,sans-serif;fill:var(--av-k);stroke:var(--av-wh);stroke-width:3;paint-order:stroke;text-anchor:middle}
+.av-cell{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+@media print{.av,.av *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

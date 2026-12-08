@@ -16,8 +16,9 @@ Owner: Trung Nghia (Nathan) Nguyen. Goal: 24 tools, Grades 6–8 (8 per grade), 
 
 ## Files
 - `assets/base.css` — colours, layout, components. `assets/vm.js` — `window.VM` helpers (API documented in comments).
+- `assets/avatars.css` + `assets/avatars.js` — the 100 animal avatars (live game, saved feedback, homepage hero).
 - `assets/fonts/` — Lexend, self-hosted. No CDNs, trackers, logins or student data anywhere.
-- `index.html` — homepage; tool list is the `grades` array (one entry per tool: href, title, std, kw, desc, ways).
+- `index.html` — homepage. Hero = animated tour of VisibleMath Live (`#lg`: Join → Answer → Mistakes → Podium, real avatars, Pause button; each step's progress bar drives the next). Tool list is the `grades` array (one entry per tool: href, title, std, kw, desc, ways).
   New tool → also add its card picture to `PICS` in `index.html`, keyed by href: an ANIMATED, polished, easy-to-understand
   320×130 SVG (CSS variables only, shared `k-*` animation classes, still with reduced motion). Rules: docs/GUIDELINES.md §8.
 - `about.html`, `privacy.html`.

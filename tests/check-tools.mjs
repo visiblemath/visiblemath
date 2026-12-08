@@ -66,48 +66,40 @@ const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath
   if (out.length) fail++;
 }
 
-// ---------- 2b. homepage hero graphs keep true proportions: 1 unit on x = 1 unit on y on screen ----------
+// ---------- 2b. homepage hero: VisibleMath Live tour — 4 steps, real avatars, nothing hidden behind the phone, plays + pauses ----------
 {
   const out = [];
   for (const width of [360, 430, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
-    page.on('pageerror', e => out.push(e.message));
+    page.on('pageerror', e => out.push(`${width}px: ${e.message}`));
     await page.goto(base + 'index.html');
-    await page.click('#hwt7');
-    const k = await page.evaluate(() => {
-      const scr = (el, x, y) => new DOMPoint(x, y).matrixTransform(el.getScreenCTM());
-      const svg = document.getElementById('kx'), pts = [...svg.querySelectorAll('#kpts circle')].map(c => scr(c, +c.getAttribute('cx'), +c.getAttribute('cy')));
-      const o = scr(svg, +document.getElementById('kline').getAttribute('x1'), +document.getElementById('kline').getAttribute('y1'));
-      const box = document.getElementById('hw').getBoundingClientRect();
-      const ticks = [...svg.querySelectorAll('#kgrid text[text-anchor=end]')].map(t => ({ t: t.textContent, r: t.getBoundingClientRect() }));
-      const hl = [...svg.querySelectorAll('#kgrid line')].filter(l => l.getAttribute('y1') === l.getAttribute('y2')).map(l => scr(l, 0, +l.getAttribute('y1')).y);
-      const vl = [...svg.querySelectorAll('#kgrid line')].filter(l => l.getAttribute('x1') === l.getAttribute('x2')).map(l => scr(l, +l.getAttribute('x1'), 0).x);
-      const g = document.getElementById('kgy'), gs = scr(g, +g.getAttribute('x1'), +g.getAttribute('y1'));
-      return { pts: pts.map(p => [p.x - o.x, o.y - p.y]), ticks: ticks.map(t => ({ t: t.t, mid: (t.r.top + t.r.bottom) / 2, l: t.r.left, r: t.r.right })),
-        hl, vl, guide: [gs.x, gs.y], box: [box.left, box.right] };
-    });
-    const u = k.pts[0][0], near = (a, b) => Math.abs(a - b) < 0.6;
-    k.pts.forEach(([x, y], i) => { if (!near(x, (i + 1) * u) || !near(y, 2 * (i + 1) * u)) out.push(`${width}px: point (${i + 1}, ${2 * (i + 1)}) is at ${x.toFixed(1)}, ${y.toFixed(1)} px (unit ${u.toFixed(1)} px): axes not 1 : 1`); });
-    k.pts.forEach(([x, y], i) => { if (!k.vl.some(v => near(v - (k.vl[0]), x)) || !k.hl.some(h => near(k.hl[0] - h, y))) out.push(`${width}px: point ${i + 1} not on a grid crossing`); });
-    for (const n of [2, 4, 6, 8, 10]) {
-      const t = k.ticks.find(x => x.t === String(n));
-      if (!t) { out.push(`${width}px: y tick ${n} missing`); continue; }
-      if (!k.hl.some(h => Math.abs(h - t.mid) < 3)) out.push(`${width}px: y tick ${n} not on a grid line`);
-      if (t.l < k.box[0] || t.r > k.box[1]) out.push(`${width}px: y tick ${n} clipped`);
+    if (await page.locator('#lg .lg-steps button').count() !== 4) out.push(`${width}px: tour needs 4 steps`);
+    if (await page.locator('#lg .lg-board .s1 .av').count() !== 6) out.push(`${width}px: join step shows no avatars`);
+    for (const s of [1, 2, 3, 4]) {
+      await page.click(`#lg .lg-steps button[data-s="${s}"]`);
+      await page.waitForTimeout(400);
+      const r = await page.evaluate(s => {
+        const lg = document.getElementById('lg'), ph = lg.querySelector('.lg-phone').getBoundingClientRect(), bd = lg.querySelector('.lg-board').getBoundingClientRect();
+        const sc = lg.querySelector('.lg-board .s' + s);
+        // board text must stay left of the phone and inside the board (fonts scale with the card, not the window)
+        const bad = [...sc.querySelectorAll('p,.lg-avs')].filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.right > ph.left + 1 || b.bottom > bd.bottom + 1); }).map(e => e.className || e.tagName);
+        return { cap: document.getElementById('lgen').textContent, bad, fs: parseFloat(getComputedStyle(sc).fontSize), bw: bd.width };
+      }, s);
+      if (!r.cap.startsWith(s + '.')) out.push(`${width}px: step ${s} caption missing`);
+      if (r.bad.length) out.push(`${width}px: step ${s}: ${r.bad.join(', ')} under the phone or outside the board`);
+      if (Math.abs(r.fs / r.bw - 3.2 / 71) > 0.004) out.push(`${width}px: board text does not scale with the card (${r.fs}px on ${r.bw.toFixed(0)}px)`);
     }
-    if (!k.hl.some(h => near(h, k.guide[1]))) out.push(`${width}px: dashed guide from (2, 4) misses the grid line`);
-    await page.click('#hwt8');
-    const p = await page.evaluate(() => {
-      const t = [...document.querySelectorAll('#pyg polygon')].find(q => q.getAttribute('fill') === 'var(--paper)');
-      const s = t.getAttribute('points').split(' ').map(x => x.split(',').map(Number)).map(([x, y]) => new DOMPoint(x, y).matrixTransform(t.getScreenCTM()));
-      return s.map(q => [q.x, q.y]);
-    });
-    const [O, P, Q] = p, a = [P[0] - O[0], P[1] - O[1]], b = [Q[0] - O[0], Q[1] - O[1]];
-    if (Math.abs(a[0] * b[0] + a[1] * b[1]) > 1) out.push(`${width}px: grade 8 right angle is not 90°`);
-    if (Math.abs(Math.hypot(...a) / Math.hypot(...b) - 3 / 4) > 0.01) out.push(`${width}px: grade 8 legs not in ratio 3 : 4`);
+    if (width === 1280) {
+      await page.click('#lg .lg-steps button[data-s="1"]');
+      await page.waitForTimeout(5600);
+      if (await page.getAttribute('#lg', 'data-s') !== '2') out.push('tour does not move on to step 2 by itself');
+      await page.click('#lgpp');
+      await page.waitForTimeout(6000);
+      if (await page.getAttribute('#lg', 'data-s') !== '2') out.push('Pause does not stop the tour');
+    }
     await page.close();
   }
-  console.log((out.length ? '✗ ' : '✓ ') + 'homepage hero: y = 2x on a square grid with y ticks, true right triangle (360/430/1280 px)' + (out.length ? '\n   ' + out.join('\n   ') : ''));
+  console.log((out.length ? '✗ ' : '✓ ') + 'homepage hero: Live game tour, 4 steps, real avatars, text clear of the phone, autoplay + Pause (360/430/1280 px)' + (out.length ? '\n   ' + out.join('\n   ') : ''));
   if (out.length) fail++;
 }
 

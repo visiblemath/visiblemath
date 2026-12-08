@@ -6,7 +6,7 @@
    - canvas: viewBox 0 0 64 64, round badge r = 30, head centred at (32, 36), nothing drawn outside the badge
    - outline: 2 px, round caps + joins, colour --av-k (same dark brown-black in light and dark mode)
    - markings (masks, stripes, spots, patches) have NO outline; shapes (heads, ears, beaks, horns) always do
-   - flat colour only from the --av-* palette in game.css: no gradients, no shadows, no opacity tricks
+   - flat colour only from the --av-* palette in avatars.css: no gradients, no shadows, no opacity tricks
    - eyes: the same dot + white highlight on every animal (owls: same, inside a gold iris)
    - long parts (antlers, ears, beaks) stay inside the badge; heads keep the same size, so the set lines up on a podium
    Variants: after all 100 are used, VMA.svg(id, v) gives the same animal on another badge colour (v = 1, 2, …). */

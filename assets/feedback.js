@@ -49,8 +49,8 @@ window.VMFB = (() => {
     let css = '';
     // Use the page's own <link> URLs: they carry ?v=…, so the file gets the CSS this page runs on.
     // (An unversioned fetch can return an old cached copy — that shipped reports without the v2 styles.)
-    const links = [...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.href).filter(h => /assets\/(base|game)\.css/.test(h));
-    for (const f of links.length ? links : ['assets/base.css', 'assets/game.css'].map(f => root + f)) {
+    const links = [...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.href).filter(h => /assets\/(base|game|avatars)\.css/.test(h));
+    for (const f of links.length ? links : ['assets/base.css', 'assets/game.css', 'assets/avatars.css'].map(f => root + f)) {
       try { css += await (await fetch(f, { cache: 'no-cache' })).text(); } catch (e) {}
     }
     // embed Lexend so the file looks the same offline (≈60 KB); drop the font if it cannot be fetched

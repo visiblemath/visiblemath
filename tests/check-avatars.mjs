@@ -6,7 +6,7 @@ const win = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/avata
 const V = win.VMA;
 const { AVATARS, SOUTHWEST, pickAvatar, sessionOrder, shuffle } = await import(path.join(ROOT, 'live/src/avatar-ids.js'));
 const { points, timeLeft } = await import(path.join(ROOT, 'live/src/index.js'));
-const css = fs.readFileSync(path.join(ROOT, 'assets/game.css'), 'utf8');
+const css = fs.readFileSync(path.join(ROOT, 'assets/avatars.css'), 'utf8');
 let fail = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fail++; };
 
 ok(V.count === 100 && new Set(V.ids).size === 100, '100 animals, all ids unique');
