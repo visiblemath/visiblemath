@@ -13,9 +13,10 @@
 <body class="vm-proj wpl">
 
 <header class="band top"><div class="wrap">
-  <div class="meta"><span class="tag">Grades 6–8</span><span class="tag">AZ 6.RP.A.3</span><span class="tag">AZ 7.RP.A.3</span><span class="tag">AZ 7.NS.A.1</span><span class="tag">AZ 7.EE.B.4</span><span class="tag">AZ 8.EE.C.7</span><span class="tag">ELL support</span></div>
+  <div class="meta"><span class="tag">Grades 6–8</span><span class="tag">AZ 6.RP.A.3</span><span class="tag">AZ 7.RP.A.3</span><span class="tag">AZ 7.NS.A.1</span><span class="tag">AZ 7.EE.B.4</span><span class="tag">AZ 8.EE.C.7</span><span class="tag">AZ 7.NS.A.3</span><span class="tag">Tricky (HSG) problems</span><span class="tag">ELL support</span></div>
   <h1>Word Problem Lab<span class="es" lang="es">Laboratorio de problemas verbales</span></h1>
   <p>Paste a word problem or pick a sample. Read it, sort it, plan it, then see it as a picture.<span class="es" lang="es">Pega un problema verbal o elige un ejemplo. Léelo, ordénalo, planéalo y míralo como un dibujo.</span></p>
+  <p class="guide">1. Paste or pick → 2. Sort &amp; spot traps → 3. See the visual<span class="es" lang="es">1. Pega o elige → 2. Ordena y encuentra trampas → 3. Mira el dibujo</span></p>
   <div class="topctl">
     <div class="seg" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">English</button>
@@ -79,6 +80,21 @@ h1 .es{font-size:.5em!important}
 .stp.mini>h2{margin:0;font-size:16px}
 .stp.mini>h2::after{content:'Open ▾';margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}
 .bi .stp.mini>h2::after{content:'Open · Abrir ▾'}
+.guide{margin:10px 0 0;font-weight:700;font-size:16px;color:var(--ink)}.guide .es{font-weight:400}
+.cls{display:grid;gap:6px;margin-top:2px}.cl{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ctag{flex:none;font-size:11px;font-weight:800;letter-spacing:.02em;border-radius:6px;padding:1px 7px;background:var(--paper);color:var(--mute);border:1px solid var(--grid);line-height:1.6}
+.ctag.c{color:var(--mark);border-color:var(--mark)}.ctag.q{color:var(--ink);border-color:var(--gold)}
+.ctag .es{display:none!important}.bi .ctag .esi{display:inline}
+.auto{font-size:14px;color:var(--mute);margin:0 0 10px}
+button.pill{font:inherit;font-weight:600;cursor:pointer;text-align:left;color:var(--ink);min-height:44px}
+button.pill:hover{box-shadow:0 0 0 2px var(--mark)}
+.trapbox{margin-top:12px;border:2px solid var(--mark);border-radius:12px;padding:10px 14px;background:var(--paper)}
+.trapbox h3{font-size:16px;margin:0 0 6px;color:var(--mark)}
+.trapbox ul{margin:0;padding-left:1.2em}.trapbox li{margin:.35em 0}.trapbox li b{color:var(--ink)}
+.hlab{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mark);display:block}
+.rand{width:100%;background:var(--paper)}
+.samples .grp{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:6px 2px 0}
+.samples .std.hsg{color:var(--mark)}
 .stp .sum{font-size:13px;font-weight:400;color:var(--mute)}.stp:not(.mini) .sum{display:none}
 .nextbar{display:flex;justify-content:flex-end;margin-top:14px}
 .nextbar .btn{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -160,6 +176,8 @@ h1 .es{font-size:.5em!important}
 .tabs button[aria-pressed=true]{border-color:var(--mark);color:var(--mark);background:var(--soft)}
 .dbox{margin-top:12px;border:1px solid var(--grid);border-radius:12px;background:var(--paper);padding:10px;overflow-x:auto}
 .dbox svg{display:block;width:100%;height:auto;max-height:460px}
+@media(max-width:560px){.dbox svg{min-width:540px;max-height:none}.dbox{padding:8px}}
+.swipe{display:none}@media(max-width:560px){.swipe{display:block}}
 .dcap{font-size:15px;color:var(--mute);margin:8px 2px 0}
 .dname{font-weight:800;font-size:16px;margin:0 0 4px}
 .dact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -186,6 +204,7 @@ details.tn ol.notes li .es{margin-bottom:4px}
       <button type="button" class="btn" id="clear">Clear<span class="esi" lang="es"> · Borrar</span></button>
     </div>
     <button type="button" class="btn go" id="go">Deconstruct Problem<span class="esi" lang="es" style="color:inherit;opacity:.85"> · Descomponer</span></button>
+    <button type="button" class="btn rand" id="rand"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg>Try a Random Problem<span class="esi" lang="es"> · Probar un problema al azar</span></button>
     <div class="done-note" id="doneNote" aria-live="polite"></div>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
     <details class="smp" id="smp" open>
@@ -204,7 +223,7 @@ details.tn ol.notes li .es{margin-bottom:4px}
     </div>
 
     <section class="card stp" id="st1" hidden aria-labelledby="h1s">
-      <h2 id="h1s"><span class="n">1</span><span class="sum" id="sum1"></span>Break it into sentences and key phrases<span class="es" lang="es">Divide en oraciones y frases clave</span></h2>
+      <h2 id="h1s"><span class="n">1</span><span class="sum" id="sum1"></span>Sentences, clauses &amp; key words<span class="es" lang="es">Oraciones, cláusulas y palabras clave</span></h2>
       <p class="note" style="margin-top:0">Numbers are <span class="qn">underlined</span>. Tap a <button type="button" class="sg" tabindex="-1" aria-hidden="true">math word</button> to see what it means.<span class="es" lang="es">Los números están subrayados. Toca una palabra matemática para ver qué significa.</span></p>
       <ol class="sents" id="sents"></ol>
       <div id="wcard" class="wcard" hidden aria-live="polite"></div>
@@ -215,11 +234,13 @@ details.tn ol.notes li .es{margin-bottom:4px}
     </section>
 
     <section class="card stp" id="st2" hidden aria-labelledby="h2s">
-      <h2 id="h2s"><span class="n">2</span><span class="sum" id="sum2"></span>Separate given facts and the unknown<span class="es" lang="es">Separa los datos conocidos y la incógnita</span></h2>
+      <h2 id="h2s"><span class="n">2</span><span class="sum" id="sum2"></span>Sort the facts and spot traps<span class="es" lang="es">Ordena los datos y encuentra trampas</span></h2>
+      <p class="auto">Auto draft — tap any phrase to cycle <b style="color:var(--line)">Given (Blue)</b> → <b>Unknown (Amber)</b> → Plain.<span class="es" lang="es">Borrador automático: toca una frase para cambiarla: Dato (azul) → Incógnita (ámbar) → Sin color.</span></p>
       <div class="sort">
         <div class="col g"><h3>Given facts (what we know)<span class="es" lang="es">Datos conocidos (lo que sabemos)</span></h3><ul class="pills" id="gl"></ul></div>
         <div class="col u"><h3>Target question (unknown)<span class="es" lang="es">Pregunta objetivo (incógnita)</span></h3><ul class="pills" id="ul"></ul></div>
       </div>
+      <div class="trapbox" id="traps" hidden></div>
       <div class="adj">
         <button type="button" class="btn" id="adjBtn" aria-expanded="false" aria-controls="adjPanel">Adjust highlighting<span class="esi" lang="es"> · Ajustar resaltado</span></button>
         <div id="adjPanel" hidden>
@@ -237,9 +258,10 @@ details.tn ol.notes li .es{margin-bottom:4px}
       <div class="plan">
         <div class="pbox g"><h3>What we know<span class="es" lang="es">Lo que sabemos</span></h3><ul id="know"></ul></div>
         <div class="pbox u"><h3>What we need to find<span class="es" lang="es">Lo que necesitamos encontrar</span></h3><div id="find"></div></div>
-        <div class="pbox r"><h3>How the quantities relate<span class="es" lang="es">Cómo se relacionan las cantidades</span></h3><div id="relate"></div>
+        <div class="pbox" id="clues3wrap" style="border-left:6px solid var(--mark)"><h3>Unit &amp; trap clues<span class="es" lang="es">Pistas de unidades y trampas</span></h3><ul id="clues3"></ul></div>
+        <div class="pbox r"><h3>How the quantities relate (structural setup)<span class="es" lang="es">Cómo se relacionan las cantidades (planteamiento)</span></h3><div id="relate"></div>
           <div class="sol">
-            <button type="button" class="btn" id="solBtn" aria-expanded="false" aria-controls="solPanel">Show solution hint / check<span class="esi" lang="es"> · Ver pista / comprobar</span></button>
+            <button type="button" class="btn" id="solBtn" aria-expanded="false" aria-controls="solPanel">Hints, one at a time / check<span class="esi" lang="es"> · Pistas, una a la vez / comprobar</span></button>
             <div id="solPanel" hidden>
               <ol id="solSteps" aria-live="polite"></ol>
               <div class="btns" style="margin-top:8px"><button type="button" class="btn" id="solNext">Next step<span class="esi" lang="es"> · Siguiente paso</span></button><button type="button" class="btn" id="solReset">Start over<span class="esi" lang="es"> · Empezar de nuevo</span></button></div>
@@ -264,7 +286,7 @@ details.tn ol.notes li .es{margin-bottom:4px}
           <button type="button" data-l="vals" aria-pressed="true">Values &amp; Units<span class="esi" lang="es"> · Valores y unidades</span></button><button type="button" data-l="vars" aria-pressed="false">Variables Only<span class="esi" lang="es"> · Solo variables</span></button>
           <label class="tchk"><input type="checkbox" id="esLab"> EN / ES Labels<span class="esi" lang="es"> · Etiquetas EN / ES</span></label></div></div>
       </div>
-      <div class="dbox"><p class="dname" id="dname"></p><div id="diag"></div><p class="dcap" id="dcap"></p></div>
+      <div class="dbox"><p class="dname" id="dname"></p><p class="swipe note" style="margin:0 0 4px">Swipe sideways to see the whole picture →<span class="esi" lang="es"> · Desliza para ver todo el dibujo</span></p><div id="diag"></div><p class="dcap" id="dcap"></p></div>
       <div class="dact"><button type="button" class="btn" id="png">Download PNG<span class="esi" lang="es"> · Descargar PNG</span></button><button type="button" class="btn" id="copy">Copy Summary<span class="esi" lang="es"> · Copiar resumen</span></button></div>
     </section>
   </section>
@@ -301,7 +323,13 @@ const SAMPLES = [
   {std: '7.NS.A.1b', t: 'Mount Lemmon temperature', es: 'Temperatura en Mount Lemmon', text: 'At sunrise on Mount Lemmon, the temperature was −6°F. By noon, the temperature rose 15 degrees. Then it fell 4 degrees by evening. What was the temperature in the evening?'},
   {std: '7.EE.B.4a', t: 'Desert Museum trip', es: 'Viaje al Desert Museum', text: 'A class takes a field trip to the Arizona-Sonora Desert Museum. Each student ticket costs $12. The class also pays $30 for the bus. The total cost is $270. How many students went on the trip?'},
   {std: '6.EE.B.7', t: 'Reading challenge', es: 'Reto de lectura', text: 'At a Tucson library reading challenge, Mia read 3 times as many pages as Leo. Mia read 96 pages. How many pages did Leo read?'},
-  {std: '8.EE.C.7b', t: 'Saving money', es: 'Ahorrar dinero', text: 'Kayla has $50 and saves $15 each week. Diego has $110 and saves $5 each week. After how many weeks will they have the same amount of money?'}
+  {std: '8.EE.C.7b', t: 'Saving money', es: 'Ahorrar dinero', text: 'Kayla has $50 and saves $15 each week. Diego has $110 and saves $5 each week. After how many weeks will they have the same amount of money?'},
+  {std: '6.RP.A.3d', t: 'Chickens & minutes', es: 'Gallinas y minutos', grp: 'hsg', text: 'One chicken eats 100 grams of grain in 1 hour. At this same rate, how many grams of grain can 2 chickens eat in 3,600 minutes?'},
+  {std: '7.NS.A.3', t: 'Money left after two buys', es: 'Dinero que queda', grp: 'hsg', text: 'Ana had $120. She spent 1/3 of her money on a book, and then she spent 1/4 of the remaining money on lunch. How much money does Ana have left?'},
+  {std: '7.NS.A.3', t: 'Stickers at first', es: 'Calcomanías al inicio', grp: 'hsg', text: 'Leo gave away 2/5 of his stickers. Then he gave away 1/3 of the remaining stickers. Now he has 24 stickers left. How many stickers did Leo have at first?'},
+  {std: '7.RP.A.3', t: 'Up 25%, then down 20%', es: 'Sube 25%, baja 20%', grp: 'hsg', text: 'A jacket at a store in Tucson cost $80. The price went up 25%. Later, the new price went down 20%. What is the final price of the jacket?'},
+  {std: '7.RP.A.3', t: 'Band: 25% more girls', es: 'Banda: 25% más niñas', grp: 'hsg', text: 'There are 24 boys in the school band. There are 25% more girls than boys in the band. How many students are in the band?'},
+  {std: '7.EE.B.4a', t: 'Sum and difference', es: 'Suma y diferencia', grp: 'hsg', text: 'The sum of two numbers is 50, and their difference is 12. What is the larger number?'}
 ];
 
 /* ---------------- math words (signal phrases) ---------------- */
@@ -399,8 +427,8 @@ function splitSentences(text) {
 const singular = w => w.length > 3 && /s$/.test(w) && !/ss$/.test(w) ? w.replace(/ies$/, 'y').replace(/s$/, '') : w;
 const keyOf0 = unit => unit ? singular(unit.toLowerCase().split(/\s+/).pop().replace(/[^a-z°]/g, '')) : '';
 const keyOf = unit => { const k = keyOf0(unit); return KEYFIX[k] || k; };
-const KEYFIX = {inche: 'inch', feet: 'foot', foot: 'foot', mins: 'minute', min: 'minute', hrs: 'hour', hr: 'hour', sec: 'second', lb: 'pound', lbs: 'pound', oz: 'ounce', gal: 'gallon', qt: 'quart', mi: 'mile', ft: 'foot', yd: 'yard'};
-const CONV = {second: ['time', 1], minute: ['time', 60], hour: ['time', 3600], day: ['time', 86400], week: ['time', 604800], inch: ['len', 1], foot: ['len', 12], yard: ['len', 36], mile: ['len', 63360], ounce: ['wt', 1], pound: ['wt', 16], cup: ['vol', 8], pint: ['vol', 16], quart: ['vol', 32], gallon: ['vol', 128], gram: ['mass', 1], kilogram: ['mass', 1000], centimeter: ['m', 1], meter: ['m', 100], kilometer: ['m', 100000]};
+const KEYFIX = {inche: 'inch', ml: 'milliliter', '$': 'dollar', feet: 'foot', foot: 'foot', mins: 'minute', min: 'minute', hrs: 'hour', hr: 'hour', sec: 'second', lb: 'pound', lbs: 'pound', oz: 'ounce', gal: 'gallon', qt: 'quart', mi: 'mile', ft: 'foot', yd: 'yard'};
+const CONV = {second: ['time', 1], minute: ['time', 60], hour: ['time', 3600], day: ['time', 86400], week: ['time', 604800], inch: ['len', 1], foot: ['len', 12], yard: ['len', 36], mile: ['len', 63360], ounce: ['wt', 1], pound: ['wt', 16], cup: ['vol', 8], pint: ['vol', 16], quart: ['vol', 32], gallon: ['vol', 128], gram: ['mass', 1], kilogram: ['mass', 1000], centimeter: ['m', 1], meter: ['m', 100], kilometer: ['m', 100000], milliliter: ['liq', 1], liter: ['liq', 1000], cent: ['money', 1], dollar: ['money', 100]};
 const convF = k => CONV[KEYFIX[k] || k];
 // "100 grams per hour", "$12 each week", "6 laps every 2 minutes" → {n, D}
 function rateTail(P, x) { const m = P.sents[x.si].t.slice(x.e).match(/^\s*(?:per|each|every|an?|for (?:each|every))\s+(?:(\d[\d,.]*)\s+)?([A-Za-z]+)/i);
@@ -417,8 +445,17 @@ function findQty(s, si) {
     if (m[7]) v = v / +m[7];
     const neg = !!m[3]; if (neg) v = -v;
     const q = {si, v, s: st, e: m.index + m[0].length, money: !!m[2], pct: !!m[8], neg, unit: '', mult: false};
+    if (m[7] && !m[5] && /^\d+$/.test(m[4])) { q.frac = [+m[4], +m[7]]; q.ftxt = m[4] + '/' + m[7]; }
     unitAfter(s, q); out.push(q);
   }
+  // fraction words: "one third", "two-fifths", "a quarter", "half of"
+  const DEN = {half: 2, halves: 2, third: 3, thirds: 3, quarter: 4, quarters: 4, fourth: 4, fourths: 4, fifth: 5, fifths: 5, sixth: 6, sixths: 6, eighth: 8, eighths: 8, tenth: 10, tenths: 10};
+  const rf = /\b(?:(a|an|one|two|three|four|five|six|seven|nine)[\s-]+)?(half|halves|thirds?|quarters?|fourths?|fifths?|sixths?|eighths?|tenths?)\b/gi; let fm;
+  while ((fm = rf.exec(s))) { const nw = (fm[1] || '').toLowerCase(), d = DEN[fm[2].toLowerCase()];
+    if (!nw && !(fm[2].toLowerCase() === 'half' && /^\s+of\b/i.test(s.slice(fm.index + fm[0].length)))) continue;
+    const n = nw === 'a' || nw === 'an' || !nw ? 1 : NUMW[nw] || ({one: 1})[nw];
+    for (let k = out.length - 1; k >= 0; k--) if (out[k].word && out[k].s === fm.index) out.splice(k, 1);
+    out.push({si, v: n / d, s: fm.index, e: fm.index + fm[0].length, money: false, pct: false, neg: false, unit: '', mult: false, frac: [n, d], ftxt: n + '/' + d, key: ''}); }
   const rw = new RegExp('\\b(' + Object.keys(NUMW).join('|') + ')\\b', 'gi');
   while ((m = rw.exec(s))) {
     const q = {si, v: NUMW[m[1].toLowerCase()], s: m.index, e: m.index + m[0].length, money: false, pct: false, neg: false, unit: '', mult: false, word: true};
@@ -488,6 +525,11 @@ function findTarget(P) {
 
 function classify(P) {
   const low = P.text.toLowerCase(), Q = P.qty, plain = Q.filter(q => !q.pct && !q.mult);
+  if (/\bsum\b/.test(low) && /\bdifference\b/.test(low)) return 'sumdiff';
+  if (/\d\s?%\s+(more|less|fewer)\s+[a-z]+(\s+[a-z]+)?\s+than\b/.test(low)) return 'pctmore';
+  const intLike = Q.some(q => q.neg) || /below (zero|sea level)|temperature|elevation|°|degrees/.test(low);
+  const balLike = (low.match(/\b(each|per|every|a|an)\s+(week|month|day|hour|year|minute)\b/g) || []).length >= 2 && /\b(same|equal)\b/.test(low);
+  if (!intLike && !balLike) { const c = chainOps(P); if (c.ops.length >= 2 || (c.ops.length === 1 && (c.ops[0].frac || c.ops[0].base === 'rem' && /\b(remaining|rest|left)\b/.test(low) || (c.fin && !c.start)))) return 'chain'; }
   if (Q.some(q => q.pct) || /\bpercent\b/.test(low)) {
     if (!Q.some(q => q.pct) && plain.length >= 2 && /(increase|decrease|change|grew|dropped|rose|fell)/.test(low)) return 'pchange';
     return 'percent';
@@ -811,6 +853,116 @@ const SOLVE = {
       first: L2(`the size of 1 box (${small}'s amount)`, `el tamaño de 1 caja (la cantidad de ${small})`), then: L2(`find ${askSmall ? small : big}'s amount`, `encontrar la cantidad de ${askSmall ? small : big}`),
       tape: {rows, side: totQ ? T(totQ, 'total') : null, note: L2(k !== null ? `All boxes are the same size. ${big} has ${fmt(k)} boxes and ${small} has 1 box.` : `Both bars start with the same x. ${big}'s bar has ${fmt(add)} more.`, k !== null ? `Todas las cajas son del mismo tamaño. ${big} tiene ${fmt(k)} cajas y ${small} tiene 1 caja.` : `Las dos barras empiezan con la misma x. La barra de ${big} tiene ${fmt(add)} más.`)}};
   },
+  chain(P) {
+    const {ops, start, fin} = chainOps(P); if (!ops.length) return null;
+    const ql = P.qi >= 0 ? P.sents[P.qi].t.toLowerCase() : '';
+    let target = /\b(at first|originally|initially|in the beginning|to start|start with|begin with|at the start|before)\b/.test(ql) ? 'start'
+      : /\b(in all|altogether|in total|total)\b/.test(ql) && REMOVE_V.test(ql) ? 'removed' : 'final';
+    let opT = -1; if (target === 'final' && REMOVE_V.test(ql) && !/\b(left|remain|remaining|now|end|final)\b/.test(ql)) { opT = ops.findIndex(o => o.what && ql.includes(o.what.split(' ').pop().toLowerCase())); if (opT >= 0) target = 'op'; }
+    const money = (start && start.money) || (fin && fin.money) || ops.some(o => o.q.money);
+    let unit = (start && start.unit) || (fin && fin.unit) || (P.target ? P.target.phrase : '');
+    // one unit for the whole story: use the unit the question asks for when it converts (2 liters → 2,000 milliliters)
+    const ref = start || fin, rk = ref ? unitKey(ref) : '', tk = P.target ? (KEYFIX[keyOf(P.target.phrase)] || keyOf(P.target.phrase)) : '';
+    const U = CONV[rk] && CONV[tk] && CONV[rk][0] === CONV[tk][0] ? tk : rk;
+    const cf = q => q && !money && CONV[unitKey(q)] && CONV[U] && CONV[unitKey(q)][0] === CONV[U][0] ? CONV[unitKey(q)][1] / CONV[U][1] : 1;
+    const convNotes = [];
+    [start, fin, ...ops.filter(o => o.f === null).map(o => o.q)].forEach(q => { if (q && cf(q) !== 1) convNotes.push(`${qt(q)} = ${fmt(q.v * cf(q))} ${pl(U, q.v * cf(q))}`); });
+    if (convNotes.length || (U && U !== rk)) unit = pl(U);
+    ops.forEach(o => { if (o.f === null) o.amt = o.q.v * cf(o.q); });
+    const M = v => money ? (v < 0 ? '−$' : '$') + fmt(Math.abs(v)) : fmt(v) + (unit ? ' ' + unit : '');
+    const steps = []; let S0, vals = [], amts = [];
+    const run = S => { let cur = S; vals = [S]; amts = []; ops.forEach(o => { const base = o.base === 'orig' ? S : cur; const a = o.f !== null ? o.f * base : o.amt; amts.push(a); cur = o.kind === 'remove' ? cur - a : cur + a; vals.push(cur); }); return cur; };
+    if (convNotes.length) steps.push(L2(`Change to one unit first: ${convNotes.join('; ')}.`, `Primero cambia a una sola unidad: ${esW(convNotes.join('; '))}.`));
+    if (start) {
+      S0 = start.v * cf(start); run(S0);
+      steps.push(L2(`Start: ${M(S0)}.`, `Inicio: ${M(S0)}.`));
+      ops.forEach((o, i) => { const before = vals[i], a = amts[i], after = vals[i + 1], rm = o.kind === 'remove';
+        const part = o.f !== null ? `${o.ftxt} of ${o.base === 'orig' ? 'the ORIGINAL ' + M(S0) : M(before)} = ${M(a)}` : `${o.verb} ${M(a)}`;
+        const partEs = o.f !== null ? `${o.ftxt} de ${o.base === 'orig' ? 'el ORIGINAL ' + M(S0) : M(before)} = ${M(a)}` : `${M(a)}`;
+        steps.push(L2(`Step ${i + 1}: ${part}. ${rm ? 'Left' : 'New amount'}: ${M(before)} ${rm ? '−' : '+'} ${M(a)} = ${M(after)}.`, `Paso ${i + 1}: ${partEs}. ${rm ? 'Queda' : 'Nueva cantidad'}: ${M(before)} ${rm ? '−' : '+'} ${M(a)} = ${M(after)}.`)); });
+    } else if (fin && target === 'start') {
+      if (ops.some((o, i) => o.base === 'orig' && i > 0)) return null;
+      let cur = fin.v * cf(fin); steps.push(L2(`Work backward. At the end: ${M(cur)}.`, `Trabaja hacia atrás. Al final: ${M(cur)}.`));
+      for (let i = ops.length - 1; i >= 0; i--) { const o = ops[i], rm = o.kind === 'remove'; let prev;
+        if (o.f !== null) { prev = cur / (rm ? 1 - o.f : 1 + o.f); steps.push(L2(`Undo step ${i + 1}: ${M(cur)} is ${compTxt(o)} of the amount before it. ${fmt(cur)} ÷ ${compTxt(o)} = ${M(prev)}.`, `Deshaz el paso ${i + 1}: ${M(cur)} es ${compTxt(o)} de la cantidad anterior. ${fmt(cur)} ÷ ${compTxt(o)} = ${M(prev)}.`)); }
+        else { prev = rm ? cur + o.amt : cur - o.amt; steps.push(L2(`Undo step ${i + 1}: ${rm ? 'add back' : 'take away'} ${fmt(o.amt)}: ${fmt(cur)} ${rm ? '+' : '−'} ${fmt(o.amt)} = ${M(prev)}.`, `Deshaz el paso ${i + 1}: ${rm ? 'suma otra vez' : 'quita'} ${fmt(o.amt)}: ${fmt(cur)} ${rm ? '+' : '−'} ${fmt(o.amt)} = ${M(prev)}.`)); }
+        cur = prev; }
+      S0 = cur; run(S0);
+    } else return null;
+    const F = vals[vals.length - 1];
+    let ans = target === 'start' ? S0 : target === 'removed' ? amts.reduce((a, b, i) => a + (ops[i].kind === 'remove' ? b : 0), 0) : target === 'op' ? amts[opT] : F;
+    ans = +ans.toFixed(9); S0 = +S0.toFixed(9);
+    if (target === 'removed') steps.push(L2(`In all: ${amts.filter((_, i) => ops[i].kind === 'remove').map(fmt).join(' + ')} = ${M(ans)}.`, `En total: ${amts.filter((_, i) => ops[i].kind === 'remove').map(fmt).join(' + ')} = ${M(ans)}.`));
+    steps.push(L2(`Answer: ${M(ans)}. Check: go through the story again with ${M(S0)} at the start.`, `Respuesta: ${M(ans)}. Comprueba: repasa la historia con ${M(S0)} al inicio.`));
+    // setup: 120 × (1 − 1/3) × (1 − 1/4) = x
+    let ex = start ? (money ? '$' : '') + fmt(S0) : 'x';
+    ops.forEach(o => { const sg = o.kind === 'remove' ? '−' : '+';
+      if (o.f === null) ex = `${/×/.test(ex) ? '(' + ex + ')' : ex} ${sg} ${fmt(o.amt)}`; else if (o.base === 'orig' && ops.indexOf(o) > 0) ex = `${ex} ${sg} ${o.ftxt} × ${start ? fmt(S0) : 'x'}`; else ex = `${ex} × (1 ${sg} ${o.ftxt})`; });
+    const setup = target === 'start' ? `${ex} = ${fmt(fin.v)}` : target === 'final' ? `${ex} = x` : null;
+    const eqL = [start ? T(start, 'start') : X('start')];
+    ops.forEach(o => { eqL.push(O(o.f === null ? (o.kind === 'remove' ? '−' : '+') : '×'), o.f === null ? T(o.q, o.verb) : V(1, o.kind === 'remove' ? 'what is left' : 'new amount', {lab: `(1 ${o.kind === 'remove' ? '−' : '+'} ${o.ftxt})`})); });
+    const rows = ops.map((o, i) => ({o, before: vals[i], a: amts[i], after: vals[i + 1]}));
+    return {auto: 'split', answer: ans, unit: money ? '' : unit, money,
+      relate: L2(`This is a multi-step change. Each step ${ops.some(o => o.base !== 'orig') ? 'acts on what is there AT THAT STEP (not the original)' : 'acts on the original amount'}. Go in order: ${ops.map(o => (o.kind === 'remove' ? '−' : '+') + ' ' + (o.f !== null ? o.ftxt + (o.base === 'orig' ? ' of the original' : ' of what is there') : fmt(o.amt))).join(', then ')}.`,
+        `Es un cambio de varios pasos. Cada paso ${ops.some(o => o.base !== 'orig') ? 'actúa sobre lo que hay EN ESE PASO (no el original)' : 'actúa sobre la cantidad original'}. Ve en orden: ${ops.map(o => (o.kind === 'remove' ? '−' : '+') + ' ' + (o.f !== null ? o.ftxt + (o.base === 'orig' ? ' del original' : ' de lo que hay') : fmt(o.amt))).join(', luego ')}.`),
+      setup, eq: {L: eqL, R: [target === 'start' ? T(fin, 'end') : X(target === 'final' ? 'end' : 'answer', {money})]}, steps,
+      bridge: start ? L2(`Find what is left (or the new amount) after step 1 first: ${ops[0].f !== null ? `${compTxt(ops[0])} of the start` : `start ${ops[0].kind === 'remove' ? '−' : '+'} ${fmt(ops[0].amt)}`}. Step 2 starts from THAT amount.`, `Primero encuentra lo que queda (o la nueva cantidad) después del paso 1: ${ops[0].f !== null ? `${compTxt(ops[0])} del inicio` : `inicio ${ops[0].kind === 'remove' ? '−' : '+'} ${fmt(ops[0].amt)}`}. El paso 2 empieza desde ESA cantidad.`)
+        : L2(`Work backward: start from the end (${M(fin.v)}) and undo the LAST step first.`, `Trabaja hacia atrás: empieza desde el final (${M(fin.v)}) y deshaz primero el ÚLTIMO paso.`),
+      strat: L2('a split (before–after) tape, because each step changes what is left', 'una cinta dividida (antes–después), porque cada paso cambia lo que queda'),
+      first: L2(start ? 'what is left after step 1' : 'the amount before the last step', start ? 'lo que queda después del paso 1' : 'la cantidad antes del último paso'), then: L2(start ? 'use that amount for the next step' : 'keep working backward to the start', start ? 'usar esa cantidad en el siguiente paso' : 'seguir hacia atrás hasta el inicio'),
+      split: {kind: 'chain', rows, S0, F, start: !!start, target, opT, money, unit, M}};
+  },
+  sumdiff(P) {
+    const low = P.text.toLowerCase();
+    const sm = low.match(/\bsum\b[^.?]*?\bis\s+(\d[\d,.]*)/), dm = low.match(/\bdifference\b[^.?]*?\bis\s+(\d[\d,.]*)/);
+    if (!sm || !dm) return null;
+    const Sv = parseFloat(sm[1].replace(/,/g, '')), D = parseFloat(dm[1].replace(/,/g, '')), big = (Sv + D) / 2, small = (Sv - D) / 2;
+    const ql = P.qi >= 0 ? P.sents[P.qi].t.toLowerCase() : '';
+    const askSmall = /\b(smaller|smallest|lesser|less)\b/.test(ql), ans = askSmall ? small : big;
+    return {auto: 'tape', answer: ans, unit: '',
+      relate: L2(`Two numbers are linked twice: their sum is ${fmt(Sv)} and their difference is ${fmt(D)}. Draw the smaller number as x; the larger is x + ${fmt(D)}.`, `Dos números están conectados dos veces: su suma es ${fmt(Sv)} y su diferencia es ${fmt(D)}. Dibuja el menor como x; el mayor es x + ${fmt(D)}.`),
+      setup: `x + (x + ${fmt(D)}) = ${fmt(Sv)}`, eq: {L: [X('smaller'), O('+'), X('smaller'), O('+'), V(D, 'difference')], R: [V(Sv, 'sum')]},
+      steps: [L2(`Let x = the smaller number. The larger number is x + ${fmt(D)}.`, `Sea x = el número menor. El mayor es x + ${fmt(D)}.`), L2(`Take away the difference: ${fmt(Sv)} − ${fmt(D)} = ${fmt(Sv - D)}. That is 2 equal parts.`, `Quita la diferencia: ${fmt(Sv)} − ${fmt(D)} = ${fmt(Sv - D)}. Son 2 partes iguales.`),
+        L2(`Smaller: ${fmt(Sv - D)} ÷ 2 = ${fmt(small)}. Larger: ${fmt(small)} + ${fmt(D)} = ${fmt(big)}.`, `Menor: ${fmt(Sv - D)} ÷ 2 = ${fmt(small)}. Mayor: ${fmt(small)} + ${fmt(D)} = ${fmt(big)}.`), L2(`Answer: ${fmt(ans)}. Check: ${fmt(big)} + ${fmt(small)} = ${fmt(Sv)} and ${fmt(big)} − ${fmt(small)} = ${fmt(D)}.`, `Respuesta: ${fmt(ans)}. Comprueba: ${fmt(big)} + ${fmt(small)} = ${fmt(Sv)} y ${fmt(big)} − ${fmt(small)} = ${fmt(D)}.`)],
+      bridge: L2(`Take the difference (${fmt(D)}) away from the sum first. What is left is two equal parts.`, `Primero quita la diferencia (${fmt(D)}) de la suma. Lo que queda son dos partes iguales.`),
+      strat: L2('a tape diagram with two bars, because the larger bar is the smaller bar plus the difference', 'un diagrama de cinta con dos barras, porque la barra mayor es la menor más la diferencia'),
+      first: L2('the sum minus the difference', 'la suma menos la diferencia'), then: L2('split it into 2 equal parts', 'dividirla en 2 partes iguales'),
+      tape: {rows: [{name: 'larger', segs: [{w: small, t: X('', {lab: 'x'})}, {w: D, t: V(D, '')}]}, {name: 'smaller', segs: [{w: small, t: X('', {lab: 'x'})}]}], side: V(Sv, 'sum'), note: L2('Both bars share the same x. The larger bar has the difference added on.', 'Las dos barras comparten la misma x. La barra mayor tiene la diferencia añadida.')}};
+  },
+  pctmore(P) {
+    const m = P.text.match(/(\d+(?:\.\d+)?)\s?%\s+(more|less|fewer)\s+([A-Za-z]+)(?:\s+[a-z]+)?\s+than\s+(?:the\s+)?([A-Za-z]+)/i); if (!m) return null;
+    const p = parseFloat(m[1]), up = m[2].toLowerCase() === 'more', A = m[3], Bw = m[4], kb = keyOf(Bw);
+    const k = 1 + (up ? 1 : -1) * p / 100, ql = P.qi >= 0 ? P.sents[P.qi].t.toLowerCase() : '';
+    let bq = P.qty.find(q => !q.pct && keyOf(q.unit) === kb);
+    if (!bq) { // only the total is given: base + k·base = total
+      const tq = P.qty.find(q => !q.pct); if (!tq) return null; const base = tq.v / (1 + k), other = base * k, ka = keyOf(A), tk2 = P.target ? keyOf(P.target.phrase) : '';
+      const ans = tk2 === ka ? other : base;
+      return {auto: 'tape', answer: +ans.toFixed(9), unit: P.target ? P.target.phrase : '',
+        relate: L2(`${Bw} is the base (1 whole). ${A} = ${fmt(k * 100)}% of ${Bw}. Together they make ${qt(tq)}: ${Bw} + ${fmt(k)} × ${Bw} = ${fmt(tq.v)}.`, `${Bw} es la base (1 entero). ${A} = ${fmt(k * 100)}% de ${Bw}. Juntos son ${qt(tq)}: ${Bw} + ${fmt(k)} × ${Bw} = ${fmt(tq.v)}.`),
+        setup: `x + ${fmt(k)}x = ${fmt(tq.v)}`, eq: {L: [X(Bw), O('+'), V(k, fmt(k * 100) + '%'), O('×'), X(Bw)], R: [T(tq, 'total')]},
+        steps: [L2(`Let x = ${Bw}. Then ${A} = ${fmt(k)}x.`, `Sea x = ${Bw}. Entonces ${A} = ${fmt(k)}x.`), L2(`x + ${fmt(k)}x = ${fmt(1 + k)}x = ${fmt(tq.v)}.`, `x + ${fmt(k)}x = ${fmt(1 + k)}x = ${fmt(tq.v)}.`), L2(`x = ${fmt(tq.v)} ÷ ${fmt(1 + k)} = ${fmt(base)} ${Bw}; ${A} = ${fmt(other)}.`, `x = ${fmt(tq.v)} ÷ ${fmt(1 + k)} = ${fmt(base)} ${Bw}; ${A} = ${fmt(other)}.`), L2(`Answer: ${fmt(ans)}.`, `Respuesta: ${fmt(ans)}.`)],
+        bridge: L2(`The total is ${fmt(1 + k)} times the base (${Bw}). Find the base first.`, `El total es ${fmt(1 + k)} veces la base (${Bw}). Primero encuentra la base.`),
+        strat: L2(`a tape diagram, because ${Bw} is the base bar`, `un diagrama de cinta, porque ${Bw} es la barra base`), first: L2(`the number of ${Bw} (the base)`, `el número de ${Bw} (la base)`), then: L2(`find ${A}`, `encontrar ${A}`),
+        tape: {rows: [{name: Bw, segs: [{w: 1, t: X('', {lab: 'x'})}]}, {name: A, segs: [{w: k, t: X('', {lab: fmt(k) + 'x'})}]}], side: T(tq, 'total')}};
+    }
+    const other = bq.v * k;
+    const tk = P.target ? keyOf(P.target.phrase) : '';
+    const askTotal = /\b(in all|total|altogether|together|both|in the)\b/.test(ql) && tk !== keyOf(A) || (tk && tk !== keyOf(A) && tk !== kb);
+    const ans = askTotal ? bq.v + other : other;
+    const steps = [L2(`The base is ${Bw} (after “than”): ${qt(bq)} = 100%.`, `La base es ${Bw} (después de «than»): ${qt(bq)} = 100%.`),
+      L2(`${A} = ${fmt(100)}% ${up ? '+' : '−'} ${fmt(p)}% = ${fmt(k * 100)}% of ${fmt(bq.v)}.`, `${A} = ${fmt(100)}% ${up ? '+' : '−'} ${fmt(p)}% = ${fmt(k * 100)}% de ${fmt(bq.v)}.`),
+      L2(`${fmt(k)} × ${fmt(bq.v)} = ${fmt(other)} ${A}.`, `${fmt(k)} × ${fmt(bq.v)} = ${fmt(other)} ${A}.`)];
+    if (askTotal) steps.push(L2(`Total: ${fmt(bq.v)} + ${fmt(other)} = ${fmt(ans)}.`, `Total: ${fmt(bq.v)} + ${fmt(other)} = ${fmt(ans)}.`));
+    steps.push(L2(`Answer: ${fmt(ans)}${P.target ? ' ' + P.target.phrase : ''}.`, `Respuesta: ${fmt(ans)}${P.target ? ' ' + P.target.phrase : ''}.`));
+    return {auto: 'tape', answer: ans, unit: P.target ? P.target.phrase : '',
+      relate: L2(`Compare to the base: ${Bw}. ${A} is ${fmt(p)}% ${up ? 'more' : 'less'} than ${Bw}, so ${A} = ${fmt(k * 100)}% of ${Bw}.${askTotal ? ' Then add both groups.' : ''}`, `Compara con la base: ${Bw}. ${A} es ${fmt(p)}% ${up ? 'más' : 'menos'} que ${Bw}, así que ${A} = ${fmt(k * 100)}% de ${Bw}.${askTotal ? ' Luego suma los dos grupos.' : ''}`),
+      setup: askTotal ? `${fmt(bq.v)} + ${fmt(k)} × ${fmt(bq.v)} = x` : `${fmt(k)} × ${fmt(bq.v)} = x`,
+      eq: {L: askTotal ? [T(bq, Bw), O('+'), V(k, `${fmt(k * 100)}%`), O('×'), T(bq, Bw)] : [V(k, `${fmt(k * 100)}%`), O('×'), T(bq, Bw)], R: [X(askTotal ? 'total' : A)]}, steps,
+      bridge: L2(`Find ${A} first: ${fmt(p)}% of ${fmt(bq.v)}, then ${up ? 'add it to' : 'take it from'} ${fmt(bq.v)}.`, `Primero encuentra ${A}: el ${fmt(p)}% de ${fmt(bq.v)}, luego ${up ? 'súmalo a' : 'réstalo de'} ${fmt(bq.v)}.`),
+      strat: L2(`a tape diagram, because ${Bw} is the base bar (100%)`, `un diagrama de cinta, porque ${Bw} es la barra base (100%)`), first: L2(`the number of ${A}`, `el número de ${A}`), then: L2(askTotal ? 'add both groups' : 'write the answer', askTotal ? 'sumar los dos grupos' : 'escribir la respuesta'),
+      tape: {rows: [{name: Bw, segs: [{w: bq.v, t: T(bq)}], top: V(100, '', {pct: true})}, {name: A, segs: up ? [{w: bq.v, t: V(100, '', {pct: true, lab: '100%'})}, {w: bq.v * p / 100, t: V(p, '', {pct: true, lab: '+' + fmt(p) + '%'})}] : [{w: other, t: V(100 - p, '', {pct: true})}, {w: bq.v - other, t: V(p, '', {lab: '−' + fmt(p) + '%'}), ghost: true}], top: askTotal ? null : X(A)}], side: askTotal ? X('total') : null,
+        note: L2(`The ${Bw} bar is 100%. The ${A} bar is ${fmt(k * 100)}% of it.`, `La barra de ${Bw} es el 100%. La barra de ${A} es el ${fmt(k * 100)}% de ella.`)}};
+  },
   balance(P) {
     const people = [];
     P.sents.forEach((s, si) => { if (si === P.qi) return; const qs = P.qty.filter(x => x.si === si && !x.pct); if (qs.length < 2) return;
@@ -838,6 +990,119 @@ const SOLVE = {
       dnl: {top: {name: p1.name, t: [T(p1.a), V(a + r, '', {money: mon}), X('', {money: mon})]}, bot: {name: p2.name, t: [T(p2.a), V(b + s, '', {money: mon}), X('', {money: mon})]}, pos: [0, 1, Math.max(ans, 2)], mid: [V(0, per), V(1, ''), X(per)]}};
   }
 };
+/* ---------------- clauses, unit clues, traps ---------------- */
+// split one sentence into readable clauses (char ranges) and label each: setup / change / question
+const CL_CUT = /(,\s+(?:and|but|then|so|while|when|if|after|before|where|until|because)\b)|(\s+(?:but|while|when|if|after|before|where|until|because|given that|and then|then)\s)|(,?\s+(?:at (?:this|the same|this same) (?:rate|pace|speed)))|(\s+and\s+(?=(?:he|she|they|it|we|you|then|later|[A-Z][a-z]+\s)\b|(?:spent|spends|gave|gives|sold|sells|used|uses|ate|eats|bought|buys|paid|pays|got|gets|has|had|lost|loses|read|reads|kept|keeps|donated|added|adds|took|takes|earned|earns|saved|went)\b))|(;\s+)|(,\s+(?=[a-z]))/g;
+const CHANGE_W = /\b(if|when|after|before|then|later|now|until|becomes?|became|rose|rise|fell|fall|dropped|spent|spends|gave|gives|sold|sells|used|uses|ate|eats|lost|loses|increased?|decreased?|went (?:up|down)|left|remaining|remainder|rest|more|fewer|less|at (?:this|the same|this same) (?:rate|pace|speed)|given that|got|gets|bought|buys|paid|pays|donated|added|took|kept|read|reads|saves?|earns?)\b/i;
+function clauses(s, isQ) {
+  const t = s.t, cuts = [0]; let m; CL_CUT.lastIndex = 0;
+  while ((m = CL_CUT.exec(t))) { if (!m.index) continue; const g6 = m[6]; let at = m.index + (m[1] || m[2] || m[3] || m[4] ? (m[0].match(/^[,;]?\s*/)[0].length) : m[0].length);
+    if (g6 && t.slice(cuts[cuts.length - 1], m.index).trim().split(/\s+/).length < 3) continue;
+    if (/\d$/.test(t.slice(0, m.index)) && /^,\d/.test(t.slice(m.index))) continue;
+    cuts.push(at); }
+  cuts.push(t.length);
+  let parts = []; for (let i = 0; i + 1 < cuts.length; i++) if (cuts[i + 1] > cuts[i]) parts.push({a: cuts[i], b: cuts[i + 1]});
+  // merge tiny pieces (fewer than 2 words) into the next piece
+  for (let i = 0; i < parts.length; i++) if (parts.length > 1 && t.slice(parts[i].a, parts[i].b).trim().split(/\s+/).filter(w => /\w/.test(w)).length < 2) {
+    if (i + 1 < parts.length) { parts[i + 1].a = parts[i].a; parts.splice(i, 1); i--; } else { parts[i - 1].b = parts[i].b; parts.splice(i, 1); } }
+  return parts.map(p => { const c = t.slice(p.a, p.b);
+    const lab = isQ ? (/\b(how|what|which|find|who|when|determine|calculate|write|show)\b/i.test(c) || /\?\s*$/.test(c) && parts.length === 1 ? 'q' : 'c') : CHANGE_W.test(c) ? 'c' : 's';
+    return {...p, lab}; });
+}
+const CL_LAB = {s: ['Setup / Fact', 'Planteamiento / Dato'], c: ['Change / Condition', 'Cambio / Condición'], q: ['Question', 'Pregunta']};
+
+const PLURAL = {inch: 'inches', foot: 'feet', second: 'seconds', minute: 'minutes', hour: 'hours', day: 'days', week: 'weeks', yard: 'yards', mile: 'miles', ounce: 'ounces', pound: 'pounds', cup: 'cups', pint: 'pints', quart: 'quarts', gallon: 'gallons', gram: 'grams', kilogram: 'kilograms', centimeter: 'centimeters', meter: 'meters', kilometer: 'kilometers', milliliter: 'milliliters', liter: 'liters', cent: 'cents', dollar: 'dollars'};
+const pl = (k, n) => n === 1 ? k : (PLURAL[k] || k + 's');
+const unitKey = q => { if (q.money) return 'dollar'; const k = KEYFIX[q.key] || q.key; if (CONV[k] || !q.unit) return k; const f = keyOf0(q.unit.split(/\s+/)[0]); return KEYFIX[f] || f; };
+// Unit Conversion Clues: "60 minutes = 1 hour → 3,600 minutes = 60 hours"
+function unitClues(P) {
+  const words = [...P.text.toLowerCase().matchAll(/[a-z]+/g)].map(m => KEYFIX[singular(m[0])] || singular(m[0])).filter(k => CONV[k]);
+  const qk = P.qty.filter(q => !q.pct && !q.frac && CONV[unitKey(q)]);
+  const dims = {};
+  [...words, ...qk.map(unitKey)].forEach(k => { const d = CONV[k][0]; (dims[d] = dims[d] || new Set()).add(k); });
+  const out = [];
+  Object.entries(dims).forEach(([d, set]) => { if (set.size < 2) return;
+    const ks = [...set].sort((a, b) => CONV[b][1] - CONV[a][1]), big = ks[0];
+    ks.slice(1).forEach(sm => { const k = CONV[big][1] / CONV[sm][1];
+      const qs = qk.filter(q => unitKey(q) === sm);
+      const conv = qs.map(q => `${fmt(q.v)} ${pl(sm, q.v)} = ${fmt(q.v / k)} ${pl(big, q.v / k)}`).join('; ');
+      const qb = qk.filter(q => unitKey(q) === big && !qs.length);
+      const conv2 = qb.map(q => `${fmt(q.v)} ${pl(big, q.v)} = ${fmt(q.v * k)} ${pl(sm, q.v * k)}`).join('; ');
+      const head = `${fmt(k)} ${pl(sm, k)} = 1 ${big}`, tail = conv || conv2;
+      out.push(L2(`Unit check: the problem uses ${pl(sm)} and ${pl(big)}. ${head}${tail ? ' → ' + tail : ''}. Change to one unit before you calculate.`,
+        `Revisa las unidades: el problema usa ${esW(pl(sm))} y ${esW(pl(big))}. ${esW(head)}${tail ? ' → ' + esW(tail) : ''}. Cambia a una sola unidad antes de calcular.`)); }); });
+  return out;
+}
+// contest / HSG trap detector
+function traps(P) {
+  const low = P.text.toLowerCase(), out = [];
+  const add = (key, en, es) => out.push({key, en, es});
+  if (/\b(remaining|remainder|left ?over|the rest|what was left|what is left|what remains)\b|\bafter (spending|giving|selling|using|eating|paying|reading)\b/.test(low))
+    add('rem', 'Remainder trap: a fraction or percent “of the remaining” is taken from what is left at that step, not from the original whole.', 'Trampa del resto: una fracción o porcentaje «de lo que queda» se toma de lo que queda en ese paso, no del total original.');
+  if (/\b(initially|at first|originally|in the beginning|at the start|started with|to begin with)\b/.test(low) && /\b(after|later|now|then|becomes?|became|in the end|finally|left)\b/.test(low) || /\bwent (up|down)\b.*\b(then|later|after)\b/.test(low))
+    add('ba', 'Before vs. after: keep the starting amount and the amount after each change separate. Label them “before” and “after”.', 'Antes y después: separa la cantidad inicial y la cantidad después de cada cambio. Márcalas «antes» y «después».');
+  const cm = low.match(/\b(more|less|fewer)\s+(?:[a-z]+\s+){0,2}than\s+(?:the\s+)?([a-z]+)|\btimes as (?:many|much)(?:\s+[a-z]+)?\s+as\s+([a-z]+)/);
+  if (cm || /percent (more|less)|% (more|less|fewer)/.test(low)) { const base = cm ? (cm[2] || cm[3]) : '';
+    add('base', `Comparison base: the amount after “than” or “as”${base ? ` (${base})` : ''} is the base you compare to. It is the 100% or the 1 box.`, `Base de comparación: la cantidad después de «than» o «as»${base ? ` (${base})` : ''} es la base con la que comparas. Es el 100% o la caja de 1.`); }
+  if (/\b(total|sum|difference|together|combined|at the same time|twice as many|in all|altogether|both)\b/.test(low) || unitClues(P).length || /\bat (?:this|the same|this same) (rate|pace)\b/.test(low))
+    add('link', 'Linked quantities: the amounts are connected. You may need an in-between answer (a total, a unit rate, or a converted unit) before the final answer.', 'Cantidades conectadas: las cantidades están relacionadas. Quizás necesites una respuesta intermedia (un total, una tasa unitaria o una unidad convertida) antes de la respuesta final.');
+  return out;
+}
+
+/* ---------------- multi-step "chain" problems: remainder, before → after ---------------- */
+const REMOVE_V = /\b(spent|spends|spend|gave|gives|give|given away|sold|sells|sell|used|uses|use|ate|eats|eat|lost|loses|lose|paid|pays|pay|donated|donates|took|takes|removed|removes|drank|drinks|read|reads|went down|decreased|decrease|dropped|drops|fell|off|discount|withdrew|shared|gave away)\b/;
+const ADD_V = /\b(buys|bought|buy|went up|increased|increase|rose|raised|gained|earned|earns|got|gets|received|receives|added|adds|found|finds|deposited|collected|picked)\b/;
+function chainOps(P) {
+  const ops = []; let start = null, fin = null;
+  const allQ = P.qty.filter(q => q.si !== P.qi && !q.mult);
+  P.sents.forEach((s, si) => { if (si === P.qi) return;
+    clauses(s, false).forEach(c => { const txt = s.t.slice(c.a, c.b), low = txt.toLowerCase();
+      const qs = allQ.filter(q => q.si === si && q.s >= c.a && q.s < c.b);
+      if (/\b(left|remaining|now\b[^,.]*\b(?:has|have|had)|in the end|at the end|ends? up|was left|were left|finally\b[^,.]*\b(?:has|have|had))\b/.test(low) && !REMOVE_V.test(low.replace(/\bleft\b/, '')) && qs.length) { fin = qs[qs.length - 1]; return; }
+      const rv = low.match(REMOVE_V), av = low.match(ADD_V);
+      const fq = qs.find(q => q.frac || q.pct), aq = qs.find(q => !q.frac && !q.pct);
+      if (!(rv || av) || !(fq || aq)) { if (!start && aq && !ops.length) start = aq; return; }
+      const after = fq ? txt.slice(fq.e - c.a).toLowerCase() : '';
+      const base = /\b(remaining|the rest|what was left|what is left|remainder|left ?over|new price|new amount|the new)\b/.test(after || low) ? 'rem' : /\b(original|at first|initial|whole|all of)\b/.test(after) ? 'orig' : (ops.length ? 'cur' : 'rem');
+      const what = (txt.match(/\b(?:on|for)\s+((?:a|an|the|her|his|their)?\s*[a-z]+(?:\s+[a-z]+)?)/i) || [])[1] || '';
+      let kind = (rv && av) ? (rv.index < av.index ? 'remove' : 'add') : rv ? 'remove' : 'add';
+      if (av && /^(buys|bought|buy)$/.test(av[1]) && (fq || aq).money) kind = 'remove';
+      ops.push({kind, f: fq ? fq.v / (fq.pct ? 100 : 1) : null, ftxt: fq ? (fq.pct ? fmt(fq.v) + '%' : fq.ftxt || fmt(fq.v)) : '', pct: fq && fq.pct, frac: fq && fq.frac, amt: fq ? null : aq.v, q: fq || aq, base, what: what.trim(), si, verb: (rv || av)[1]}); }); });
+  if (!start) { const first = allQ.find(q => !ops.some(o => o.q === q) && q !== fin); if (first && (!ops.length || (first.si < ops[0].si || first.s < ops[0].q.s))) start = first; }
+  return {ops, start, fin};
+}
+const compTxt = o => o.pct ? (o.kind === 'remove' ? fmt(100 - o.f * 100) + '%' : fmt(100 + o.f * 100) + '%') : o.frac ? (o.kind === 'remove' ? `${o.frac[1] - o.frac[0]}/${o.frac[1]}` : `${o.frac[1] + o.frac[0]}/${o.frac[1]}`) : fmt(o.kind === 'remove' ? 1 - o.f : 1 + o.f);
+
+// "How many grams of grain can 2 chickens eat in 3,600 minutes?" → "Total grams of grain that 2 chickens can eat in 3,600 minutes at the same rate"
+const PAST = {have: 'had', go: 'went', read: 'read', eat: 'ate', buy: 'bought', get: 'got', make: 'made', spend: 'spent', pay: 'paid', sell: 'sold', give: 'gave', take: 'took', run: 'ran', drive: 'drove', ride: 'rode', find: 'found', keep: 'kept', do: 'did', see: 'saw', bring: 'brought', drink: 'drank', swim: 'swam', fly: 'flew', grow: 'grew', win: 'won', lose: 'lost', put: 'put', cut: 'cut', need: 'needed', use: 'used', save: 'saved', walk: 'walked', bake: 'baked'};
+const thirdP = v => v === 'have' ? 'has' : v === 'do' ? 'does' : v === 'go' ? 'goes' : /(s|sh|ch|x|z|o)$/.test(v) ? v + 'es' : /[^aeiou]y$/.test(v) ? v.slice(0, -1) + 'ies' : v + 's';
+function statement(P) {
+  if (P.qi < 0) return null;
+  const q = P.sents[P.qi].t.replace(/[?.!]\s*$/, ''), i = q.search(/\bhow (many|much)\b/i);
+  const rateTail = /\bat (?:this|the same|this same) (?:rate|pace|speed)\b/i.test(P.text) ? ' at the same rate' : '';
+  if (i < 0) { const m2 = q.match(/\b(?:what|which)\s+(?:is|was|will be|are|were)\s+(.+)$/i) || q.match(/\b(?:find|determine|calculate)\s+(.+)$/i);
+    return m2 ? cap(m2[1].replace(/^the\s+/i, 'the ').trim()) : null; }
+  const lead = q.slice(0, i).replace(/[,\s]+$/, '').trim(), body = q.slice(i);
+  const m = body.match(/^how (many|much)\s+(.+?)\s+(can|could|will|would|should|must|do|does|did|is|are|was|were|has|have|had)\s+(.+)$/i); if (!m) return null;
+  const kind = m[1].toLowerCase(), phrase = m[2], aux = m[3].toLowerCase(), toks = m[4].split(/\s+/);
+  const PRON = /^(it|they|he|she|you|we|i|there)$/i, DET = /^(the|a|an|his|her|their|my|our|your|this|that|each|both)$/i;
+  let n = 1; if (PRON.test(toks[0]) || /^[A-Z][a-z]+$/.test(toks[0])) n = /^and$/i.test(toks[1] || '') && /^[A-Z]/.test(toks[2] || '') ? 3 : 1;
+  else if (/^[\d$]/.test(toks[0]) || NUMW[toks[0].toLowerCase()] || DET.test(toks[0])) n = 2;
+  const subj = toks.slice(0, n).join(' '), verb = toks[n] || '', rest = toks.slice(n + 1).join(' ');
+  let clause;
+  if (/^(is|are|was|were)$/.test(aux) && (/^(left|needed|used|sold|remaining|there)$/i.test(toks[0]) || /ed$/.test(toks[0]))) clause = `${aux} ${toks.join(' ')}`;
+  else if (aux === 'do') clause = `${subj} ${verb} ${rest}`;
+  else if (aux === 'does') clause = `${subj} ${thirdP(verb.toLowerCase())} ${rest}`;
+  else if (aux === 'did') clause = `${subj} ${PAST[verb.toLowerCase()] || verb.replace(/e$/, '') + 'ed'} ${rest}`;
+  else clause = `${subj} ${aux} ${verb} ${rest}`;
+  clause = clause.replace(/\s+/g, ' ').trim();
+  const prep = /^(after|in|for|by|within|before)$/i.test(lead) ? lead.toLowerCase() + ' which' : 'that';
+  const pre = /^(rate|ratio)$/.test(P.type) ? 'Total ' : kind === 'many' ? 'Number of ' : /^money$/i.test(phrase) ? 'Amount of ' : 'Amount of ';
+  let st = `${pre}${phrase} ${prep} ${clause}`;
+  if (rateTail && !/same rate/i.test(st)) st += rateTail;
+  return cap(st.replace(/^Amount of money/, 'Amount of money'));
+}
+
 const esc0 = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /* ---------------- state ---------------- */
@@ -868,14 +1133,16 @@ const count = () => { const t = ta.value.trim(), n = ta.value.length, w = t ? t.
 const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(Math.max(ta.scrollHeight + 4, 170), 420) + 'px'; };
 ta.addEventListener('input', () => { count(); S.sample = -1; paintSamples(); $('msg').textContent = ''; if (S.P) $('doneNote').innerHTML = BL('You changed the problem. Tap Deconstruct Problem to update the steps.', 'Cambiaste el problema. Toca Descomponer para actualizar los pasos.'); });
 $('clear').addEventListener('click', () => { ta.value = ''; $('doneNote').innerHTML = ''; count(); S.sample = -1; paintSamples(); reset(); ta.focus(); });
-$('samples').innerHTML = SAMPLES.map((s, i) => `<li><button type="button" data-i="${i}" aria-pressed="false"><span class="std">${s.std}</span><b>${esc(s.t)}<span class="esi" lang="es"> · ${esc(s.es)}</span></b></button></li>`).join('');
+$('samples').innerHTML = SAMPLES.map((s, i) => (i === 0 ? `<li class="grp">Standard · ${IN('Grades 6–8', '6.º a 8.º')}</li>` : s.grp && !SAMPLES[i - 1].grp ? `<li class="grp">Tricky · HSG-style<span class="esi" lang="es"> · Difíciles (tipo HSG)</span></li>` : '') + `<li><button type="button" data-i="${i}" aria-pressed="false"><span class="std${s.grp ? ' hsg' : ''}">${s.std}</span><b>${esc(s.t)}<span class="esi" lang="es"> · ${esc(s.es)}</span></b></button></li>`).join('');
 $('samples').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.sample = +b.dataset.i; ta.value = SAMPLES[S.sample].text; count(); paintSamples(); go(); });
+$('rand').addEventListener('click', () => { let i; do { i = Math.floor(Math.random() * SAMPLES.length); } while (i === S.sample && SAMPLES.length > 1);
+  S.sample = i; ta.value = SAMPLES[i].text; count(); paintSamples(); go(); });
 const paintSamples = () => $('samples').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === S.sample)));
 $('go').addEventListener('click', go);
 
 function reset() { S.P = null; $('smp').open = true; $('empty').hidden = false; ['st1', 'st2', 'st3', 'st4'].forEach(id => $(id).hidden = true); $('stepper').innerHTML = ''; try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
-function go() {
+function go(quiet) {
   const text = ta.value.trim();
   if (!text) { $('msg').textContent = 'Type or paste a word problem first. · Primero escribe o pega un problema.'; ta.focus(); return; }
   $('msg').textContent = '';
@@ -884,12 +1151,13 @@ function go() {
   if (!S.sol && P.type !== 'generic') { P.type = 'generic'; }
   autoTags();
   if (!P.qty.length) $('msg').textContent = 'I did not find any numbers. You can still read the sentences and tag words in Step 2. · No encontré números; puedes marcar palabras en el paso 2.';
-  try { const u = new URL(location.href); u.search = S.sample >= 0 ? '?s=' + (S.sample + 1) : (text.length < 700 ? '?p=' + encodeURIComponent(text) : ''); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+  if (!quiet) try { const u = new URL(location.href); u.search = S.sample >= 0 ? '?s=' + (S.sample + 1) : (text.length < 700 ? '?p=' + encodeURIComponent(text) : ''); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
   $('empty').hidden = true;
   renderAll(); showSteps();
   ta.value = text; count();
   $('doneNote').innerHTML = BL('✓ Done. Your problem stays here. Edit it and tap Deconstruct Problem again to update.', '✓ Listo. Tu problema sigue aquí. Edítalo y toca Descomponer otra vez para actualizar.');
-  if (matchMedia('(max-width:900px)').matches) $('smp').open = false;
+  if (matchMedia('(max-width:900px)').matches && !quiet) $('smp').open = false;
+  if (S.sol && S.P.type === 'pchange' && S.sol.tape) S.sol.split = {rows: S.sol.tape.rows.map((r, i) => ({...r, name: i ? 'after' : 'before'})), note: L2('Before the change and after the change.', 'Antes del cambio y después del cambio.')};
 }
 const safe = f => { try { return f(); } catch (e) { console.warn(e); return null; } };
 
@@ -921,17 +1189,24 @@ function renderStep1() {
     let html = '', at = 0;
     spans.forEach(sp => { if (sp.s < at) return; html += esc(s.t.slice(at, sp.s));
       html += sp.k === 'q' ? `<span class="qn">${esc(s.t.slice(sp.s, sp.e))}</span>` : `<button type="button" class="sg" data-g="${sp.g}" aria-expanded="false">${esc(s.t.slice(sp.s, sp.e))}</button>`; at = sp.e; });
-    html += esc(s.t.slice(at));
     const isq = si === P.qi;
-    return `<li class="${isq ? 'isq' : ''}"><span class="sn">${isq ? IN('Question', 'Pregunta') : IN('Sentence ' + (si + 1), 'Oración ' + (si + 1))}</span><span>${html}</span></li>`;
+    const seg = (a, b) => { let h = '', at = a; spans.filter(sp => sp.s >= a && sp.e <= b).forEach(sp => { if (sp.s < at) return; h += esc(s.t.slice(at, sp.s));
+      h += sp.k === 'q' ? `<span class="qn">${esc(s.t.slice(sp.s, sp.e))}</span>` : `<button type="button" class="sg" data-g="${sp.g}" aria-expanded="false">${esc(s.t.slice(sp.s, sp.e))}</button>`; at = sp.e; }); return h + esc(s.t.slice(at, b)); };
+    const cls = clauses(s, isq);
+    // a span crossing a clause cut would be lost: fall back to the whole sentence as one clause
+    const ok = spans.every(sp => cls.some(c => sp.s >= c.a && sp.e <= c.b));
+    const parts = ok ? cls : [{a: 0, b: s.t.length, lab: isq ? 'q' : 's'}];
+    html = `<div class="cls">${parts.map(c => `<div class="cl"><span class="ctag ${c.lab}">${CL_LAB[c.lab][0]}<span class="esi" lang="es"> · ${CL_LAB[c.lab][1]}</span></span><span>${seg(c.a, c.b)}</span></div>`).join('')}</div>`;
+    return `<li class="${isq ? 'isq' : ''}"><span class="sn">${isq ? IN('Question', 'Pregunta') : IN('Sentence ' + (si + 1), 'Oración ' + (si + 1))}</span>${html}</li>`;
   }).join('');
   const seen = [...new Set(P.sig.map(g => g.g))];
   $('chips').innerHTML = seen.length ? seen.sort((a, b) => (SIG[a].op === 'time' || /length|weight|mass|volume/.test(SIG[a].op)) - (SIG[b].op === 'time' || /length|weight|mass|volume/.test(SIG[b].op))).map(g => `<button type="button" class="sg" data-g="${g}" aria-expanded="false">${esc(SIG[g].en)}<span class="esi" lang="es"> · ${esc(SIG[g].es)}</span></button>`).join('') : `<span class="none">No math signal words found. Read each sentence slowly: what happens to the numbers?<span class="es" lang="es">No hay palabras clave. Lee cada oración despacio: ¿qué pasa con los números?</span></span>`;
   $('wcard').hidden = true;
-  const IDEA = {ratio: 'ratio', rate: 'unit rate', percent: 'percent', pchange: 'percent change', integer: 'integers', equation: 'equation', compare: 'times as many', balance: 'equation'};
+  const IDEA = {ratio: 'ratio', rate: 'unit rate', percent: 'percent', pchange: 'percent change', integer: 'integers', equation: 'equation', compare: 'times as many', balance: 'equation', chain: 'left', sumdiff: 'difference', pctmore: 'more than'};
   const gi = SIG.findIndex(g => g.en === IDEA[P.type]);
   $('bigRow').hidden = gi < 0;
-  if (gi >= 0) $('bigidea').innerHTML = `<button type="button" class="sg" data-g="${gi}" aria-expanded="false">${esc(SIG[gi].en)}<span class="esi" lang="es"> · ${esc(SIG[gi].es)}</span></button><span class="note" style="margin:0">This problem is about ${esc(SIG[gi].en)}.<span class="esi" lang="es"> · Este problema trata de: ${esc(SIG[gi].es)}.</span></span>`;
+  const ABOUT = {chain: ['what is left (or the new amount) after each step', 'lo que queda (o la nueva cantidad) después de cada paso'], sumdiff: ['two numbers linked by their sum and their difference', 'dos números unidos por su suma y su diferencia'], pctmore: ['a percent more or less than a base amount', 'un porcentaje más o menos que una cantidad base']}[P.type];
+  if (gi >= 0) $('bigidea').innerHTML = `<button type="button" class="sg" data-g="${gi}" aria-expanded="false">${esc(SIG[gi].en)}<span class="esi" lang="es"> · ${esc(SIG[gi].es)}</span></button><span class="note" style="margin:0">This problem is about ${esc(ABOUT ? ABOUT[0] : SIG[gi].en)}.<span class="esi" lang="es"> · Este problema trata de: ${esc(ABOUT ? ABOUT[1] : SIG[gi].es)}.</span></span>`;
   $('sum1').innerHTML = ` · ${P.sents.length} sentence${P.sents.length === 1 ? '' : 's'}, ${seen.length} math word${seen.length === 1 ? '' : 's'}<span class="esi" lang="es"> (${P.sents.length} oraciones, ${seen.length} palabras)</span>`;
 }
 document.addEventListener('click', e => {
@@ -949,14 +1224,19 @@ const SPK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
 function renderStep2() {
   const its = items(), gi = its.filter(i => i.tag === 'g'), ui = its.filter(i => i.tag === 'u');
   const ref = it => ` <span class="src">${it.si === S.P.qi ? IN('from the question', 'de la pregunta') : IN('from sentence ' + (it.si + 1), 'de la oración ' + (it.si + 1))}</span>`;
-  $('gl').innerHTML = gi.length ? gi.map(it => `<li class="pill">${esc(it.text)}${ref(it)}</li>`).join('') : `<li class="none">No given facts yet. Use Adjust highlighting.<span class="es" lang="es">Todavía no hay datos. Usa «Ajustar resaltado».</span></li>`;
+  $('gl').innerHTML = gi.length ? gi.map(it => `<li><button type="button" class="pill" data-it="${it.si}:${it.t0}:${it.t1}" title="Tap to change: Given → Unknown → Plain">${esc(it.text)}${ref(it)}</button></li>`).join('') : `<li class="none">No given facts yet. Use Adjust highlighting.<span class="es" lang="es">Todavía no hay datos. Usa «Ajustar resaltado».</span></li>`;
   const tf = targetFull();
-  $('ul').innerHTML = ui.length ? `<li class="pill"><span class="tgt">${esc(tf.main)}${tf.cond ? ` <span class="cond">(${esc(tf.cond)})</span>` : ''} = ?</span><span class="es" lang="es">${esc(tf.es)}</span></li>`
+  $('ul').innerHTML = ui.length ? `<li class="pill"><span class="tgt">${esc(tf.main)}${tf.cond ? ` <span class="cond">(${esc(tf.cond)})</span>` : ''} = ?</span><span class="es" lang="es">${esc(tf.es)}</span>${ui.map(it => ` <button type="button" class="tk u" data-it="${it.si}:${it.t0}:${it.t1}" title="Tap to change">${esc(it.text)}</button>`).join('')}</li>`
       + (S.P.qi >= 0 ? `<li class="qfull" style="list-style:none">${IN('Full question', 'Pregunta completa')}: <b>${esc(S.P.sents[S.P.qi].t)}</b></li>` : '')
     : `<li class="none">Tap the words that tell what to find.<span class="es" lang="es">Toca las palabras que dicen qué hay que encontrar.</span></li>`;
+  const cl = [...unitClues(S.P), ...traps(S.P)];
+  $('traps').hidden = !cl.length;
+  $('traps').innerHTML = `<h3>Unit &amp; trap alerts<span class="esi" lang="es"> · Alertas de unidades y trampas</span></h3><ul>${cl.map(c => `<li>${esc(c.en)}<span class="es" lang="es">${esc(c.es)}</span></li>`).join('')}</ul>`;
   $('sum2').innerHTML = ` · ${gi.length} given, ${ui.length ? 1 : 0} unknown<span class="esi" lang="es"> (${gi.length} datos, ${ui.length ? 1 : 0} incógnita)</span>`;
   $('adjs').innerHTML = S.P.sents.map((s, si) => `<li><span class="sn">${si === S.P.qi ? 'Q' : 'S' + (si + 1)}</span>${s.toks.map((tk, ti) => `<button type="button" class="tk ${S.tags[si][ti]}" data-si="${si}" data-ti="${ti}" aria-label="${esc(tk.w)}: ${S.tags[si][ti] === 'g' ? 'given' : S.tags[si][ti] === 'u' ? 'unknown' : 'not tagged'}">${esc(tk.w)}</button>`).join('')}</li>`).join('');
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-it]'); if (!b || !S.P) return; const [si, a, z] = b.dataset.it.split(':').map(Number);
+  const cur = S.tags[si][a], nx = {'': 'g', g: 'u', u: ''}[cur]; for (let i = a; i <= z; i++) S.tags[si][i] = nx; S.adjusted = true; renderStep2(); renderStep3(); renderStep4(); });
 $('adjBtn').addEventListener('click', () => { const p = $('adjPanel'); p.hidden = !p.hidden; $('adjBtn').setAttribute('aria-expanded', String(!p.hidden)); });
 $('adjs').addEventListener('click', e => { const b = e.target.closest('.tk'); if (!b) return; const si = +b.dataset.si, ti = +b.dataset.ti;
   S.tags[si][ti] = {'': 'g', g: 'u', u: ''}[S.tags[si][ti]]; S.adjusted = true;
@@ -973,19 +1253,20 @@ function targetFull() {
   P.qty.filter(q => q.si === t.si).forEach(q => { const [a] = tokRange(s, q.s, q.e); if (a >= t.t0 && a <= t.t1) return;
     const prev = a > 0 ? s.toks[a - 1].w.toLowerCase().replace(/[^a-z]/g, '') : ''; const p = PREP_ES[prev] ? prev : 'for';
     const txt = clean(s.t.slice(q.s, q.e)); conds.push(p + ' ' + txt); condsEs.push(PREP_ES[p] + ' ' + txt); });
+  const stm = statement(P);
   const total = conds.length && /^(rate|equation|compare|ratio)$/.test(P.type) && t.kind !== 'what';
   const main = (total ? 'Total ' : '') + (t.kind === 'many' && !total ? 'number of ' : '') + t.phrase;
-  return {main: cap(main), cond: conds.join(' '), es: (total ? 'Total de ' : t.kind === 'many' ? 'Número de ' : '') + esW(t.phrase) + (condsEs.length ? ' (' + esW(condsEs.join(' ')) + ')' : '')};
+  return {main: stm || cap(main), cond: stm ? '' : conds.join(' '), es: (total ? 'Total de ' : t.kind === 'many' ? 'Número de ' : '') + esW(t.phrase) + (condsEs.length ? ' (' + esW(condsEs.join(' ')) + ')' : '')};
 }
 const cap = w => w ? w[0].toUpperCase() + w.slice(1) : w;
 function targetLabel() {
-  if (S.P && S.P.target && !S.adjusted && S.P.target.kind !== 'whole') { const tf = targetFull(); if (tf.cond) return 'the ' + tf.main.toLowerCase().replace(/^number of /, 'number of ') + ' (' + tf.cond + ')'; }
+  if (S.P && S.P.target && !S.adjusted && S.P.target.kind !== 'whole') { const tf = targetFull(); if (statement(S.P)) return 'the ' + tf.main[0].toLowerCase() + tf.main.slice(1); if (tf.cond) return 'the ' + tf.main.toLowerCase().replace(/^number of /, 'number of ') + ' (' + tf.cond + ')'; }
   const ui = items().filter(i => i.tag === 'u');
   const t = S.P.target;
   if (S.adjusted || !t) return ui.length ? 'the ' + ui[0].text.replace(/^(the|a|an)\s+/i, '') : 'the unknown';
   return t.kind === 'many' ? 'the number of ' + t.phrase : t.kind === 'much' ? 'the amount of ' + t.phrase : t.kind === 'whole' ? 'the answer' : 'the ' + t.phrase;
 }
-const targetLabelEs = () => { const t = S.P.target; if (t && !S.adjusted && t.kind !== 'whole' && targetFull().cond) return targetFull().es.toLowerCase(); return !t || S.adjusted ? 'lo que buscamos' : t.kind === 'many' ? 'el número de ' + t.phrase : t.kind === 'much' ? 'la cantidad de ' + t.phrase : 'el/la ' + t.phrase; };
+const targetLabelEs = () => { const t = S.P.target; if (t && !S.adjusted && t.kind !== 'whole' && (targetFull().cond || statement(S.P))) return targetFull().es.toLowerCase(); return !t || S.adjusted ? 'lo que buscamos' : t.kind === 'many' ? 'el número de ' + t.phrase : t.kind === 'much' ? 'la cantidad de ' + t.phrase : 'el/la ' + t.phrase; };
 
 function renderStep3() {
   const its = items(), gi = its.filter(i => i.tag === 'g'), ui = its.filter(i => i.tag === 'u'), sol = S.sol;
@@ -997,6 +1278,8 @@ function renderStep3() {
     + (S.adjusted ? `<p class="note">You changed the highlighting. Check that this plan still fits your facts.<span class="esi" lang="es"> · Cambiaste el resaltado; revisa que el plan siga sirviendo.</span></p>` : '')
     + (S.P.type === 'generic' ? `<p class="note">This problem has an unusual shape, so the plan is general. Pick a diagram in Step 4 that matches your thinking.<span class="esi" lang="es"> · Este problema es poco común; elige un diagrama en el paso 4.</span></p>` : '');
   $('sum3').textContent = sol && sol.setup ? ' · ' + sol.setup : '';
+  const cl3 = [...unitClues(S.P), ...traps(S.P)];
+  $('clues3').innerHTML = cl3.length ? cl3.map(c => `<li>${esc(c.en)}<span class="es" lang="es">${esc(c.es)}</span></li>`).join('') : `<li>No unit or trap alerts. Still check: do all the units match?<span class="es" lang="es">No hay alertas. Aun así, revisa: ¿todas las unidades coinciden?</span></li>`;
   // solution hint
   S.solN = 0; $('solPanel').hidden = true; $('solBtn').setAttribute('aria-expanded', 'false'); paintSol();
   $('chkRow').hidden = !(sol && isFinite(sol.answer)); $('fbk').textContent = ''; $('ans').value = '';
@@ -1006,8 +1289,8 @@ function renderStep3() {
   const st = sol && sol.strat ? sol.strat : L2('a diagram, because it shows how the parts fit together', 'un diagrama, porque muestra cómo encajan las partes');
   const fi = sol && sol.first ? sol.first : L2('what each number means', 'qué significa cada número'), th = sol && sol.then ? sol.then : L2('choose the operation', 'elegir la operación');
   const F = [['Starter', 'Inicio', 'The problem gives me ___ and asks for ___.', 'El problema me da ___ y pregunta por ___.', `The problem gives me ${giv} and asks for ${targetLabel()}.`, `El problema me da ${giv} y pregunta por ${targetLabelEs()}.`],
-    ['Strategy', 'Estrategia', 'I will use ___ because ___.', 'Voy a usar ___ porque ___.', `I will use ${st.en}.`, `Voy a usar ${st.es}.`],
-    ['Explanation', 'Explicación', 'First I need to find ___, then I can ___.', 'Primero necesito encontrar ___, luego puedo ___.', `First I need to find ${fi.en}, then I can ${th.en}.`, `Primero necesito encontrar ${fi.es}, luego puedo ${th.es}.`]];
+    ['Reasoning', 'Razonamiento', 'I will use ___ because ___.', 'Voy a usar ___ porque ___.', `I will use ${st.en}.`, `Voy a usar ${st.es}.`],
+    ['Plan', 'Plan', 'First I need to find ___, then I can ___.', 'Primero necesito encontrar ___, luego puedo ___.', `First I need to find ${fi.en}, then I can ${th.en}.`, `Primero necesito encontrar ${fi.es}, luego puedo ${th.es}.`]];
   const bl = s => esc(s).replace(/___/g, '<span class="blank"></span>');
   $('frames').innerHTML = F.map(f => `<div class="fr"><div class="flv">${f[0]}<span class="esi" lang="es"> · ${f[1]}</span></div>
     <div class="row"><span>${bl(f[2])}</span><button type="button" class="spk" data-say="${esc(f[2].replace(/___/g, ', blank, '))}" data-lang="en-US" aria-label="Listen">${SPK}</button></div>
@@ -1039,15 +1322,28 @@ function genericRelate(gi) {
   if (!ops.length) ops.push(['Ask: Do the given facts join, separate, make equal groups, or compare? Choose the operation from that.', 'Pregunta: ¿Los datos se juntan, se separan, forman grupos iguales o se comparan? Elige la operación según eso.']);
   return L2(`Use the ${gi.length} given fact${gi.length === 1 ? '' : 's'} to find x. ` + ops.map(o => o[0]).join(' '), `Usa ${gi.length === 1 ? 'el dato conocido' : 'los ' + gi.length + ' datos conocidos'} para encontrar x. ` + ops.map(o => o[1]).join(' '));
 }
+// Progressive hints: 1 trap & unit check → 2 bridge step → 3 set up the math → worked steps (one per click)
 function solSteps() {
-  if (S.sol && S.sol.steps) return S.sol.steps;
+  const sol = S.sol, cl = [...unitClues(S.P), ...traps(S.P)];
+  const h1 = cl.length ? L2('Trap & unit check: watch for ' + cl.map(c => c.en.split(':')[0].toLowerCase()).join(', ') + '. ' + cap(cl[0].en.split(': ').slice(1).join(': ')), 'Revisa trampas y unidades: cuidado con ' + cl.map(c => c.es.split(':')[0].toLowerCase()).join(', ') + '. ' + cap(cl[0].es.split(': ').slice(1).join(': ')))
+    : L2('Trap & unit check: all units match. Is the question about the start, a change, or the end?', 'Revisa trampas y unidades: las unidades coinciden. ¿La pregunta es sobre el inicio, un cambio o el final?');
+  const fi = sol && sol.first ? sol.first : L2('what each number means', 'qué significa cada número');
+  const h2 = sol && sol.bridge ? sol.bridge : L2(`Bridge step: before the final answer, find ${fi.en}.`, `Paso puente: antes de la respuesta final, encuentra ${fi.es}.`);
+  const h3 = sol && sol.setup ? L2(`Set up the math: ${sol.setup}`, `Plantea la operación: ${sol.setup}`) : L2('Set up the math: write one equation with x for the unknown.', 'Plantea la operación: escribe una ecuación con x para la incógnita.');
+  const tag = (o, en, es) => ({en: o.en, es: o.es, hen: en, hes: es});
+  const work = (sol && sol.steps) ? sol.steps : solStepsGeneric();
+  return [tag(h1, 'Hint 1 · Trap & unit check', 'Pista 1 · Trampas y unidades'), tag(h2, 'Hint 2 · Bridge step', 'Pista 2 · Paso puente'), tag(h3, 'Hint 3 · Set up the math', 'Pista 3 · Plantea la operación'),
+    ...work.map((w, i) => tag(w, 'Worked step ' + (i + 1), 'Paso resuelto ' + (i + 1)))];
+}
+function solStepsGeneric() {
   return [L2('Reread the question. Say what x stands for.', 'Vuelve a leer la pregunta. Di qué representa x.'), L2('Decide: join (+), separate (−), equal groups (×), or share (÷)?', 'Decide: ¿juntar (+), separar (−), grupos iguales (×) o repartir (÷)?'),
     L2('Draw it in Step 4, then write an equation with x.', 'Dibújalo en el paso 4 y luego escribe una ecuación con x.'), L2('Solve, then check: does your answer make sense in the story?', 'Resuelve y comprueba: ¿tu respuesta tiene sentido en la historia?')];
 }
 function paintSol() {
   const st = solSteps();
-  $('solSteps').innerHTML = st.slice(0, S.solN).map(s => `<li>${esc(s.en)}<span class="es" lang="es">${esc(s.es)}</span></li>`).join('');
-  $('solNext').disabled = S.solN >= st.length; $('solNext').innerHTML = S.solN ? IN('Next step', 'Siguiente paso') : IN('Show step 1', 'Ver paso 1');
+  $('solSteps').innerHTML = st.slice(0, S.solN).map(s => `<li style="list-style:none;margin-left:-1.3em"><span class="hlab">${esc(s.hen)}<span class="esi" lang="es"> · ${esc(s.hes)}</span></span>${esc(s.en.replace(/^(Trap & unit check|Set up the math|Bridge step): /, ''))}<span class="es" lang="es">${esc(s.es.replace(/^(Revisa trampas y unidades|Plantea la operación|Paso puente): /, ''))}</span></li>`).join('');
+  $('solNext').disabled = S.solN >= st.length;
+  $('solNext').innerHTML = S.solN === 0 ? IN('Show hint 1', 'Ver pista 1') : S.solN < 3 ? IN('Next hint', 'Siguiente pista') : S.solN === 3 ? IN('Show worked step 1', 'Ver paso resuelto 1') : IN('Next worked step', 'Siguiente paso resuelto');
   $('solReset').hidden = !S.solN;
 }
 $('solBtn').addEventListener('click', () => { const p = $('solPanel'); p.hidden = !p.hidden; $('solBtn').setAttribute('aria-expanded', String(!p.hidden)); });
@@ -1081,11 +1377,12 @@ function openStep(n) {
 }
 
 /* ---------------- Step 4: diagrams ---------------- */
-const DIAGS = [['auto', 'Auto', 'Auto'], ['tape', 'Tape Diagram', 'Diagrama de cinta'], ['nl', 'Number Line', 'Recta numérica'], ['dnl', 'Double Number Line', 'Recta numérica doble'], ['eq', 'Equation Bar', 'Barra de ecuación']];
+const DIAGS = [['auto', 'Auto', 'Auto'], ['dnl', 'Double Number Line', 'Recta numérica doble'], ['tape', 'Tape Diagram', 'Diagrama de cinta'], ['split', 'Split / Before–After', 'Cinta dividida / Antes–Después'], ['eq', 'Relationship Box', 'Caja de relación'], ['nl', 'Number Line', 'Recta numérica']];
 const CAP = {
   tape: L2('Each bar is an amount. Blue parts are given. Gold dashed parts are unknown.', 'Cada barra es una cantidad. Las partes azules son datos. Las partes doradas punteadas son desconocidas.'),
   nl: L2('Start at the first point and follow the arrows. Blue is given. Gold is what we need to find.', 'Empieza en el primer punto y sigue las flechas. Azul es dato. Dorado es lo que buscamos.'),
   dnl: L2('Numbers that line up go together. Blue numbers are given. The gold box is what we need to find.', 'Los números alineados van juntos. Los números azules son datos. La caja dorada es lo que buscamos.'),
+  split: L2('Each row is the amount at one step. The striped part is taken away (or the dashed part is added). The rest drops down to the next row.', 'Cada fila es la cantidad en un paso. La parte rayada se quita (o la parte punteada se suma). El resto baja a la siguiente fila.'),
   eq: L2('The equal sign means both sides have the same value. Blue boxes are given. Gold x is unknown.', 'El signo igual significa que los dos lados valen lo mismo. Las cajas azules son datos. La x dorada es la incógnita.')
 };
 function renderStep4() {
@@ -1109,7 +1406,7 @@ function pal(scheme) {
 const W = (en, es) => S.esLab ? `${en} / ${es}` : en;
 // diagram names in EN / ES (structural words + common units); problem-specific words stay English
 const NAMES = {total: 'total', parts: 'partes', given: 'datos', unknown: 'incógnita', original: 'original', new: 'nuevo', percent: 'porcentaje', boxes: 'cajas', count: 'cantidad', cost: 'costo', whole: 'todo', part: 'parte', start: 'inicio', end: 'final', final: 'final', up: 'sube', down: 'baja', each: 'cada uno', 'one time': 'una vez', times: 'veces', more: 'más', distance: 'distancia', 'percent change': 'cambio porcentual', amount: 'cantidad', degrees: 'grados', per: 'por', of: 'de', and: 'y',
-  hours: 'horas', hour: 'hora', minutes: 'minutos', minute: 'minuto', seconds: 'segundos', days: 'días', day: 'día', weeks: 'semanas', week: 'semana', months: 'meses', years: 'años', dollars: 'dólares', grams: 'gramos', gram: 'gramo', miles: 'millas', mile: 'milla', cups: 'tazas', cup: 'taza', pages: 'páginas', students: 'estudiantes', gallons: 'galones', feet: 'pies', foot: 'pie', inches: 'pulgadas', pounds: 'libras', ounces: 'onzas', start_: 'inicio', each_: 'cada'};
+  step: 'paso', hours: 'horas', hour: 'hora', minutes: 'minutos', minute: 'minuto', seconds: 'segundos', days: 'días', day: 'día', weeks: 'semanas', week: 'semana', months: 'meses', years: 'años', dollars: 'dólares', grams: 'gramos', gram: 'gramo', miles: 'millas', mile: 'milla', cups: 'tazas', cup: 'taza', pages: 'páginas', students: 'estudiantes', gallons: 'galones', feet: 'pies', foot: 'pie', inches: 'pulgadas', pounds: 'libras', ounces: 'onzas', start_: 'inicio', each_: 'cada'};
 const esW = n => n.replace(/[A-Za-z]+/g, w => NAMES[w.toLowerCase()] && !/^(start_|each_)$/.test(w) ? NAMES[w.toLowerCase()] : w);
 function NM(n) { if (!S.esLab || !n) return n; const w = n.split(/(\s+)/); let hit = false; const es = w.map(x => { const k = x.toLowerCase(); if (NAMES[k] && !/^\s+$/.test(x)) { hit = true; return NAMES[k]; } return x; }).join('');
   return hit && es !== n ? `${n} / ${es}` : n; }
@@ -1145,16 +1442,17 @@ function drawDiagram(forExport) {
   const kind = kindNow(), C = pal(forExport ? 'light' : null);
   const g = genericDM(), sol = S.sol || {}, useSol = !S.adjusted;
   const gen = S.P.type === 'generic' || !S.sol || S.adjusted;
-  const dm = {eq: (useSol && sol.eq) || g.eq, tape: (useSol && sol.tape) || (gen ? g.tape : null), nl: (useSol && sol.nl) || (gen ? g.nl : null), dnl: (useSol && sol.dnl) || (gen ? g.dnl : null)};
+  const dm = {split: (useSol && sol.split) || null, eq: (useSol && sol.eq) || g.eq, tape: (useSol && sol.tape) || (gen ? g.tape : null), nl: (useSol && sol.nl) || (gen ? g.nl : null), dnl: (useSol && sol.dnl) || (gen ? g.dnl : null)};
   let svg = '', used = kind;
   if (kind === 'tape') svg = dm.tape ? drawTape(dm.tape, C) : '';
+  else if (kind === 'split') svg = !dm.split ? '' : dm.split.kind === 'chain' ? drawSplit(dm.split, C) : drawTape(dm.split, C);
   else if (kind === 'nl') svg = dm.nl ? drawNL(dm.nl, C) : '';
   else if (kind === 'dnl') svg = dm.dnl ? drawDNL(dm.dnl, C) : '';
   else svg = drawEq(dm.eq, C);
   if (!svg) { used = 'eq'; svg = drawEq(dm.eq, C); }
   if (forExport) return svg;
   const name = DIAGS.find(d => d[0] === used);
-  $('dname').innerHTML = (S.diag === 'auto' ? 'Auto → ' : '') + esc(name[1]) + `<span class="esi" lang="es"> · ${esc(name[2])}</span>` + (used !== kind ? `<span class="note" style="display:block;font-weight:400">A ${esc(DIAGS.find(d => d[0] === kind)[1].toLowerCase())} does not fit this problem well, so here is the equation bar. Try another style.<span class="esi" lang="es"> · Este tipo de diagrama no sirve bien aquí; prueba otro.</span></span>` : '');
+  $('dname').innerHTML = (S.diag === 'auto' ? 'Auto → ' : '') + esc(name[1]) + `<span class="esi" lang="es"> · ${esc(name[2])}</span>` + (used !== kind ? `<span class="note" style="display:block;font-weight:400">A ${esc(DIAGS.find(d => d[0] === kind)[1].toLowerCase())} does not fit this problem well, so here is the relationship box. Try another style.<span class="esi" lang="es"> · Este tipo de diagrama no sirve bien aquí; prueba otro.</span></span>` : '');
   $('diag').innerHTML = svg;
   const note = dm[used] && dm[used].note;
   $('dcap').innerHTML = esc(CAP[used].en) + (note ? ' ' + esc(note.en) : '') + `<span class="es" lang="es">${esc(CAP[used].es)}${note ? ' ' + esc(esW(note.es)) : ''}</span>`;
@@ -1234,6 +1532,43 @@ function drawDNL(dm, C) {
   return wrapSvg(660, 260, body, C);
 }
 
+// Split / Before–After tape for multi-step chains: each row is the bar at that step; the part that stays drops to the next row.
+function drawSplit(dm, C) {
+  const {rows, S0, target, opT, M} = dm, x0 = 160, xMax = 560;
+  const tot = [S0, ...rows.map(r => r.after)], mx = Math.max(...tot, ...rows.map(r => r.o.kind === 'add' ? r.after : r.before), 1e-9), sc = (xMax - x0) / mx;
+  const H = 42, G = 58; let y = 24, body = `<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${C.paper}"/><line x1="0" y1="0" x2="0" y2="8" stroke="${C.mute}" stroke-width="2" stroke-opacity=".45"/></pattern></defs>`;
+  const lab = (x, y, s, o = {}) => tx(x, y, s, C, {size: 15, ...o});
+  let prevNext = null;
+  rows.forEach((r, i) => {
+    const o = r.o, wBefore = r.before * sc, rm = o.kind === 'remove';
+    if (prevNext) body += `<path d="M${prevNext[0]} ${y - G + H + 2} L${prevNext[1]} ${y - G + H + 2} L${x0 + wBefore} ${y - 2} L${x0} ${y - 2}Z" fill="${C.soft}" stroke="${C.mute}" stroke-width="1" stroke-dasharray="4 4"/>`;
+    const startU = i === 0 && target === 'start';
+    body += nameLines(NM(i === 0 ? 'start' : 'step ' + (i + 1))).map((ln, j, a) => tx(x0 - 12, y + H / 2 + 5 + (j - (a.length - 1) / 2) * 17, ln, C, {a: 'end', size: 15, w: 600, fill: C.mute})).join('');
+    body += `<rect x="${x0}" y="${y}" width="${wBefore}" height="${H}" rx="4" ${i === 0 ? boxStyle(startU ? 'u' : 'g', C) : `fill="${C.paper}" stroke="${C.ink}" stroke-width="2"`}/>`;
+    if (i === 0) body += o.kind === 'add' ? lab(x0 + wBefore / 2, y + H / 2 + 6, startU ? '?' : M(S0), {fill: startU ? C.ink : C.line}) : lab(x0 + wBefore + 8, y + H / 2 + 6, startU ? '?' : M(S0), {a: 'start', fill: startU ? C.ink : C.line});
+    // the part this step removes / adds
+    const wa = r.a * sc, opU = target === 'removed' && rm || target === 'op' && i === opT;
+    if (rm) {
+      body += `<rect x="${x0}" y="${y}" width="${wa}" height="${H}" rx="4" fill="url(#hz)" stroke="${opU ? C.gold : C.mute}" stroke-width="${opU ? 3 : 2}" ${opU ? 'stroke-dasharray="7 5"' : ''}/>`;
+      if (o.frac && o.frac[1] <= 12) for (let k = 1; k < o.frac[1]; k++) { const xx = x0 + (o.base === 'orig' ? S0 : r.before) * sc * k / o.frac[1]; if (xx < x0 + wBefore - 1) body += `<line x1="${xx}" y1="${y}" x2="${xx}" y2="${y + H}" stroke="${C.ink}" stroke-width="1" stroke-opacity=".5"/>`; }
+      const t1 = o.f !== null ? o.ftxt : (S.lab === 'vals' ? M(o.amt) : o.verb);
+      body += `<rect x="${x0 + wa / 2 - Math.max(tw(t1, 15), 24) / 2 - 6}" y="${y + H / 2 - 12}" width="${Math.max(tw(t1, 15), 24) + 12}" height="24" rx="6" fill="${C.paper}" fill-opacity=".9"/>` + lab(x0 + wa / 2, y + H / 2 + 6, opU ? '?' : t1);
+      body += tx(x0 + wa / 2, y + H + 16, (o.what ? o.what : W(o.verb, 'se quita')).slice(0, 22), C, {size: 12, w: 400, fill: C.mute});
+      prevNext = [x0 + wa, x0 + wBefore];
+    } else {
+      body += `<rect x="${x0 + wBefore}" y="${y}" width="${wa}" height="${H}" rx="4" ${boxStyle('g', C)} stroke-dasharray="6 4"/>` + lab(x0 + wBefore + wa / 2, y + H / 2 + 6, o.f !== null ? '+' + o.ftxt : '+' + (S.lab === 'vals' ? M(o.amt) : ''));
+      prevNext = [x0, x0 + wBefore + wa];
+    }
+    y += H + G;
+  });
+  // final row
+  const F = rows[rows.length - 1].after, wF = F * sc, finU = target === 'final';
+  body += `<path d="M${prevNext[0]} ${y - G + H + 2} L${prevNext[1]} ${y - G + H + 2} L${x0 + wF} ${y - 2} L${x0} ${y - 2}Z" fill="${C.soft}" stroke="${C.mute}" stroke-width="1" stroke-dasharray="4 4"/>`;
+  body += nameLines(NM(finU || target === 'start' ? 'end' : 'end')).map((ln, j, a) => tx(x0 - 12, y + H / 2 + 5, ln, C, {a: 'end', size: 15, w: 600, fill: C.mute})).join('');
+  body += `<rect x="${x0}" y="${y}" width="${Math.max(wF, 3)}" height="${H}" rx="4" ${boxStyle(finU ? 'u' : 'g', C)}/>` + lab(x0 + wF + 8, y + H / 2 + 6, finU ? '?' : target === 'start' ? M(F) : '', {a: 'start', fill: finU ? C.ink : C.line});
+  return wrapSvg(660, y + H + 30, body, C);
+}
+
 function drawEq(dm, C) {
   const H = 62, gap = 10;
   const layout = seq => { let x = 16; const parts = [];
@@ -1274,6 +1609,7 @@ $('copy').addEventListener('click', () => {
   if (!S.P) return; const its = items(), sol = S.sol;
   const rel = sol && sol.relate ? sol.relate : genericRelate(its.filter(i => i.tag === 'g'));
   const txt = ['WORD PROBLEM', S.P.text, '', 'WHAT WE KNOW', ...its.filter(i => i.tag === 'g').map(i => '• ' + i.text), '', 'WHAT WE NEED TO FIND', '• ' + (S.P.qi >= 0 ? S.P.sents[S.P.qi].t : ''), '• x = ' + targetLabel(), '',
+    ...([...unitClues(S.P), ...traps(S.P)].length ? ['UNIT & TRAP CLUES', ...[...unitClues(S.P), ...traps(S.P)].map(c => '• ' + c.en), ''] : []),
     'HOW THE QUANTITIES RELATE', rel.en, ...(sol && sol.setup ? ['Setup: ' + sol.setup] : []), ...(S.bi ? ['', rel.es] : []), '', 'Made with VisibleMath Word Problem Lab · visiblemath.org'].join('\n').replace(/^(WORD PROBLEM|WHAT WE KNOW|WHAT WE NEED TO FIND|HOW THE QUANTITIES RELATE)$/gm, h => S.bi ? h + ' / ' + ({'WORD PROBLEM': 'PROBLEMA VERBAL', 'WHAT WE KNOW': 'LO QUE SABEMOS', 'WHAT WE NEED TO FIND': 'LO QUE NECESITAMOS ENCONTRAR', 'HOW THE QUANTITIES RELATE': 'CÓMO SE RELACIONAN LAS CANTIDADES'})[h] : h);
   const done = () => flash('copy', 'Copied!');
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => legacyCopy(txt, done)); else legacyCopy(txt, done);
@@ -1290,9 +1626,12 @@ paintToggles(); count();
 const qs = new URLSearchParams(location.search);
 if (qs.get('s') && SAMPLES[+qs.get('s') - 1]) { S.sample = +qs.get('s') - 1; ta.value = SAMPLES[S.sample].text; count(); paintSamples(); go(); }
 else if (qs.get('p')) { ta.value = qs.get('p').slice(0, 1200); count(); go(); }
+else { // first visit: show how it works right away with a tricky sample (stays in the box, easy to replace)
+  S.sample = SAMPLES.findIndex(x => x.grp === 'hsg'); ta.value = SAMPLES[S.sample].text; count(); paintSamples(); go(true);
+  $('doneNote').innerHTML = BL('Sample loaded so you can see how it works. Paste your own problem to replace it, or tap Try a Random Problem.', 'Ejemplo cargado para ver cómo funciona. Pega tu propio problema o toca «Probar un problema al azar».'); }
 
 // test hook (tests/check-word-lab.mjs)
-window.WPL = {parse, solve: P => SOLVE[P.type] ? SOLVE[P.type](P) : null, SAMPLES};
+window.WPL = {parse, solve: P => SOLVE[P.type] ? SOLVE[P.type](P) : null, SAMPLES, chainOps, clauses};
 })();
 </script>
 </body>
