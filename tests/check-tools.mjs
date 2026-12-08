@@ -360,6 +360,26 @@ for (const t of tools) {
     if (pf) errs.push('print: ' + pf);
     await pg.close();
   }
+  // each Print button prints ITS part, also like iPhone Safari: print() returns at once and the sheet opens later
+  // (after "Allow"), with no afterprint. Real order: worksheet Print, then exit-ticket Print, then worksheet again.
+  {
+    const pg = await browser.newPage({ viewport: { width: 390, height: 800 } });
+    await pg.addInitScript(() => { window.print = () => {}; });
+    await pg.goto(base + t);
+    try { await pg.waitForFunction(() => window.VM && VM.tools.length, null, { timeout: 8000 }); } catch (e) {}
+    const shows = async () => { await pg.emulateMedia({ media: 'print' });
+      const r = await pg.evaluate(() => { const v = id => { const e = document.getElementById(id); return !!e && e.offsetHeight > 0; }; return v('vmtix') && !v('ws') ? 'tickets' : v('ws') && !v('vmtix') ? 'worksheet' : 'both/none'; });
+      await pg.emulateMedia({ media: 'screen' }); return r; };
+    const steps = [['#wsPrint', 'worksheet'], ['.printgrp button', 'tickets'], ['#wsPrint', 'worksheet']];
+    for (const [sel, want] of steps) {
+      await pg.evaluate(() => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+      await pg.click(sel);
+      await pg.waitForTimeout(1700); // the sheet opens late on iPhone; the page must still print the same part
+      const got = await shows();
+      if (got !== want) { errs.push(`print: "${sel}" prints ${got} 1.7 s later, want ${want}`); break; }
+    }
+    await pg.close();
+  }
   if (/window\.print\(|[^.\w]print\(\)/.test(fs.readFileSync(path.join(ROOT, t.endsWith('/') ? t + 'index.html' : t), 'utf8')))
     errs.push('print: call VM.print() (keeps the scroll spot, no double print), not window.print()');
   // §9 step by step: walkthroughs move one step per click ("Next step"), never on a timer

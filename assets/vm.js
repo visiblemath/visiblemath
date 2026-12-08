@@ -395,9 +395,7 @@ window.VM = (() => {
     const cs = getComputedStyle(t), avail = t.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
     const need = t.querySelector('.tix-in').getBoundingClientRect().height;
     if (need > avail) { const z = Math.max(0.55, Math.floor(avail / need * 50) / 50); ins.forEach(x => { x.style.zoom = z; }); }
-    const done = () => document.body.classList.remove('print-tix');
-    printNow(done);
-    setTimeout(() => { if (!matchMedia('print').matches) done(); }, 1000);
+    printNow('tix');
   }
 
   // ---------- print from a tap (worksheet, exit tickets) ----------
@@ -415,8 +413,13 @@ window.VM = (() => {
     n.textContent = 'iPhone/iPad: to print again, Safari asks first. Tap Allow. (A new tab prints without asking.)';
     (btn.closest('.btns, .printgrp') || btn).insertAdjacentElement('afterend', n);
   }
-  function printNow(after) {
+  // Which page part prints is set by body.print-tix (exit tickets) or not (worksheet). On iPhone, print() returns at once
+  // and the sheet can open much later (after "Allow"), so print-tix must NOT be removed on a timer: it stays until
+  // afterprint (not iOS, where it may come early), the next tap on the page, or the next print of the other kind.
+  const tixOff = () => document.body.classList.remove('print-tix');
+  function printNow(mode) {
     if (printing) return;
+    if (mode !== 'tix') tixOff();
     printing = true;
     const btn = tapped;
     const x = scrollX, y = scrollY, mq = matchMedia('print');
@@ -425,7 +428,7 @@ window.VM = (() => {
     const end = () => {
       if (fin) return; fin = true; printing = false;
       removeEventListener('afterprint', end); mq.removeEventListener && mq.removeEventListener('change', onMq);
-      if (after) after();
+      if (mode === 'tix' && !IOS) tixOff();
       back(); requestAnimationFrame(back); setTimeout(back, 300);
     };
     const onMq = e => { if (!e.matches) end(); };
@@ -433,6 +436,7 @@ window.VM = (() => {
     if (mq.addEventListener) mq.addEventListener('change', onMq);
     try { window.print(); } catch (e) {}
     if (++printed === 1) iosNote(btn);
+    if (mode === 'tix') addEventListener('pointerdown', tixOff, { capture: true, once: true });
     // browsers that return from print() without an afterprint event: still unlock and restore
     setTimeout(() => { if (!mq.matches && !fin) { printing = false; back(); } }, 1500);
   }
@@ -739,5 +743,5 @@ window.VM = (() => {
     try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
     return t;
   }
-  return { search, esc, rowKeys, chrome, mini, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: printNow, supports, practice, worksheet, rnd, pick, num, money, register, tools };
+  return { search, esc, rowKeys, chrome, mini, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: () => printNow(), supports, practice, worksheet, rnd, pick, num, money, register, tools };
 })();
