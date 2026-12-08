@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agua Fresca Ratios</title>
 <meta name="description" content="Grade 6 ratios and unit rates (AZ 6.RP.A.3, 6.RP.A.2, 6.RP.A.1): tape diagram, double number line and ratio table, synced. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208g">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208h">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -179,15 +179,48 @@
   </div>
   <div class="card teacher">
     <h2>Teacher notes</h2>
-    <ol class="notes">
-      <li><b>Standards:</b> AZ 6.RP.A.3 — <q>Use ratio and rate reasoning to solve mathematical problems and problems in real-world context (e.g., by reasoning about data collected from measurements, tables of equivalent ratios, tape diagrams, double number line diagrams, or equations).</q><br>AZ 6.RP.A.3a — <q>Make tables of equivalent ratios relating quantities with whole-number measurements, find missing values in the tables, and plot the pairs of values on the coordinate plane. Use tables to compare ratios.</q><br>AZ 6.RP.A.2 — <q>Understand the concept of a unit rate a/b associated with a ratio a : b with b ≠ 0, and use rate language (e.g., for every, for each, for each 1, per) in the context of a ratio relationship. (Complex fraction notation is not an expectation for unit rates in this grade level.)</q><br>AZ 6.RP.A.1 — <q>Understand the concept of a ratio as comparing two quantities multiplicatively or joining/composing the two quantities in a way that preserves a multiplicative relationship. Use ratio language to describe a ratio relationship between two quantities. For example, "There were 2/3 as many men as women at the concert.”</q></li>
-      <li><b>Launch (5 min):</b> "The stand uses 2 cups of watermelon for every 3 cups of water. They need a big jug: 8 cups of watermelon. How much water?" Students guess, then set 4 batches.</li>
-      <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: multiply both amounts by the same number. Way 2 (creative) lines the amounts up. Way 3 (WOW) lets students <i>see</i> why: pour the batches, then press "Mistake: +2 of each" and watch the color and taste change.</li>
-      <li><b>Discuss:</b> "Where do you see 2 : 3 in each way?" In the table it is row 1, on the number line it is the first tick, in the jug it is the color. "Why does 4 : 5 taste different?"</li>
-      <li><b>Need a hint? / Challenge:</b> the hint shows one step at a time with the recipe on the sliders. The challenge asks students to work backward (25 cups total) or fix a mistake (6 : 6). Answers are hidden in student links.</li>
-      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 10 question types with new numbers and pictures. Wrong choices are the common mistakes (adding instead of multiplying, flipping the ratio).</li>
-      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the jug, the ratio table and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
-    </ol>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standards:</b> AZ 6.RP.A.3 — <q>Use ratio and rate reasoning to solve mathematical problems and problems in real-world context (e.g., by reasoning about data collected from measurements, tables of equivalent ratios, tape diagrams, double number line diagrams, or equations).</q><br>AZ 6.RP.A.3a — <q>Make tables of equivalent ratios relating quantities with whole-number measurements, find missing values in the tables, and plot the pairs of values on the coordinate plane. Use tables to compare ratios.</q><br>AZ 6.RP.A.2 — <q>Understand the concept of a unit rate a/b associated with a ratio a : b with b ≠ 0, and use rate language (e.g., for every, for each, for each 1, per) in the context of a ratio relationship. (Complex fraction notation is not an expectation for unit rates in this grade level.)</q><br>AZ 6.RP.A.1 — <q>Understand the concept of a ratio as comparing two quantities multiplicatively or joining/composing the two quantities in a way that preserves a multiplicative relationship. Use ratio language to describe a ratio relationship between two quantities. For example, "There were 2/3 as many men as women at the concert.”</q></p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can use a ratio table or a double number line to find equivalent ratios and missing amounts.</p>
+        <p lang="es">Puedo usar una tabla de razones o una recta numérica doble para encontrar razones equivalentes y cantidades que faltan.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>ratio</li><li>equivalent ratios</li><li>ratio table</li><li>double number line</li><li>unit rate</li><li>for every / per</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Discuss 8</span><span>Check 4</span><span>Practice 13</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>"The stand uses 2 cups of watermelon for every 3 cups of water. They need a big jug: 8 cups of watermelon. How much water?" Students guess, then set 4 batches.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 1 (traditional) is the test method: multiply both amounts by the same number. Way 2 (creative) lines the amounts up. Way 3 (WOW) lets students <i>see</i> why: pour the batches, then press "Mistake: +2 of each" and watch the color and taste change.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="discuss"><span>Discuss · 8 min</span></label>
+          <p>"Where do you see 2 : 3 in each way?" In the table it is row 1, on the number line it is the first tick, in the jug it is the color. "Why does 4 : 5 taste different?"</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"3 batches need 6 cups of watermelon and 9 cups of water. Show me 6 : 9 in all three ways."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · ratio table:</b> the row for 3 batches is 2 × 3 : 3 × 3 = 6 : 9.</li>
+            <li><b>Way 2 · double number line:</b> the 3rd tick has 6 on top and 9 below.</li>
+            <li><b>Way 3 · taste test:</b> pour 3 batches; 6 : 9 has the same color and taste as 2 : 3.</li>
+          </ul>
+          <p>Listen for "multiply both by the same number", not "add the same number". A student who names only one way is not done.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 13 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> The hint shows one step at a time with the recipe on the sliders. <b>Challenge</b> asks students to work backward (25 cups total) or fix a mistake (6 : 6). Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 10 question types with new numbers and pictures. Wrong choices are the common mistakes (adding instead of multiplying, flipping the ratio).</li>
+        <li>hides the menus, footer, practice, small print and these notes, and shows the jug, the ratio table and "Talk about it" in big text for the back of the room.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
+      </ul>
+    </details>
     <div class="miscon" aria-labelledby="mch">
       <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
       <div class="mc">
@@ -206,7 +239,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208e"></script>
+<script src="../../assets/vm.js?v=20261208f"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

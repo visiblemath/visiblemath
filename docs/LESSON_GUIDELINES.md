@@ -24,15 +24,21 @@ Inside the `.card.teacher` Teacher notes, after `<ol class="notes">`:
 - **Each item has a demo button** that sets the tool to that mistake (pilot: `demo()` pours 2 : 3 → 4 : 5, and the
   swapped 3 : 2). `tests/check-tools.mjs` checks 2 items, 2 buttons, and clicks them (no errors).
 
-### Teacher notes layout v2 (pilot: Tumamoc Hill hikers, `grade-8/systems-of-equations/`)
-Instead of one flat `<ol class="notes">`, three `<details class="tn">` groups (1 and 2 open, 3 closed):
-1. **Standards & learning goal** — official standard text, a student-facing **Learning target** ("I can…", EN + ES), **Key vocabulary** chips.
-2. **Lesson flow · 45 min** — a pacing strip, then `<ol class="flow" id="flow">`: one step per `<li>` (Launch, Explore, Discuss,
-   **Check for understanding** = one question linking the answer across all 3 ways, Practice · Hint & Challenge, Exit ticket),
-   each with a `<label class="chk"><input type="checkbox">` (44 px tap row). A checked step folds its text away. **Reset checks**
-   (`#flowReset`) clears them between classes. Checks are saved in `localStorage` on that device only (key `vm-flow-<code>`).
+### Teacher notes layout v2 — REQUIRED in every tool (pilot: Tumamoc Hill hikers, `grade-8/systems-of-equations/`)
+Inside `.card.teacher` after `<h2>Teacher notes</h2>`: three `<details class="tn">` groups (1 and 2 `open`, 3 closed), then the misconceptions.
+1. **Standards & learning goal** — `p.tnstd` with the official standard text; `.lt` **Learning target**: one "I can…" `<p lang="en">` +
+   `<p lang="es">`; **Key vocabulary** `ul.kv` (4–8 words, also used in the ELL band).
+2. **Lesson flow · 45 min** — `.pace` chips ("Launch 5" …, must add up to 45), `.flowbar` with `#flowCount` + **Reset checks**
+   (`#flowReset`), then `<ol class="flow" id="flow">`: one `<li>` per step with `<label class="chk"><input type="checkbox" data-step="…">`.
+   Steps: Launch 5 · Explore 10 · Discuss (or the tool's own step: Partner challenge, Contrast, The converse…) ·
+   **Check for understanding** (`data-step="cfu"`) 4 · Practice · Hint & Challenge · Exit ticket 5.
+   Check for understanding = ONE question about the default answer + `ul.cfu3` with exactly 3 bullets (Way 1, Way 2, Way 3) showing
+   where that answer lives in each way, then "Listen for…". Use the numbers the tool shows on load.
+   `VM.chrome` wires the boxes (`VM.flow`): a checked step folds its text away; checks are saved in `localStorage` on that device
+   only (key `vm-flow:<path>`), never student data. Styles live in `base.css` (`.tn .lt .kv .pace .flow .chk`).
 3. **Tools & print workflow** — New exit ticket, Projector Mode, Print (4-per-page) + Form Code, `#student` links.
-Then the Common Misconceptions block as above. `tests/check-tools.mjs` checks that every flow step has a checkbox and Reset clears them.
+- Modes: `.teacher` hides the whole card in `#student` and Projector Mode. The exit ticket "Show answers" button stays visible in
+  Projector Mode (teachers reveal answers to the class after the ticket); it is hidden only in `#student`.
 
 ## 2. Differentiation → Need a hint? + Challenge (EN | ES)
 Place right after the controls card, before `.ways`. Call `VM.supports(el, vals)`; it returns `refresh()` — call it in
@@ -97,13 +103,13 @@ the tool's `update()`.
   boxes print with an outline and forced colour. Test: print preview shows exactly 2 pages.
 
 ## 5. Checked by `tests/check-tools.mjs` (so tools cannot drift from the pilot)
-2–3 misconceptions, each with a demo button · hint = 3 steps, each EN + ES · challenge = 2 prompts, each EN + ES + a
+Teacher notes v2 (3 groups, EN + ES learning target, ≥ 4 vocab, ≥ 5 checkable steps, 3-way Check for understanding, pacing = 45 min, Reset checks clears) · 2–3 misconceptions, each with a demo button · hint = 3 steps, each EN + ES · challenge = 2 prompts, each EN + ES + a
 teacher answer · `body.vm-proj` + Talk about it card with a Spanish frame · Form Code beside Print on one line at
-360 and 430 px · tool code unique and in the §4 table · vocab speakers aligned right · every `steps` has ≥ 2 lines ·
+360 and 430 px · at 360/430/768 px: no sideways scroll, quick-controls labels never cut off, `#student` hides notes + answers, Projector hides notes but keeps "Show answers" · tool code unique and in the §4 table · vocab speakers aligned right · every `steps` has ≥ 2 lines ·
 true minus signs (−3, never -3) and no `1x` · Practice never shows the same template twice in a row (`VM.practice`).
 
 ## 6. Checklist when adopting on another tool
-1. Misconceptions block (2 items) in Teacher notes.
+1. Teacher notes v2 (3 groups, see §1) + Misconceptions block (2–3 items).
 2. Hint (3 steps) + Challenge (2 prompts) with Spanish twins and teacher answers.
 3. `<body class="vm-proj">`, `.proj-hide` / `.proj-max` classes, "Talk about it" card.
 4. `{code, title, std}` on `VM.quiz`, and the code added to the table in §4.

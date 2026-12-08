@@ -272,13 +272,23 @@ for (const t of tools) {
     const mcs = document.querySelectorAll('.card.teacher .miscon .mc');
     if (mcs.length < 2 || mcs.length > 3) bad('Common Misconceptions', `${mcs.length} items (need 2 or 3)`);
     mcs.forEach((m, i) => { const b = m.querySelector('button'); if (!b) bad('Common Misconceptions', `item ${i + 1} has no "Show it in the tool" demo button`); else b.click(); });
-    const flow = document.getElementById('flow');
-    if (flow) {
+    // Teacher notes v2 (docs/LESSON_GUIDELINES.md §1): 3 groups, learning target EN + ES, vocabulary, checkable flow, cross-way check
+    const tc = [...document.querySelectorAll('.card.teacher')].find(c => c.querySelector('.miscon'));
+    const tn = tc ? tc.querySelectorAll(':scope > details.tn') : [];
+    if (tn.length !== 3) bad('Teacher notes', `${tn.length} groups (need 3 details.tn: Standards & learning goal, Lesson flow, Tools & print)`);
+    if (!tc || !tc.querySelector('.lt [lang="en"]') || !tc.querySelector('.lt [lang="es"]')) bad('Teacher notes', 'learning target needs an English and a Spanish "I can…" line (.lt)');
+    if (!tc || tc.querySelectorAll('.kv li').length < 4) bad('Teacher notes', 'key vocabulary needs at least 4 words (.kv li)');
+    const flow = tc && tc.querySelector('#flow');
+    if (!flow) bad('Teacher notes', 'no Lesson flow (#flow)');
+    else {
       const fb = [...flow.querySelectorAll(':scope > li')];
-      if (fb.some(l => !l.querySelector('label.chk input[type=checkbox]'))) bad('Teacher notes', 'every Lesson flow step needs a checkbox (label.chk)');
+      if (fb.length < 5 || fb.some(l => !l.querySelector('label.chk input[type=checkbox]'))) bad('Teacher notes', 'Lesson flow needs ≥ 5 steps, each with a checkbox (label.chk)');
+      if (!flow.querySelector('input[data-step="cfu"]') || flow.querySelectorAll('.cfu3 > li').length !== 3) bad('Teacher notes', 'Check for understanding step needs one bullet per way (.cfu3, 3 items)');
+      const mins = [...tc.querySelectorAll('.pace span')].reduce((t, x) => t + (+(x.textContent.match(/\d+$/) || [0])[0]), 0);
+      if (mins !== 45) bad('Teacher notes', `pacing adds up to ${mins} min (want 45)`);
       const rs = document.getElementById('flowReset');
-      if (!rs || !flow.closest('.card.teacher')) bad('Teacher notes', 'Lesson flow needs a "Reset checks" button and must sit inside .card.teacher');
-      else { fb.forEach(l => l.querySelector('input').click()); rs.click(); if (fb.some(l => l.querySelector('input').checked)) bad('Teacher notes', '"Reset checks" did not clear every step'); }
+      if (!rs) bad('Teacher notes', 'no "Reset checks" button (#flowReset)');
+      else { fb.forEach(l => l.querySelector('input').click()); if (fb.some(l => !l.classList.contains('done'))) bad('Teacher notes', 'checking a step does not mark it done (VM.flow)'); rs.click(); if (fb.some(l => l.querySelector('input').checked)) bad('Teacher notes', '"Reset checks" did not clear every step'); }
     }
     const hs = document.querySelectorAll('#hintp .hsteps > li');
     if (hs.length !== 3) bad('Need a hint?', `${hs.length} steps (need 3)`);
@@ -303,7 +313,7 @@ for (const t of tools) {
     return { out, info };
   });
   // teacher view at 360 and 430 px: Print (4-per-page) + Form Code stay together on one line; vocab speakers aligned
-  if (!errs.length) for (const w of [360, 430]) {
+  if (!errs.length) for (const w of [360, 430, 768]) {
     const pg = await browser.newPage({ viewport: { width: w, height: 800 } });
     await pg.goto(base + t); await pg.waitForFunction(() => window.VM && VM.tools.length);
     const lay = await pg.evaluate(() => {
@@ -314,8 +324,21 @@ for (const t of tools) {
       if (Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) > 4 || b.height > 30) o.push('Form Code is not on the same line as Print (4-per-page)');
       if (b.right > innerWidth) o.push('Form Code is cut off at the right edge');
       document.querySelectorAll('.v .es').forEach(e => { const s = e.querySelector('.spk'); if (!s) return o.push(`vocab "${e.textContent.trim()}" has no Spanish speaker`); const r = e.getBoundingClientRect(), k = s.getBoundingClientRect(); if (k.right < r.right - 2) o.push(`vocab "${e.textContent.trim()}": Spanish speaker not aligned right`); });
+      document.querySelectorAll('#vmmini .mi span').forEach(x => { if (x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > innerWidth) o.push(`quick-controls label cut off: "${x.textContent}"`); });
+      if (document.documentElement.scrollWidth > innerWidth) o.push('page scrolls sideways');
       return o;
     });
+    // modes: #student hides notes + answers; Projector hides notes but keeps "Show answers" on the exit ticket
+    for (const [h, want] of [['student', 'student'], ['projector', 'present']]) {
+      await pg.goto(base + t + '#' + h); await pg.waitForFunction(m => document.body.dataset.mode === m, want);
+      const m = await pg.evaluate(() => { const v = e => e.offsetParent !== null, o = [];
+        if ([...document.querySelectorAll('.teacher')].some(v)) o.push('Teacher notes visible');
+        if (document.body.dataset.mode === 'student' && [...document.querySelectorAll('.nostudent')].some(v)) o.push('answers visible');
+        const qb = document.getElementById('quiz')?.closest('section');
+        if (document.body.dataset.mode === 'present' && !(qb && [...qb.querySelectorAll('.ansbtn')].some(v))) o.push('exit ticket "Show answers" hidden');
+        return o; });
+      m.forEach(x => lay.push(`#${h}: ${x}`));
+    }
     lay.forEach(x => errs.push(`${w}px: ${x}`));
     await pg.close();
   }

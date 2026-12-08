@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pythagorean Squares: the Reid Park Shortcut</title>
 <meta name="description" content="Grade 8 Pythagorean Theorem and its converse (AZ 8.G.B.6, 8.G.B.7, 8.G.B.8): equation steps, a park map on a coordinate grid, and a water-pour proof, synced. ELL supports, practice, worksheet and exit ticket.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208g">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208h">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -187,16 +187,50 @@
   </div>
   <div class="card teacher">
     <h2>Teacher notes</h2>
-    <ol class="notes">
-      <li><b>Standards:</b> AZ 8.G.B.6 — "Understand the Pythagorean Theorem and its converse." AZ 8.G.B.7 — "Apply the Pythagorean Theorem to determine unknown side lengths in right triangles in real-world context and mathematical problems in two and three dimensions." AZ 8.G.B.8 — "Apply the Pythagorean Theorem to find the distance between two points in a coordinate system."</li>
-      <li><b>Launch (5 min):</b> "The field is 30 yd by 40 yd. Walking the edges is 70 yd. Is the shortcut 35? 50? 60?" Students guess, then read the big result.</li>
-      <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method. Way 2 (creative) puts the field on a coordinate grid: the edges are the legs, AB is the hypotenuse. Way 3 (WOW) is the proof: press Pour. The two small tanks fill the big tank exactly.</li>
-      <li><b>The converse:</b> bend the corner to 70° and pour: the water spills over. At 110° the big tank is left short. Only 90° fills it exactly. So if a² + b² = c², the corner must be 90°.</li>
-      <li><b>Missing leg:</b> switch to "Find an edge". Students see why we subtract: c² − a² = b². Ask: "Why must c be longer than a?"</li>
-      <li><b>Need a hint? / Challenge:</b> the hint goes from naming the legs and the hypotenuse to squaring to adding (or subtracting for a leg) with a size check, one step at a time with the numbers on the sliders. The challenge asks students to work backward to a missing edge (50 yd shortcut, 30 yd edge) or fix a wrong use of the converse (20, 30, 40). Answers are hidden in student links.</li>
-      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 9 question types with new numbers, including the converse and a 3-D box.</li>
-      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the equation steps, the water-pour proof and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links to hide these notes and answer keys.</li>
-    </ol>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standards:</b> AZ 8.G.B.6 — "Understand the Pythagorean Theorem and its converse." AZ 8.G.B.7 — "Apply the Pythagorean Theorem to determine unknown side lengths in right triangles in real-world context and mathematical problems in two and three dimensions." AZ 8.G.B.8 — "Apply the Pythagorean Theorem to find the distance between two points in a coordinate system."</p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can use the Pythagorean Theorem to find a missing side of a right triangle and the distance between two points, and use its converse to check for a right angle.</p>
+        <p lang="es">Puedo usar el teorema de Pitágoras para encontrar un lado que falta de un triángulo rectángulo y la distancia entre dos puntos, y usar su recíproco para comprobar un ángulo recto.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>right triangle</li><li>legs</li><li>hypotenuse</li><li>Pythagorean Theorem</li><li>converse</li><li>square root</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>The converse 5</span><span>Missing leg 5</span><span>Check 4</span><span>Practice 11</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>"The field is 30 yd by 40 yd. Walking the edges is 70 yd. Is the shortcut 35? 50? 60?" Students guess, then read the big result.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 1 (traditional) is the test method. Way 2 (creative) puts the field on a coordinate grid: the edges are the legs, AB is the hypotenuse. Way 3 (WOW) is the proof: press Pour. The two small tanks fill the big tank exactly.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="the-converse"><span>The converse · 5 min</span></label>
+          <p>Bend the corner to 70° and pour: the water spills over. At 110° the big tank is left short. Only 90° fills it exactly. So if a² + b² = c², the corner must be 90°.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="missing-leg"><span>Missing leg · 5 min</span></label>
+          <p>Switch to "Find an edge". Students see why we subtract: c² − a² = b². Ask: "Why must c be longer than a?"</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"The 30 yd by 40 yd field has a 50 yd shortcut. Show me 50 in all three ways."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · equation:</b> 30² + 40² = 900 + 1,600 = 2,500, and √2,500 = 50.</li>
+            <li><b>Way 2 · park map:</b> the legs are 30 and 40 on the grid; AB is 50, which is 20 yd shorter than the 70 yd edges.</li>
+            <li><b>Way 3 · water pour:</b> the 900 and 1,600 tanks fill the 2,500 tank exactly.</li>
+          </ul>
+          <p>Listen for "legs" and "hypotenuse", and that c is the longest side. A student who names only one way is not done.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 11 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> The hint goes from naming the legs and the hypotenuse to squaring to adding (or subtracting for a leg) with a size check, one step at a time with the numbers on the sliders. <b>Challenge</b> asks students to work backward to a missing edge (50 yd shortcut, 30 yd edge) or fix a wrong use of the converse (20, 30, 40). Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 9 question types with new numbers, including the converse and a 3-D box.</li>
+        <li>hides the menus, footer, practice, small print and these notes, and shows the equation steps, the water-pour proof and "Talk about it" in big text for the back of the room.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them to hide these notes and answer keys.</li>
+      </ul>
+    </details>
     <div class="miscon" aria-labelledby="mch">
       <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
       <div class="mc">
@@ -215,7 +249,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208e"></script>
+<script src="../../assets/vm.js?v=20261208f"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

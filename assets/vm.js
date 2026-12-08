@@ -53,6 +53,7 @@ window.VM = (() => {
         setTimeout(() => { b.textContent = 'Copy student link'; }, 2000);
       });
       setTimeout(() => mini(), 0);
+      setTimeout(() => flow(), 0);
     }
   }
 
@@ -60,6 +61,20 @@ window.VM = (() => {
   // Built automatically on tool pages from the first card in <main> that has a slider: it copies every
   // range slider and checkbox in that card (and the card's .big result) and keeps both sides in sync.
   // Fixed position, so it never changes the page height (a sticky card that shrinks makes scrolling jump).
+  // Teacher notes v2: lesson-flow checkboxes (#flow) + "Reset checks" (#flowReset), saved on this device only
+  function flow() {
+    const ol = document.getElementById('flow'); if (!ol || ol.dataset.on) return; ol.dataset.on = 1;
+    const KEY = 'vm-flow:' + location.pathname, boxes = [...ol.querySelectorAll('input[type=checkbox]')];
+    const cnt = document.getElementById('flowCount'), rs = document.getElementById('flowReset');
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    const paint = () => { const n = boxes.filter(b => b.checked).length; boxes.forEach(b => b.closest('li').classList.toggle('done', b.checked));
+      if (cnt) cnt.textContent = `${n} of ${boxes.length} steps done`; if (rs) rs.disabled = !n; };
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(Object.fromEntries(boxes.map((b, i) => [b.dataset.step || i, b.checked])))); } catch (e) {} };
+    boxes.forEach((b, i) => { b.checked = !!saved[b.dataset.step || i]; b.addEventListener('change', () => { paint(); save(); }); });
+    if (rs) rs.addEventListener('click', () => { boxes.forEach(b => b.checked = false); paint(); save(); if (boxes[0]) boxes[0].focus(); });
+    paint();
+  }
+
   function mini(card) {
     card = card || [...document.querySelectorAll('main .card')].find(c => c.querySelector('input[type=range]'));
     if (!card || document.getElementById('vmmini')) return;
@@ -743,5 +758,5 @@ window.VM = (() => {
     try { document.dispatchEvent(new CustomEvent('vm:tool', { detail: t })); } catch (e) {}
     return t;
   }
-  return { search, esc, rowKeys, chrome, mini, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: () => printNow(), supports, practice, worksheet, rnd, pick, num, money, register, tools };
+  return { search, esc, rowKeys, chrome, mini, flow, setMode, say, speakable, speakableEs, voicePicker, fig, vocab, frames, quiz, printTickets, print: () => printNow(), supports, practice, worksheet, rnd, pick, num, money, register, tools };
 })();

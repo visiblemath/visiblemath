@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Above and Below Sea Level</title>
 <meta name="description" content="Grade 6 positive and negative numbers, opposites, ordering and absolute value (AZ 6.NS.C.5, 6.NS.C.6, 6.NS.C.7): number line, words-to-numbers and a Rocky Point mirror sea, synced. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208g">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208h">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -185,15 +185,48 @@
   </div>
   <div class="card teacher">
     <h2>Teacher notes</h2>
-    <ol class="notes">
-      <li><b>Standards:</b> AZ 6.NS.C.5 — <q>Understand that positive and negative numbers are used together to describe quantities having opposite directions or values. Use positive and negative numbers to represent quantities in real-world context, explaining the meaning of 0 in each situation.</q><br>AZ 6.NS.C.6a — <q>Recognize opposite signs of numbers as indicating locations on opposite sides of 0 on the number line; recognize that the opposite of the opposite of a number is the number itself and that 0 is its own opposite.</q><br>AZ 6.NS.C.6c — <q>Find and position integers and other rational numbers on a horizontal or vertical number line diagram; find and position pairs of integers and other rational numbers on a coordinate plane.</q><br>AZ 6.NS.C.7 — <q>Understand ordering and absolute value of rational numbers.</q><br>AZ 6.NS.C.7c — <q>Understand the absolute value of a rational number as its distance from 0 on the number line; interpret absolute value as magnitude for a positive or negative quantity in real-world context.</q><br>AZ 6.NS.C.7d — <q>Distinguish comparisons of absolute value from statements about order in mathematical problems and problems in real-world context.</q></li>
-      <li><b>Launch (5 min):</b> "A pelican is 12 ft above the water. A diver is 18 ft below. Who is farther from the water? How far apart are they?" Students guess first. Then show the mirror sea.</li>
-      <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: symbols and a number line. Way 2 (creative) makes students say each symbol in English, so cover one column and let partners translate. Way 3 (WOW) shows the big idea: sea level is a mirror, so a number and its opposite are reflections, and the rope (absolute value) is the same length on both sides.</li>
-      <li><b>Partner challenge:</b> "Find A and B where A is <i>less than</i> B, but A is <i>farther</i> from sea level." Then: "Make them 30 ft apart in two different ways."</li>
-      <li><b>Need a hint? / Challenge:</b> the hint walks from finding A and B to order and absolute value, one step at a time with the numbers on the sliders. The challenge asks students to work backward from a distance (30 ft apart) or fix "−15 &gt; −4". Answers are hidden in student links.</li>
-      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 10 question types with new numbers. Wrong choices are the common mistakes.</li>
-      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the number line, the mirror sea and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
-    </ol>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standards:</b> AZ 6.NS.C.5 — <q>Understand that positive and negative numbers are used together to describe quantities having opposite directions or values. Use positive and negative numbers to represent quantities in real-world context, explaining the meaning of 0 in each situation.</q><br>AZ 6.NS.C.6a — <q>Recognize opposite signs of numbers as indicating locations on opposite sides of 0 on the number line; recognize that the opposite of the opposite of a number is the number itself and that 0 is its own opposite.</q><br>AZ 6.NS.C.6c — <q>Find and position integers and other rational numbers on a horizontal or vertical number line diagram; find and position pairs of integers and other rational numbers on a coordinate plane.</q><br>AZ 6.NS.C.7 — <q>Understand ordering and absolute value of rational numbers.</q><br>AZ 6.NS.C.7c — <q>Understand the absolute value of a rational number as its distance from 0 on the number line; interpret absolute value as magnitude for a positive or negative quantity in real-world context.</q><br>AZ 6.NS.C.7d — <q>Distinguish comparisons of absolute value from statements about order in mathematical problems and problems in real-world context.</q></p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can use positive and negative numbers for above and below sea level, compare them, and use absolute value to tell how far each one is from 0.</p>
+        <p lang="es">Puedo usar números positivos y negativos para arriba y abajo del nivel del mar, compararlos y usar el valor absoluto para decir qué tan lejos está cada uno del 0.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>positive number</li><li>negative number</li><li>opposite</li><li>absolute value</li><li>sea level (0)</li><li>greater than / less than</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Partner challenge 6</span><span>Check 4</span><span>Practice 15</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>"A pelican is 12 ft above the water. A diver is 18 ft below. Who is farther from the water? How far apart are they?" Students guess first. Then show the mirror sea.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 1 (traditional) is the test method: symbols and a number line. Way 2 (creative) makes students say each symbol in English, so cover one column and let partners translate. Way 3 (WOW) shows the big idea: sea level is a mirror, so a number and its opposite are reflections, and the rope (absolute value) is the same length on both sides.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="partner-challenge"><span>Partner challenge · 6 min</span></label>
+          <p>"Find A and B where A is <i>less than</i> B, but A is <i>farther</i> from sea level." Then: "Make them 30 ft apart in two different ways."</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"A = −18 ft and B = 12 ft. Show me in all three ways who is farther from sea level and how far apart they are."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · number line:</b> −18 &lt; 12, but |−18| = 18 and |12| = 12, so A is farther. Apart: 18 + 12 = 30 ft.</li>
+            <li><b>Way 2 · words:</b> "18 ft below sea level" and "12 ft above sea level".</li>
+            <li><b>Way 3 · mirror sea:</b> A's rope is 18 ft, B's rope is 12 ft; the two ropes together are 30 ft.</li>
+          </ul>
+          <p>Listen for "less than" is not the same as "closer to 0". A student who names only one way is not done.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 15 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> The hint walks from finding A and B to order and absolute value, one step at a time with the numbers on the sliders. <b>Challenge</b> asks students to work backward from a distance (30 ft apart) or fix "−15 &gt; −4". Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 10 question types with new numbers. Wrong choices are the common mistakes.</li>
+        <li>hides the menus, footer, practice, small print and these notes, and shows the number line, the mirror sea and "Talk about it" in big text for the back of the room.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
+      </ul>
+    </details>
     <div class="miscon" aria-labelledby="mch">
       <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
       <div class="mc">
@@ -212,7 +245,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208e"></script>
+<script src="../../assets/vm.js?v=20261208f"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

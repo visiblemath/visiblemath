@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pima County Fair: Two-Step Inequalities</title>
 <meta name="description" content="Grade 7 two-step inequalities (AZ 7.EE.B.4b): px + q > r and px + q < r. Inequality steps, a number line with a test point, and a limit meter that builds the solution ray dot by dot. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208g">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208h">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -223,15 +223,48 @@
   </div>
   <div class="card teacher">
     <h2>Teacher notes</h2>
-    <ol class="notes">
-      <li><b>Standards:</b> AZ 7.EE.B.4 — <q>Use variables to represent quantities in mathematical problems and problems in real-world context, and construct simple equations and inequalities to solve problems.</q><br>AZ 7.EE.B.4b — <q>Solve word problems leading to inequalities of the form px+q > r or px+q < r, where p, q, and r are rational numbers. Graph the solution set of the inequality and interpret it in the context of the problem.</q><br>Part 4a (equations) is Desert Trail gear packs.</li>
-      <li><b>Launch (5 min):</b> "Entry is $8 and each ride costs $1.50. You have less than $20 to spend. How many rides?" Students guess and test a few numbers, then share. Then switch to the phone battery story.</li>
-      <li><b>Explore (10 min):</b> Way 1 (traditional) solves it like an equation, one step per click, and stops on the step where dividing by a negative flips the sign. Way 2 (creative) graphs the ray: drag the test point and see true ✓ / false ✗, open dot for &lt; &gt;, closed dot for ≤ ≥. Way 3 (WOW) tests one x at a time on a limit meter: the green dots build the ray. In the battery story the meter goes down, so the green dots end up on the left: the sign flip, made visible.</li>
-      <li><b>Discuss:</b> "Why does the sign flip in the battery story but not in the ticket story?" "Is 8 a solution of x &lt; 8? Of x ≤ 8? How does the dot show it?" "Can you go on 7.5 rides? What does x &lt; 8 mean at the fair?"</li>
-      <li><b>Need a hint? / Challenge:</b> the hint shows one step at a time with the numbers on the sliders. The challenge asks students to work backward (x ≤ 10 rides) or fix Maya's mistake (she forgot to flip). Answers are hidden in student links.</li>
-      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 8 question types with new numbers (words → symbol in English and Spanish, pick the graph, spot the sign-flip mistake, spot the dot mistake, what it means at the fair, is this value a solution, which inequality matches, solve with a flip). Wrong choices are common mistakes.</li>
-      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the steps, the meter and "Talk about it" in big text. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code (PF-…), and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
-    </ol>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standards:</b> AZ 7.EE.B.4 — <q>Use variables to represent quantities in mathematical problems and problems in real-world context, and construct simple equations and inequalities to solve problems.</q><br>AZ 7.EE.B.4b — <q>Solve word problems leading to inequalities of the form px+q > r or px+q < r, where p, q, and r are rational numbers. Graph the solution set of the inequality and interpret it in the context of the problem.</q><br>Part 4a (equations) is Desert Trail gear packs.</p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can solve inequalities like px + q &lt; r, graph the solution set on a number line, and explain what it means in the story.</p>
+        <p lang="es">Puedo resolver desigualdades como px + q &lt; r, graficar el conjunto solución en una recta numérica y explicar qué significa en la historia.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>inequality</li><li>solution set</li><li>open dot / closed dot</li><li>test point</li><li>less than / at most</li><li>flip the sign</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Discuss 8</span><span>Check 4</span><span>Practice 13</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>"Entry is $8 and each ride costs $1.50. You have less than $20 to spend. How many rides?" Students guess and test a few numbers, then share. Then switch to the phone battery story.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 1 (traditional) solves it like an equation, one step per click, and stops on the step where dividing by a negative flips the sign. Way 2 (creative) graphs the ray: drag the test point and see true ✓ / false ✗, open dot for &lt; &gt;, closed dot for ≤ ≥. Way 3 (WOW) tests one x at a time on a limit meter: the green dots build the ray. In the battery story the meter goes down, so the green dots end up on the left: the sign flip, made visible.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="discuss"><span>Discuss · 8 min</span></label>
+          <p>"Why does the sign flip in the battery story but not in the ticket story?" "Is 8 a solution of x &lt; 8? Of x ≤ 8? How does the dot show it?" "Can you go on 7.5 rides? What does x &lt; 8 mean at the fair?"</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"8 + 1.50x &lt; 20 gives x &lt; 8. Show me the 8 in all three ways, and why 8 is not a solution."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · steps:</b> 1.50x &lt; 12, so x &lt; 8.</li>
+            <li><b>Way 2 · number line:</b> open dot at 8, ray to the left; the test point 8 gives false ✗.</li>
+            <li><b>Way 3 · limit meter:</b> 7 rides cost $18.50 (green); 8 rides cost $20, which is not less than $20.</li>
+          </ul>
+          <p>Listen for "open dot" and what the answer means at the fair (whole rides). A student who names only one way is not done.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 13 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> The hint shows one step at a time with the numbers on the sliders. <b>Challenge</b> asks students to work backward (x ≤ 10 rides) or fix Maya's mistake (she forgot to flip). Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 8 question types with new numbers (words → symbol in English and Spanish, pick the graph, spot the sign-flip mistake, spot the dot mistake, what it means at the fair, is this value a solution, which inequality matches, solve with a flip). Wrong choices are common mistakes.</li>
+        <li>hides the menus, footer, practice, small print and these notes, and shows the steps, the meter and "Talk about it" in big text.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code (PF-…), and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
+      </ul>
+    </details>
     <div class="miscon" aria-labelledby="mch">
       <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
       <div class="mc">
@@ -250,7 +283,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208e"></script>
+<script src="../../assets/vm.js?v=20261208f"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

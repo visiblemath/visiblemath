@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pecan Balance: One-Step Equations</title>
 <meta name="description" content="Grade 6 one-step equations (AZ 6.EE.B.7, 6.EE.B.5, 6.EE.B.6): undo steps, tape diagram and a balance scale, synced. Solve x + p = q, x − p = q, px = q and x ÷ p = q. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208g">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208h">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -181,15 +181,48 @@
   </div>
   <div class="card teacher">
     <h2>Teacher notes</h2>
-    <ol class="notes">
-      <li><b>Standards:</b> AZ 6.EE.B.7 — <q>Solve mathematical problems and problems in real-world context by writing and solving equations of the form x + p = q, x - p = q, px = q, and x/p = q for cases in which p, q and x are all non-negative rational numbers.</q><br>AZ 6.EE.B.5 — <q>Understand solving an equation or inequality as a process of reasoning to find the value(s) of the variables that make that equation or inequality true. Use substitution to determine whether a given number in a specified set makes an equation or inequality true.</q><br>AZ 6.EE.B.6 — <q>Use variables to represent numbers and write expressions when solving mathematical problems and problems in real-world context; understand that a variable can represent an unknown number or any number in a specified set.</q></li>
-      <li><b>Launch (5 min):</b> Turn on "Hide x". Show x + 4 = 11 on the scale. "The bag and 4 weights balance 11 weights. How heavy is the bag?" Students guess, then explain how they know.</li>
-      <li><b>Explore (10 min):</b> Way 1 (traditional) is the written method: undo the operation on both sides, then check by substitution. Way 2 (creative) shows the equation as a whole and its parts. Way 3 (WOW) lets students <i>see</i> why both sides change: press a move marked "only the left side" and the scale tips.</li>
-      <li><b>Discuss:</b> "Where do you see the 4 in each way?" In the steps it is − 4, in the tape it is the blue part, on the scale it is the weights you take off. Switch to px = q: "Why do we divide now, not subtract?"</li>
-      <li><b>Need a hint? / Challenge:</b> the hint goes from "what is done to x" to the inverse on both sides to substitution, one step at a time, and never shows x. The challenge asks students to work backward from a price ($18 at $4 per pound) or fix a wrong solution of x − 5 = 9. Answers are hidden in student links.</li>
-      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 7 question types with new numbers: substitution, matching a story or a tape to an equation, the first step, the balance picture, and decimal word problems.</li>
-      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the undo steps, the balance scale and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
-    </ol>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standards:</b> AZ 6.EE.B.7 — <q>Solve mathematical problems and problems in real-world context by writing and solving equations of the form x + p = q, x - p = q, px = q, and x/p = q for cases in which p, q and x are all non-negative rational numbers.</q><br>AZ 6.EE.B.5 — <q>Understand solving an equation or inequality as a process of reasoning to find the value(s) of the variables that make that equation or inequality true. Use substitution to determine whether a given number in a specified set makes an equation or inequality true.</q><br>AZ 6.EE.B.6 — <q>Use variables to represent numbers and write expressions when solving mathematical problems and problems in real-world context; understand that a variable can represent an unknown number or any number in a specified set.</q></p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can solve one-step equations by doing the inverse operation to both sides, and check my answer by substitution.</p>
+        <p lang="es">Puedo resolver ecuaciones de un paso haciendo la operación inversa en los dos lados, y comprobar mi respuesta por sustitución.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>equation</li><li>variable</li><li>solution</li><li>inverse operation</li><li>both sides</li><li>substitution</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Discuss 8</span><span>Check 4</span><span>Practice 13</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>Turn on "Hide x". Show x + 4 = 11 on the scale. "The bag and 4 weights balance 11 weights. How heavy is the bag?" Students guess, then explain how they know.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 1 (traditional) is the written method: undo the operation on both sides, then check by substitution. Way 2 (creative) shows the equation as a whole and its parts. Way 3 (WOW) lets students <i>see</i> why both sides change: press a move marked "only the left side" and the scale tips.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="discuss"><span>Discuss · 8 min</span></label>
+          <p>"Where do you see the 4 in each way?" In the steps it is − 4, in the tape it is the blue part, on the scale it is the weights you take off. Switch to px = q: "Why do we divide now, not subtract?"</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"The bag weighs 7 lb in x + 4 = 11. Show me where you see 7 and 4 in all three ways."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · undo steps:</b> subtract 4 from both sides: 11 − 4 = 7. Check: 7 + 4 = 11.</li>
+            <li><b>Way 2 · tape:</b> the whole tape is 11; the blue part is 4, so the x part is 7.</li>
+            <li><b>Way 3 · balance:</b> take 4 weights off both pans; the bag balances 7 weights.</li>
+          </ul>
+          <p>Listen for "both sides" and a substitution check. A student who names only one way is not done.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 13 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> The hint goes from "what is done to x" to the inverse on both sides to substitution, one step at a time, and never shows x. <b>Challenge</b> asks students to work backward from a price ($18 at $4 per pound) or fix a wrong solution of x − 5 = 9. Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 7 question types with new numbers: substitution, matching a story or a tape to an equation, the first step, the balance picture, and decimal word problems.</li>
+        <li>hides the menus, footer, practice, small print and these notes, and shows the undo steps, the balance scale and "Talk about it" in big text for the back of the room.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
+      </ul>
+    </details>
     <div class="miscon" aria-labelledby="mch">
       <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
       <div class="mc">
@@ -208,7 +241,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208e"></script>
+<script src="../../assets/vm.js?v=20261208f"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mount Lemmon Thermometer: Add and Subtract Rational Numbers</title>
 <meta name="description" content="Grade 7 adding and subtracting rational numbers (AZ 7.NS.A.1): number line jumps, warm and cold zero-pair chips, and a thermometer you drag. ELL supports, practice, worksheet and exit tickets.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208g">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208h">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -187,15 +187,48 @@
   </div>
   <div class="card teacher">
     <h2>Teacher notes</h2>
-    <ol class="notes">
-      <li><b>Standard:</b> AZ 7.NS.A.1 — <q>Add and subtract integers and other rational numbers; represent addition and subtraction on a horizontal or vertical number line diagram.</q><br>AZ 7.NS.A.1a — <q>Describe situations in which opposite quantities combine to make 0.</q><br>AZ 7.NS.A.1b — <q>Understand p + q as the number located a distance |q| from p, in the positive or negative direction depending on whether q is positive or negative. Show that a number and its opposite have a sum of 0 (are additive inverses). Interpret sums of rational numbers by describing real-world context.</q><br>AZ 7.NS.A.1c — <q>Understand subtraction of rational numbers as adding the additive inverse, p – q = p + (–q). Show that the distance between two rational numbers on the number line is the absolute value of their difference, and apply this principle in real-world context.</q><br>AZ 7.NS.A.1d — <q>Apply properties of operations as strategies to add and subtract rational numbers.</q></li>
-      <li><b>Launch (5 min):</b> "It is −4.5 °F at the top of Mount Lemmon at 6 AM. It warms up 7 °F by noon. Is it above or below 0 at noon?" Students guess, then check with the sliders.</li>
-      <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: jump on the number line, then use the sign rules. Way 2 (creative) shows <i>why</i> the rules work: warm and cold chips make zero pairs, and only the leftover chips count. Way 3 (WOW) is a vertical number line: drag the start and the end, and read change = end − start and distance = |end − start|.</li>
-      <li><b>Discuss:</b> "Where do you see the zero pairs on the number line?" (the part of the jump that brings you back to 0). Turn on "Use subtraction": "Why is 2.5 − (−7) the same as 2.5 + 7?" Press "Opposite change" and "Back to 0 °F" to show additive inverses.</li>
-      <li><b>Need a hint? / Challenge:</b> the hint goes from the start to the direction of the change to zero pairs and the sign, one step at a time, and never shows the answer. The challenge asks students to work backward to a morning temperature or fix −6 − (−2.5) = −8.5. Answers are hidden in student links.</li>
-      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 9 question types with new numbers. Wrong choices are common mistakes, and each one explains itself after the answer.</li>
-      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the number line, the thermometer and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
-    </ol>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standard:</b> AZ 7.NS.A.1 — <q>Add and subtract integers and other rational numbers; represent addition and subtraction on a horizontal or vertical number line diagram.</q><br>AZ 7.NS.A.1a — <q>Describe situations in which opposite quantities combine to make 0.</q><br>AZ 7.NS.A.1b — <q>Understand p + q as the number located a distance |q| from p, in the positive or negative direction depending on whether q is positive or negative. Show that a number and its opposite have a sum of 0 (are additive inverses). Interpret sums of rational numbers by describing real-world context.</q><br>AZ 7.NS.A.1c — <q>Understand subtraction of rational numbers as adding the additive inverse, p – q = p + (–q). Show that the distance between two rational numbers on the number line is the absolute value of their difference, and apply this principle in real-world context.</q><br>AZ 7.NS.A.1d — <q>Apply properties of operations as strategies to add and subtract rational numbers.</q></p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can add and subtract positive and negative numbers on a number line, and explain the answer with zero pairs.</p>
+        <p lang="es">Puedo sumar y restar números positivos y negativos en una recta numérica, y explicar la respuesta con pares cero.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>rational number</li><li>integer</li><li>opposite / additive inverse</li><li>zero pair</li><li>absolute value</li><li>distance</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Discuss 8</span><span>Check 4</span><span>Practice 13</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>"It is −4.5 °F at the top of Mount Lemmon at 6 AM. It warms up 7 °F by noon. Is it above or below 0 at noon?" Students guess, then check with the sliders.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 1 (traditional) is the test method: jump on the number line, then use the sign rules. Way 2 (creative) shows <i>why</i> the rules work: warm and cold chips make zero pairs, and only the leftover chips count. Way 3 (WOW) is a vertical number line: drag the start and the end, and read change = end − start and distance = |end − start|.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="discuss"><span>Discuss · 8 min</span></label>
+          <p>"Where do you see the zero pairs on the number line?" (the part of the jump that brings you back to 0). Turn on "Use subtraction": "Why is 2.5 − (−7) the same as 2.5 + 7?" Press "Opposite change" and "Back to 0 °F" to show additive inverses.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"−4.5 + 7 = 2.5 °F. Show me 2.5 in all three ways."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · number line:</b> from −4.5, go up 4.5 to reach 0, then 2.5 more.</li>
+            <li><b>Way 2 · chips:</b> 4.5 cold and 7 warm make 4.5 zero pairs; 2.5 warm are left.</li>
+            <li><b>Way 3 · thermometer:</b> end − start = 2.5 − (−4.5) = 7, the change.</li>
+          </ul>
+          <p>Listen for "zero pairs" and the direction of the change. A student who names only one way is not done.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 13 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> The hint goes from the start to the direction of the change to zero pairs and the sign, one step at a time, and never shows the answer. <b>Challenge</b> asks students to work backward to a morning temperature or fix −6 − (−2.5) = −8.5. Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 9 question types with new numbers. Wrong choices are common mistakes, and each one explains itself after the answer.</li>
+        <li>hides the menus, footer, practice, small print and these notes, and shows the number line, the thermometer and "Talk about it" in big text for the back of the room.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
+      </ul>
+    </details>
     <div class="miscon" aria-labelledby="mch">
       <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
       <div class="mc">
@@ -214,7 +247,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208e"></script>
+<script src="../../assets/vm.js?v=20261208f"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

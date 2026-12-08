@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desert Trail Gear Packs: Two-Step Equations</title>
 <meta name="description" content="Grade 7 two-step equations (AZ 7.EE.B.4a): px + q = r and p(x + q) = r. Algebra vs arithmetic, an area model, and a rewind-the-trail visual, synced. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208g">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208h">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -199,15 +199,48 @@
   </div>
   <div class="card teacher">
     <h2>Teacher notes</h2>
-    <ol class="notes">
-      <li><b>Standards:</b> AZ 7.EE.B.4 — <q>Use variables to represent quantities in mathematical problems and problems in real-world context, and construct simple equations and inequalities to solve problems.</q><br>AZ 7.EE.B.4a — <q>Solve word problems leading to equations of the form px+q = r and p(x+q) = r, where p, q, and r are specific rational numbers. Solve equations of these forms fluently. Compare an algebraic solution to an arithmetic solution, identifying the sequence of the operations used in each approach.</q><br>Part 4b (inequalities) is a separate tool. Grade 6 one-step equations: Pecan balance.</li>
-      <li><b>Launch (5 min):</b> Turn on "Hide x". Read the story: "3 packs, a $5 parking fee, $24.50 in all. How much is one pack?" Students solve it any way they like, then share.</li>
-      <li><b>Explore (10 min):</b> Way 1 (traditional) puts the algebra next to the arithmetic: the same operations in the same order. Way 2 (creative) shows two paths in the area model: undo q first, or divide everything by p first. Way 3 (WOW) makes the order visible: hike up through ×p and +q, then rewind. Press "Mistake: wrong order" to see what goes wrong.</li>
-      <li><b>Discuss:</b> "Why is +q the first sign you undo in px + q, but the second one in p(x + q)?" "In the area model, why must you divide q by p too if you divide first?"</li>
-      <li><b>Need a hint? / Challenge:</b> the hint shows one step at a time with the numbers on the sliders. The challenge asks students to work backward (4 hikers, $46) or fix Ana's mistake. Answers are hidden in student links.</li>
-      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 8 question types with new numbers (first step, matching equation, arithmetic steps, find the mistake, which x works, distributing, area model, compare two methods). Wrong choices are common mistakes.</li>
-      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the algebra, the trail and "Talk about it" in big text. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code (DT-…), and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
-    </ol>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standards:</b> AZ 7.EE.B.4 — <q>Use variables to represent quantities in mathematical problems and problems in real-world context, and construct simple equations and inequalities to solve problems.</q><br>AZ 7.EE.B.4a — <q>Solve word problems leading to equations of the form px+q = r and p(x+q) = r, where p, q, and r are specific rational numbers. Solve equations of these forms fluently. Compare an algebraic solution to an arithmetic solution, identifying the sequence of the operations used in each approach.</q><br>Part 4b (inequalities) is a separate tool. Grade 6 one-step equations: Pecan balance.</p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can write and solve equations like px + q = r and p(x + q) = r, and compare the algebra steps with the arithmetic steps.</p>
+        <p lang="es">Puedo escribir y resolver ecuaciones como px + q = r y p(x + q) = r, y comparar los pasos de álgebra con los pasos de aritmética.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>variable</li><li>coefficient</li><li>constant</li><li>inverse operations</li><li>distributive property</li><li>order of operations</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Discuss 8</span><span>Check 4</span><span>Practice 13</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>Turn on "Hide x". Read the story: "3 packs, a $5 parking fee, $24.50 in all. How much is one pack?" Students solve it any way they like, then share.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 1 (traditional) puts the algebra next to the arithmetic: the same operations in the same order. Way 2 (creative) shows two paths in the area model: undo q first, or divide everything by p first. Way 3 (WOW) makes the order visible: hike up through ×p and +q, then rewind. Press "Mistake: wrong order" to see what goes wrong.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="discuss"><span>Discuss · 8 min</span></label>
+          <p>"Why is +q the first sign you undo in px + q, but the second one in p(x + q)?" "In the area model, why must you divide q by p too if you divide first?"</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"3x + 5 = 24.50, so one pack costs $6.50. Show me 6.50 in all three ways."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · algebra vs arithmetic:</b> 24.50 − 5 = 19.50, then 19.50 ÷ 3 = 6.50: the same operations in the same order.</li>
+            <li><b>Way 2 · area model:</b> take the $5 part off 24.50; 19.50 is 3 equal blocks of 6.50.</li>
+            <li><b>Way 3 · rewind the trail:</b> start at 24.50, undo + 5, then undo × 3: 6.50.</li>
+          </ul>
+          <p>Listen for "undo in reverse order". A student who names only one way is not done.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 13 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> The hint shows one step at a time with the numbers on the sliders. <b>Challenge</b> asks students to work backward (4 hikers, $46) or fix Ana's mistake. Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 8 question types with new numbers (first step, matching equation, arithmetic steps, find the mistake, which x works, distributing, area model, compare two methods). Wrong choices are common mistakes.</li>
+        <li>hides the menus, footer, practice, small print and these notes, and shows the algebra, the trail and "Talk about it" in big text.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code (DT-…), and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
+      </ul>
+    </details>
     <div class="miscon" aria-labelledby="mch">
       <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
       <div class="mc">
@@ -226,7 +259,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208e"></script>
+<script src="../../assets/vm.js?v=20261208f"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

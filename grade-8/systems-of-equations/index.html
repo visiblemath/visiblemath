@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tumamoc Hill Hikers: Systems of Linear Equations</title>
 <meta name="description" content="Grade 8 systems of two linear equations (AZ 8.EE.C.8): solve by setting the equations equal, read the crossing point on a two-line graph, and race two hikers up Tumamoc Hill with a gap meter. One, no or infinitely many solutions. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208g">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208h">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -44,31 +44,6 @@
 @media(prefers-reduced-motion:reduce){.hiker,.bar{transition:none}}
 .status{background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:600}
 .status b.ok{color:var(--g6,var(--line))}.status b.bad{color:var(--mark)}
-/* teacher notes: 3 groups, checkable lesson flow */
-.tn{border-top:1px solid var(--grid);padding:4px 0}.tn:first-of-type{border-top:0}
-.tn>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:17px}
-.tn>summary::-webkit-details-marker{display:none}
-.tn>summary::after{content:"▸";margin-left:auto;color:var(--mute);transition:transform .15s}.tn[open]>summary::after{transform:rotate(90deg)}
-.tnn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);font-size:14px;flex:none}
-.tnstd{margin:.2em 0 .8em;font-size:15px}.tnstd q{display:inline}
-.lt{background:var(--soft);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:0 0 10px}.lt p{margin:.35em 0 0}.lt p[lang=es]{color:var(--mute);font-size:15px}
-.kvh{margin:.2em 0 .3em}.kv{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px}.kv li{border:1px solid var(--grid);border-radius:99px;padding:3px 10px;font-size:14px}
-.pace{display:flex;gap:2px;margin:2px 0 8px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:700}
-.pace span{background:var(--soft);padding:5px 4px;text-align:center;min-width:0;white-space:nowrap;line-height:1.2}
-@media(max-width:560px){.pace{flex-wrap:wrap;gap:4px;border-radius:0}.pace span{flex:none!important;border-radius:99px;padding:4px 10px}}
-.flowbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.flowbar .btn{min-height:44px;padding:6px 14px;font-size:14px}
-.flow{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
-.flow>li{border:1px solid var(--grid);border-radius:12px;padding:6px 12px 8px}
-.flow>li>p,.flow .cfu3{margin:.3em 0;font-size:15px}.flow .cfu3{padding-left:1.1em}.flow .cfu3 li{margin:.25em 0}
-.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:800}
-.chk input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--line);cursor:pointer}
-.flow>li.done{background:var(--soft)}.flow>li.done .chk span{text-decoration:line-through;color:var(--mute)}.flow>li.done>p,.flow>li.done .cfu3{display:none}
-.notes.tools{padding-left:1.1em;margin:0 0 6px}
-/* quick-controls bar: full labels on every width (values were cut off); phones get 2 × 2 sliders */
-#vmmini .mi span{white-space:normal;overflow:visible;line-height:1.2;min-height:2.4em}
-@media(max-width:600px){#vmmini .in{display:grid!important;grid-template-columns:1fr 1fr;gap:2px 12px}#vmmini .big{grid-column:1/-1}}
-@media(pointer:coarse){.spk{width:40px;height:40px}}
 </style>
 <main class="band" style="padding-top:12px"><div class="wrap">
   <div class="card">
@@ -220,7 +195,7 @@
     </details>
 
     <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
-      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span style="flex:5">Launch 5</span><span style="flex:10">Explore 10</span><span style="flex:8">Discuss 8</span><span style="flex:4">Check 4</span><span style="flex:13">Practice 13</span><span style="flex:5">Ticket 5</span></div>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Discuss 8</span><span>Check 4</span><span>Practice 13</span><span>Ticket 5</span></div>
       <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
       <ol class="flow" id="flow">
         <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
@@ -238,7 +213,7 @@
           </ul>
           <p>Listen for "both equations", "same point" and "the gap is 0". A student who names only one way is not done.</p></li>
         <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 13 min</span></label>
-          <p>Practice (Mild → Spicy). <b>Need a hint?</b> shows one step at a time with the numbers on the sliders. <b>Challenge</b> asks students to work backward (what rate meets at 5 minutes?) or fix a mistake (a point checked in only one equation). Answers are hidden in student links.</p></li>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> The hint shows one step at a time with the numbers on the sliders. <b>Challenge</b> asks students to work backward (what rate meets at 5 minutes?) or fix a mistake (a point checked in only one equation). Answers are hidden in student links.</p></li>
         <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 3–5 min</span></label>
           <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
       </ol>
@@ -277,7 +252,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208e"></script>
+<script src="../../assets/vm.js?v=20261208f"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -421,14 +396,6 @@ $('chk2').addEventListener('click',()=>{set(30,0,20,100,4);show($('hill'))});
 $('mc1').addEventListener('click',()=>{set(30,0,20,100,4);show($('hill'))});
 $('mc2').addEventListener('click',()=>{set(20,40,20,100,6);show($('hill'))});
 $('mc3').addEventListener('click',()=>{set(30,0,20,100,0);show($('graph'))});
-// teacher notes: lesson-flow checkboxes, saved on this device only (no student data)
-{const KEY='vm-flow-TH',boxes=[...document.querySelectorAll('#flow input[type=checkbox]')];
- let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
- const paint=()=>{const n=boxes.filter(b=>b.checked).length;boxes.forEach(b=>b.closest('li').classList.toggle('done',b.checked));$('flowCount').textContent=`${n} of ${boxes.length} steps done`;$('flowReset').disabled=!n};
- const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(boxes.map(b=>[b.dataset.step,b.checked]))))}catch(e){}};
- boxes.forEach(b=>{b.checked=!!saved[b.dataset.step];b.addEventListener('change',()=>{paint();save()})});
- $('flowReset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);paint();save();boxes[0].focus()});
- paint();}
 update();
 
 // differentiation: Need a hint? (live numbers) + Challenge, EN | ES

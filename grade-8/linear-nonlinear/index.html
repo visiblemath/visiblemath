@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Desert Courtyard Tiles: Linear or Nonlinear?</title>
 <meta name="description" content="Grade 8 linear and nonlinear functions (AZ 8.F.A.3): change-in-y tables, a ruler test on the graph, and a growing courtyard patio vs its border. ELL supports, practice and worksheet.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208g">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208h">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -175,15 +175,48 @@
   </div>
   <div class="card teacher">
     <h2>Teacher notes</h2>
-    <ol class="notes">
-      <li><b>Standard:</b> AZ 8.F.A.3 — <q>Interpret the equation y = mx + b as defining a linear function whose graph is a straight line; give examples of functions that are not linear. For example, the function A = s² giving the area of a square as a function of its side length in not linear because its graph contains the points (1,1), (2,4), and (3,9) which are not on a straight line.</q></li>
-      <li><b>Launch (5 min):</b> "A 1 ft patio needs 1 tile. A 2 ft patio needs 4 tiles. How many for a 3 ft patio? Will the tiles go up by the same amount each time?" Students guess, then press Grow in the patio race.</li>
-      <li><b>Explore (10 min):</b> Way 1 (traditional) finds Δy for each step of 1 in x, one click at a time. Way 2 (creative) lays a ruler through the first two points and tests the rest. Way 3 (WOW) shows WHY A = s² bends: each new L-shaped strip has 2 more tiles than the last, but the border always gets 4.</li>
-      <li><b>Discuss:</b> "Which rules gave the same Δy every time? What do their equations look like?" (y = mx + b.) "Why is y = 24 ÷ x nonlinear even though y goes DOWN?"</li>
-      <li><b>Need a hint? / Challenge:</b> the hint shows one step at a time with the rule on the sliders. The challenge asks students to work backward (fill a linear table) or fix a mistake (two points always make a line). Answers are hidden in student links.</li>
-      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 8 question types with new numbers and graphs. Wrong choices are the common mistakes (two points only, "one y for each x means linear").</li>
-      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the table, the patio race and "Talk about it" in big text. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links with students to hide these notes and answer keys.</li>
-    </ol>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standard:</b> AZ 8.F.A.3 — <q>Interpret the equation y = mx + b as defining a linear function whose graph is a straight line; give examples of functions that are not linear. For example, the function A = s² giving the area of a square as a function of its side length in not linear because its graph contains the points (1,1), (2,4), and (3,9) which are not on a straight line.</q></p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can tell if a function is linear or nonlinear from its table, its graph or its equation, and give an example of each.</p>
+        <p lang="es">Puedo decir si una función es lineal o no lineal con su tabla, su gráfica o su ecuación, y dar un ejemplo de cada una.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>linear function</li><li>nonlinear function</li><li>change in y (Δy)</li><li>straight line</li><li>y = mx + b</li><li>square (s²)</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Discuss 8</span><span>Check 4</span><span>Practice 13</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>"A 1 ft patio needs 1 tile. A 2 ft patio needs 4 tiles. How many for a 3 ft patio? Will the tiles go up by the same amount each time?" Students guess, then press Grow in the patio race.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 1 (traditional) finds Δy for each step of 1 in x, one click at a time. Way 2 (creative) lays a ruler through the first two points and tests the rest. Way 3 (WOW) shows WHY A = s² bends: each new L-shaped strip has 2 more tiles than the last, but the border always gets 4.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="discuss"><span>Discuss · 8 min</span></label>
+          <p>"Which rules gave the same Δy every time? What do their equations look like?" (y = mx + b.) "Why is y = 24 ÷ x nonlinear even though y goes DOWN?"</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"The patio rule A = s² is nonlinear. Show me how you know in all three ways."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · Δy table:</b> 1, 4, 9, 16 go up by 3, 5, 7: not the same Δy.</li>
+            <li><b>Way 2 · ruler:</b> the ruler through (1, 1) and (2, 4) gives 7 at x = 3, but the patio point is (3, 9).</li>
+            <li><b>Way 3 · race:</b> each new L strip has 2 more tiles than the last (3, 5, 7), but the border always gets 4.</li>
+          </ul>
+          <p>Listen for "the same Δy" for linear, and "not just two points". A student who names only one way is not done.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 13 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> The hint shows one step at a time with the rule on the sliders. <b>Challenge</b> asks students to work backward (fill a linear table) or fix a mistake (two points always make a line). Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 8 question types with new numbers and graphs. Wrong choices are the common mistakes (two points only, "one y for each x means linear").</li>
+        <li>hides the menus, footer, practice, small print and these notes, and shows the table, the patio race and "Talk about it" in big text.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them with students to hide these notes and answer keys.</li>
+      </ul>
+    </details>
     <div class="miscon" aria-labelledby="mch">
       <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
       <div class="mc">
@@ -202,7 +235,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208e"></script>
+<script src="../../assets/vm.js?v=20261208f"></script>
 <script>
 {
 const $=id=>document.getElementById(id);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taco Money Stacks: Proportional or Not?</title>
 <meta name="description" content="Grade 7 proportional relationships (AZ 7.RP.A.2): table to y = kx, graph through the origin, and money stacks that turn into the graph. ELL supports, practice, worksheet and exit tickets.">
-<link rel="stylesheet" href="../../assets/base.css?v=20261208g">
+<link rel="stylesheet" href="../../assets/base.css?v=20261208h">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -163,15 +163,48 @@
   </div>
   <div class="card teacher">
     <h2>Teacher notes</h2>
-    <ol class="notes">
-      <li><b>Standard:</b> AZ 7.RP.A.2 — <q>Recognize and represent proportional relationships between quantities.</q><br>AZ 7.RP.A.2a — <q>Decide whether two quantities are in a proportional relationship (e.g., by testing for equivalent ratios in a table or graphing on a coordinate plane and observing whether the graph is a straight line through the origin).</q><br>AZ 7.RP.A.2b — <q>Identify the constant of proportionality (unit rate) in tables, graphs, equations, diagrams, and verbal descriptions of proportional relationships.</q><br>AZ 7.RP.A.2c — <q>Represent proportional relationships by equations. For example, if total cost t is proportional to the number n of items purchased at a constant price p, the relationship between the total cost and the number of items can be expressed as t = pn.</q><br>AZ 7.RP.A.2d — <q>Explain what a point (x, y) on the graph of a proportional relationship means in terms of the situation, with special attention to the points (0, 0) and (1, r) where r is the unit rate.</q></li>
-      <li><b>Launch (5 min):</b> "One taco costs $2.50. What do 4 tacos cost? What do 0 tacos cost?" Students answer, then check in the tool.</li>
-      <li><b>Explore (10 min):</b> Way 1 (traditional) is the test method: y ÷ x is the same in every row, so y = kx. Way 2 (creative) reads k at the point (1, k). Way 3 (WOW) shows <i>why</i>: every taco adds the same block, so the tops climb in a straight line from 0. Press "Turn the stacks into a graph": the stacks become way 2.</li>
-      <li><b>Contrast (5 min):</b> add the $3 fee block. It sits under every stack, even the 0-taco stack, so the line starts at (0, 3). y ÷ x changes in the table. Not proportional.</li>
-      <li><b>Need a hint? / Challenge:</b> the hint goes from the cost of 1 taco to testing y ÷ x to y = kx through (0, 0), one step at a time with the numbers on the sliders. The challenge asks students to work backward from a total ($17.50 for 7 tacos) or fix "a straight line is always proportional". Answers are hidden in student links.</li>
-      <li><b>Exit ticket:</b> every click on "New exit ticket" draws 3 of 8 question types with new numbers, and the choices are shuffled, so students cannot memorize answers.</li>
-      <li><b>Projector Mode</b> (top bar, Esc to exit) hides the menus, footer, practice and small print, and shows the table, the money stacks and "Talk about it" in big text for the back of the room. <b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2. Share <b>#student</b> links to hide these notes and answer keys.</li>
-    </ol>
+    <details class="tn" open><summary><span class="tnn">1</span>Standards &amp; learning goal</summary>
+      <p class="tnstd"><b>Standard:</b> AZ 7.RP.A.2 — <q>Recognize and represent proportional relationships between quantities.</q><br>AZ 7.RP.A.2a — <q>Decide whether two quantities are in a proportional relationship (e.g., by testing for equivalent ratios in a table or graphing on a coordinate plane and observing whether the graph is a straight line through the origin).</q><br>AZ 7.RP.A.2b — <q>Identify the constant of proportionality (unit rate) in tables, graphs, equations, diagrams, and verbal descriptions of proportional relationships.</q><br>AZ 7.RP.A.2c — <q>Represent proportional relationships by equations. For example, if total cost t is proportional to the number n of items purchased at a constant price p, the relationship between the total cost and the number of items can be expressed as t = pn.</q><br>AZ 7.RP.A.2d — <q>Explain what a point (x, y) on the graph of a proportional relationship means in terms of the situation, with special attention to the points (0, 0) and (1, r) where r is the unit rate.</q></p>
+      <div class="lt"><b>Learning target</b>
+        <p lang="en">I can tell if a relationship is proportional from a table, a graph or a story, find the unit rate k, and write y = kx.</p>
+        <p lang="es">Puedo decir si una relación es proporcional con una tabla, una gráfica o una historia, encontrar la tasa unitaria k y escribir y = kx.</p></div>
+      <p class="kvh"><b>Key vocabulary</b></p>
+      <ul class="kv"><li>proportional</li><li>constant of proportionality (k)</li><li>unit rate</li><li>origin (0, 0)</li><li>y = kx</li><li>straight line</li></ul>
+    </details>
+
+    <details class="tn" open><summary><span class="tnn">2</span>Lesson flow · 45 min</summary>
+      <div class="pace" aria-label="Suggested pacing for a 45-minute lesson"><span>Launch 5</span><span>Explore 10</span><span>Contrast 5</span><span>Check 4</span><span>Practice 16</span><span>Ticket 5</span></div>
+      <div class="flowbar"><span class="small" id="flowCount" aria-live="polite"></span><button class="btn" type="button" id="flowReset">Reset checks</button></div>
+      <ol class="flow" id="flow">
+        <li><label class="chk"><input type="checkbox" data-step="launch"><span>Launch · 5 min</span></label>
+          <p>"One taco costs $2.50. What do 4 tacos cost? What do 0 tacos cost?" Students answer, then check in the tool.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="explore"><span>Explore · 10 min</span></label>
+          <p>Way 1 (traditional) is the test method: y ÷ x is the same in every row, so y = kx. Way 2 (creative) reads k at the point (1, k). Way 3 (WOW) shows <i>why</i>: every taco adds the same block, so the tops climb in a straight line from 0. Press "Turn the stacks into a graph": the stacks become way 2.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="contrast"><span>Contrast · 5 min</span></label>
+          <p>Add the $3 fee block. It sits under every stack, even the 0-taco stack, so the line starts at (0, 3). y ÷ x changes in the table. Not proportional.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="cfu"><span>Check for understanding · 4 min</span></label>
+          <p class="cfu">Ask: <b>"4 tacos cost $10. Show me k = 2.50 in all three ways."</b></p>
+          <ul class="cfu3">
+            <li><b>Way 1 · table:</b> 10 ÷ 4 = 2.50 in every row, so y = 2.5x.</li>
+            <li><b>Way 2 · graph:</b> the point (1, 2.50) is on the line, and the line goes through (0, 0) and (4, 10).</li>
+            <li><b>Way 3 · money stacks:</b> 4 equal blocks of $2.50 make $10, and 0 tacos is $0.</li>
+          </ul>
+          <p>Listen for "the same y ÷ x" and "through (0, 0)". A student who names only one way is not done.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="practice"><span>Practice · Hint &amp; Challenge · 16 min</span></label>
+          <p>Practice (Mild → Spicy). <b>Need a hint?</b> The hint goes from the cost of 1 taco to testing y ÷ x to y = kx through (0, 0), one step at a time with the numbers on the sliders. <b>Challenge</b> asks students to work backward from a total ($17.50 for 7 tacos) or fix "a straight line is always proportional". Answers are hidden in student links.</p></li>
+        <li><label class="chk"><input type="checkbox" data-step="ticket"><span>Exit ticket · 5 min</span></label>
+          <p>Press "New exit ticket" for a fresh set, or print the 4-per-page version (see 3 below).</p></li>
+      </ol>
+    </details>
+
+    <details class="tn"><summary><span class="tnn">3</span>Tools &amp; print workflow</summary>
+      <ul class="notes tools">
+        <li><b>New exit ticket:</b> Every click on "New exit ticket" draws 3 of 8 question types with new numbers, and the choices are shuffled, so students cannot memorize answers.</li>
+        <li>hides the menus, footer, practice, small print and these notes, and shows the table, the money stacks and "Talk about it" in big text for the back of the room.</li>
+        <li><b>Print (4-per-page)</b> prints this exit ticket 4 times with a Form Code, and the answer key with the same code on page 2.</li>
+        <li><b>#student links:</b> share them to hide these notes and answer keys.</li>
+      </ul>
+    </details>
     <div class="miscon" aria-labelledby="mch">
       <h3 id="mch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Common Misconceptions</h3>
       <div class="mc">
@@ -190,7 +223,7 @@
   </div>
 </div></section>
 
-<script src="../../assets/vm.js?v=20261208e"></script>
+<script src="../../assets/vm.js?v=20261208f"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
