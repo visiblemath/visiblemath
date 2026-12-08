@@ -238,7 +238,7 @@ body.vm-proj[data-mode=present] .hsteps li,body.vm-proj[data-mode=present] .chq 
 #vmtix{display:none}
 body.print-tix #vmtix{display:block;position:fixed;left:-20in;top:0;color-scheme:light;background:#fff;color:#111;font-size:11px;line-height:1.35}
 .tix-page{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:7.4in;height:9.6in;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}   /* fits Letter and A4, also with Safari's own margins + header/footer */
-.tix{overflow:hidden;border:1px dashed #888;padding:.16in}
+.tix{overflow:hidden;border:1px dashed #888;padding:.16in;break-inside:avoid;page-break-inside:avoid}   /* a ticket never splits across pages */
 .tix-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px}.tix-head>b{flex:1 1 auto;min-width:0}
 .tix-code{font-weight:800;font-size:13px;border:1.5px solid #111;border-radius:5px;padding:1px 6px;white-space:nowrap;flex:none}
 .tix-name{margin:4px 0 6px}
@@ -254,6 +254,10 @@ body.print-tix #vmtix{display:block;position:fixed;left:-20in;top:0;color-scheme
 .tix-key ol>li{margin:0 0 12px}.tix-key p{margin:2px 0}.tix-key ul{margin:2px 0;padding-left:1.2em;color:#333}
 @media print{
   @page{margin:.4in}   /* no fixed size: Letter and A4 both work */
+  /* exit tickets are laid out for portrait (7.4in x 9.6in): force portrait on their pages, so a Landscape setting
+     in the print dialog can't push the bottom row onto page 2. Only orientation is set, so Letter and A4 both work. */
+  @page tix{size:portrait;margin:.4in}
+  body.print-tix #vmtix{page:tix}
   body.print-tix>*:not(#vmtix){display:none!important}
   body.print-tix #vmtix,body.print-tix #vmtix *{visibility:visible}
   /* static, not absolute: Safari/WebKit ignores page breaks inside an absolutely positioned box (key ended up on page 1) */
