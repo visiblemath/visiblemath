@@ -23,7 +23,7 @@ const errs = []; page.on('pageerror', e => errs.push(e.message));
 let fail = 0; const ok = (c, msg) => { console.log((c ? '✓ ' : '✗ ') + msg); if (!c) fail++; };
 
 // ---- mock server: 12 players; each answers right ~60% of the time, else the first wrong choice / first common mistake
-const NAMES = ['Qkhanh dốt', 'Labubu', 'Ana', 'Beto', 'Chè thái', 'Diego', 'Elena', 'Fer', 'Gabi', 'Hù', 'Iván', 'Juli'];
+const NAMES = ['Qkhanh dốt', 'Labubu', 'Ana', 'Beto', 'Chè thái', 'Diego', 'Elena', 'Fer', 'Gabi', 'Hù', 'Iván', '=Juli'];   // '=Juli': a nickname Excel would run as a formula
 const P = []; NAMES.forEach((name, i) => P.push({ pid: 'p' + i, name, ...pickAvatar(P, ORDER), score: 0, streak: 0, right: 0, done: 0 }));   // server rule: Southwest animals first
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 await page.route('**/live/new', r => r.fulfill({ json: { pin: '123456', token: 't' } }));
@@ -117,6 +117,12 @@ const hidden = await download(); fs.writeFileSync(path.join(OUT, 'report-hidden.
 await page.locator('#end .anonbtn').click();
 const shown = await download(true);
 ok(NAMES.some(n => shown.includes(n)) && /class="btn anonbtn"/.test(shown), 'names shown: file has names + its own Hide names button');
+{ // CSV: one row per student + the questions; a nickname starting with = + - @ stays text
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#csv')]);
+  const csv = fs.readFileSync(await dl.path(), 'utf8');
+  ok(/"'=Juli"/.test(csv) && !/(^|,)"[=+@]/m.test(csv), 'CSV: =Juli saved as text (no formula injection)');
+  ok(csv.split('\r\n').filter(l => /^"(?!Student|Question|Q\d)/.test(l)).length === NAMES.length && /"Q1","(Mild|Medium|Spicy)"/.test(csv), 'CSV: every student + a row per question');
+}
 const data = JSON.parse(shown.match(/<script type="application\/json" id="vm-report-data">([\s\S]*?)<\/script>/)[1]);
 ok(data.kind === 'class-report' && data.questions.length && data.students.length === NAMES.length, 'downloaded file: machine-readable JSON copy');
 ok(data.students.every(s => s.avatar && s.avatar.id && s.avatar.animal), 'downloaded file: every student has avatar {id, animal, variant} in the JSON');

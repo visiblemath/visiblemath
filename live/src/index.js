@@ -83,11 +83,12 @@ export function nameProblem(name, taken) {
   if (name.length < 2) return 'short';
   if (!/\p{L}/u.test(name)) return 'letters';
   if (isRude(name)) return 'bad';
-  const key = s => norm(s).replace(/[^a-z0-9]/g, '');
-  if ([...taken].some(t => key(t) === key(name))) return 'taken';
+  if ([...taken].some(t => nameKey(t) === nameKey(name))) return 'taken';
   return '';
 }
-export const cleanName = s => String(s || '').replace(/[<>&"'`]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
+// 18 characters, counted as characters (an emoji is 1, never cut in half)
+export const cleanName = s => [...String(s || '').replace(/[<>&"'`]/g, '').replace(/\s+/g, ' ').trim()].slice(0, 18).join('').trim();
+const nameKey = s => norm(s).replace(/[^a-z0-9]/g, '');
 
 // ---------- answer checking ----------
 // Accepts 12.5, 12.50, $12.50, 12,5 (decimal comma), 1,200, 25/2, 12 1/2, -3, −3, "12.5 cups".
@@ -153,7 +154,9 @@ export class Room {
     if (url.pathname === '/check') {
       const ok = !!this.token && !this.over;
       const name = url.searchParams.get('name');
-      return json({ ok, name: ok && name != null ? nameProblem(cleanName(name), [...this.players.values()].map(p => p.name)) : '' });
+      // coming back (page reloaded, phone slept, new tab): same name is fine, the student gets their seat back
+      const back = ok && name != null && this.seatFor(url.searchParams.get('pid'), cleanName(name));
+      return json({ ok, name: ok && name != null && !back ? nameProblem(cleanName(name), this.liveNames()) : '' });
     }
     if (!this.token) return new Response('No game with that PIN', { status: 404 });
     const role = url.searchParams.get('role');
@@ -188,6 +191,7 @@ export class Room {
       for (const p of this.players.values()) send(p.ws, { t: 'q', q });
     } else if (m.t === 'reveal' && this.cur?.open) {
       this.cur.open = false;
+      for (const [pid, p] of this.players) if (!this.cur.answers.has(pid)) p.streak = 0;   // no answer breaks the streak ("in a row")
       const list = this.ranked();
       const rank = new Map(list.map((p, i) => [p.pid, i + 1]));
       const k = this.cur.key;
@@ -218,6 +222,15 @@ export class Room {
       .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
   }
   sendPlayers() { send(this.host, { t: 'players', list: this.ranked() }); }
+  // A returning student's seat: their own pid, or a seat with the same name whose phone is offline. Before, a reloaded
+  // phone got "name taken" (by itself) and rejoined as "Aurora T" next to a ghost "Aurora Tran" with 0 points.
+  seatFor(pid, name) {
+    if (pid && this.players.has(pid)) return pid;
+    if (!name) return null;
+    for (const [id, p] of this.players) if (!p.ws && nameKey(p.name) === nameKey(name)) return id;
+    return null;
+  }
+  liveNames() { return [...this.players.values()].filter(p => p.ws).map(p => p.name); }   // offline seats can be taken back
 
   // ---------- players ----------
   attachPlayer(ws) {
@@ -225,8 +238,9 @@ export class Room {
     ws.addEventListener('message', e => {
       let m; try { m = JSON.parse(e.data); } catch (x) { return; }
       if (m.t === 'hello') {
-        if (m.pid && this.players.has(m.pid)) {               // reconnect (phone slept, page reloaded)
-          pid = m.pid; const p = this.players.get(pid);
+        const back = this.seatFor(m.pid, cleanName(m.name));
+        if (back) {                                            // reconnect (phone slept, page reloaded, new tab)
+          pid = back; const p = this.players.get(pid);
           try { if (p.ws !== ws) p.ws?.close(1000, 'replaced'); } catch (x) {}
           p.ws = ws; send(ws, { t: 'welcome', pid, name: p.name, av: p.av, avv: p.avv, score: p.score });
           if (this.cur?.open && !this.cur.answers.has(pid)) send(ws, { t: 'q', q: this.cur.q });
@@ -236,7 +250,7 @@ export class Room {
         if (this.over) return send(ws, { t: 'bye', why: 'over' });
         if (this.players.size >= MAX_PLAYERS) return send(ws, { t: 'bye', why: 'full' });
         const name = cleanName(m.name);
-        const bad = nameProblem(name, [...this.players.values()].map(p => p.name));
+        const bad = nameProblem(name, this.liveNames());
         if (bad) return send(ws, { t: 'name', why: bad });
         pid = crypto.randomUUID().slice(0, 8);
         const { av, avv } = pickAvatar([...this.players.values()], this.avOrder);   // Southwest animals first, no repeats until all 100 are used
@@ -249,7 +263,11 @@ export class Room {
         const k = this.cur.key;
         let v, ok;
         if (k.type === 'num') ({ v, ok } = check(m.v, k.a));
-        else { v = Number.isInteger(m.v) ? m.v : -1; ok = v === k.ans; }
+        else {
+          const nc = (this.cur.q.choices || []).length;
+          if (!Number.isInteger(m.v) || m.v < 0 || (nc && m.v >= nc)) return;   // not a choice on the screen: ignore, not "wrong"
+          v = m.v; ok = v === k.ans;
+        }
         p.streak = ok ? p.streak + 1 : 0;
         const secs = Math.round((Date.now() - this.cur.t0) / 100) / 10;
         const pts = points(ok, p.streak, k.level, k.type === 'num', timeLeft(this.cur.t0, Date.now(), this.cur.limit), this.cur.speed);
