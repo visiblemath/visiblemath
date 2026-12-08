@@ -98,6 +98,16 @@ await group('pacing: 45 default, 30/60/90 × Foundation/Standard/Challenge × EL
 // 3. teacher's step choices survive length + chip changes and a reload; Low-tech changes only the defaults
 await group('step options: kept across 30–90 min, class, ELL, Low-tech and a reload', async (pg, out) => {
   await pg.goto(LP + '?tool=grade-6/ratios/'); await ready(pg);
+  // iPhone Safari: a select that is rebuilt or gets focus() right after a pick opens its picker again (2026-12-08 bug)
+  await pg.evaluate(() => { window.__selFocus = 0; const f = HTMLElement.prototype.focus; HTMLElement.prototype.focus = function (...a) { if (this.tagName === 'SELECT') window.__selFocus++; return f.apply(this, a); };
+    document.querySelectorAll('#lpflow select').forEach(x => x.dataset.same = 1); });
+  await pick(pg, 'launch', 'estimate');
+  const iosSafe = await pg.evaluate(() => ({ same: document.querySelectorAll('#lpflow select[data-same]').length, focus: window.__selFocus,
+    txt: document.querySelector('[data-st="launch"] .lptxt').textContent, d: document.querySelector('[data-st="launch"] .lpd').textContent, mine: !document.querySelector('[data-st="launch"] .mine').hidden }));
+  if (iosSafe.same !== 6) out.push('picking an option rebuilt the selects (re-opens the picker on iPhone)');
+  if (iosSafe.focus) out.push('picking an option calls focus() on a select (re-opens the picker on iPhone)');
+  if (iosSafe.txt !== 'Estimate first' || !/too-low guess/.test(iosSafe.d) || !iosSafe.mine) out.push(`after a pick the step shows "${iosSafe.txt}" / "${iosSafe.d.slice(0, 30)}", your choice ${iosSafe.mine}`);
+  if (!/steps=launch\.estimate/.test(await pg.evaluate(() => location.search))) out.push('a pick is not saved in the URL');
   await pick(pg, 'explore', 'stations'); await pick(pg, 'discuss', 'mistake'); await pick(pg, 'practice', 'game');
   const want = { explore: 'stations', discuss: 'mistake', practice: 'game' };
   const check = async (when) => { const p = await plan(pg); for (const [k, v] of Object.entries(want)) if (p.picks[k] !== v) out.push(`${when}: ${k} became "${p.picks[k]}" (teacher chose "${v}")`);
