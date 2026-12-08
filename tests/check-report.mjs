@@ -31,13 +31,14 @@ await page.routeWebSocket(/\/live\/ws\//, ws => {
   const send = o => ws.send(JSON.stringify(o));
   const list = () => P.slice().sort((a, b) => b.score - a.score).map(p => ({ ...p }));
   setTimeout(() => send({ t: 'players', list: list() }), 100);
+  let qn = 0, late = null;   // Q1: player 10's answer reaches the server just before the buzzer, so the host gets it AFTER its reveal
   ws.onMessage(raw => {
     const m = JSON.parse(raw);
     if (m.t === 'q') {
-      const k = m.key; let n = 0;
+      const k = m.key; let n = 0; qn++;
       P.forEach((p, i) => {
         if (i === 11) return;                      // one student never answers
-        const good = k.type !== 'mc' && (i === 7 || i === 9) ? false : rnd() < 0.6;   // players 7 + 9 always miss typed questions
+        const good = qn === 1 && i === 10 ? true : k.type !== 'mc' && (i === 7 || i === 9) ? false : rnd() < 0.6;   // players 7 + 9 always miss typed questions
         let v, raw2;
         if (k.type === 'mc') { v = good ? k.ans : (k.ans + 1 + (i % 2)) % m.q.choices.length; raw2 = String(v); }
         else {
@@ -49,16 +50,19 @@ await page.routeWebSocket(/\/live\/ws\//, ws => {
         }
         p.streak = good ? p.streak + 1 : 0; const pts = good ? 1000 + 100 * Math.min(p.streak, 5) : 0;
         p.score += pts; p.done++; if (good) p.right++;
-        setTimeout(() => send({ t: 'ans', pid: p.pid, name: p.name, raw: raw2, v, ok: good, pts, n: ++n, of: P.length }), 20 + i * 5);
+        const msg = { t: 'ans', pid: p.pid, name: p.name, raw: raw2, v, ok: good, pts, of: P.length };
+        if (qn === 1 && i === 10) { late = msg; return; }
+        setTimeout(() => send({ ...msg, n: ++n }), 20 + i * 5);
       });
-    } else if (m.t === 'reveal') send({ t: 'scores', list: list() });
+    } else if (m.t === 'reveal') { if (late) { send({ ...late, n: 11 }); late = null; } send({ t: 'scores', list: list() }); }
     else if (m.t === 'end') send({ t: 'scores', list: list(), final: true });
   });
 });
 
 await page.goto(base + 'host/?tool=grade-6/ratios/');
 await page.waitForSelector('.pick', { timeout: 15000 });
-for (const href of ['grade-6/ratios/', 'grade-7/unit-rate/', 'grade-8/pythagorean/']) {
+const TOOLS = process.env.TOOLS ? process.env.TOOLS.split(',') : ['grade-6/ratios/', 'grade-7/unit-rate/', 'grade-8/pythagorean/'];
+for (const href of TOOLS) {
   const b = page.locator(`.pick[data-h^="${href}"]`);
   if (await b.count() && (await b.first().getAttribute('aria-pressed')) !== 'true') await b.first().click();
 }
@@ -141,6 +145,22 @@ await page.emulateMedia({ media: 'print' }); await page.setViewportSize({ width:
 const cut = await page.$eval('#reptab', t => { const r = t.getBoundingClientRect(), c = t.closest('.card').getBoundingClientRect(); return Math.round(r.right - c.right); });
 ok(cut <= 1, `print: the student table fits the page, last column not cut off (${cut}px over)`);
 await page.emulateMedia({ media: 'screen' }); await page.setViewportSize({ width: 1280, height: 900 });
+// a late answer (scored by the server after the host closed the question) is counted: every row's ✓ = its Correct column
+const rows = await page.$$eval('#reptab tbody tr', trs => trs.map(tr => { const td = [...tr.children]; return { y: tr.querySelectorAll('td.y').length, c: +td[td.length - 2].textContent.split('/')[0] }; }));
+ok(rows.length && rows.every(r => r.y === r.c), `student table: ✓ in each row = its Correct count, late answers included (${rows.filter(r => r.y !== r.c).length} rows off)`);
+// variety rule (class test 2: Q8 + Q9 were the same "X of N students ride the bus" template): plan 20 sessions of 10
+// with the real picker; no two questions in a session may share a style AND look the same (both typed or both choices)
+{
+  const words = t => new Set(t.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(w => w.length > 2));
+  const same = (a, b) => { let n = 0; a.forEach(w => { if (b.has(w)) n++; }); return n / Math.max(1, a.size + b.size - n) >= 0.7; };
+  let bad = [], styled = 0, total = 0;
+  for (let g = 0; g < 20; g++) {
+    const qs = await page.evaluate(() => window.__vmLive.sample(10));
+    total += qs.length;
+    qs.forEach((a, i) => qs.slice(i + 1).forEach(b => { if (same(words(a.text), words(b.text))) { styled++; if (a.kind === b.kind) bad.push(a.text + '  ⟷  ' + b.text); } }));
+  }
+  ok(total === 200 && !bad.length, `variety: 20 sessions × 10 questions, no repeated style that looks the same (${styled} same-style pairs, all typed vs. choices)` + (bad.length ? '\n   ' + bad.slice(0, 3).join('\n   ') : ''));
+}
 // open the file and print it: must not be blank
 const f = path.join(OUT, 'report-download.html'); fs.writeFileSync(f, shown);
 const p2 = await browser.newPage({ viewport: { width: 900, height: 1000 } });

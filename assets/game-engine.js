@@ -18,29 +18,48 @@
   // Prefixed "Likely" because it is a guess from the number alone; '' = no clear pattern (the card then says "Ask…").
   // Numbers printed in the question ("5/8 cup", "$80", "12 cups"), as [text, value]: a typed answer that IS one of them,
   // or one of them combined with another, is the classic "grab the numbers and do something" mistake.
+  // A mixed number "4 1/2" is ONE number (4.5); its parts (4, 1/2) are kept apart as "part" entries, so 0.5 reads as
+  // "used only the 1/2 of 4 1/2", never as "copied 1/2" (class test 2: the report blamed a 1/2 the question did not have).
   function qNums(text) {
-    const out = [];
-    for (const m of String(text || '').replace(/(\d),(\d{3})/g, '$1$2').matchAll(/(?<![\w.])(\d+(?:\.\d+)?)(?:\/(\d+))?(?![\w.]*\d)/g)) {
-      const v = m[2] ? +m[1] / +m[2] : +m[1];
-      if (Number.isFinite(v) && !out.some(o => o[1] === v)) out.push([m[0], v]);
+    const out = [], add = (t, v, of) => { if (Number.isFinite(v) && !out.some(o => sameNum(o.v, v) && !o.of === !of)) out.push({ t, v, of }); };
+    const re = /(?<![\w.\/])(\d+(?:\.\d+)?)(?:\s+(\d+)\/(\d+)|\/(\d+))?(?![\w.]*\d)(?![a-z])/gi;   // not "4th" or "40x"
+    for (const m of String(text || '').replace(/(\d),(\d{3})/g, '$1$2').matchAll(re)) {
+      if (m[2]) { const f = `${m[2]}/${m[3]}`; add(m[0], +m[1] + m[2] / m[3], ''); add(f, m[2] / m[3], m[0]); add(m[1], +m[1], m[0]); }
+      else add(m[0], m[4] ? m[1] / m[4] : +m[1], '');
     }
-    return out.slice(0, 8);
+    return out.slice(0, 10);
+  }
+  // the "grab the numbers" guesses: copy one, or combine two with + − × ÷ (whole numbers first, then mixed-number parts)
+  function numGuess(v, u, ns) {
+    const full = ns.filter(n => !n.of), parts = ns.filter(n => n.of);
+    const own = full.find(n => sameNum(v, n.v));
+    if (own) return `Likely copied ${u}${own.t} from the question instead of solving.`;
+    const op = list => {
+      for (const x of list) for (const y of list) {
+        if (x === y || x.v === 1 || y.v === 1 || x.of && x.of === y.of) continue;
+        if (sameNum(v, x.v * y.v)) return [x, y, `multiplied ${x.t} × ${y.t}`];
+        if (y.v && sameNum(v, x.v / y.v)) return [x, y, `divided ${x.t} ÷ ${y.t}`];
+        if (x.v > y.v && sameNum(v, x.v - y.v)) return [x, y, `subtracted ${x.t} − ${y.t}`];
+      }
+      return null;
+    };
+    let r = op(full);
+    if (r) return `Likely ${r[2]}. Check which operation the story needs, and which numbers go together.`;
+    const p = parts.find(n => sameNum(v, n.v));
+    if (p) return `Likely used only the ${p.t} of ${p.of}. A mixed number is ONE number: ${p.of} = ${VM.num(full.find(n => n.t === p.of).v)}.`;
+    r = op(full.concat(parts));
+    if (r) { const m = [r[0], r[1]].find(n => n.of); return `Likely ${r[2]}: that drops part of ${m.of}. Change ${m.of} to one number (${VM.num(full.find(n => n.t === m.of).v)}) first.`; }
+    const fr = full.find(n => /^\d+\/\d+$/.test(n.t) && n.t.split('/').some(x => sameNum(v, +x)));   // 8 from "5/8"
+    if (fr) return `Likely used one part of the fraction ${fr.t}. Use the whole fraction.`;
+    return '';
   }
   function guessWhy(v, a, unit, text) {
     if (!Number.isFinite(v) || !Number.isFinite(a) || a === 0) return '';
     const u = unit === 'dollars' ? '$' : '', d = Math.abs(v - a);
     if (sameNum(v, -a)) return 'Likely a sign slip: the size is right, the sign is not.';
-    if ([10, 100, 0.1, 0.01].some(f => sameNum(v, a * f))) return 'Likely a decimal-point slip: the digits are right, the place value is not.';
-    const ns = qNums(text), own = ns.find(n => sameNum(v, n[1]));
-    if (own) return `Likely copied ${u}${own[0]} from the question instead of solving.`;
-    const part = ns.find(n => n[0].includes('/') && n[0].split('/').some(x => sameNum(v, +x)));   // 8 from "5/8"
-    if (part) return `Likely used one part of the fraction ${part[0]}. Use the whole fraction.`;
-    for (const [x, xv] of ns) for (const [y, yv] of ns) {
-      if (x === y || xv === 1 || yv === 1) continue;
-      if (sameNum(v, xv * yv)) return `Likely multiplied ${x} × ${y}. Check which numbers go together.`;
-      if (yv && sameNum(v, xv / yv)) return `Likely divided ${x} ÷ ${y}. Check what to divide by what.`;
-      if (xv > yv && sameNum(v, xv - yv)) return `Likely subtracted ${x} − ${y}. Ratios and rates scale by multiplying, not by adding or subtracting.`;
-    }
+    if ([10, 100, 1000, 0.1, 0.01, 0.001].some(f => sameNum(v, a * f))) return 'Likely a decimal-point slip: the digits are right, the place value is not.';
+    const g = numGuess(v, u, qNums(text));
+    if (g) return g;
     if (sameNum(v, a * 2) || sameNum(v, a / 2)) return 'Likely doubled or halved by mistake: check if you multiplied or divided by 2.';
     if (sameNum(d, 1) || sameNum(d, 10) || sameNum(d, 100)) return `Likely an adding or carrying slip: off by exactly ${u}${VM.num(d)}.`;
     if (d / Math.abs(a) <= 0.05) return 'Very close: likely a small arithmetic or rounding slip. Redo the last step.';
@@ -62,7 +81,7 @@
     catalog: [], chosen: new Set(),
     o: { n: 10, style: 'mix', level: 1, adapt: true, timer: 60, vocab: true, speed: true },
     banks: [], order: [], pin: '', token: '', ws: null, players: [],
-    level: 1, qi: 0, cur: null, log: [], timer: null, left: 0, ended: false, retry: 0,
+    level: 1, qi: 0, cur: null, log: [], asked: [], timer: null, left: 0, ended: false, retry: 0,
     alias: new Map()   // pid → "Student 07" (numbered in join order, so the number says nothing about the score)
   };
 
@@ -338,6 +357,11 @@
 
   function onMsg(m) {
     if (m.t === 'players') { S.players = m.list; S.players.forEach(alias); renderPlayers(); }
+    else if (m.t === 'ans' && S.cur && S.cur.closed) { S.cur.answers.set(m.pid, m); tally(S.cur); }   // late answer: count it in the report
+    else if (m.t === 'resume' && S.cur && Array.isArray(m.answers)) {   // host reconnected: answers sent while it was away
+      m.answers.forEach(a => S.cur.answers.set(a.pid, a));
+      if (S.cur.closed) tally(S.cur); else $('answered').textContent = `${S.cur.answers.size} / ${S.players.length} answered`;
+    }
     else if (m.t === 'ans' && S.cur && !S.cur.closed) {
       S.cur.answers.set(m.pid, m);
       $('answered').textContent = `${m.n} / ${m.of} answered`;
@@ -364,8 +388,8 @@
       new Set([it.a, ...it.wrong].map(v => Math.round(v * 100))).size === 4 &&
       it.wrong.some(w => Number.isInteger(w) === Number.isInteger(it.a));   // never the only whole number / only decimal
   }
-  function makeQ() {
-    const b = nextBank(), lv = S.level;
+  function makeQ(b = nextBank()) {
+    const lv = S.level;
     if (b.ticket && S.o.style !== 'type' && Math.random() < 0.25) {
       try {
         let t = VM.pick(b.ticket());
@@ -390,9 +414,41 @@
     return { ...q, kind: 'mc', vals, choices: vals.map(v => fmt(v, unit)), ans: vals.indexOf(it.a), whyC: vals.map(v => v === it.a ? '' : q.why[it.wrong.indexOf(v)] || '') };
   }
 
+  // ---------- variety rule: no two questions of the same style in one session ----------
+  // Same topic is fine, same template is not: "90 of the 360 students ride the bus…" then "63 of the 140 students ride
+  // the bus…" (class test 2, Q8 + Q9) is one question asked twice. Style = the words of the question with every number
+  // taken out; two questions whose word sets overlap ≥ 70% share a style. Try the same tool for another template first,
+  // then other tools. Only if the tools have no new template left, a repeat is allowed, and then it must LOOK different
+  // (typed answer vs. multiple choice).
+  const styleOf = t => new Set(String(t).toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(w => w.length > 2));
+  function sameStyle(a, b) {
+    let n = 0; a.forEach(w => { if (b.has(w)) n++; });
+    return n / Math.max(1, a.size + b.size - n) >= 0.7;
+  }
+  function nextQuestion() {
+    let first = nextBank(), q = null, alt = null;
+    for (let i = 0; i < 24; i++) {
+      const c = makeQ(i < 8 ? first : nextBank());
+      if (!c) continue;
+      c.style = styleOf(c.text);
+      const dup = S.asked.filter(p => sameStyle(p.style, c.style));
+      if (!dup.length) { q = c; break; }
+      if (!alt && dup.every(p => p.kind !== c.kind)) alt = c;   // same template, different look: last resort
+    }
+    q = q || alt;
+    if (q) S.asked.push({ style: q.style, kind: q.kind });
+    return q;
+  }
+  // test hook (tests/check-report.mjs): plan n sessions' questions with the real rule, then restore the state
+  window.__vmLive = { sample(n) {
+    const keep = { asked: S.asked, order: S.order.slice(), level: S.level }, out = [];
+    S.asked = [];
+    for (let i = 0; i < n; i++) { const q = nextQuestion(); if (q) out.push({ text: q.text, kind: q.kind, tool: q.b.title }); }
+    Object.assign(S, keep);
+    return out;
+  } };
   function ask() {
-    let q = null;
-    for (let i = 0; i < 5 && !q; i++) q = makeQ();
+    const q = nextQuestion();
     if (!q) { alert('A tool did not give a good question. Try other tools.'); return; }
     S.qi++;
     S.cur = { ...q, n: S.qi, answers: new Map(), closed: false };
@@ -424,10 +480,10 @@
   function tick() { $('timer').textContent = S.left > 0 ? S.left : '0'; $('timer').classList.toggle('low', S.left <= 10); }
 
   // ---------- reveal: what did the class do, and which mistake? ----------
-  function reveal() {
-    const q = S.cur; if (!q || q.closed) return;
-    q.closed = true; clearInterval(S.timer);
-    send({ t: 'reveal' });
+  // Class numbers for one question: % right, answer groups, top mistake + why. Run at reveal, and again when an answer
+  // arrives late (sent in the last instant before the buzzer, or replayed after a reconnect): the server scored it,
+  // so the report must count it too (else "Correct 5/10" with only 4 ✓ in the row).
+  function tally(q) {
     const ans = [...q.answers.values()];
     const right = ans.filter(a => a.ok).length;
     q.rate = ans.length ? right / ans.length : null;
@@ -452,6 +508,14 @@
     const wrongs = groups.filter(g => !g.ok && g.n).sort((x, y) => y.n - x.n || (x.v === null) - (y.v === null));
     q.top = wrongs[0] || null;
     q.groups = groups;
+    q.topWhy = q.top ? q.top.why : '';
+  }
+  function reveal() {
+    const q = S.cur; if (!q || q.closed) return;
+    q.closed = true; clearInterval(S.timer);
+    send({ t: 'reveal' });
+    tally(q);
+    const ans = [...q.answers.values()], right = ans.filter(a => a.ok).length, groups = q.groups;
     S.log.push(q);
 
     // board: choices with bars, or typed-answer groups
@@ -586,7 +650,8 @@
   }
   function csv() {
     const qs = S.log, L = S.final || S.players;
-    const e = v => `"${String(v).replace(/"/g, '""')}"`;
+    // a nickname like =HYPERLINK(…) or +1+1 would run as a formula in Excel / Sheets: prefix ' so it stays text
+    const e = v => { v = String(v); if (/^[=+@\t\r]|^-(?![\d.])/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
     const rows = [['Student', 'Animal', 'Score', 'Correct', ...qs.map(q => 'Q' + q.n)]];
     L.forEach(p => rows.push([anon() ? alias(p) : p.name, avName(p), p.score, `${p.right}/${qs.length}`, ...qs.map(q => { const c = cell(p, q); return c.c === 'y' ? 'correct' : c.c === 'x' ? 'wrong: ' + c.t : 'no answer'; })]));
     rows.push([], ['Question', 'Level', 'Tool', '% correct', 'Correct answer', 'Most common mistake', 'Text']);

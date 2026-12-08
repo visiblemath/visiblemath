@@ -85,7 +85,7 @@
 <p class="status" id="status" hidden></p>
 
 <script src="../assets/vm.js?v=20261208r"></script>
-<script src="../assets/feedback.js?v=20261208s"></script>
+<script src="../assets/feedback.js?v=20261208t"></script>
 <script src="../assets/avatars.js?v=20261207v"></script>
 <script src="../assets/glossary.js?v=20261207d"></script>
 <script>
@@ -163,7 +163,7 @@ function onMsg(m) {
 }
 
 function ask(q) {
-  S.q = q; S.mine = '';
+  S.q = q; S.mine = ''; S.sent = false;
   $('qinfo').textContent = `Question ${q.n}${q.total ? ' of ' + q.total : ''}`;
   $('qlv').textContent = LV[q.level] || ''; $('qlv').className = 'lvlbadge l' + q.level;
   $('qtext').innerHTML = tapWords(q.text, q.vocab || []);
@@ -177,13 +177,13 @@ function ask(q) {
     $('answer').innerHTML = `<form id="tform" autocomplete="off"><div class="field"><label for="tin">Your answer</label>
       <div class="typed-in"><input class="big3" id="tin" inputmode="text" enterkeyhint="send" placeholder="${q.unit === 'dollars' ? '12.50' : '0.5 or 1/2'}" required>${q.unit ? `<span class="unit">${esc(q.unit)}</span>` : ''}</div></div>
       <button class="btn go" type="submit">Send</button><p class="small">Decimals, fractions (1/2) and mixed numbers (2 1/2) are OK.</p></form>`;
-    $('tform').addEventListener('submit', e => { e.preventDefault(); const v = $('tin').value.trim(); if (v) { S.mine = v + (q.unit ? ' ' + q.unit : ''); send({ t: 'answer', v }); } });
+    $('tform').addEventListener('submit', e => { e.preventDefault(); const v = $('tin').value.trim(); if (v && !S.sent) { S.sent = true; S.mine = v + (q.unit ? ' ' + q.unit : ''); send({ t: 'answer', v }); } });
   } else {
     $('answer').innerHTML = `<div class="ch">${q.choices.map((c, i) => `<button type="button" class="c${q.choiceFigs ? ' pic' : ''}" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${q.choiceFigs ? `<span class="cfig">${clean(q.choiceFigs[i])}</span>` : ''}<span class="lab">${esc(c)}</span></button>`).join('')}</div>`;
   }
   show('ask');
 }
-$('answer').addEventListener('click', e => { const b = e.target.closest('.c'); if (b) { S.mine = S.q.choices[+b.dataset.i]; send({ t: 'answer', v: +b.dataset.i }); } });
+$('answer').addEventListener('click', e => { const b = e.target.closest('.c'); if (b && !S.sent) { S.sent = true; S.mine = S.q.choices[+b.dataset.i]; send({ t: 'answer', v: +b.dataset.i }); } });   // only the 1st tap counts (the server keeps only the 1st), so "Your answer" in the feedback = the graded answer
 $('read').addEventListener('click', () => { const q = S.q; if (q) VM.say(q.text + (q.choices ? '. ' + q.choices.map((c, i) => 'ABCD'[i] + ': ' + c).join('. ') : '')); });
 $('words').addEventListener('click', e => { const open = $('wordlist').hidden; $('wordlist').hidden = !open; e.currentTarget.setAttribute('aria-expanded', open); });
 
